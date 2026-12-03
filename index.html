@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASE Technology (3711 TT) · Final presentation</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" id="theme-link" href="assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+:root{--c1:#1d4ed8;--c2:#0d9488;--c3:#d97706;--c4:#be5a8a;--muted:#a3acb9;--accent:#0a2540}
+.slide .top{border-bottom:4px solid var(--accent)}
+.slide .top .kicker{color:var(--accent-2)}
+.s-divider{background:linear-gradient(90deg,var(--accent) 0 34%,var(--bg) 34%)}
+.s-divider .dv{grid-template-columns:34% 1fr;gap:96px;margin-left:-88px}
+.s-divider .dv-num{color:#fff;text-align:center;font-size:300px}
+.pt .n{border-radius:4px}
+
+.s-full .fig{background:#fff;border-radius:14px;padding:22px 30px 12px;box-shadow:0 1px 2px rgba(15,36,51,.06),0 8px 28px rgba(15,36,51,.07)}
+.src{border-top:0}
+
+:root{--bg:#eef2f6}
+.slide .top{margin-bottom:18px}
+.s-divider{background:var(--bg)}
+.s-divider .dv{grid-template-columns:auto 1fr;gap:72px;margin-left:0}
+.s-divider .dv-num{color:#1d4ed8;font-weight:200;font-size:300px;text-align:left}
+.s-divider .h1{color:var(--accent)}
+.s-divider .dv-art{display:block;opacity:.8}
+
+.fig svg .seg.peer,.fig svg .box.peer,.fig svg .pt.peer{fill:var(--muted)}
+.fig svg .flatline{stroke:var(--text-1);stroke-width:2.5;stroke-dasharray:10 7;fill:none}
+.fig svg .chip rect{fill:#fff;stroke:var(--c1);stroke-width:2}
+.fig svg .chip text{font-size:20px;font-weight:700;fill:var(--c1)}
+.fig svg .chip-main rect{fill:var(--c1)}.fig svg .chip-main text{fill:#fff}
+.fig svg .colhead{font-size:18px;font-weight:600;fill:var(--text-3);letter-spacing:.06em;text-transform:uppercase}
+.fig svg .lane-name{font-size:30px;font-weight:700;fill:var(--text-1)}
+.fig svg .lane-sub{font-size:20px;fill:var(--text-2)}
+.fig svg .box.c1{fill:var(--c1)}
+.fig svg .box-step{font-size:34px;font-weight:800}.fig svg .box-who{font-size:22px}
+.fig svg .box-step.c1,.fig svg .box-who.c1{fill:#fff}
+.fig svg .box-step.peer,.fig svg .box-who.peer{fill:var(--text-1)}
+.fig svg .mbar.c1{fill:var(--c1)}.fig svg .mbar.c2{fill:var(--c2)}
+.fig svg .mval{font-size:26px;font-weight:700;fill:var(--text-1)}
+.fig svg .divider-line{stroke:var(--grid);stroke-width:1.5}
+.fig svg .callout-bg{fill:var(--text-1)}.fig svg .callout-tx{fill:#fff;font-size:20px;font-weight:700}
+.fig svg .seg-lab{font-size:21px;font-weight:600;fill:var(--text-1)}
+.fig svg .seg-val{font-size:24px;font-weight:800;fill:var(--text-1)}
+.fig svg .on-dark{fill:#fff}
+.fig svg .zone{fill:color-mix(in srgb,var(--c1) 6%,transparent)}
+.fig svg .zone-lab{font-size:18px;font-weight:600;fill:var(--c1);letter-spacing:.08em;text-transform:uppercase}
+.fig svg .axis-title{font-size:19px;font-weight:600;fill:var(--text-3)}
+.fig svg .pt{stroke:#fff;stroke-width:4}
+.fig svg .pt.c2{fill:var(--c2)}.fig svg .pt.c3{fill:var(--c3)}.fig svg .pt.c4{fill:var(--c4)}
+.fig svg .pt-name{font-size:24px;font-weight:700;fill:var(--text-1)}
+.fig svg .pt-sub{font-size:19px;fill:var(--text-2)}
+.s-todo .dv-num{color:var(--text-3)!important}
+.fig svg .node.cust{fill:#fff;stroke:var(--text-3);stroke-width:2}
+.fig svg .node.peer{fill:var(--muted)}.fig svg .node.c1{fill:var(--c1)}.fig svg .node.c2{fill:var(--c2)}
+.fig svg .node-t{font-size:28px;font-weight:800;fill:var(--text-1)}
+.fig svg .node-s{font-size:21px;fill:var(--text-2)}
+.fig svg .node-t.on-dark,.fig svg .node-s.on-dark{fill:#fff}
+.fig svg .flow{stroke-width:4}.fig svg .flow.grey{stroke:var(--text-3)}.fig svg .flow.main{stroke:var(--text-1)}
+.fig svg .flow-head.grey{fill:var(--text-3)}.fig svg .flow-head.main{fill:var(--text-1)}
+.fig svg .flow-lab{font-size:21px;font-weight:600}.fig svg .flow-lab.grey{fill:var(--text-3)}.fig svg .flow-lab.main{fill:var(--text-1)}
+.fig svg .seg.p1{fill:#5b6b80}.fig svg .seg.p2{fill:#7f8ea2}.fig svg .seg.p3{fill:#a3afbf}.fig svg .seg.p4{fill:#c5cdd8}.fig svg .seg.p5{fill:#e1e6ec}
+:root{--p1:#5b6b80}.fig svg .fcline{stroke:var(--text-3);stroke-width:1.5;stroke-dasharray:6 6}.fig svg .seg-pct{font-size:20px;font-weight:600;fill:var(--text-1)}.fig svg .seg-pct.on-dark{fill:#fff}
+.fig svg .lab.lab-main{font-weight:700;fill:var(--text-1)}
+.fig svg .fczone{fill:color-mix(in srgb,var(--c1) 5%,transparent)}.fig svg .zone-lab.muted{fill:var(--text-3)}
+.fig svg .share-br{font-size:30px;font-weight:800;fill:var(--c1)}
+.fig svg .brace{fill:none;stroke:var(--c1);stroke-width:2.5}.fig svg .brace.xin{stroke:var(--c3)}.fig svg .brace.grey{stroke:var(--text-3)}
+.fig svg .share-br tspan.anno-sub{font-weight:400;fill:var(--text-2);letter-spacing:0}.fig svg .share-br.xin{fill:#b45309}.fig svg .seg-val.in-xin{font-size:20px;fill:var(--text-1)}.fig svg .share-br.grey{fill:var(--text-2)}
+.fig svg .rpw{font-size:40px;font-weight:800;fill:var(--text-1);letter-spacing:-.02em}
+:root{--c5:#8b5cf6}
+.fig svg .c5{fill:var(--c5)}.fig svg .mbar.navy{fill:var(--accent)}
+/* projection sizes: nothing inside a chart card below 21px */
+.figcap{font-size:22px}
+.legend{font-size:21px}.legend i{width:16px;height:16px}
+.fig svg .colhead{font-size:21px}.fig svg .lane-sub{font-size:23px}
+.fig svg .chip text{font-size:22px}.fig svg .callout-tx{font-size:22px}
+.fig svg .zone-lab{font-size:21px}.fig svg .axis-title{font-size:22px}
+.fig svg .pt-sub{font-size:22px}.fig svg .anno-sub{font-size:23px;fill:var(--text-2)}
+.s-full .fig svg .guide-lab{font-size:22px}
+.s-divider .dv-stat .cap{font-size:28px}
+/* one text column for every divider and placeholder, whatever the number's width */
+.s-divider .dv{grid-template-columns:380px 1fr!important;gap:56px!important}
+.s-divider .h1,.slide .action{text-wrap:balance}
+.s-divider .lede{text-wrap:pretty}
+.s-todo .todo-tag{color:var(--text-2);border-color:var(--text-3)}
+.s-todo .h1{font-size:64px!important;max-width:22ch}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide s-divider s-todo" data-title="01 · Conclusion">
+  <div class="dv">
+    <div class="dv-num">01</div>
+    <div>
+      <p class="kicker">Conclusion</p>
+      <h1 class="h1">ASE Technology (3711 TT): rating ___, target price NT$___</h1>
+      <p class="lede">Company, recommendation, target price; one thesis and three key points.</p>
+      <span class="todo-tag">To be completed by ____</span>
+    </div>
+  </div>
+  <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
+</section>
+
+<section class="slide s-divider s-todo" data-title="02 · Company overview">
+  <div class="dv">
+    <div class="dv-num">02</div>
+    <div>
+      <p class="kicker">Company overview</p>
+      <h1 class="h1">Where ASE sits in the chain, and how its revenue mix is shifting to AI</h1>
+      <p class="lede">Value-chain position (ATM + EMS) and revenue mix.</p>
+      <span class="todo-tag">To be completed by ____</span>
+    </div>
+  </div>
+  <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
+</section>
+
+<section class="slide s-divider s-todo" data-title="03 · Key point 1 · Economics">
+  <div class="dv">
+    <div class="dv-num">03</div>
+    <div>
+      <p class="kicker">Key point 1 · Economics</p>
+      <h1 class="h1">Half of the ATM margin gain is structural, half is cyclical</h1>
+      <p class="lede">ATM gross margin 22.6% → 30.6%: LEAP mix vs. utilisation and pricing; funding the capex.</p>
+      <span class="todo-tag">To be completed by ____</span>
+    </div>
+  </div>
+  <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
+</section>
+
+<section class="slide s-divider" data-title="04 · Key point 2 · Duration">
+  <div class="dv">
+    <div class="dv-num" data-step="0" data-fx="rise">04</div>
+    <div>
+      <p class="kicker" data-step="0" data-fx="fade">Key point 2 · Duration</p>
+      <h1 class="h1" data-step="0" data-fx="rise" data-delay=".15">LEAP growth is durable</h1>
+      <p class="lede" data-step="0" data-fx="rise" data-delay=".3">TSMC keeps outsourcing back-end work, and ASE takes most of it through 2028E.</p>
+      
+    </div>
+  </div>
+  <svg class="dv-art" viewBox="0 0 760 760" aria-hidden="true">
+<circle data-step="0" data-fx="draw" cx="380" cy="380" r="360"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="58" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="58" y="334" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.46" x="58" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.49" x="58" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.52" x="104" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.55" x="104" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="104" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="104" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="104" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="104" y="426" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.70" x="104" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.73" x="104" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.76" x="150" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.79" x="150" y="196" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.82" x="150" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="150" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="150" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.91" x="150" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.94" x="150" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.97" x="150" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.00" x="150" y="518" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="1.03" x="150" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="196" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="196" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="196" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="196" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.49" x="196" y="288" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.52" x="196" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.55" x="196" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="196" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="196" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="196" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="196" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.70" x="196" y="610" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.73" x="242" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.76" x="242" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.79" x="242" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.82" x="242" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="242" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="242" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.91" x="242" y="380" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.94" x="242" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.97" x="242" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.00" x="242" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.03" x="242" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="242" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="288" y="58" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="288" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="288" y="150" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.49" x="288" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.52" x="288" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.55" x="288" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="288" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="288" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="288" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="288" y="472" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.70" x="288" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.73" x="288" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.76" x="288" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.79" x="288" y="656" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.82" x="334" y="58" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="334" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="334" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.91" x="334" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.94" x="334" y="242" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.97" x="334" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.00" x="334" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.03" x="334" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="334" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="334" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="334" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="334" y="564" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.49" x="334" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.52" x="334" y="656" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.55" x="380" y="58" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="380" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="380" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="380" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="380" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.70" x="380" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.73" x="380" y="334" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.76" x="380" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.79" x="380" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.82" x="380" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="380" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="380" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.91" x="380" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.94" x="380" y="656" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.97" x="426" y="58" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.00" x="426" y="104" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="1.03" x="426" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="426" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="426" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="426" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="426" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.49" x="426" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.52" x="426" y="426" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.55" x="426" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="426" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="426" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="426" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="426" y="656" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.70" x="472" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.73" x="472" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.76" x="472" y="196" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.79" x="472" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.82" x="472" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="472" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="472" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.91" x="472" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.94" x="472" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.97" x="472" y="518" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="1.00" x="472" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.03" x="472" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="518" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="518" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="518" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="518" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.49" x="518" y="288" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.52" x="518" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.55" x="518" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="518" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="518" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="518" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="518" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.70" x="518" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.73" x="564" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.76" x="564" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.79" x="564" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.82" x="564" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="564" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="564" y="380" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.91" x="564" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.94" x="564" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.97" x="564" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.00" x="564" y="564" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="1.03" x="610" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="610" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="610" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="610" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="610" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.49" x="610" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.52" x="610" y="472" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.55" x="610" y="518" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.58" x="656" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="656" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="656" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="656" y="426" width="40" height="40"/>
+</svg>
+  <div class="notes">Our second key point is duration: can the AI packaging growth last? We think yes, through at least 2028. TSMC is adding wafer capacity faster than back-end capacity, so it keeps outsourcing, and ASE wins most of that work. In our model LEAP reaches about 13.4 billion US dollars in 2028, roughly eight times 2025. Four slides: how big, why TSMC outsources, how ASE takes part, and how much of the market that is.</div>
+</section>
+
+<section class="slide s-chart s-full" data-title="4-1 LEAP growth">
+  <div class="top"><span class="kicker">Key point 2 · Duration</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">LEAP more than doubles in 2027E, 31% above company guidance</h2>
+  <figure class="fig">
+    <div class="figrow"><figcaption class="figcap">LEAP revenue by source, US$bn</figcaption><div class="legend"><span><i style="background:var(--c1)"></i>oS for TSMC (WoS)</span><span><i style="background:var(--c2)"></i>Full-process</span><span><i style="background:var(--c5)"></i>Advanced test</span><span><i style="background:var(--c4)"></i>CPO & other</span><span><i class="ln dash"></i>Company guidance</span></div></div>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="LEAP revenue by source, US$bn, 2025 to 2028E">
+<defs><marker id="arw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+<line class="gridline" x1="70" x2="1330" y1="500.0" y2="500.0"/><text class="axis" x="54" y="507.0" text-anchor="end">0</text>
+<line class="gridline" x1="70" x2="1330" y1="346.7" y2="346.7"/><text class="axis" x="54" y="353.7" text-anchor="end">5</text>
+<line class="gridline" x1="70" x2="1330" y1="193.3" y2="193.3"/><text class="axis" x="54" y="200.3" text-anchor="end">10</text>
+<line class="gridline" x1="70" x2="1330" y1="40.0" y2="40.0"/><text class="axis" x="54" y="47.0" text-anchor="end">15</text>
+<line class="baseline" x1="70" x2="1330" y1="500" y2="500"/>
+<text class="axis" x="227.5" y="538" text-anchor="middle">2025</text>
+<text class="axis" x="542.5" y="538" text-anchor="middle">2026E</text>
+<text class="axis" x="857.5" y="538" text-anchor="middle">2027E</text>
+<text class="axis" x="1172.5" y="538" text-anchor="middle">2028E</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.00">
+<rect class="seg c1" x="142.5" y="472.6" width="170" height="27.4"><title>2025 · oS for TSMC (WoS): US$0.89bn</title></rect>
+<rect class="seg c2" x="142.5" y="469.1" width="170" height="3.6"><title>2025 · Full-process: US$0.12bn</title></rect>
+<rect class="seg c5" x="142.5" y="456.7" width="170" height="12.3"><title>2025 · Advanced test: US$0.40bn</title></rect>
+<rect class="seg c4" x="142.5" y="450.7" width="170" height="6.1"><title>2025 · CPO & other: US$0.20bn</title></rect>
+</g>
+<text class="val" data-step="1" data-fx="fade" data-delay="0.50" x="227.5" y="434.7" text-anchor="middle">1.6</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.18">
+<rect class="seg c1" x="457.5" y="419.5" width="170" height="80.5"><title>2026E · oS for TSMC (WoS): US$2.62bn</title></rect>
+<rect class="seg c2" x="457.5" y="393.3" width="170" height="26.2"><title>2026E · Full-process: US$0.85bn</title></rect>
+<rect class="seg c5" x="457.5" y="362.9" width="170" height="30.4"><title>2026E · Advanced test: US$0.99bn</title></rect>
+<rect class="seg c4" x="457.5" y="356.8" width="170" height="6.1"><title>2026E · CPO & other: US$0.20bn</title></rect>
+</g>
+<text class="val" data-step="1" data-fx="fade" data-delay="0.68" x="542.5" y="340.8" text-anchor="middle">4.7</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.36">
+<rect class="seg c1" x="772.5" y="313.5" width="170" height="186.5"><title>2027E · oS for TSMC (WoS): US$6.08bn</title></rect>
+<rect class="seg c2" x="772.5" y="258.1" width="170" height="55.4"><title>2027E · Full-process: US$1.81bn</title></rect>
+<rect class="seg c5" x="772.5" y="200.3" width="170" height="57.8"><title>2027E · Advanced test: US$1.88bn</title></rect>
+<rect class="seg c4" x="772.5" y="178.9" width="170" height="21.5"><title>2027E · CPO & other: US$0.70bn</title></rect>
+</g>
+<text class="val" data-step="1" data-fx="fade" data-delay="0.86" x="857.5" y="162.9" text-anchor="middle">10.5</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.54">
+<rect class="seg c1" x="1087.5" y="296.6" width="170" height="203.4"><title>2028E · oS for TSMC (WoS): US$6.63bn</title></rect>
+<rect class="seg c2" x="1087.5" y="176.0" width="170" height="120.7"><title>2028E · Full-process: US$3.93bn</title></rect>
+<rect class="seg c5" x="1087.5" y="110.9" width="170" height="65.0"><title>2028E · Advanced test: US$2.12bn</title></rect>
+<rect class="seg c4" x="1087.5" y="89.3" width="170" height="21.6"><title>2028E · CPO & other: US$0.70bn</title></rect>
+</g>
+<text class="val" data-step="1" data-fx="fade" data-delay="1.04" x="1172.5" y="73.3" text-anchor="middle">13.4</text>
+<text class="lab" data-step="1" data-fx="fade" data-delay="1.1" x="1275.5" y="405.3">oS for TSMC (WoS)</text>
+<text class="lab" data-step="1" data-fx="fade" data-delay="1.1" x="1275.5" y="243.3">Full-process</text>
+<text class="lab" data-step="1" data-fx="fade" data-delay="1.1" x="1275.5" y="150.5">Advanced test</text>
+<text class="lab" data-step="1" data-fx="fade" data-delay="1.1" x="1275.5" y="107.1">CPO & other</text>
+<g data-step="2" data-fx="fade" data-delay="0.0"><line class="guide" x1="441.5" x2="643.5" y1="377.3" y2="377.3"/><text class="guide-lab" x="433.5" y="383.3" text-anchor="end">Guidance >4.0</text></g>
+<g data-step="2" data-fx="fade" data-delay="0.2"><line class="guide" x1="756.5" x2="958.5" y1="254.7" y2="254.7"/><text class="guide-lab" x="748.5" y="260.7" text-anchor="end">Guidance ~8.0</text></g>
+<g class="callout" data-step="2" data-fx="pop" data-delay=".6"><rect x="732.5" y="74.9" width="250" height="44" rx="6"/><text x="857.5" y="103.9" text-anchor="middle">+31% vs guidance</text></g>
+<line class="anno-line" data-step="3" data-fx="draw" data-delay="0.00" marker-end="url(#arw2)" x1="326.5" x2="443.5" y1="466" y2="466"/>
+<text class="anno" data-step="3" data-fx="pop" data-delay="0.30" x="385.0" y="450" text-anchor="middle">+190%</text>
+<line class="anno-line" data-step="3" data-fx="draw" data-delay="0.15" marker-end="url(#arw2)" x1="641.5" x2="758.5" y1="466" y2="466"/>
+<text class="anno-big" data-step="3" data-fx="pop" data-delay="0.45" x="700.0" y="450" text-anchor="middle">+124%</text>
+<line class="anno-line" data-step="3" data-fx="draw" data-delay="0.30" marker-end="url(#arw2)" x1="956.5" x2="1073.5" y1="466" y2="466"/>
+<text class="anno" data-step="3" data-fx="pop" data-delay="0.60" x="1015.0" y="450" text-anchor="middle">+28%</text>
+<text class="anno-sub" data-step="3" data-fx="fade" data-delay=".8" x="385.0" y="494" text-anchor="middle">YoY</text>
+</svg>
+  </figure>
+  <p class="src">Source: company guidance (3Q26 earnings call); team model (Sales-buildup rows 8–14), converted at ≈NT$32/US$. 2025 is actual.</p>
+  <div class="notes">LEAP is ASE's AI business: advanced packaging and test. The bars are our model. Click one: LEAP grows from 4.7 billion dollars this year to 10.5 billion next year. Click two: the dashed marks are management guidance; we are about 31 percent above it, mostly because of full-process, which we size from broker capacity data. That is our main downside risk. Click three: growth is about 190 percent this year, 124 percent in 2027, then slows to 28 percent in 2028. oS for TSMC is still the base, but full-process and CPO grow fastest.</div>
+</section>
+
+<section class="slide s-chart s-full" data-title="4-2a TSMC outsources">
+  <div class="top"><span class="kicker">Key point 2 · Duration</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">TSMC keeps in-house back-end flat; almost all CoWoS growth goes to ASE</h2>
+  <figure class="fig">
+    <div class="figrow"><figcaption class="figcap">TSMC CoWoS wafers by who does the back-end (oS), '000 wafers; in 2024 TSMC did all of it</figcaption><div class="legend"><span><i style="background:var(--c1)"></i>Outsourced to ASE (oS)</span><span><i style="background:var(--muted)"></i>TSMC in-house (incl. Xintec)</span></div></div>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="TSMC CoWoS wafers by who does the back-end (oS), 2024 to 2027E"><defs><marker id="arw3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+<line class="gridline" x1="90" x2="1330" y1="500.0" y2="500.0"/><text class="axis" x="74" y="507.0" text-anchor="end">0</text>
+<line class="gridline" x1="90" x2="1330" y1="404.2" y2="404.2"/><text class="axis" x="74" y="411.2" text-anchor="end">500</text>
+<line class="gridline" x1="90" x2="1330" y1="308.3" y2="308.3"/><text class="axis" x="74" y="315.3" text-anchor="end">1,000</text>
+<line class="gridline" x1="90" x2="1330" y1="212.5" y2="212.5"/><text class="axis" x="74" y="219.5" text-anchor="end">1,500</text>
+<line class="gridline" x1="90" x2="1330" y1="116.7" y2="116.7"/><text class="axis" x="74" y="123.7" text-anchor="end">2,000</text>
+<line class="baseline" x1="90" x2="1330" y1="500" y2="500"/>
+<text class="axis" x="245.0" y="538" text-anchor="middle">2024</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.00">
+<rect class="seg peer" x="160.0" y="442.5" width="170" height="57.5"><title>2024 · TSMC in-house: 300k</title></rect>
+</g>
+<text class="val" data-step="1" data-fx="fade" data-delay="0.50" x="245.0" y="478.5" text-anchor="middle">300</text>
+<text class="axis" x="555.0" y="538" text-anchor="middle">2025</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.18">
+<rect class="seg peer" x="470.0" y="419.5" width="170" height="80.5"><title>2025 · TSMC in-house: 420k</title></rect>
+<rect class="seg c1" x="470.0" y="370.6" width="170" height="48.9"><title>2025 · ASE oS: 255k</title></rect>
+</g>
+<text class="val" data-step="1" data-fx="fade" data-delay="0.68" x="555.0" y="354.6" text-anchor="middle">675</text>
+<text class="axis" x="865.0" y="538" text-anchor="middle">2026E</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.36">
+<rect class="seg peer" x="780.0" y="422.3" width="170" height="77.7"><title>2026E · TSMC in-house: 406k</title></rect>
+<rect class="seg c1" x="780.0" y="278.5" width="170" height="143.8"><title>2026E · ASE oS: 750k</title></rect>
+</g>
+<text class="val" data-step="1" data-fx="fade" data-delay="0.86" x="865.0" y="262.5" text-anchor="middle">1,156</text>
+<text class="axis" x="1175.0" y="538" text-anchor="middle">2027E</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.54">
+<rect class="seg peer" x="1090.0" y="416.6" width="170" height="83.4"><title>2027E · TSMC in-house: 435k</title></rect>
+<rect class="seg c1" x="1090.0" y="99.4" width="170" height="317.2"><title>2027E · ASE oS: 1,655k</title></rect>
+</g>
+<text class="val" data-step="1" data-fx="fade" data-delay="1.04" x="1175.0" y="83.4" text-anchor="middle">2,090</text>
+<line class="flatline" data-step="2" data-fx="draw" data-delay=".35" x1="460.0" x2="1270.0" y1="419.5" y2="419.5"/>
+<text class="anno" data-step="2" data-fx="fade" data-delay="0" x="446.0" y="428.5" text-anchor="end">In-house ≈ flat</text>
+<g data-step="3" data-fx="fade" data-delay="0.00"><path class="brace " d="M650.0,377.6 C666.0,377.6 650.0,395.1 666.0,395.1 C650.0,395.1 666.0,412.5 650.0,412.5"/><text class="share-br " x="678.0" y="405.1">38%</text></g>
+<g data-step="3" data-fx="fade" data-delay="0.20"><path class="brace " d="M960.0,285.5 C976.0,285.5 960.0,350.4 976.0,350.4 C960.0,350.4 976.0,415.3 960.0,415.3"/><text class="share-br " x="988.0" y="360.4">65%</text></g>
+<g data-step="3" data-fx="fade" data-delay="0.40"><path class="brace " d="M1270.0,106.4 C1286.0,106.4 1270.0,258.0 1286.0,258.0 C1270.0,258.0 1286.0,409.6 1270.0,409.6"/><text class="share-br " x="1298.0" y="268.0">79%</text></g>
+</svg>
+  </figure>
+  <p class="src">Source: TSMC earnings calls (2Q24, 2Q26, 3Q26: back-end capacity short, expanding OSAT cooperation); Fubon (2024–26E), Morgan Stanley (2027E); team model (Sales-buildup rows 66, 80, 82, 84).</p>
+  <div class="notes">Why do we believe the growth lasts? Because TSMC is not taking the back-end back. Click one: these are TSMC's CoWoS wafers, split by who does the final on-substrate step. Click two: TSMC's own back-end stays at about 400 thousand wafers a year. TSMC said in three earnings calls that back-end capacity is short and it is expanding work with OSAT partners; its capex goes to front-end wafers. Click three: so ASE's share of the back-end rises from about 40 percent in 2025 to about 80 percent in 2027. Switching is also slow: a new supplier must be qualified with TSMC and the customer, which takes quarters.</div>
+</section>
+
+<section class="slide s-chart s-full" data-title="4-2b Two ways in">
+  <div class="top"><span class="kicker">Key point 2 · Duration</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">Full-process earns ~1.9× per wafer, and the order comes from the end customer</h2>
+  <figure class="fig">
+    <div class="figrow"><figcaption class="figcap">Two ways ASE takes part in CoWoS-class demand, 2027E</figcaption></div>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="Two ways ASE takes part in CoWoS-class demand, 2027E"><defs><marker id="arw4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+<text class="colhead" x="40" y="30">Who places the order with ASE</text><text class="colhead" x="900" y="30">ASE revenue per wafer, 2027E</text><line class="divider-line" x1="40" x2="1590" y1="318" y2="318"/>
+<g data-step="1" data-fx="rise"><text class="lane-name" x="40" y="92">TSMC-outsourced oS</text><rect class="node cust" x="40" y="114" width="210" height="112" rx="12"/><text class="node-t " x="145.0" y="164" text-anchor="middle">AI chip firm</text><text class="node-s " x="145.0" y="198" text-anchor="middle">end customer</text><line class="flow grey" x1="256" x2="322" y1="170.0" y2="170.0"/><path class="flow-head grey" d="M320,160.0 L336,170.0 L320,180.0 z"/><text class="flow-lab grey" x="296.0" y="154.0" text-anchor="middle">orders</text><rect class="node peer" x="336" y="114" width="190" height="112" rx="12"/><text class="node-t " x="431.0" y="164" text-anchor="middle">TSMC</text><text class="node-s " x="431.0" y="198" text-anchor="middle">CoW step</text><line class="flow grey" x1="532" x2="598" y1="170.0" y2="170.0"/><path class="flow-head grey" d="M596,160.0 L612,170.0 L596,180.0 z"/><text class="flow-lab grey" x="572.0" y="154.0" text-anchor="middle">orders</text><rect class="node c1" x="612" y="114" width="190" height="112" rx="12"/><text class="node-t on-dark" x="707.0" y="164" text-anchor="middle">ASE</text><text class="node-s on-dark" x="707.0" y="198" text-anchor="middle">oS step only</text></g>
+<rect class="mbar c1" data-step="1" data-fx="grow-x" data-delay=".3" x="900" y="128" width="257.2" height="64" rx="4"/><text class="rpw" data-step="1" data-fx="fade" data-delay=".8" x="1175.2" y="174">US$3.7k</text><text class="lane-sub" data-step="1" data-fx="fade" data-delay=".9" x="900" y="226">1,655k wafers → US$6.1bn revenue</text>
+<g data-step="2" data-fx="rise"><text class="lane-name" x="40" y="374">Full-process</text><rect class="node cust" x="40" y="396" width="210" height="112" rx="12"/><text class="node-t " x="145.0" y="446" text-anchor="middle">AMD*</text><text class="node-s " x="145.0" y="480" text-anchor="middle">end customer</text><line class="flow main" x1="256" x2="322" y1="452.0" y2="452.0"/><path class="flow-head main" d="M320,442.0 L336,452.0 L320,462.0 z"/><text class="flow-lab main" x="296.0" y="436.0" text-anchor="middle">orders</text><rect class="node c2" x="336" y="396" width="466" height="112" rx="12"/><text class="node-t on-dark" x="569.0" y="446" text-anchor="middle">ASE</text><text class="node-s on-dark" x="569.0" y="480" text-anchor="middle">CoW + oS, both steps</text></g>
+<rect class="mbar c2" data-step="2" data-fx="grow-x" data-delay=".3" x="900" y="410" width="490.0" height="64" rx="4"/><text class="rpw" data-step="2" data-fx="fade" data-delay=".8" x="1408.0" y="456">US$7.0k</text><text class="lane-sub" data-step="2" data-fx="fade" data-delay=".9" x="900" y="508">258k wafers → US$1.8bn revenue</text>
+<g data-step="3" data-fx="fade"><line class="flatline" x1="1157.2" x2="1157.2" y1="242" y2="482"/><line class="anno-line" x1="1157.2" x2="1390.0" y1="390" y2="390"/><line class="anno-line" x1="1157.2" x2="1157.2" y1="380" y2="400"/><line class="anno-line" x1="1390.0" x2="1390.0" y1="380" y2="400"/></g><text class="anno-big" data-step="3" data-fx="pop" data-delay=".2" x="1273.6" y="374" text-anchor="middle">1.9×</text>
+</svg>
+  </figure>
+  <p class="src">Source: team model (Sales-buildup rows 10, 11, 66, 67); revenue ÷ wafers at ≈NT$32/US$. *Customer named in broker reports, not confirmed by AMD.</p>
+  <div class="notes">There are two ways ASE takes part in this demand. Click one: the main one. The AI chip firm orders from TSMC; TSMC makes the chip-on-wafer and passes the on-substrate step to ASE, so TSMC decides who gets the work. ASE earns about 3,700 dollars a wafer, on 1.65 million wafers. Click two: full-process. ASE does both steps and the end customer, for example AMD according to brokers, orders directly. Only about 260 thousand wafers, but each wafer brings about 7 thousand dollars instead of 3.7. Click three: so dependence on TSMC starts to spread, but slowly: TSMC-decided LEAP goes from about 78 to 76 percent. We treat full-process as upside, not as a key driver.</div>
+</section>
+
+<section class="slide s-chart s-full" data-title="4-2c TAM">
+  <div class="top"><span class="kicker">Key point 2 · Duration</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">ASE does 79% of TSMC's CoWoS <span style="white-space:nowrap">back-end</span> in 2027E, and 54% of the rest</h2>
+  <figure class="fig">
+    <div class="figrow"><figcaption class="figcap">CoWoS-class wafers in 2027E, '000 wafers (bar length = wafers)</figcaption></div>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="CoWoS-class wafers in 2027E by layer and by who does the back-end"><defs><marker id="arw5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+<text class="lane-name" x="40" y="134">TSMC CoW</text><text class="lane-sub" x="40" y="170">CoWoS, 2,090k wafers</text>
+<g data-step="1" data-fx="grow-x">
+<rect class="seg c1" x="380.0" y="90" width="712.7" height="110"><title>ASE oS: 1,655k</title></rect>
+<text class="seg-lab on-dark" x="396.0" y="136">ASE oS</text><text class="seg-val on-dark" x="396.0" y="174">1,655k</text>
+<rect class="seg peer" x="1092.7" y="90" width="180.9" height="110"><title>TSMC in-house: 420k</title></rect>
+<text class="seg-lab" x="1108.7" y="136">TSMC in-house</text><text class="seg-val" x="1108.7" y="174">420k</text>
+<rect class="seg c3" x="1273.5" y="90" width="6.5" height="110"><title>Xintec: 15k</title></rect>
+</g>
+<text class="lab" data-step="1" data-fx="fade" data-delay=".8" x="1294.0" y="154">Xintec 15k</text>
+<text class="anno-big" data-step="3" data-fx="pop" data-delay="0.00" x="1430.0" y="162">79%</text>
+<text class="anno-sub" data-step="3" data-fx="fade" data-delay="0.20" x="1430.0" y="194">ASE share</text>
+<text class="lane-name" x="40" y="364">Non-TSMC CoW</text><text class="lane-sub" x="40" y="400">CoWoS-class, 477k wafers</text>
+<g data-step="2" data-fx="grow-x">
+<rect class="seg c2" x="380.0" y="320" width="111.1" height="110"><title>ASE full-process: 258k</title></rect>
+<rect class="seg peer" x="491.1" y="320" width="94.3" height="110"><title>Amkor, UMC & others: 219k</title></rect>
+</g>
+<g data-step="2" data-fx="fade" data-delay=".6"><rect class="seg c2" x="609.4" y="342" width="16" height="16" rx="3"/><text class="lab" x="635.4" y="357">ASE full-process 258k</text></g>
+<g data-step="2" data-fx="fade" data-delay=".6"><rect class="seg peer" x="609.4" y="382" width="16" height="16" rx="3"/><text class="lab" x="635.4" y="397">Amkor, UMC & others 219k</text></g>
+<text class="anno-big" data-step="3" data-fx="pop" data-delay="0.25" x="985.4" y="392">54%</text>
+<text class="anno-sub" data-step="3" data-fx="fade" data-delay="0.45" x="985.4" y="424">ASE share</text>
+<line class="baseline" x1="380" x2="380" y1="60" y2="460"/>
+</svg>
+  </figure>
+  <p class="src">Source: team model (Sales-buildup rows 66, 67, 82, 83); TSMC CoWoS total from Morgan Stanley (10/30), non-TSMC CoW from Goldman Sachs / Morgan Stanley.</p>
+  <div class="notes">This is the TAM check our professor asks for: does the revenue forecast fit inside the market? Click one: TSMC's CoWoS in 2027, 2.09 million wafers. ASE does the back-end for 1.65 million, TSMC keeps 420 thousand, and Xintec starts with 15 thousand. Click two: CoWoS-class packaging where the chip-on-wafer is not done by TSMC, about 480 thousand wafers, shared by ASE full-process, Amkor, UMC and others. Click three: ASE's share is 79 percent of the first layer and 54 percent of the second. The forecast is ambitious, but it fits the market.</div>
+</section>
+
+<section class="slide s-divider" data-title="05 · Key point 3 · Competition">
+  <div class="dv">
+    <div class="dv-num" data-step="0" data-fx="rise">05</div>
+    <div>
+      <p class="kicker" data-step="0" data-fx="fade">Key point 3 · Competition</p>
+      <h1 class="h1" data-step="0" data-fx="rise" data-delay=".15">ASE is pulling away from peers</h1>
+      <p class="lede" data-step="0" data-fx="rise" data-delay=".3">The gap is widening because of LEAP; the bigger threats arrive after 2028.</p>
+      
+    </div>
+  </div>
+  <svg class="dv-art" viewBox="0 0 760 760" aria-hidden="true">
+<circle data-step="0" data-fx="draw" cx="380" cy="380" r="360"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="58" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="58" y="334" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.46" x="58" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.49" x="58" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.52" x="104" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.55" x="104" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="104" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="104" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="104" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="104" y="426" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.70" x="104" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.73" x="104" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.76" x="150" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.79" x="150" y="196" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.82" x="150" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="150" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="150" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.91" x="150" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.94" x="150" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.97" x="150" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.00" x="150" y="518" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="1.03" x="150" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="196" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="196" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="196" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="196" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.49" x="196" y="288" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.52" x="196" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.55" x="196" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="196" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="196" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="196" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="196" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.70" x="196" y="610" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.73" x="242" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.76" x="242" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.79" x="242" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.82" x="242" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="242" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="242" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.91" x="242" y="380" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.94" x="242" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.97" x="242" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.00" x="242" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.03" x="242" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="242" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="288" y="58" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="288" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="288" y="150" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.49" x="288" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.52" x="288" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.55" x="288" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="288" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="288" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="288" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="288" y="472" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.70" x="288" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.73" x="288" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.76" x="288" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.79" x="288" y="656" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.82" x="334" y="58" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="334" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="334" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.91" x="334" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.94" x="334" y="242" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.97" x="334" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.00" x="334" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.03" x="334" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="334" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="334" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="334" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="334" y="564" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.49" x="334" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.52" x="334" y="656" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.55" x="380" y="58" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="380" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="380" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="380" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="380" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.70" x="380" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.73" x="380" y="334" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.76" x="380" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.79" x="380" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.82" x="380" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="380" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="380" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.91" x="380" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.94" x="380" y="656" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.97" x="426" y="58" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.00" x="426" y="104" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="1.03" x="426" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="426" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="426" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="426" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="426" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.49" x="426" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.52" x="426" y="426" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.55" x="426" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="426" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="426" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="426" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="426" y="656" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.70" x="472" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.73" x="472" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.76" x="472" y="196" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.79" x="472" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.82" x="472" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="472" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="472" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.91" x="472" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.94" x="472" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.97" x="472" y="518" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="1.00" x="472" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.03" x="472" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="518" y="104" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="518" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="518" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="518" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.49" x="518" y="288" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.52" x="518" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.55" x="518" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.58" x="518" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="518" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="518" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="518" y="564" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.70" x="518" y="610" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.73" x="564" y="150" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.76" x="564" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.79" x="564" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.82" x="564" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.85" x="564" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.88" x="564" y="380" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.91" x="564" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.94" x="564" y="472" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.97" x="564" y="518" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.00" x="564" y="564" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="1.03" x="610" y="196" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="1.06" x="610" y="242" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.40" x="610" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.43" x="610" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.46" x="610" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.49" x="610" y="426" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.52" x="610" y="472" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.55" x="610" y="518" width="40" height="40"/>
+<rect class="die hot" data-step="0" data-fx="fade" data-delay="0.58" x="656" y="288" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.61" x="656" y="334" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="656" y="380" width="40" height="40"/>
+<rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="656" y="426" width="40" height="40"/>
+</svg>
+  <div class="notes">Our third key point is competition. Why does ASE win this work and not Amkor or the Chinese players, and when could they catch up? Two slides: share, then threats.</div>
+</section>
+
+<section class="slide s-chart s-full" data-title="5-1 Market share">
+  <div class="top"><span class="kicker">Key point 3 · Competition</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">Flat at ~25% through 2025, ASE gains 10 pp of global OSAT share by 2028E</h2>
+  <figure class="fig">
+    <div class="figrow"><figcaption class="figcap">Share of global OSAT market by company, % (bars sum to 100%)</figcaption><div class="legend"><span><i style="background:var(--c1)"></i>ASE (ATM incl. LEAP)</span><span><i style="background:var(--p1)"></i>Listed peers, darkest = largest</span></div></div>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="Share of global OSAT market by company, 2023 to 2028E"><defs><marker id="arw7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+<line class="gridline" x1="70" x2="1210" y1="500.0" y2="500.0"/><text class="axis" x="54" y="507.0" text-anchor="end">0%</text>
+<line class="gridline" x1="70" x2="1210" y1="385.0" y2="385.0"/><text class="axis" x="54" y="392.0" text-anchor="end">25%</text>
+<line class="gridline" x1="70" x2="1210" y1="270.0" y2="270.0"/><text class="axis" x="54" y="277.0" text-anchor="end">50%</text>
+<line class="gridline" x1="70" x2="1210" y1="155.0" y2="155.0"/><text class="axis" x="54" y="162.0" text-anchor="end">75%</text>
+<line class="gridline" x1="70" x2="1210" y1="40.0" y2="40.0"/><text class="axis" x="54" y="47.0" text-anchor="end">100%</text>
+<line class="baseline" x1="70" x2="1210" y1="500" y2="500"/>
+<text class="axis" x="165.0" y="538" text-anchor="middle">2023</text>
+<text class="axis" x="355.0" y="538" text-anchor="middle">2024</text>
+<text class="axis" x="545.0" y="538" text-anchor="middle">2025</text>
+<text class="axis" x="735.0" y="538" text-anchor="middle">2026E</text>
+<text class="axis" x="925.0" y="538" text-anchor="middle">2027E</text>
+<text class="axis" x="1115.0" y="538" text-anchor="middle">2028E</text>
+<line class="fcline" x1="640.0" x2="640.0" y1="10" y2="550"/><text class="zone-lab muted" x="626.0" y="28" text-anchor="end">Actual</text><text class="zone-lab" x="654.0" y="28">Forecast</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.00">
+<rect class="seg c1" x="103.0" y="384.8" width="124" height="115.2"><title>2023 · ASE: 25.0%</title></rect>
+<rect class="seg p1" x="103.0" y="310.4" width="124" height="74.4"><title>2023 · Amkor: 16.2%</title></rect>
+<rect class="seg p2" x="103.0" y="262.4" width="124" height="48.0"><title>2023 · JCET: 10.4%</title></rect>
+<rect class="seg p3" x="103.0" y="226.4" width="124" height="36.0"><title>2023 · TFME: 7.8%</title></rect>
+<rect class="seg p4" x="103.0" y="153.9" width="124" height="72.5"><title>2023 · Rest of top 10: 15.8%</title></rect>
+<rect class="seg p5" x="103.0" y="40.0" width="124" height="113.8"><title>2023 · Outside top 10: 24.7%</title></rect>
+</g>
+<g data-step="1" data-fx="grow-y" data-delay="0.12">
+<rect class="seg c1" x="293.0" y="390.3" width="124" height="109.7"><title>2024 · ASE: 23.8%</title></rect>
+<rect class="seg p1" x="293.0" y="321.3" width="124" height="69.0"><title>2024 · Amkor: 15.0%</title></rect>
+<rect class="seg p2" x="293.0" y="266.6" width="124" height="54.6"><title>2024 · JCET: 11.9%</title></rect>
+<rect class="seg p3" x="293.0" y="230.3" width="124" height="36.3"><title>2024 · TFME: 7.9%</title></rect>
+<rect class="seg p4" x="293.0" y="156.5" width="124" height="73.8"><title>2024 · Rest of top 10: 16.1%</title></rect>
+<rect class="seg p5" x="293.0" y="40.0" width="124" height="116.5"><title>2024 · Outside top 10: 25.3%</title></rect>
+</g>
+<g data-step="1" data-fx="grow-y" data-delay="0.24">
+<rect class="seg c1" x="483.0" y="382.8" width="124" height="117.2"><title>2025 · ASE: 25.5%</title></rect>
+<rect class="seg p1" x="483.0" y="319.3" width="124" height="63.5"><title>2025 · Amkor: 13.8%</title></rect>
+<rect class="seg p2" x="483.0" y="267.6" width="124" height="51.7"><title>2025 · JCET: 11.2%</title></rect>
+<rect class="seg p3" x="483.0" y="230.5" width="124" height="37.1"><title>2025 · TFME: 8.1%</title></rect>
+<rect class="seg p4" x="483.0" y="156.7" width="124" height="73.7"><title>2025 · Rest of top 10: 16.0%</title></rect>
+<rect class="seg p5" x="483.0" y="40.0" width="124" height="116.7"><title>2025 · Outside top 10: 25.4%</title></rect>
+</g>
+<g data-step="1" data-fx="grow-y" data-delay="0.36">
+<rect class="seg c1" x="673.0" y="365.7" width="124" height="134.3"><title>2026E · ASE: 29.2%</title></rect>
+<rect class="seg p1" x="673.0" y="309.7" width="124" height="56.0"><title>2026E · Amkor: 12.2%</title></rect>
+<rect class="seg p2" x="673.0" y="266.0" width="124" height="43.8"><title>2026E · JCET: 9.5%</title></rect>
+<rect class="seg p3" x="673.0" y="229.9" width="124" height="36.1"><title>2026E · TFME: 7.8%</title></rect>
+<rect class="seg p4" x="673.0" y="151.0" width="124" height="78.9"><title>2026E · Rest of top 10: 17.2%</title></rect>
+<rect class="seg p5" x="673.0" y="40.0" width="124" height="111.0"><title>2026E · Outside top 10: 24.1%</title></rect>
+</g>
+<g data-step="1" data-fx="grow-y" data-delay="0.48">
+<rect class="seg c1" x="863.0" y="343.2" width="124" height="156.8"><title>2027E · ASE: 34.1%</title></rect>
+<rect class="seg p1" x="863.0" y="293.4" width="124" height="49.8"><title>2027E · Amkor: 10.8%</title></rect>
+<rect class="seg p2" x="863.0" y="254.4" width="124" height="39.0"><title>2027E · JCET: 8.5%</title></rect>
+<rect class="seg p3" x="863.0" y="220.5" width="124" height="33.9"><title>2027E · TFME: 7.4%</title></rect>
+<rect class="seg p4" x="863.0" y="143.3" width="124" height="77.2"><title>2027E · Rest of top 10: 16.8%</title></rect>
+<rect class="seg p5" x="863.0" y="40.0" width="124" height="103.3"><title>2027E · Outside top 10: 22.4%</title></rect>
+</g>
+<g data-step="1" data-fx="grow-y" data-delay="0.60">
+<rect class="seg c1" x="1053.0" y="336.1" width="124" height="163.9"><title>2028E · ASE: 35.6%</title></rect>
+<rect class="seg p1" x="1053.0" y="290.1" width="124" height="46.0"><title>2028E · Amkor: 10.0%</title></rect>
+<rect class="seg p2" x="1053.0" y="252.5" width="124" height="37.5"><title>2028E · JCET: 8.2%</title></rect>
+<rect class="seg p3" x="1053.0" y="219.0" width="124" height="33.5"><title>2028E · TFME: 7.3%</title></rect>
+<rect class="seg p4" x="1053.0" y="140.9" width="124" height="78.2"><title>2028E · Rest of top 10: 17.0%</title></rect>
+<rect class="seg p5" x="1053.0" y="40.0" width="124" height="100.8"><title>2028E · Outside top 10: 21.9%</title></rect>
+</g>
+<text class="lab lab-main" data-step="1" data-fx="fade" data-delay=".9" x="1195.0" y="425.1">ASE</text>
+<text class="lab" data-step="1" data-fx="fade" data-delay=".9" x="1195.0" y="320.1">Amkor</text>
+<text class="lab" data-step="1" data-fx="fade" data-delay=".9" x="1195.0" y="278.3">JCET</text>
+<text class="lab" data-step="1" data-fx="fade" data-delay=".9" x="1195.0" y="242.8">TFME</text>
+<text class="lab" data-step="1" data-fx="fade" data-delay=".9" x="1195.0" y="187.0">Rest of top 10</text>
+<text class="lab" data-step="1" data-fx="fade" data-delay=".9" x="1195.0" y="97.5">Outside top 10</text>
+<text class="seg-val on-dark" data-step="2" data-fx="pop" data-delay="0.00" x="165.0" y="451.4" text-anchor="middle">25.0%</text>
+<text class="seg-val on-dark" data-step="2" data-fx="pop" data-delay="0.10" x="355.0" y="454.1" text-anchor="middle">23.8%</text>
+<text class="seg-val on-dark" data-step="2" data-fx="pop" data-delay="0.20" x="545.0" y="450.4" text-anchor="middle">25.5%</text>
+<text class="seg-val on-dark" data-step="2" data-fx="pop" data-delay="0.30" x="735.0" y="441.9" text-anchor="middle">29.2%</text>
+<text class="seg-val on-dark" data-step="2" data-fx="pop" data-delay="0.40" x="925.0" y="430.6" text-anchor="middle">34.1%</text>
+<text class="seg-val on-dark" data-step="2" data-fx="pop" data-delay="0.50" x="1115.0" y="427.1" text-anchor="middle">35.6%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.00" x="165.0" y="354.6" text-anchor="middle">16.2%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.00" x="165.0" y="293.4" text-anchor="middle">10.4%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.00" x="165.0" y="251.4" text-anchor="middle">7.8%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.00" x="165.0" y="197.1" text-anchor="middle">15.8%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.00" x="165.0" y="103.9" text-anchor="middle">24.7%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.08" x="355.0" y="362.8" text-anchor="middle">15.0%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.08" x="355.0" y="300.9" text-anchor="middle">11.9%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.08" x="355.0" y="255.5" text-anchor="middle">7.9%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.08" x="355.0" y="200.4" text-anchor="middle">16.1%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.08" x="355.0" y="105.2" text-anchor="middle">25.3%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.16" x="545.0" y="358.0" text-anchor="middle">13.8%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.16" x="545.0" y="300.4" text-anchor="middle">11.2%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.16" x="545.0" y="256.0" text-anchor="middle">8.1%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.16" x="545.0" y="200.6" text-anchor="middle">16.0%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.16" x="545.0" y="105.4" text-anchor="middle">25.4%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.24" x="735.0" y="344.7" text-anchor="middle">12.2%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.24" x="735.0" y="294.8" text-anchor="middle">9.5%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.24" x="735.0" y="254.9" text-anchor="middle">7.8%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.24" x="735.0" y="197.4" text-anchor="middle">17.2%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.24" x="735.0" y="102.5" text-anchor="middle">24.1%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.32" x="925.0" y="325.3" text-anchor="middle">10.8%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.32" x="925.0" y="280.9" text-anchor="middle">8.5%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.32" x="925.0" y="244.4" text-anchor="middle">7.4%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.32" x="925.0" y="188.9" text-anchor="middle">16.8%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.32" x="925.0" y="98.6" text-anchor="middle">22.4%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.40" x="1115.0" y="320.1" text-anchor="middle">10.0%</text>
+<text class="seg-pct on-dark" data-step="3" data-fx="fade" data-delay="0.40" x="1115.0" y="278.3" text-anchor="middle">8.2%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.40" x="1115.0" y="242.8" text-anchor="middle">7.3%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.40" x="1115.0" y="187.0" text-anchor="middle">17.0%</text>
+<text class="seg-pct" data-step="3" data-fx="fade" data-delay="0.40" x="1115.0" y="97.5" text-anchor="middle">21.9%</text>
+</svg>
+  </figure>
+  <p class="src">Source: team model (Market share rows 59–68); Gartner (outsourced OSAT, 2023–24); 2025 extrapolated; 2026E+ = ASE ATM + 9 listed top-10 peers + others (team estimates). Rest of top 10 = PTI, Huatian, Hana Micron, KYEC, ChipMOS.</p>
+  <div class="notes">Click one: the whole global outsourced packaging and test market, split by company; each bar adds up to 100 percent. ASE is the blue block at the bottom. Click two: ASE's share. From 2023 to 2025 it is flat at about 24 to 25 percent; then, as LEAP ramps, it climbs to 35.6 percent in 2028. Click three: every company's share. Amkor, the number two, shrinks from 16 to 10 percent; JCET also loses about two points; the rest barely move. So ASE goes from 1.5 times Amkor's size in 2023 to 3.6 times in 2028. Be precise here: the whole gain comes from LEAP; in mainstream packaging ASE is flat against peers. So ASE's edge is how much of TSMC's CoWoS outsourcing it wins, which is also where the threat comes from.</div>
+</section>
+
+<section class="slide s-chart s-full" data-title="5-2a Xintec">
+  <div class="top"><span class="kicker">Key point 3 · Competition</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">Xintec takes ~7% of TSMC's back-end in 2028E, yet ASE's wafers still grow 9%</h2>
+  <figure class="fig">
+    <div class="figrow"><figcaption class="figcap">TSMC CoWoS back-end by supplier, '000 wafers</figcaption><div class="legend"><span><i style="background:var(--c1)"></i>ASE oS</span><span><i style="background:var(--c3)"></i>Xintec (TSMC group)</span><span><i style="background:var(--muted)"></i>TSMC in-house</span></div></div>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="TSMC CoWoS back-end by supplier, 2026E to 2028E"><defs><marker id="arw8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+<line class="gridline" x1="90" x2="1250" y1="500.0" y2="500.0"/><text class="axis" x="74" y="507.0" text-anchor="end">0</text>
+<line class="gridline" x1="90" x2="1250" y1="423.3" y2="423.3"/><text class="axis" x="74" y="430.3" text-anchor="end">500</text>
+<line class="gridline" x1="90" x2="1250" y1="346.7" y2="346.7"/><text class="axis" x="74" y="353.7" text-anchor="end">1,000</text>
+<line class="gridline" x1="90" x2="1250" y1="270.0" y2="270.0"/><text class="axis" x="74" y="277.0" text-anchor="end">1,500</text>
+<line class="gridline" x1="90" x2="1250" y1="193.3" y2="193.3"/><text class="axis" x="74" y="200.3" text-anchor="end">2,000</text>
+<line class="gridline" x1="90" x2="1250" y1="116.7" y2="116.7"/><text class="axis" x="74" y="123.7" text-anchor="end">2,500</text>
+<line class="gridline" x1="90" x2="1250" y1="40.0" y2="40.0"/><text class="axis" x="74" y="47.0" text-anchor="end">3,000</text>
+<line class="baseline" x1="90" x2="1250" y1="500" y2="500"/>
+<text class="axis" x="283.3" y="538" text-anchor="middle">2026E</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.00">
+<rect class="seg peer" x="183.3" y="437.8" width="200" height="62.2"><title>2026E · TSMC in-house: 406k</title></rect>
+<rect class="seg c1" x="183.3" y="322.8" width="200" height="115.0"><title>2026E · ASE oS: 750k</title></rect>
+</g>
+<text class="seg-val on-dark" data-step="1" data-fx="fade" data-delay="0.60" x="283.3" y="390.3" text-anchor="middle">750k</text>
+<text class="val" data-step="2" data-fx="fade" data-delay=".6" x="283.3" y="306.8" text-anchor="middle">1,156</text>
+<g data-step="2" data-fx="fade" data-delay="0.30"><path class="brace " d="M393.3,329.8 C409.3,329.8 393.3,380.3 409.3,380.3 C393.3,380.3 409.3,430.8 393.3,430.8"/><text class="share-br " x="421.3" y="390.3">65%</text></g>
+<text class="axis" x="670.0" y="538" text-anchor="middle">2027E</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.18">
+<rect class="seg peer" x="570.0" y="435.6" width="200" height="64.4"><title>2027E · TSMC in-house: 420k</title></rect>
+<rect class="seg c1" x="570.0" y="181.8" width="200" height="253.8"><title>2027E · ASE oS: 1,655k</title></rect>
+</g>
+<text class="seg-val on-dark" data-step="1" data-fx="fade" data-delay="0.78" x="670.0" y="318.7" text-anchor="middle">1,655k</text>
+<rect class="seg c3" data-step="2" data-fx="grow-y" x="570.0" y="179.5" width="200" height="2.3"><title>2027E · Xintec: 15k</title></rect>
+<text class="val" data-step="2" data-fx="fade" data-delay=".6" x="670.0" y="163.5" text-anchor="middle">2,090</text>
+<g data-step="2" data-fx="fade" data-delay="0.45"><path class="brace " d="M780.0,188.8 C796.0,188.8 780.0,308.7 796.0,308.7 C780.0,308.7 796.0,428.6 780.0,428.6"/><text class="share-br " x="808.0" y="318.7">79%</text></g>
+<text class="axis" x="1056.7" y="538" text-anchor="middle">2028E</text>
+<g data-step="1" data-fx="grow-y" data-delay="0.36">
+<rect class="seg peer" x="956.7" y="435.6" width="200" height="64.4"><title>2028E · TSMC in-house: 420k</title></rect>
+<rect class="seg c1" x="956.7" y="158.9" width="200" height="276.7"><title>2028E · ASE oS: 1,804k</title></rect>
+</g>
+<text class="seg-val on-dark" data-step="1" data-fx="fade" data-delay="0.96" x="1056.7" y="307.3" text-anchor="middle">1,805k</text>
+<rect class="seg c3" data-step="2" data-fx="grow-y" x="956.7" y="131.5" width="200" height="27.4"><title>2028E · Xintec: 179k</title></rect>
+<text class="val" data-step="2" data-fx="fade" data-delay=".6" x="1056.7" y="115.5" text-anchor="middle">2,404</text>
+<g data-step="2" data-fx="fade" data-delay="0.60"><path class="brace " d="M1166.7,165.9 C1182.7,165.9 1166.7,297.3 1182.7,297.3 C1166.7,297.3 1182.7,428.6 1166.7,428.6"/><text class="share-br " x="1194.7" y="307.3">75%</text></g>
+<text class="seg-val in-xin" data-step="2" data-fx="fade" data-delay=".5" x="1056.7" y="152.2" text-anchor="middle">179k</text>
+<g data-step="2" data-fx="fade" data-delay="0.50"><path class="brace xin" d="M1166.7,137.5 C1182.7,137.5 1166.7,145.2 1182.7,145.2 C1166.7,145.2 1182.7,152.9 1166.7,152.9"/><text class="share-br xin" x="1194.7" y="155.2">7%</text></g>
+<line class="anno-line" data-step="3" data-fx="draw" marker-end="url(#arw8)" x1="782.0" x2="944.7" y1="480.1" y2="480.1"/>
+<text class="anno-big" data-step="3" data-fx="pop" data-delay=".4" x="863.3" y="462.1" text-anchor="middle">+9%</text>
+<text class="anno-sub" data-step="3" data-fx="fade" data-delay=".6" x="863.3" y="418.1" text-anchor="middle">ASE wafers</text>
+</svg>
+  </figure>
+  <p class="src">Source: team model (Sales-buildup rows 66, 80, 82, 84–86); 2026E total from Fubon, 2027–28E from Morgan Stanley (10/30); Xintec capacity is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).</p>
+  <div class="notes">The first threat is Xintec, a TSMC group company, entering the on-substrate step. Click one: TSMC's CoWoS back-end by supplier. Click two: Xintec appears in 2028 with about 180 thousand wafers, 7 percent. ASE's share falls from 79 to 75 percent. Click three: but because the total keeps growing, ASE's wafer volume still rises 9 percent. So the honest statement is: share may dip slightly, volume does not. After 2029 Xintec could matter more, so we track it.</div>
+</section>
+
+<section class="slide s-chart s-full" data-title="5-2b Threats">
+  <div class="top"><span class="kicker">Key point 3 · Competition</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">Only Xintec shows up by 2028E, and it is small; Amkor and the shift to 3D come later</h2>
+  <figure class="fig">
+    <div class="figrow"><figcaption class="figcap">Competitive threats by timing and impact on ASE (team view)</figcaption></div>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="Competitive threats to ASE by timing and impact"><defs><marker id="arw9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+<rect class="zone" x="520.0" y="40" width="900.0" height="293.3333333333333" data-step="0" data-fx="fade"/>
+<text class="zone-lab" x="1404" y="74" text-anchor="end">Watch zone</text>
+<line class="gridline" x1="220.0" x2="220.0" y1="40" y2="480"/>
+<line class="gridline" x1="520.0" x2="520.0" y1="40" y2="480"/>
+<line class="gridline" x1="820.0" x2="820.0" y1="40" y2="480"/>
+<line class="gridline" x1="1120.0" x2="1120.0" y1="40" y2="480"/>
+<line class="gridline" x1="1420.0" x2="1420.0" y1="40" y2="480"/>
+<line class="gridline" x1="220" x2="1420" y1="40.0" y2="40.0"/>
+<line class="gridline" x1="220" x2="1420" y1="186.7" y2="186.7"/>
+<line class="gridline" x1="220" x2="1420" y1="333.3" y2="333.3"/>
+<line class="gridline" x1="220" x2="1420" y1="480.0" y2="480.0"/>
+<text class="axis" x="370.0" y="518" text-anchor="middle">2027</text>
+<text class="axis" x="670.0" y="518" text-anchor="middle">2028</text>
+<text class="axis" x="970.0" y="518" text-anchor="middle">2029</text>
+<text class="axis" x="1270.0" y="518" text-anchor="middle">2030+</text>
+<text class="axis" x="200" y="120.3" text-anchor="end">High</text>
+<text class="axis" x="200" y="267.0" text-anchor="end">Medium</text>
+<text class="axis" x="200" y="413.7" text-anchor="end">Low</text>
+<text class="axis-title" x="40" y="60">Impact on ASE</text><text class="axis-title" x="1420" y="556" text-anchor="end">When it could bite →</text>
+<g data-step="1" data-fx="pop" data-delay="0"><circle class="pt c3" cx="670.0" cy="216.0" r="18"/><text class="pt-name" x="700.0" y="214.0" text-anchor="start">Xintec enters TSMC oS</text><text class="pt-sub" x="700.0" y="244.0" text-anchor="start">~7% of 2028E; small, already in our model</text></g>
+<g data-step="2" data-fx="pop" data-delay="0"><circle class="pt peer" cx="895.0" cy="301.1" r="18"/><text class="pt-name" x="925.0" y="299.1" text-anchor="start">Amkor matches CoWoS-class capacity</text><text class="pt-sub" x="925.0" y="329.1" text-anchor="start">One broker (GF); not in numbers</text></g>
+<g data-step="3" data-fx="pop" data-delay="0"><circle class="pt peer" cx="445.0" cy="406.7" r="18"/><text class="pt-name" x="475.0" y="404.7" text-anchor="start">JCET, TFME, PTI</text><text class="pt-sub" x="475.0" y="434.7" text-anchor="start">2.5D in progress; little TSMC work</text></g>
+<g data-step="4" data-fx="pop" data-delay="0"><circle class="pt peer" cx="1240.0" cy="135.3" r="18"/><text class="pt-name" x="1210.0" y="133.3" text-anchor="end">Shift to SoIC / CoPoS</text><text class="pt-sub" x="1210.0" y="163.3" text-anchor="end">TSMC-led 3D; harder for OSATs</text></g>
+</svg>
+  </figure>
+  <p class="src">Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Placement is the team's judgement.</p>
+  <div class="notes">To close the competition point, here is when each threat could bite. Click one: Xintec in 2028, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. We keep Amkor qualitative. Click three: the other peers. JCET has 2.5D in production, TFME is AMD's main packager, but they get little TSMC CoWoS work. Low impact. Click four: the long-term one is the shift to 3D packaging like SoIC, which TSMC leads and OSATs find harder to enter. So the threats are real, but apart from a small Xintec effect that is already in our numbers, they arrive after our 2027–28 forecast window.</div>
+</section>
+
+<section class="slide s-divider s-todo" data-title="06 · Governance">
+  <div class="dv">
+    <div class="dv-num">06</div>
+    <div>
+      <p class="kicker">Governance</p>
+      <h1 class="h1">Family control and good disclosure; the issue is paying dividends with borrowed money</h1>
+      <p class="lede">At least one slide on governance is required.</p>
+      <span class="todo-tag">To be completed by ____</span>
+    </div>
+  </div>
+  <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
+</section>
+
+<section class="slide s-divider s-todo" data-title="07 · Valuation">
+  <div class="dv">
+    <div class="dv-num">07</div>
+    <div>
+      <p class="kicker">Valuation</p>
+      <h1 class="h1">Return-based valuation first, DCF as a cross-check</h1>
+      <p class="lede">EV/IC–ROIC (main), PB–ROE, EV/GCI–CROCI; DCF cross-check.</p>
+      <span class="todo-tag">To be completed by ____</span>
+    </div>
+  </div>
+  <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
+</section>
+
+<section class="slide s-divider s-todo" data-title="08 · Back to conclusion">
+  <div class="dv">
+    <div class="dv-num">08</div>
+    <div>
+      <p class="kicker">Back to conclusion</p>
+      <h1 class="h1">Risks, what we track, and our call</h1>
+      <p class="lede">Restate rating and target price; risks and monitoring indicators.</p>
+      <span class="todo-tag">To be completed by ____</span>
+    </div>
+  </div>
+  <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
+</section>
+
+<section class="slide s-divider s-todo" data-title="A · Appendix">
+  <div class="dv">
+    <div class="dv-num">A</div>
+    <div>
+      <p class="kicker">Appendix</p>
+      <h1 class="h1">Financial statements, sales build-up, mainstream ATM, sensitivity</h1>
+      <p class="lede">Three statements must go in the appendix.</p>
+      <span class="todo-tag">To be completed by ____</span>
+    </div>
+  </div>
+  <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
+</section>
+</div>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/steps.js"></script>
+<script src="assets/runtime.js"></script>
+</body>
+</html>

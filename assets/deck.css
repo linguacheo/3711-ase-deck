@@ -1,0 +1,87 @@
+/* deck.css — shared slide anatomy for the 3711 deck (layout only; colours come from the theme + style block) */
+:root{
+  --c1:#1d4ed8;--c2:#0d9488;--c3:#d97706;--c4:#be5a8a;   /* chart series, validated per style */
+  --muted:#a3acb9;                                         /* peers / context lines */
+  --grid:color-mix(in srgb,var(--text-3) 35%,transparent);
+  --title-size:46px;
+}
+.slide{padding:64px 88px 56px}
+.slide .top{display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--border)}
+.slide .top .kicker{font-size:16px}
+.slide .top .ticker{font-size:15px;color:var(--text-3);letter-spacing:.06em}
+.slide .action{font-size:var(--title-size);line-height:1.15;max-width:34ch;margin:0 0 28px}
+.slide.s-chart{justify-content:flex-start}
+
+.body{display:grid;grid-template-columns:1.75fr 1fr;gap:56px;flex:1;min-height:0;align-items:start}
+.fig{margin:0;display:flex;flex-direction:column;min-height:0}
+.figcap{font-size:18px;font-weight:600;color:var(--text-2);margin-bottom:8px}
+.fig svg{width:100%;height:auto;max-height:590px;overflow:visible}
+.fig svg text{font-family:var(--font-sans);fill:var(--text-2)}
+.fig svg .axis{font-size:20px;fill:var(--text-3)}
+.fig svg .val{font-size:22px;font-weight:700;fill:var(--text-1)}
+.fig svg .lab{font-size:19px;fill:var(--text-2)}
+.fig svg .gridline{stroke:var(--grid);stroke-width:1}
+.fig svg .baseline{stroke:var(--text-3);stroke-width:1.5}
+.fig svg .c1{fill:var(--c1)}.fig svg .c2{fill:var(--c2)}.fig svg .c3{fill:var(--c3)}.fig svg .c4{fill:var(--c4)}
+.fig svg .seg{stroke:var(--bg);stroke-width:2}
+.fig svg .guide{stroke:var(--text-1);stroke-width:3;stroke-dasharray:8 6}
+.fig svg .guide-lab{font-size:18px;font-weight:600;fill:var(--text-1)}
+.fig svg .ln-main{fill:none;stroke:var(--c1);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fig svg .ln-peer{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fig svg .dot-main{fill:var(--c1);stroke:var(--bg);stroke-width:3}
+.fig svg .dot-peer{fill:var(--muted);stroke:var(--bg);stroke-width:2}
+.fig svg .end-main{font-size:24px;font-weight:800;fill:var(--text-1)}
+.fig svg .end-peer{font-size:19px;fill:var(--text-2)}
+.fig svg .callout rect{fill:var(--text-1)}
+.fig svg .callout text{fill:var(--bg);font-size:19px;font-weight:700}
+.legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:6px;font-size:17px;color:var(--text-2)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.legend .ln{width:26px;height:4px;border-radius:2px;vertical-align:4px}
+
+.points{display:flex;flex-direction:column;gap:30px;padding-top:6px}
+.pt{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.pt .n{font-size:18px;font-weight:700;line-height:1;color:var(--accent-ink);background:var(--accent);
+  width:38px;height:38px;display:grid;place-items:center;border-radius:var(--radius-sm)}
+.pt b{display:block;font-size:25px;line-height:1.3;color:var(--text-1);font-weight:700}
+.pt p{margin:6px 0 0;font-size:19px;line-height:1.5;color:var(--text-2)}
+.stat{display:flex;align-items:baseline;gap:14px}
+.stat .big{font-size:84px;font-weight:800;line-height:1;color:var(--text-1);letter-spacing:-.03em}
+.stat .cap{font-size:19px;color:var(--text-2);line-height:1.35}
+
+.src{margin-top:auto;padding-top:14px;font-size:14px;color:var(--text-3);border-top:1px solid var(--border)}
+.deck-footer{bottom:16px}
+
+/* section divider */
+.s-divider{justify-content:center}
+.s-divider .dv{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:center;position:relative;z-index:2}
+.s-divider .dv-num{font-size:260px;font-weight:800;line-height:.8;color:var(--accent);letter-spacing:-.05em}
+.s-divider .h1{font-size:96px;margin:8px 0 18px}
+.s-divider .lede{font-size:28px;max-width:40ch}
+.s-divider .dv-stat{margin-top:44px}
+.s-divider .dv-art{position:absolute;right:-120px;bottom:-160px;width:760px;height:760px;opacity:.9;z-index:1;display:none}
+.s-divider .dv-art circle,.s-divider .dv-art line{fill:none;stroke:var(--grid);stroke-width:2}
+.s-divider .dv-art .die{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:color-mix(in srgb,var(--accent) 35%,transparent);stroke-width:1}
+.s-divider .dv-art .die.hot{fill:color-mix(in srgb,var(--c1) 55%,transparent)}
+
+/* placeholder for sections other members will build */
+.s-todo{justify-content:center}
+.s-todo .todo-tag{display:inline-block;margin-top:28px;padding:8px 16px;border:2px dashed var(--border-strong);
+  color:var(--text-3);font-size:18px;border-radius:var(--radius-sm)}
+
+/* full-width chart slide (round 2): one chart, no bullet column */
+.s-full .fig{flex:1;min-height:0;justify-content:flex-start}
+.s-full .figrow{display:flex;justify-content:space-between;align-items:baseline;gap:32px;margin-bottom:10px}
+.s-full .figrow .legend{margin-top:0}
+.s-full .fig svg{max-height:640px;width:100%}
+.s-full .fig svg .axis{font-size:22px}
+.s-full .fig svg .val{font-size:26px}
+.s-full .fig svg .lab,.s-full .fig svg .end-peer{font-size:22px}
+.s-full .fig svg .guide-lab{font-size:20px}
+.s-full .fig svg .end-main{font-size:28px}
+.fig svg .anno-line{fill:none;stroke:var(--text-1);stroke-width:2.5}
+.fig svg .arrowhead{fill:var(--text-1)}
+.fig svg .anno{font-size:26px;font-weight:700;fill:var(--text-2)}
+.fig svg .anno-big{font-size:40px;font-weight:800;fill:var(--c1);letter-spacing:-.02em}
+.fig svg .anno-sub{font-size:19px;fill:var(--text-3)}
+.legend .ln.dash{background:repeating-linear-gradient(90deg,var(--text-1) 0 7px,transparent 7px 12px)}
