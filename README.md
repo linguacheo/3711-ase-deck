@@ -11,6 +11,48 @@
 
 風格樣張在 `samples/index.html`（三輪，共 17 款），只供參考。
 
+## 協作規則（請務必遵守）
+
+1. **不要直接在 `main` 上改。** 每個人開自己的分支，改完確認沒問題，再合併回 `main`。
+2. **每次開始做事前，先確認自己是最新版本。** 先拉一次 `main`，再從最新的 `main` 開分支或更新自己的分支。
+
+### 每次開工
+
+```bash
+git checkout main
+git pull                      # 先確認版本：把 main 更新到 GitHub 上的最新版
+git checkout -b 你的名字-要改的東西   # 例：git checkout -b amy-valuation
+```
+
+如果分支已經開過、要接著做：
+
+```bash
+git checkout main && git pull
+git checkout 你的分支
+git merge main                # 把別人已合併的最新內容帶進來
+```
+
+### 改完、合併前
+
+1. 改 `_build/build_deck.py`，執行 `python -I _build/build_deck.py` 重建 `index.html`。
+2. 用瀏覽器打開 `index.html`，從頭按到尾：自己的頁面正常、動畫順序對，**別人的頁面也沒被弄壞**。
+3. 提交並推上 GitHub：
+
+   ```bash
+   git add -A
+   git commit -m "簡短說明改了什麼"
+   git push -u origin 你的分支
+   ```
+
+4. 到 GitHub 開 Pull Request（分支 → `main`），請至少一位組員看過再按 Merge。
+5. 合併後，大家下次開工照「每次開工」先 `git pull`。
+
+### 小提醒
+
+- `index.html` 是產生出來的檔案。合併時如果它衝突，先解決 `build_deck.py` 的衝突，再重新執行 build 產生 `index.html`，不要手動修 `index.html`。
+- 每個人只改自己負責段落的程式碼，避免動到別人的函式，衝突會少很多。
+- 不確定時先問，不要用 `git push --force`。
+
 ## 怎麼播放
 
 - 用 Chrome 或 Edge 直接開 `index.html`，不用上網，字型與 GSAP 都在 `assets/`。
