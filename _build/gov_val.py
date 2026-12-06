@@ -3,7 +3,7 @@
 Called from build_deck.build(); uses the same chart_slide() / divider() helpers and the same
 SVG frame (1600 x 600, baseline y = 500) as sections 4 and 5.
 
-Numbers: 3711_Model_Final_latest_line.xlsx (12/06 evening, price NT$579; EV/IC primary TP 656.8, DCF 682.4).
+Numbers: 3711_Model_Final_latest_line.xlsx (12/06 evening, price NT$579; EV/IC primary TP 656.8; DCF 655.8 after D/V 15% -> 12%, WACC 8.03%).
   Earlier version: 3711_Model_Final_latest(1).xlsx (12/02, TP 611, DCF 612.5)
   Valuation  rows 78-97 (EV/IC), 103-111 (summary), 14-31 (P/B-ROE), 38-71 (EV/GCI)
   DCF        rows 6-69, sensitivity rows 71-76
@@ -33,13 +33,13 @@ PRICE = 579.0                      # TWSE close 4 Dec 2026 (model Valuation C5 =
 EVIC = dict(roic=0.18144, ratio=15.6841, evic=2.8457, ic=1300.56, ev=3701.07, nd=619.06,
             eq=3082.01, shares=4692.375, tp=656.813)                       # Valuation J86:J94, C97
 EVIC_MDN, ROIC_MDN = 1.3369, 0.0989                                         # Input_Data AZ5, BA5
-TP = dict(pb=556.52, evgci=383.74, evic=656.81, dcf=682.43)                 # Valuation C103:C109
+TP = dict(pb=556.52, evgci=383.74, evic=656.81, dcf=655.83)                 # Valuation C103:C109
 DCF_YEARS = ["2027E", "2028E", "2029E", "2030E", "2031E", "2032E", "2033E"]
 FCFF = [-112.7, 39.7, 82.1, 125.1, 171.9, 218.9, 262.1]                     # DCF C44:I44, NT$bn
-DCF = dict(pv_fcff=517.79, pv_tv=2687.56, ev=3205.35, tv_share=0.8385, lti=68.44, nd=334.25,
-           mi=31.91, eq=2907.63, per_share=641.27, re=0.0872, dps27=14.77, tp=682.43,
-           wacc=0.0786, g=0.02, opm=0.1515, capex=0.1107)
-DCF_WACC_RANGE = (609.66, 769.12)   # DCF E73 / E75: WACC -/+ 0.5 pp at g = 2.0%
+DCF = dict(pv_fcff=513.17, pv_tv=2581.26, ev=3094.43, tv_share=0.8342, lti=68.44, nd=334.25,
+           mi=31.91, eq=2796.70, per_share=616.80, re=0.0872, dps27=14.77, tp=655.83,
+           wacc=0.0803, g=0.02, opm=0.1515, capex=0.1107)
+DCF_WACC_RANGE = (587.13, 737.29)   # DCF E73 / E75: WACC -/+ 0.5 pp at g = 2.0%
 
 
 def svg_open(label):
@@ -409,21 +409,21 @@ def build_sections(chart_slide, divider):
                          f"Multiply by the {EVIC['ratio']:.1f} times historical median and the target EV to invested capital is {EVIC['evic']:.2f} times. "
                          f"Click two: invested capital in 2028 is {EVIC['ic'] / 1000:.1f} trillion, so enterprise value is {EVIC['ev'] / 1000:.1f} trillion. "
                          f"Click three: we subtract {EVIC['nd']:.0f} billion of net debt and divide by 4.69 billion shares. The target price is {EVIC['tp']:.0f} dollars, {up:.0f} percent above 579."))
-    V.append(chart_slide("7-3 DCF", VAL, f"DCF gives NT${DCF['tp']:.0f}, {(DCF['tp'] / TP['evic'] - 1) * 100:.0f}% above EV/IC; {DCF['tv_share'] * 100:.0f}% of the value is in the terminal year",
+    V.append(chart_slide("7-3 DCF", VAL, f"DCF gives NT${DCF['tp']:.0f}, in line with NT${TP['evic']:.0f} from EV/IC; {DCF['tv_share'] * 100:.0f}% of the value is in the terminal year",
                          f"WACC {DCF['wacc'] * 100:.2f}%, g {DCF['g'] * 100:.1f}%, long-run margin {DCF['opm'] * 100:.1f}%, terminal capex = D&A",
                          dcf_svg, dcf_leg,
-                         "Source: team model (DCF rows 6–69). β 1.35, D/V 15%, Rf 1.96% (10-yr TGB), ERP 5.01% (Damodaran), Rd 3.6%, tax 18%; 2033E capex = D&A = 11.1% of sales. Value per share end-2026 NT$641 × (1 + Re 8.72%) − 2027E DPS = 12-month target.",
-                         "The DCF is our cross-check. The assumptions are in the caption: WACC 7.9 percent, terminal growth 2 percent, and in the final year capex equals depreciation. "
+                         "Source: team model (DCF rows 6–69). β 1.35, D/V 12% (end-2026E capital structure), Rf 1.96% (10-yr TGB), ERP 5.01% (Damodaran), Rd 3.6%, tax 18%; 2033E capex = D&A = 11.1% of sales. Value per share end-2026 NT$617 × (1 + Re 8.72%) − 2027E DPS = 12-month target.",
+                         "The DCF is our cross-check. The assumptions are in the caption: WACC 8.0 percent, terminal growth 2 percent, and in the final year capex equals depreciation. "
                          "Click one: free cash flow to the firm. 2027 is still negative because of capex of 400 billion; it turns positive in 2028 and grows as capex fades to 11 percent of sales. "
                          f"Click two: enterprise value is {DCF['ev'] / 1000:.1f} trillion, and {DCF['tv_share'] * 100:.0f} percent of it is terminal value, so the DCF is very sensitive to long-run assumptions. That is why it is a cross-check, not the main method. "
-                         f"Click three: the 12-month DCF value is {DCF['tp']:.0f} dollars, about {(DCF['tp'] / TP['evic'] - 1) * 100:.0f} percent above the {TP['evic']:.0f} from EV to invested capital."))
+                         f"Click three: the 12-month DCF value is {DCF['tp']:.0f} dollars, within one dollar of the {TP['evic']:.0f} from EV to invested capital."))
     V.append(chart_slide("7-4 Methods", VAL, f"EV/IC (NT${TP['evic']:.0f}) and DCF (NT${TP['dcf']:.0f}) both sit well above the NT$579 share price",
                          "12-month target price, EV/IC vs. DCF (end-2027, on 2028E), NT$", mt_svg, mt_leg,
                          "Source: team model (Valuation C103–C109; DCF sensitivity rows 73–75 at g = 2.0%). EV/IC median from 411 weeks, Jan 2019 – Dec 2026. Price = TWSE close 4 Dec 2026.",
                          "Both methods on one line. The dashed line is the share price, 579. "
                          f"Click one: our primary method, EV to invested capital, gives {TP['evic']:.0f}. "
                          f"Click two: the DCF gives {TP['dcf']:.0f}. Moving WACC by half a point either way gives {DCF_WACC_RANGE[0]:.0f} to {DCF_WACC_RANGE[1]:.0f}, so even the low end is above today's price. "
-                         f"Two independent methods land within {(DCF['tp'] / TP['evic'] - 1) * 100:.0f} percent of each other; we take the lower one, so our 12-month target is {TP['evic']:.0f}, {up:.0f} percent upside."))
+                         f"Two independent methods land within one dollar of each other, so our 12-month target is {TP['evic']:.0f}, {up:.0f} percent upside."))
     return '\n'.join(G), '\n'.join(V)
 
 
