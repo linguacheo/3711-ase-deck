@@ -1,0 +1,211 @@
+{
+  "source_file": "ASE_Company_Overview_Economics_English.pptx",
+  "slides": [
+    {
+      "slide": 1,
+      "notes": [
+        "This slide introduces the semiconductor value chain. ASE primarily provides packaging and testing, rather than a single packaging process. Wafer probing can precede packaging; the actual process flow depends on the product."
+      ]
+    },
+    {
+      "slide": 2,
+      "notes": [
+        "Sources: ASEH full-year and 3Q26 earnings releases: https://www.sec.gov/Archives/edgar/data/1122411/000095010323002055/dp188608_6k.htm ; https://www.sec.gov/Archives/edgar/data/1122411/000095010324001549/dp206173_6k.htm ; https://www.sec.gov/Archives/edgar/data/1122411/000095010325001938/dp224883_6k.htm ; https://www.sec.gov/Archives/edgar/data/1122411/000095010326001661/dp241159_6k.htm ; https://www.sec.gov/Archives/edgar/data/1122411/000095010326016324/dp255760_6k.htm",
+        "2021–23 revenue: annual consolidated earnings tables. 2024–26 revenue: proprietary model, Sales-buildup CQ:CR and BP:BR. 9M26 consolidated gross profit: NT$128,932 mn, per the 3Q26 release. Gross profit estimates use post-elimination segment revenue multiplied by reported pre-elimination segment margins; Others is the residual to consolidated gross profit. These estimates are not directly disclosed segment gross profit. 2021 is on a reported basis, not a pro forma basis excluding divested China operations. Raw data (NT$ mn): [[\"2021\",327718,239488,2791,110369,334805,88672,239519,21479],[\"2022\",365589,301967,3317,134930,372176,105893,301982,29031],[\"2023\",311131,268218,2565,91757,315115,68718,268309,23362],[\"2024\",321291,271293,2826,96932,325875,73163,272550,24415],[\"2025\",385313,257194,2880,114193,389228,91380,259079,23695],[\"2026 Q1–Q3\",387285,219769,1833,128932,390067,110097,221132,19528]]"
+      ]
+    },
+    {
+      "slide": 3,
+      "notes": [
+        "The 2024 and 2025 shares (6% and 13%) are annual ratios used in the model. The 3Q26 share of 24.3% is a quarterly model estimate, not an exact company-reported figure. CPO is separately classified within LEAP in the model; avoid double counting. Technology classification depends on specific product specifications and the company’s definitions."
+      ]
+    },
+    {
+      "slide": 4,
+      "notes": [
+        "Source: ASEH 3Q26 earnings presentation; user-provided original chart. Application mix is within ATM, not consolidated revenue. Computing mix increases 22% to 34%, communication 48% to 38%, auto/consumer/other 30% to 28%. Rising computing mix is consistent with growing AI/HPC demand but the chart does not separately quantify AI revenue."
+      ]
+    },
+    {
+      "slide": 5,
+      "notes": [
+        "Source: ASE Technology Holding FY2025 Form 20-F, Item 4 — Information on the Company. https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/d50802d20f.htm",
+        "The three value propositions are analytical categories, not official company classifications. Fabless companies can focus on chip design; foundries such as TSMC can supplement packaging and testing capacity where qualified processes and available capacity permit; IDMs can adjust in-house versus outsourced production in response to demand. Outsourcing transfers some utilization and fixed-cost risk to OSAT providers. Equipment is not necessarily interchangeable across products."
+      ]
+    },
+    {
+      "slide": 6,
+      "notes": [
+        "Packaging volumes depend on customer orders and available capacity. Pricing reflects technical complexity, process scope, and supply and demand. Testing may be billed by time, unit, or service; billable volume depends on chip shipments, test duration and frequency. This slide explains business economics rather than proprietary forecasting formulas. A richer product mix is not equivalent to a price increase for the same product."
+      ]
+    },
+    {
+      "slide": 7,
+      "notes": [
+        "oS refers to outsourcing part of the downstream CoWoS process. TSMC’s CoWoS expansion increases demand for downstream packaging; ASE’s ability to capture orders depends on qualified capacity and order allocation. The chart uses cached values from the updated model. 2025 is a modeled allocation, not a separately disclosed company result. Shipment volumes and ASPs are annual model assumptions; revenue is taken directly from row 10 rather than recalculated. 2027E YoY = 197085.5764 / 82162.5 – 1. This research thesis does not represent confirmed orders."
+      ]
+    },
+    {
+      "slide": 8,
+      "notes": [
+        "Full Process growth reflects expansion from partial outsourcing to end-to-end packaging services. Revenue and YoY figures are from row 11 of the updated model. The 2027E customer volume assumptions are AMD 110, NVIDIA 58, Broadcom 40, AWS 36 and Marvell 14, totaling 258 thousand wafers. CPU-related share = 168 / 258 = 65.1%. The customer allocation is a research assumption, not confirmed customers or orders. CPU demand growth requires further corroboration from external industry research. The 2025 figure is a modeled back-estimate."
+      ]
+    },
+    {
+      "slide": 9,
+      "notes": [
+        "FY2021–2025 use previous deck annual comparison; 2026 quarterly data: ASE ATM 26.0/27.3/30.6% (3Q26 company earnings release https://financialfilings.com/filings/aseh-3711/earnings-release/2026/74910385/); Amkor 14.2/16.8/18.3% (SEC Q2 and Q3 releases https://www.sec.gov/Archives/edgar/data/1047127/000104712726000043/amkr6302026erex-991.htm and https://www.sec.gov/Archives/edgar/data/1047127/000104712726000049/amkr9302026erex-991.htm); PTI 19.44/21.76/24.02% (Goodinfo consolidated quarterly ratios https://goodinfo.tw/tw/StockFinDetail.asp?LAST_RPT_CAT=XX_M_QUAR&QRY_TIME=20201&RPT_CAT=XX_M_QUAR&STOCK_ID=6239); JCET 14.55/15.68/17.48% (2026 Q1/Q2/Q3 research and company reports; https://vip.stock.finance.sina.com.cn/q/go.php/vReport_Show/kind/lastest/rptid/830916885123/index.phtml; https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/841561980315/index.phtml; https://basic.10jqka.com.cn/600584/worth.html). ASE uses ATM segment, others consolidated. Annual vs single quarter separate series; 30.6% exceeds displayed annual values, not asserted all-time quarterly record."
+      ]
+    },
+    {
+      "slide": 10,
+      "notes": [
+        "Source: 3711_Model_Final_latest(2).xlsx, Sales-buildup columns CQ:CU; LEAP mix = row 8/(row 7+8); ATM GM = row 110/(row 7+8), weighted annual gross margin rather than simple mean of quarterly rates. Historical model adjusted consolidation differs slightly from official ATM segment basis on page 5. 2026–2028 estimates. Management 3Q26 earnings call attributed margin improvement to higher operating leverage and favorable revenue mix, especially LEAP. https://www.marketbeat.com/earnings/reports/2026-10-29-ase-technology-holding-co-ltd-stock/ . Separate LEAP/non-LEAP gross margins are not specified in model; chart shows forecast co-movement, not quantified attribution. Full Process ASP does not guarantee higher gross margin; yield, materials and depreciation also affect results."
+      ]
+    },
+    {
+      "slide": 11,
+      "notes": [
+        "Source: 3711_Model_Final_latest(2).xlsx, Model (C), CQ:CU. Net income = row 35 (attributable to parent); consolidated OCF = row 163, hence OCF/NI not strictly identical entity basis. D&A = rows 151+152; working capital = row 154; capex = negative of row 166. FCF = OCF minus CapEx, per course definition; differs from row 173 (OCF plus all investing cash flows). Exact values NT$ mn: [('2024', 32482.478999999992, 90787.754, 78613.885, 12173.869000000006, 59815.212, 23551.732999999993), ('2025', 40658.19599999998, 142249.287, 162149.388, -19900.100999999995, 67439.837, 3393.668999999978), ('2026E', 93601.61871747086, 203998.7034517077, 363192.554, -159193.8505482923, 85470.62647, 8238.814438563782), ('2027E', 155088.26913190793, 274179.013461481, 400000.0, -125820.98653851898, 121289.76877907888, -2898.269125906085), ('2028E', 192363.95910647578, 353313.13222377666, 336000.0, 17313.132223776658, 160533.90219341178, -432.83669003228715)]. D&A is a noncash add-back, not proof of stronger earnings quality. Net WC adjustment 2026E +8,239; 2027E -2,898. Payables and other current liabilities offset AR/inventory growth, though WC can consume cash. FCF turns positive in 2028E conditional on model assumptions. No peer comparison on this slide."
+      ]
+    }
+  ],
+  "segment_mix": [
+    {
+      "period": "2021",
+      "revenue": [
+        57.5,
+        42.0,
+        0.5
+      ],
+      "gross_profit": [
+        78.6,
+        19.5,
+        1.9
+      ]
+    },
+    {
+      "period": "2022",
+      "revenue": [
+        54.5,
+        45.0,
+        0.5
+      ],
+      "gross_profit": [
+        77.1,
+        21.5,
+        1.4
+      ]
+    },
+    {
+      "period": "2023",
+      "revenue": [
+        53.5,
+        46.1,
+        0.4
+      ],
+      "gross_profit": [
+        73.9,
+        25.5,
+        0.6
+      ]
+    },
+    {
+      "period": "2024",
+      "revenue": [
+        54.0,
+        45.6,
+        0.5
+      ],
+      "gross_profit": [
+        74.4,
+        25.1,
+        0.5
+      ]
+    },
+    {
+      "period": "2025",
+      "revenue": [
+        59.7,
+        39.9,
+        0.4
+      ],
+      "gross_profit": [
+        79.2,
+        20.6,
+        0.2
+      ]
+    },
+    {
+      "period": "9M26",
+      "revenue": [
+        63.6,
+        36.1,
+        0.3
+      ],
+      "gross_profit": [
+        84.8,
+        15.1,
+        0.2
+      ]
+    }
+  ],
+  "peer_margin": [
+    {
+      "name": "ASE ATM",
+      "color": "var(--c1)",
+      "values": [
+        26.5,
+        28.5,
+        21.8,
+        22.5,
+        23.5,
+        26.0,
+        27.3,
+        30.6
+      ]
+    },
+    {
+      "name": "Amkor",
+      "color": "#b96832",
+      "values": [
+        20.0,
+        18.8,
+        14.5,
+        14.8,
+        14.0,
+        14.2,
+        16.8,
+        18.3
+      ]
+    },
+    {
+      "name": "PTI",
+      "color": "#52799c",
+      "values": [
+        23.0,
+        20.7,
+        17.9,
+        19.1,
+        17.0,
+        19.44,
+        21.76,
+        24.02
+      ]
+    },
+    {
+      "name": "JCET",
+      "color": "#8a799d",
+      "values": [
+        18.1,
+        16.3,
+        13.4,
+        12.9,
+        13.9,
+        14.55,
+        15.68,
+        17.48
+      ]
+    }
+  ]
+}
