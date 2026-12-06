@@ -1,25 +1,22 @@
 """Build the style-sample decks (Slides/samples/*.html).
 
 Same three slides in five visual styles so the team can compare.
-Numbers come from 3711_Model_Final_latest.xlsx (12/02):
+Numbers come from 3711_Model_Final_latest_line.xlsx (12/06):
   LEAP by source  = Sales-buildup rows 10-14 (NT$mn) / FX (row 8 ÷ Market share row 7)
   OSAT share      = 3711_同業營收預測.xlsx「市占檢查」(as quoted in Outline.md 5-1)
 Run:  python -I _build/build_samples.py   (from the Slides folder)
 """
 from pathlib import Path
+import json
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "samples"
 
 # ---------------------------------------------------------------- data
+MODEL = json.loads((ROOT / '_build/data/model_line_snapshot.json').read_text(encoding='utf-8'))
 YEARS = ["2025", "2026E", "2027E", "2028E"]
-FX = [31.147, 31.760, 31.960, 31.960]
-NT = {  # NT$mn, Sales-buildup CR:CU (3711_Model_Final_latest_line.xlsx, 12/06 evening)
-    "WoS": [27799.1, 82735.7, 194384.7, 232675.0],
-    "Test": [12522.7, 30117.5, 60057.5, 71757.4],
-    "Full": [3616.2, 23177.3, 57719.8, 125744.0],
-    "Other": [6152.6, 5699.1, 5813.1 + 15980, 5929.3 + 15980],  # other AP + CPO
-}
+FX = MODEL['fx'][1:]
+NT = {key: values[1:] for key, values in MODEL['nt_revenue'].items()}
 SERIES = [("WoS", "oS for TSMC (WoS)", "c1"), ("Test", "Advanced test", "c2"),
           ("Full", "Full-process", "c3"), ("Other", "CPO & other", "c4")]
 LEAP = {k: [v / 1000 / fx for v, fx in zip(vals, FX)] for k, vals in NT.items()}
