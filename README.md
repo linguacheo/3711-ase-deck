@@ -1,8 +1,13 @@
 # Slides：期末簡報（html-ppt + GSAP）
 
-**簡報本體：`index.html`**（風格 J · Navy Card ＋ H 樣式分隔頁，2026/12/03 定案）。共 16 頁：
-第 4 段（Duration）分隔頁＋4-1、4-2a、4-2b、4-2c；第 5 段（Competition）分隔頁＋5-1、5-2a、5-2b；
-其他段落（01 結論、02 公司介紹、03 Economics、06 Governance、07 Valuation、08 回到結論、附錄）是只有標題的佔位頁，由組員補。
+**簡報本體：`index.html`**（風格 J · Navy Card ＋ H 樣式分隔頁，2026/12/03 定案）。目前共 34 頁。
+第 2 段 Company overview：分隔頁＋4 頁；第 3 段 Economics：分隔頁＋7 頁，改編自 `ASE_Company_Overview_Economics_English.pptx`。
+第 4 段 Duration、第 5 段 Competition、第 6 段 Governance、第 7 段 Valuation 保留既有內容。
+01 結論／市場共識、08 回到結論、附錄仍是由組員補充的預留頁。
+
+第 2、3 段請改 `_build/company_economics.py`；公司歷史資料與原始講者備註位於 `_build/data/company_economics_source.json`。
+oS / Full-process 營收與成長率直接共用 `build_samples.NT`，FCF 與股利共用 `gov_val` 數列。
+依整合要求，以 GitHub 現有模型為準：原檔未能與此模型核對的 2027–28E ATM 毛利率與 NI / OCF 預測，改以既有模型 mix、已公布季度毛利率和 FCF / 股利圖呈現。FCF 定義與 6-2 相同，為營業現金流加全部投資現金流。
 
 版面規則：一頁一張全寬圖、不放列點；結論寫在標題，重點用圖內標註逐步出現，細節放講者備註（英文，按 S）。
 
@@ -69,6 +74,8 @@ git merge main                # 把別人已合併的最新內容帶進來
 | `assets/fonts.css`、`fonts/`、`vendor/gsap.min.js` | 離線字型與 GSAP |
 | `_build/build_samples.py` | 產生樣張（圖表數字來自 latest 模型，見檔頭註解） |
 | `_build/build_deck.py` | 產生簡報本體 `index.html` |
+| `_build/company_economics.py` | 第 2 段公司介紹與第 3 段 Economics 的 SVG 圖表與講者備註 |
+| `_build/data/company_economics_source.json` | 第 2、3 段的歷史資料、同業毛利率與原始 PPTX 備註，供追溯來源 |
 | `_build/shoot.sh`、`shoot_deck.sh` | 用 headless Chrome 截圖檢查（樣張／本體） |
 
 `data-fx` 可用：`rise`（預設）、`fade`、`grow-y`（長條長高）、`grow-x`、`draw`（線條畫出）、`count`（數字跳動，配 `data-to`）、`pop`。

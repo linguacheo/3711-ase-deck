@@ -1,8 +1,8 @@
 """Build the presentation deck: Slides/index.html
 
 Style: "J · Navy Card" content slides + H-style section dividers (see build_samples_v3.py, key "J+").
-Built here: section 4 (Key point 2 · Duration) and section 5 (Key point 3 · Competition).
-Every other section is a title-only placeholder for teammates.
+Sections 02-03 are in company_economics.py, 04-05 below, and 06-07 in gov_val.py.
+Sections 01, 08 and the appendix retain their title-only placeholders for teammates.
 
 Numbers come from 3711_Model_Final_latest.xlsx (12/02) and Outline.md; sources are cited on each slide.
 Run:  python -I _build/build_deck.py   (from the Slides folder)
@@ -22,6 +22,7 @@ build_samples.SERIES[:] = [("WoS", "oS for TSMC (WoS)", "c1"), ("Full", "Full-pr
 from build_samples_v2 import leap_chart  # noqa: E402
 from build_samples_v3 import STYLES as V3  # noqa: E402
 import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
+import company_economics  # noqa: E402  sections 02 Company overview + 03 Economics
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLE_CSS = next(s for s in V3 if s["key"] == "J+")["css"]
@@ -428,19 +429,15 @@ def build():
     thr_svg, _ = threat_chart()
     K2, K3 = "Key point 2 · Duration", "Key point 3 · Competition"
     S = []
-    # Sections 01-03 follow Outline.md (2026/12/06): HOLD at NT$579, thesis = "will new capacity keep a ~17% ROIC?"
+    # Section 01 follows Outline.md (2026/12/06); sections 02-03 adapt the supplied English PPTX.
     S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): HOLD, target price NT$611 (+6%)",
                          "A good company at a fair price: its new capacity should earn ~17%, but at NT$579 the market already prices it. "
                          "Each key point says why we would not sell, and why we would not chase."))
     S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market already prices ASE's 2027 returns, more generously than we do",
                          "Market-implied ROIC (EV/IC ÷ 15.7× median): 2027E 18.4% vs. our 17.2%; 2028E 16.4% vs. our 17.1%. "
                          "Earnings in line with the street; brokers rate it a buy on P/E (NT$755–820)."))
-    S.append(placeholder("02", "Company overview", "ASE makes its money in ATM, and ATM is turning into LEAP",
-                         "One slide: ATM is 62% of revenue but 91% of operating profit (3Q26); ATM = LEAP + mainstream; "
-                         "LEAP 6% → 13% → ~26% of ATM (2024–26E)."))
-    S.append(placeholder("03", "Key point 1 · Economics", "The old margin ceiling is the new base, and the price already knows it",
-                         "3-1: management calls 30% the base; FX was 3.3 pts of the 8-pt gain; even if cycle and FX reverse, 2028E ATM margin holds ~25.5–27%. "
-                         "3-2: new capital earns ~17% (the price implies ~8%); capex and dividends are debt-funded."))
+    company_html, economics_html = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
+    S.extend([company_html, economics_html])
     S.append(divider("04", K2, "LEAP growth is durable",
                      "TSMC keeps outsourcing back-end work, and ASE takes most of it through 2028E.",
                      '',
@@ -577,7 +574,7 @@ def page(body):
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" id="theme-link" href="assets/themes/corporate-clean.css">
 <link rel="stylesheet" href="assets/deck.css">
-<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}</style>
+<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}</style>
 </head>
 <body>
 <div class="deck">
