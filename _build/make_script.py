@@ -7,12 +7,15 @@ To change what someone says, edit the slide's notes in the build scripts
 Runs automatically at the end of `python -I _build/build_deck.py`;
 can also be run on its own: `python -I _build/make_script.py` (from the Slides folder).
 """
+import hashlib
 import html
+import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "講稿.md"
+ZH = Path(__file__).resolve().parent / "data" / "講稿_zh.json"   # Chinese side of the script
 
 WPM = 140          # assumed English speaking pace, words per minute
 TOTAL_MIN = 15     # presentation length
@@ -64,7 +67,11 @@ def words(text):
     return len(re.findall(r"[A-Za-z0-9$%.,'’\-–]+", text))
 
 
-def render(slides):
+def fingerprint(text):
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+
+
+def render(slides, zh):
     by_sec = {}
     for s in slides:
         by_sec.setdefault(s["section"], []).append(s)
@@ -76,6 +83,8 @@ def render(slides):
         "要改講稿，請改自己段落的 build 程式裡的 notes（`build_deck.py`、`company_economics.py`、`gov_val.py`），重建後再提交。",
         f"目前收錄的段落：{'、'.join(INCLUDE)}。要把自己的段落放進來，在 `_build/make_script.py` 的 `INCLUDE` 加上段落編號，講者名字填在 `SPEAKERS`。",
         "頁碼是整份簡報的頁碼。",
+        "",
+        "中文對照寫在 `_build/data/講稿_zh.json`，以投影片的 data-title 對應（就是每頁粗體「第 N 頁 · 」後面那串）。英文講稿改了之後，該頁會標「中文需更新」；改好中文後，把那一頁的 `en` 欄位刪掉，重建時會重新記錄。",
         "",
         f"時間以每分鐘 {WPM} 個英文字估算；佔位頁（還沒寫講稿）不計。整場 {TOTAL_MIN} 分鐘。",
         "",
@@ -119,7 +128,21 @@ def render(slides):
             if s["todo"]:
                 out += [head, "", f"> 標題：{s['title']}", "", "（佔位頁，講稿待寫；草稿見 `Outline.md`）", ""]
                 continue
-            out += [head, "", f"> 標題：{s['title']}", "", s["notes"] or "（沒有講者備註）", "",
+            z = zh.get(s["label"], {})
+            fp = fingerprint(s["notes"])
+            if z and "en" not in z:
+                z["en"] = fp
+            if not z:
+                zh_note = "（中文待補）"
+            elif z["en"] != fp:
+                zh_note = "**⚠ 英文講稿已修改，中文需更新。**\n\n" + z.get("notes", "")
+            else:
+                zh_note = z.get("notes", "")
+            out += [head, "",
+                    f"> 標題：{s['title']}  ",
+                    f"> 中文：{z.get('title', '（待補）')}", "",
+                    "**English**", "", s["notes"] or "（沒有講者備註）", "",
+                    "**中文**", "", zh_note, "",
                     f"<sub>{w} 字，約 {w / WPM * 60:.0f} 秒</sub>", ""]
     return "\n".join(out).rstrip() + "\n"
 
@@ -127,7 +150,11 @@ def render(slides):
 def main():
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     slides = [s for s in parse(page) if s["section"] in INCLUDE]
-    OUT.write_text(render(slides), encoding="utf-8")
+    zh = json.loads(ZH.read_text(encoding="utf-8")) if ZH.exists() else {}
+    before = json.dumps(zh, ensure_ascii=False, sort_keys=True)
+    OUT.write_text(render(slides, zh), encoding="utf-8")
+    if json.dumps(zh, ensure_ascii=False, sort_keys=True) != before:   # first fingerprint of new translations
+        ZH.write_text(json.dumps(zh, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {OUT.name}")
 
 
