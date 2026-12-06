@@ -130,6 +130,9 @@
 .slide[data-source-slide]>.pptx-visual{width:100%;height:100%;max-width:none;flex:none;object-fit:contain}
 .slide[data-source-slide] .pptx-visual text,.slide[data-source-slide] .pptx-visual tspan{letter-spacing:normal}
 .slide[data-source-slide]>.pptx-semantic-title{display:none}
+/* Original PPTX page counters occupy this otherwise empty white header area.
+   Scope to source pages so the same removal also applies to overview/presenter clones. */
+.slide[data-source-slide]::after{content:"";position:absolute;left:86.7%;top:3.3%;width:8.8%;height:4.9%;background:#fff;pointer-events:none}
 </style>
 </head>
 <body>

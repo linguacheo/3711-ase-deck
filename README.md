@@ -5,7 +5,7 @@
 第 4 段 Duration、第 5 段 Competition、第 6 段 Governance、第 7 段 Valuation 保留既有內容。
 01 結論／市場共識、08 回到結論、附錄仍是由組員補充的預留頁。
 
-第 2、3 段由 `_build/company_economics_pptx.py` 讀取原稿匯出頁面；圖表、標題、內文、數字、原頁碼與來源列皆依指定 PPTX 原樣保留。顯示用圖為 PowerPoint 匯出的 2560×1440 PNG，完整原稿向量 SVG 另存於相同資料夾。
+第 2、3 段由 `_build/company_economics_pptx.py` 讀取原稿匯出頁面；圖表、標題、內文、數字與來源列皆依指定 PPTX 原樣保留。網頁隱藏這 12 頁右上角的原稿頁碼，播放、總覽與講者模式皆適用。顯示用圖為 PowerPoint 匯出的 2560×1440 PNG，完整原稿向量 SVG 另存於相同資料夾。
 可編輯的原始 PPTX 位於 `_build/source/ASE_Company_Overview_Economics.pptx`；來源 SHA-256、逐頁文字、講者備註與匯出檔案雜湊位於 `_build/data/company_economics_pptx.json`。這兩章的內部圖表依原稿靜態呈現，方向鍵切頁、總覽與講者模式維持可用。
 更新這兩章時請修改原始 PPTX、重新匯出對應頁面並更新來源記錄。原有 `_build/company_economics.py` 繼續供第 4 段及附錄使用；這些章節共用的 `_line.xlsx` 模型數列及其他組員內容保留。
 
