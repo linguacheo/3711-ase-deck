@@ -46,7 +46,7 @@ def clean(fragment):
 def parse(page):
     slides, section = [], "00"
     for no, (cls, data_title, body) in enumerate(SECTION_RE.findall(page), 1):
-        m = re.match(r'(\d\d) · ', data_title)
+        m = re.match(r'(\d\d|A) · ', data_title)
         if m:
             section = m.group(1)
         notes = NOTES_RE.search(body)
