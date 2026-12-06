@@ -1,16 +1,15 @@
 # Slides：期末簡報（html-ppt + GSAP）
 
-**簡報本體：`index.html`**（風格 J · Navy Card ＋ H 樣式分隔頁，2026/12/03 定案）。目前共 34 頁。
-第 2 段 Company overview：分隔頁＋4 頁；第 3 段 Economics：分隔頁＋7 頁，改編自 `ASE_Company_Overview_Economics_English.pptx`。
+**簡報本體：`index.html`**。目前共 38 頁。
+第 2 段 Company overview：分隔頁＋4 頁；第 3 段 Economics：分隔頁＋8 頁，完整採用使用者指定的 `ASE_Company_Overview_Economics.pptx` 內容與版面。
 第 4 段 Duration、第 5 段 Competition、第 6 段 Governance、第 7 段 Valuation 保留既有內容。
 01 結論／市場共識、08 回到結論、附錄仍是由組員補充的預留頁。
 
-第 2、3 段請改 `_build/company_economics.py`；公司歷史資料與原始講者備註位於 `_build/data/company_economics_source.json`。
-oS / Full-process 營收與成長率直接共用 `build_samples.NT`，FCF 與股利共用 `gov_val` 數列。
-模型數字以使用者指定的 `3711_Model_Final_latest_line.xlsx` 為準。可離線重建的來源快照位於 `_build/data/model_line_snapshot.json`，保留檔案 SHA-256、來源儲存格與完整精度；共用營收數列由此讀取。
-3-6 使用相同年度口徑的 LEAP / ATM mix 與 ATM 毛利率（2024–25 model historical、2026–28E 預估）；3-7 的 FCF 定義與 6-2 相同，為營業現金流加全部投資現金流。oS ASP 取自模型 row 97，與依全年平均匯率倒推的 ASP 區分。
+第 2、3 段由 `_build/company_economics_pptx.py` 讀取原稿匯出頁面；圖表、標題、內文、數字、原頁碼與來源列皆依指定 PPTX 原樣保留。顯示用圖為 PowerPoint 匯出的 2560×1440 PNG，完整原稿向量 SVG 另存於相同資料夾。
+可編輯的原始 PPTX 位於 `_build/source/ASE_Company_Overview_Economics.pptx`；來源 SHA-256、逐頁文字、講者備註與匯出檔案雜湊位於 `_build/data/company_economics_pptx.json`。這兩章的內部圖表依原稿靜態呈現，方向鍵切頁、總覽與講者模式維持可用。
+更新這兩章時請修改原始 PPTX、重新匯出對應頁面並更新來源記錄。原有 `_build/company_economics.py` 繼續供第 4 段及附錄使用；這些章節共用的 `_line.xlsx` 模型數列及其他組員內容保留。
 
-版面規則：一頁一張全寬圖、不放列點；結論寫在標題，重點用圖內標註逐步出現，細節放講者備註（英文，按 S）。
+其他章節維持風格 J · Navy Card 與 H 樣式分隔頁，以及原有逐步動畫。第 2、3 段則使用指定 PPTX 的原稿版面。
 
 改內容請改 `_build/build_deck.py` 再執行 `python -I _build/build_deck.py`，不要直接改 `index.html`（會被覆蓋）。
 組員自己的頁面也可以直接寫在 `build_deck.py` 的 `build()` 裡，照 `chart_slide()` 或 `placeholder()` 的格式。
@@ -78,8 +77,12 @@ git merge main                # 把別人已合併的最新內容帶進來
 | `_build/build_deck.py` | 產生簡報本體 `index.html`，最後順便產生 `講稿.md` |
 | `_build/make_script.py` | 從 `index.html` 的講者備註產生 `講稿.md`（逐頁講稿、各段時間、金額對照） |
 | `講稿.md` | 自動產生的講稿，**不要手動修改** |
-| `_build/company_economics.py` | 第 2 段公司介紹與第 3 段 Economics 的 SVG 圖表與講者備註 |
-| `_build/data/company_economics_source.json` | 第 2、3 段的歷史資料、同業毛利率與原始 PPTX 備註，供追溯來源 |
+| `_build/company_economics_pptx.py` | 依指定 PPTX 匯出頁面組成第 2、3 段，含原稿講者備註 |
+| `assets/company-economics-pptx/` | 原稿顯示用高解析度 PNG 與向量 SVG |
+| `_build/source/ASE_Company_Overview_Economics.pptx` | 使用者指定、可編輯的原始 PPTX |
+| `_build/data/company_economics_pptx.json` | 逐頁來源文字、講者備註與來源／匯出檔案 SHA-256 |
+| `_build/company_economics.py` | 保留第 4 段與附錄使用的既有模型圖表 |
+| `_build/data/company_economics_source.json` | 既有模型圖表的歷史資料與來源，供追溯使用 |
 | `_build/data/model_line_snapshot.json` | 指定 `_line.xlsx` 模型的數字快照、來源儲存格與檔案 SHA-256 |
 | `_build/shoot.sh`、`shoot_deck.sh` | 用 headless Chrome 截圖檢查（樣張／本體） |
 

@@ -1,7 +1,8 @@
 """Build the presentation deck: Slides/index.html
 
 Style: "J · Navy Card" content slides + H-style section dividers (see build_samples_v3.py, key "J+").
-Sections 02-03 are in company_economics.py, 04-05 below, and 06-07 in gov_val.py.
+Sections 02-03 use company_economics_pptx.py; 04-05 use this file and the legacy
+company_economics.py charts; 06-07 are in gov_val.py.
 Sections 01, 08 and the appendix retain their title-only placeholders for teammates.
 
 Numbers come from 3711_Model_Final_latest_line.xlsx (12/06 evening, price NT$579) and Outline.md; sources are cited on each slide.
@@ -22,7 +23,8 @@ build_samples.SERIES[:] = [("WoS", "oS for TSMC (WoS)", "c1"), ("Full", "Full-pr
 from build_samples_v2 import leap_chart  # noqa: E402
 from build_samples_v3 import STYLES as V3  # noqa: E402
 import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
-import company_economics  # noqa: E402  sections 02 Company overview + 03 Economics
+import company_economics  # noqa: E402  legacy charts used in section 04 and appendix
+import company_economics_pptx  # noqa: E402  exact user-provided chapters 02-03
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLE_CSS = next(s for s in V3 if s["key"] == "J+")["css"]
@@ -455,7 +457,8 @@ def build():
                          "The first line is oS for TSMC. Why do we believe it lasts? Because TSMC is not taking the back-end back. Click one: these are TSMC's CoWoS wafers, split by who does the final on-substrate step. "
                          "Click two: TSMC's own back-end stays at about 400 thousand wafers a year. TSMC said in three earnings calls that back-end capacity is short and it is expanding work with OSAT partners; its capex goes to front-end wafers. "
                          "Click three: so ASE's share of the back-end rises from about 40 percent in 2025 to about 80 percent in 2027. Switching is also slow: a new supplier must be qualified with TSMC and the customer, which takes quarters.")
-    company_html, economics_html, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
+    _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
+    company_html, economics_html = company_economics_pptx.build_sections(divider)
     S.extend([company_html, economics_html])
     S.append(divider("04", K2, "Capacity fills; full-process tops guidance",
                      "TSMC keeps outsourcing as its CoWoS capacity grows. At NT$579 the market assumes full-process misses guidance; even at guidance ASE is worth ~NT$595.",
@@ -586,7 +589,7 @@ def page(body):
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" id="theme-link" href="assets/themes/corporate-clean.css">
 <link rel="stylesheet" href="assets/deck.css">
-<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}</style>
+<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}{company_economics_pptx.EXTRA_CSS}</style>
 </head>
 <body>
 <div class="deck">
