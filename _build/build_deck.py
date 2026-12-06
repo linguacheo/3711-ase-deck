@@ -286,10 +286,10 @@ def threat_chart():
     X = lambda t: x0 + (t - 2027 + .5) * cw
     Y = lambda lvl: y0 + (2 - lvl + .5) * rh   # lvl 0 low, 1 medium, 2 high
     pts = [
-        (1, 2028.0, 1.3, "Xintec enters TSMC oS", "~7% of 2028E; small, already in our model", "c3"),
-        (2, 2028.75, 0.72, "Amkor matches CoWoS-class capacity", "One broker (GF); not in numbers", "peer"),
+        (1, 2028.0, 1.0, "Xintec enters TSMC oS", "~7% of 2028E; small, already in our model", "c3"),
+        (2, 2028.0, 2.25, "Amkor matches CoWoS-class capacity", "Our 2028E full-process leaves it little volume", "peer"),
         (3, 2027.25, 0.0, "JCET, TFME, PTI", "2.5D in progress; little TSMC work", "peer"),
-        (4, 2029.9, 1.85, "Shift to SoIC / CoPoS", "TSMC-led 3D; harder for OSATs", "peer"),
+        (4, 2029.9, 1.7, "Shift to SoIC / CoPoS", "TSMC-led 3D; harder for OSATs", "peer"),
     ]
     for step, t, lvl, name, sub, cls in pts:
         cxp, cyp = X(t), Y(lvl)
@@ -432,15 +432,15 @@ def build():
     S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): HOLD, target price NT$611 (+6%)",
                          "A good company at a fair price: its new capacity should earn ~17%, but at NT$579 the market already prices it. "
                          "Each key point says why we would not sell, and why we would not chase."))
-    S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market already prices ASE's 2027 returns, more generously than we do",
-                         "Market-implied ROIC (EV/IC ÷ 15.7× median): 2027E 18.4% vs. our 17.2%; 2028E 16.4% vs. our 17.1%. "
+    S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market already prices most of what we expect",
+                         "Market-implied 2028E ROIC (EV/IC ÷ 15.7× median) 16.4% vs. our 17.1%: the 0.7-pt gap is roughly full-process beating guidance. "
                          "Earnings in line with the street; brokers rate it a buy on P/E (NT$755–820)."))
     S.append(placeholder("02", "Company overview", "ASE makes its money in ATM, and ATM is turning into LEAP",
                          "One slide: ATM is 62% of revenue but 91% of operating profit (3Q26); ATM = LEAP + mainstream; "
                          "LEAP 6% → 13% → ~26% of ATM (2024–26E)."))
     S.append(placeholder("03", "Key point 1 · Economics", "The old margin ceiling is the new base, and the price already knows it",
                          "3-1: management calls 30% the base; FX was 3.3 pts of the 8-pt gain; even if cycle and FX reverse, 2028E ATM margin holds ~25.5–27%. "
-                         "3-2: new capital earns ~17% (the price implies ~8%); capex and dividends are debt-funded."))
+                         "3-2: new capital earns ~17% vs. a 3.6% cost of debt; capex and dividends are debt-funded."))
     S.append(divider("04", K2, "New capacity fills up; we differ on full-process",
                      "Why not sell: TSMC keeps outsourcing back-end work to ASE. Why not chase: the price already assumes full-process near guidance; our higher view is worth only ~6%.",
                      '',
@@ -487,13 +487,13 @@ def build():
                          "Source: team model (Sales-buildup rows 66, 80, 82, 84–86); 2026E total from Fubon, 2027–28E from Morgan Stanley (10/30); Xintec capacity is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).",
                          "The first threat is Xintec, a TSMC group company, entering the on-substrate step. Click one: TSMC's CoWoS back-end by supplier. "
                          "Click two: Xintec appears in 2028 with about 180 thousand wafers, 7 percent. ASE's share falls from 79 to 75 percent. "
-                         "Click three: but because the total keeps growing, ASE's wafer volume still rises 9 percent. So the honest statement is: share may dip slightly, volume does not. After 2029 Xintec could matter more, so we track it."))
-    S.append(chart_slide("5-2b Threats", K3, "Only Xintec shows up by 2028E, and it is small; Amkor and the shift to 3D come later",
+                         "Click three: but because the total keeps growing, and we assume TSMC keeps its own back-end flat, ASE's wafer volume still rises 9 percent. So the honest statement is: share may dip slightly, volume does not. After 2029 Xintec could matter more, so we track it."))
+    S.append(chart_slide("5-2b Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Competitive threats by timing and impact on ASE (team view)", thr_svg, "",
                          "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Placement is the team's judgement.",
-                         "To close the competition point, here is when each threat could bite. Click one: Xintec in 2028, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. We keep Amkor qualitative. "
+                         "To close the competition point, here is when each threat could bite. Click one: Xintec in 2028, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. This one matters more than Xintec, because it is not in our numbers. In 2028 we have ASE taking about 560 thousand of roughly 900 thousand CoWoS-class wafers made outside TSMC, which leaves only about 340 thousand for Amkor and everyone else. If Amkor's new capacity fills up, our full-process forecast, the one place we are above guidance, is what gives. "
                          "Click three: the other peers. JCET has 2.5D in production, TFME is AMD's main packager, but they get little TSMC CoWoS work. Low impact. "
-                         "Click four: the long-term one is the shift to 3D packaging like SoIC, which TSMC leads and OSATs find harder to enter. So the threats are real, but apart from a small Xintec effect that is already in our numbers, they arrive after our 2027–28 forecast window."))
+                         "Click four: the long-term one is the shift to 3D packaging like SoIC, which TSMC leads and OSATs find harder to enter. So Xintec is small and already in our numbers; Amkor is the threat to watch in 2028, and it hits exactly where our view differs from the market; 3D comes later."))
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
     S.append(gov_html)
     S.append(val_html)
