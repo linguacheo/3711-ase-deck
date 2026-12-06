@@ -433,7 +433,7 @@ def build():
                          "A good company at a fair price: its new capacity should earn ~17%, but at NT$579 the market already prices it. "
                          "Each key point says why we would not sell, and why we would not chase."))
     S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market already prices most of what we expect",
-                         "Market-implied 2028E ROIC (EV/IC ÷ 15.7× median) 16.4% vs. our 17.1%: the 0.7-pt gap is roughly full-process beating guidance. "
+                         "Market-implied 2028E ROIC (EV/IC ÷ 15.7× median) 16.4% vs. our 17.1%: the market already pays for full-process well above guidance (~US$2.9bn in 2028E vs. 2.0 guided, our 3.9). "
                          "Earnings in line with the street; brokers rate it a buy on P/E (NT$755–820)."))
     S.append(placeholder("02", "Company overview", "ASE makes its money in ATM, and ATM is turning into LEAP",
                          "One slide: ATM is 62% of revenue but 91% of operating profit (3Q26); ATM = LEAP + mainstream; "
@@ -442,11 +442,11 @@ def build():
                          "3-1: management calls 30% the base; FX was 3.3 pts of the 8-pt gain; even if cycle and FX reverse, 2028E ATM margin holds ~25.5–27%. "
                          "3-2: new capital earns ~17% vs. a 3.6% cost of debt; capex and dividends are debt-funded."))
     S.append(divider("04", K2, "New capacity fills up; we differ on full-process",
-                     "Why not sell: TSMC keeps outsourcing back-end work to ASE. Why not chase: the price already assumes full-process near guidance; our higher view is worth only ~6%.",
+                     "Why not sell: TSMC keeps outsourcing, and at guidance full-process is worth only ~5% less. Why not chase: the price already assumes it beats guidance; our extra is worth ~6%.",
                      '',
                      "Our second key point is duration: will the new capacity be filled? We think yes, through at least 2028, and that is why we would not sell. "
                      "TSMC is adding wafer capacity faster than back-end capacity, so it keeps outsourcing, and ASE wins most of that work. "
-                     "Where do we differ from the market? Full-process. In 2028 it is about three quarters of LEAP growth in our model, and we expect it to beat management guidance. The share price looks consistent with guidance-level full-process. So even if we are right, the upside is only about 6 percent: that is why we would not chase. "
+                     "Where do we differ from the market? Full-process. In 2028 it is about three quarters of LEAP growth in our model, and we expect it to beat management guidance clearly. But the share price already assumes it beats guidance by a lot, so even if we are right the upside is only about 6 percent: that is why we would not chase. "
                      "Four slides: how big, why TSMC outsources, how ASE takes part, and how much of the market that is."))
     S.append(chart_slide("4-1 LEAP growth", K2, "LEAP more than doubles in 2027E; we are 31% above guidance, mostly on full-process",
                          "LEAP revenue by source, US$bn", leap_svg, leap_leg,
@@ -462,10 +462,10 @@ def build():
                          "Click three: so ASE's share of the back-end rises from about 40 percent in 2025 to about 80 percent in 2027. Switching is also slow: a new supplier must be qualified with TSMC and the customer, which takes quarters."))
     S.append(chart_slide("4-2b Two ways in", K2, f"Full-process earns ~{rpw_full / rpw_wos:.1f}× per wafer, and it is where we differ from the market",
                          "Two ways ASE takes part in CoWoS-class demand, 2027E", two_svg, two_leg,
-                         "Source: team model (Sales-buildup rows 10, 11, 66, 67); revenue ÷ wafers at ≈NT$32/US$. *Customer named in broker reports, not confirmed by AMD. Target sensitivity (notes): team estimate, EV/IC-ROIC, linear.",
+                         "Source: team model (Sales-buildup rows 10, 11, 66, 67); revenue ÷ wafers at ≈NT$32/US$. *Customer named in broker reports, not confirmed by AMD. Target sensitivity (notes): team model recalculated, EV/IC-ROIC; market-implied full-process interpolated.",
                          "There are two ways ASE takes part in this demand. Click one: the main one. The AI chip firm orders from TSMC; TSMC makes the chip-on-wafer and passes the on-substrate step to ASE, so TSMC decides who gets the work. ASE earns about 3,700 dollars a wafer, on 1.65 million wafers. "
                          "Click two: full-process. ASE does both steps and the end customer, for example AMD according to brokers, orders directly. Only about 260 thousand wafers, but each wafer brings about 7 thousand dollars instead of 3.7. "
-                         "Click three: so dependence on TSMC starts to spread, but slowly: TSMC-decided LEAP goes from about 78 to 76 percent. This is why full-process is a key driver. In our model it more than doubles again in 2028, to about 560 thousand wafers: roughly 29 percent of LEAP and three quarters of LEAP growth. If it only follows management guidance, our target falls to about 575 Taiwan dollars, roughly today's price. In other words, the market seems to price full-process near guidance; we expect more, and that difference is worth about 6 percent. Not enough to buy. If full-process tracks our numbers, or the stock falls below about 555, we would upgrade."))
+                         "Click three: so dependence on TSMC starts to spread, but slowly: TSMC-decided LEAP goes from about 78 to 76 percent. This is why full-process is a key driver. In our model it more than doubles again in 2028, to about 560 thousand wafers: roughly 29 percent of LEAP and three quarters of LEAP growth. If it only follows management guidance, about 2 billion dollars in 2028, our model gives about 551 Taiwan dollars, 5 percent below today's price. We expect about 3.9 billion, worth 611. Today's price sits in between: the market is already paying for roughly 2.9 billion. So we are a little more optimistic than the market, worth about 6 percent up, against about 5 percent down if management's guidance is right. That balance is why we hold. If full-process tracks our numbers, or the stock falls below about 555, we would upgrade."))
     S.append(chart_slide("4-2c TAM", K2, "ASE does 79% of TSMC's CoWoS <span style=\"white-space:nowrap\">back-end</span> in 2027E, and 54% of the rest",
                          "CoWoS-class wafers in 2027E, '000 wafers (bar length = wafers)", tam_svg, tam_leg,
                          "Source: team model (Sales-buildup rows 66, 67, 82, 83); TSMC CoWoS total from Morgan Stanley (10/30), non-TSMC CoW from Goldman Sachs / Morgan Stanley.",
