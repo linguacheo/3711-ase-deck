@@ -286,7 +286,7 @@ def dcf_chart():
         o.append(f'<text class="val" data-step="1" data-fx="fade" data-delay="{.4 + k * .08:.2f}" x="{cx[k]:.1f}" y="{ty:.1f}" text-anchor="middle">{v:,.0f}</text>')
     o.append(f'<line class="divider-line" x1="1070" x2="1070" y1="10" y2="{AXIS_Y1 + 40}"/>')
     # right panel: EV = PV(FCFF) + PV(TV), its own scale
-    rx, rw, rs = 1140, 150, (AXIS_Y1 - 80) / 3000
+    rx, rw, rs = 1140, 150, (AXIS_Y1 - 80) / 3400
     o.append(f'<text class="colhead" x="{rx}" y="20">Enterprise value, NT$bn</text>')
     y_pv = AXIS_Y1 - d["pv_fcff"] * rs
     y_tv = y_pv - d["pv_tv"] * rs
