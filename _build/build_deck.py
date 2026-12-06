@@ -601,3 +601,5 @@ def unique_marker_ids(html):
 if __name__ == "__main__":
     (ROOT / "index.html").write_text(unique_marker_ids(page(build())), encoding="utf-8")
     print("wrote index.html")
+    import make_script  # noqa: E402  講稿.md from the speaker notes
+    make_script.main()
