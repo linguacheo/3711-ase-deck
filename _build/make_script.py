@@ -22,7 +22,7 @@ TOTAL_MIN = 15     # presentation length
 INCLUDE = ["04", "05"]
 
 # Who presents each section (section number -> name).
-SPEAKERS = {"04": "待定", "05": "待定"}
+SPEAKERS = {"04": "林冠丞", "05": "林冠丞"}
 
 SECTION_RE = re.compile(r'<section class="slide([^"]*)" data-title="([^"]*)">(.*?)</section>', re.S)
 NOTES_RE = re.compile(r'<div class="notes">(.*?)</div>', re.S)
