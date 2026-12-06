@@ -1,8 +1,8 @@
 """Build the presentation deck: Slides/index.html
 
 Style: "J · Navy Card" content slides + H-style section dividers (see build_samples_v3.py, key "J+").
-Built here: section 4 (Key point 2 · Duration) and section 5 (Key point 3 · Competition).
-Every other section is a title-only placeholder for teammates.
+Sections 02-03 are in company_economics.py, 04-05 below, and 06-07 in gov_val.py.
+Sections 01, 08 and the appendix retain their title-only placeholders for teammates.
 
 Numbers come from 3711_Model_Final_latest_line.xlsx (12/06 evening, price NT$579) and Outline.md; sources are cited on each slide.
 Run:  python -I _build/build_deck.py   (from the Slides folder)
@@ -22,6 +22,7 @@ build_samples.SERIES[:] = [("WoS", "oS for TSMC (WoS)", "c1"), ("Full", "Full-pr
 from build_samples_v2 import leap_chart  # noqa: E402
 from build_samples_v3 import STYLES as V3  # noqa: E402
 import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
+import company_economics  # noqa: E402  sections 02 Company overview + 03 Economics
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLE_CSS = next(s for s in V3 if s["key"] == "J+")["css"]
@@ -428,19 +429,15 @@ def build():
     thr_svg, _ = threat_chart()
     K2, K3 = "Key point 2 · Duration", "Key point 3 · Competition"
     S = []
-    # Sections 01-03 follow Outline.md (2026/12/06 evening): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
+    # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
     S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)",
                          "ASE's new capacity should earn ~18% on capital; at NT$579 the market prices 16.4%, as if full-process misses management's own guidance. "
                          "Each key point: what the market fears, what we see, and what the price misses."))
     S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market prices a 16.4% return on capital; we expect 18.1%",
                          "Market-implied 2028E ROIC (EV/IC ÷ 15.7× median) 16.4% vs. our 18.1%: +1.8 pp ≈ NT$78. The price implies 2028E full-process of ~US$1.5bn, below the 2.0 guided (our 3.9); at guidance ASE is still worth ~NT$595. "
                          "Earnings in line with the street; brokers also rate it a buy, on P/E (NT$755–820)."))
-    S.append(placeholder("02", "Company overview", "ASE makes its money in ATM, and ATM is turning into LEAP",
-                         "One slide: ATM is 62% of revenue but 91% of operating profit (3Q26); ATM = LEAP + mainstream; "
-                         "LEAP 6% → 13% → ~26% of ATM (2024–26E)."))
-    S.append(placeholder("03", "Key point 1 · Economics", "The old margin ceiling is the new base, and we are still below guidance",
-                         "3-1: management calls 30% the base; FX was 3.3 pts of the 8-pt gain; even if cycle and FX reverse, 2028E ATM margin holds ~25.5–27%. "
-                         "3-2: new capital earns ~20% vs. a 3.6% cost of debt; capex and dividends are debt-funded. At guided margins (4Q26 32.1%) the target would be NT$686."))
+    company_html, economics_html = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
+    S.extend([company_html, economics_html])
     S.append(divider("04", K2, "Capacity fills; full-process tops guidance",
                      "TSMC keeps outsourcing as its CoWoS capacity grows. At NT$579 the market assumes full-process misses guidance; even at guidance ASE is worth ~NT$595.",
                      '',
@@ -579,7 +576,7 @@ def page(body):
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" id="theme-link" href="assets/themes/corporate-clean.css">
 <link rel="stylesheet" href="assets/deck.css">
-<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}</style>
+<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}</style>
 </head>
 <body>
 <div class="deck">
