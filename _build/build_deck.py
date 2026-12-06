@@ -214,50 +214,57 @@ def tam_chart():
     return '\n'.join(o), ''  # every segment is labelled in the chart; no second legend
 
 
-# ------------------------------------------------------------------ 5-2a Xintec enters, ASE wafers still grow
+# ------------------------------------------------------------------ 5-2a Xintec enters, ASE wafers still grow (2026E-2029E)
+# 2029E is beyond the valuation year: model Sales-buildup column CV (r82 = 260 kwpm x 12, r84 flat, r86 = 50 kwpm x 12, r66 = rest)
+COWOS_29 = dict(total=3120, ase=2100, inhouse=420, xintec=600)
+
+
 def xintec_chart():
-    idx = [2, 3, 4]
-    yrs = [COWOS_YEARS[i] for i in idx]
-    x0, x1, y0, ymax = 90, 1250, 40, 3000
+    yrs = ["2026E", "2027E", "2028E", "2029E"]
+    total = COWOS_TOTAL[2:] + [COWOS_29["total"]]
+    ase = COWOS_ASE[2:] + [COWOS_29["ase"]]
+    inh = COWOS_INHOUSE[2:] + [COWOS_29["inhouse"]]
+    xin = COWOS_XINTEC[2:] + [COWOS_29["xintec"]]
+    n = len(yrs)
+    x0, x1, y0, ymax = 90, 1250, 40, 3500
     sy = lambda v: AXIS_Y1 - (AXIS_Y1 - y0) * v / ymax
-    bw, gap = 200, (x1 - x0) / 3
-    cx = [x0 + gap * (k + .5) for k in range(3)]
-    o = svg_open("TSMC CoWoS back-end by supplier, 2026E to 2028E")
-    y_axis(o, x0, x1, sy, (0, 500, 1000, 1500, 2000, 2500, 3000), lambda v: f"{v:,}")
-    for k, i in enumerate(idx):
+    bw, gap = 170, (x1 - x0) / n
+    cx = [x0 + gap * (k + .5) for k in range(n)]
+    o = svg_open("TSMC CoWoS back-end by supplier, 2026E to 2029E")
+    y_axis(o, x0, x1, sy, (0, 500, 1000, 1500, 2000, 2500, 3000, 3500), lambda v: f"{v:,}")
+    for k in range(n):
         o.append(f'<text class="axis" x="{cx[k]:.1f}" y="{AXIS_Y1 + 38}" text-anchor="middle">{yrs[k]}</text>')
-        parts = [("TSMC in-house", COWOS_INHOUSE[i], "peer"), ("ASE oS", COWOS_ASE[i], "c1"), ("Xintec", COWOS_XINTEC[i], "c3")]
         base = 0
-        o.append(f'<g data-step="1" data-fx="grow-y" data-delay="{k * .18:.2f}">')
-        for name, v, cls in parts[:2]:
+        o.append(f'<g data-step="1" data-fx="grow-y" data-delay="{k * .15:.2f}">')
+        for name, v, cls in (("TSMC in-house", inh[k], "peer"), ("ASE oS", ase[k], "c1")):
             o.append(f'<rect class="seg {cls}" x="{cx[k] - bw / 2:.1f}" y="{sy(base + v):.1f}" width="{bw}" height="{sy(base) - sy(base + v):.1f}">'
                      f'<title>{yrs[k]} · {name}: {v:,.0f}k</title></rect>')
             base += v
         o.append('</g>')
-        o.append(f'<text class="seg-val on-dark" data-step="1" data-fx="fade" data-delay="{.6 + k * .18:.2f}" x="{cx[k]:.1f}" '
-                 f'y="{sy(COWOS_INHOUSE[i] + COWOS_ASE[i] / 2) + 10:.1f}" text-anchor="middle">{int(COWOS_ASE[i] + .5):,}k</text>')
-        xv = COWOS_XINTEC[i]
-        if xv:
+        o.append(f'<text class="seg-val on-dark" data-step="1" data-fx="fade" data-delay="{.6 + k * .15:.2f}" x="{cx[k]:.1f}" '
+                 f'y="{sy(inh[k] + ase[k] / 2) + 10:.1f}" text-anchor="middle">{int(ase[k] + .5):,}k</text>')
+        xv = xin[k]
+        if xv >= 100:   # 2027E (15k) is too thin to draw
             o.append(f'<rect class="seg c3" data-step="2" data-fx="grow-y" x="{cx[k] - bw / 2:.1f}" y="{sy(base + xv):.1f}" width="{bw}" '
                      f'height="{sy(base) - sy(base + xv):.1f}"><title>{yrs[k]} · Xintec: {xv:,.0f}k</title></rect>')
+            o.append(f'<text class="seg-val in-xin" data-step="2" data-fx="fade" data-delay=".5" x="{cx[k]:.1f}" '
+                     f'y="{sy(base + xv / 2) + 7:.1f}" text-anchor="middle">{xv:.0f}k</text>')
+            o.append(brace_share(cx[k] + bw / 2 + 10, sy(base + xv), sy(base), xv / total[k], 2, .5, cls="xin"))
+        else:
+            xv = 0
         tot = base + xv
-        share = COWOS_ASE[i] / COWOS_TOTAL[i]
-        o.append(f'<text class="val" data-step="2" data-fx="fade" data-delay=".6" x="{cx[k]:.1f}" y="{sy(tot) - 16:.1f}" text-anchor="middle">{tot:,.0f}</text>')
-        o.append(brace_share(cx[k] + bw / 2 + 10, sy(COWOS_INHOUSE[i] + COWOS_ASE[i]), sy(COWOS_INHOUSE[i]), share, 2, .3 + k * .15))
-    # Xintec label 2028E
-    i = 4
-    yx = sy(COWOS_INHOUSE[i] + COWOS_ASE[i] + COWOS_XINTEC[i] / 2)
-    top = COWOS_INHOUSE[i] + COWOS_ASE[i]
-    # Xintec wafers inside its (thin) 2028E segment, like the ASE numbers
-    o.append(f'<text class="seg-val in-xin" data-step="2" data-fx="fade" data-delay=".5" x="{cx[2]:.1f}" '
-             f'y="{sy(top + COWOS_XINTEC[i] / 2) + 7:.1f}" text-anchor="middle">{COWOS_XINTEC[i]:.0f}k</text>')
-    o.append(brace_share(cx[2] + bw / 2 + 10, sy(top + COWOS_XINTEC[i]), sy(top), COWOS_XINTEC[i] / COWOS_TOTAL[i], 2, .5, cls="xin"))
-    # step 3: ASE wafers still +9%
-    g = COWOS_ASE[4] / COWOS_ASE[3] - 1
-    ya = sy(130)   # low, beside the in-house segments, clear of the share braces
-    o.append(f'<line class="anno-line" data-step="3" data-fx="draw" marker-end="url(#arw)" x1="{cx[1] + bw / 2 + 12:.1f}" x2="{cx[2] - bw / 2 - 12:.1f}" y1="{ya:.1f}" y2="{ya:.1f}"/>')
-    o.append(f'<text class="anno-big" data-step="3" data-fx="pop" data-delay=".4" x="{(cx[1] + cx[2]) / 2:.1f}" y="{ya - 18:.1f}" text-anchor="middle">+{g * 100:.0f}%</text>')
-    o.append(f'<text class="anno-sub" data-step="3" data-fx="fade" data-delay=".6" x="{(cx[1] + cx[2]) / 2:.1f}" y="{ya - 62:.1f}" text-anchor="middle">ASE wafers</text>')
+        o.append(f'<text class="val" data-step="2" data-fx="fade" data-delay=".6" x="{cx[k]:.1f}" y="{sy(tot) - 16:.1f}" text-anchor="middle">{total[k]:,.0f}</text>')
+        o.append(brace_share(cx[k] + bw / 2 + 10, sy(inh[k] + ase[k]), sy(inh[k]), ase[k] / total[k], 2, .3 + k * .15))
+    # step 3: ASE wafers keep growing, 2027E -> 2028E -> 2029E
+    ya = sy(150)   # low, beside the in-house segments, clear of the share braces
+    for k in (1, 2):
+        g = ase[k + 1] / ase[k] - 1
+        xm = (cx[k] + cx[k + 1]) / 2
+        o.append(f'<line class="anno-line" data-step="3" data-fx="draw" marker-end="url(#arw)" x1="{cx[k] + bw / 2 + 12:.1f}" x2="{cx[k + 1] - bw / 2 - 12:.1f}" y1="{ya:.1f}" y2="{ya:.1f}"/>')
+        o.append(f'<text class="anno-big" data-step="3" data-fx="pop" data-delay=".4" x="{xm:.1f}" y="{ya - 18:.1f}" text-anchor="middle">+{g * 100:.0f}%</text>')
+    xg = (cx[0] + cx[1]) / 2   # in the empty gap before the first arrow
+    o.append(f'<text class="anno-sub" data-step="3" data-fx="fade" data-delay=".6" x="{xg:.1f}" y="{ya - 30:.1f}" text-anchor="middle">ASE</text>'
+             f'<text class="anno-sub" data-step="3" data-fx="fade" data-delay=".6" x="{xg:.1f}" y="{ya:.1f}" text-anchor="middle">wafers</text>')
     o.append('</svg>')
     legend = ('<span><i style="background:var(--c1)"></i>ASE oS</span>'
               '<span><i style="background:var(--c3)"></i>Xintec (TSMC group)</span>'
@@ -287,7 +294,7 @@ def threat_chart():
     X = lambda t: x0 + (t - 2027 + .5) * cw
     Y = lambda lvl: y0 + (2 - lvl + .5) * rh   # lvl 0 low, 1 medium, 2 high
     pts = [
-        (1, 2028.0, 1.0, "Xintec enters TSMC oS", "~7% of 2028E; small, already in our model", "c3"),
+        (1, 2028.75, 1.0, "Xintec enters TSMC oS", "7% of 2028E, ~19% of 2029E; in our model", "c3"),
         (2, 2028.0, 2.25, "Amkor matches CoWoS-class capacity", "Our 2028E full-process leaves it little volume", "peer"),
         (3, 2027.25, 0.0, "JCET, TFME, PTI", "2.5D in progress; little TSMC work", "peer"),
         (4, 2029.9, 1.7, "Shift to SoIC / CoPoS", "TSMC-led 3D; harder for OSATs", "peer"),
@@ -480,16 +487,16 @@ def build():
                          "Click one: the whole global outsourced packaging and test market, split by company; each bar adds up to 100 percent. ASE is the blue block at the bottom. Click two: ASE's share. From 2023 to 2025 it is flat at about 24 to 25 percent; then, as LEAP ramps, it climbs to 35.6 percent in 2028. Click three: every company's share. Amkor, the number two, shrinks from 16 to 10 percent; JCET also loses about two points; the rest barely move. "
                          "So ASE goes from 1.5 times Amkor's size in 2023 to 3.6 times in 2028. Be precise here: the whole gain comes from LEAP; in mainstream packaging ASE is flat against peers. "
                          "So ASE's edge is how much of TSMC's CoWoS outsourcing it wins, which is also where the threat comes from."))
-    S.append(chart_slide("5-2a Xintec", K3, f"Xintec takes ~7% of TSMC's back-end in 2028E, yet ASE's wafers still grow {(COWOS_ASE[4] / COWOS_ASE[3] - 1) * 100:.0f}%",
+    S.append(chart_slide("5-2a Xintec", K3, f"Xintec reaches ~{COWOS_29['xintec'] / COWOS_29['total'] * 100:.0f}% of TSMC's <span style=\"white-space:nowrap\">back-end</span> by 2029E, yet ASE's wafers still grow",
                          "TSMC CoWoS back-end by supplier, '000 wafers", xin_svg, xin_leg,
-                         "Source: team model (Sales-buildup rows 66, 77, 80, 82, 84–86); 2026E total from Fubon, 2027E from Morgan Stanley (10/30), 2028E from Morgan Stanley year-end capacity (200→260 kwpm); Xintec capacity is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).",
+                         "Source: team model (Sales-buildup rows 66, 77, 80, 82, 84–86); 2026E total from Fubon, 2027E from Morgan Stanley (10/30), 2028E from Morgan Stanley year-end capacity (200→260 kwpm), 2029E = 260 kwpm × 12 (model column CV, beyond the valuation year); Xintec capacity (40→50 kwpm) is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).",
                          "The first threat is Xintec, a TSMC group company, entering the on-substrate step. Click one: TSMC's CoWoS back-end by supplier. "
-                         "Click two: Xintec appears in 2028 with about 180 thousand wafers, 7 percent. ASE's share falls from 79 to 77 percent. "
-                         "Click three: but because the total keeps growing with TSMC's capacity, and we assume TSMC keeps its own back-end flat, ASE's wafer volume still rises about 20 percent. So the honest statement is: share may dip slightly, volume does not. After 2029 Xintec could matter more, so we track it."))
+                         f"Click two: Xintec appears in 2028 with about 180 thousand wafers, 7 percent, and in 2029, at full capacity, about {COWOS_29['xintec']:.0f} thousand, {COWOS_29['xintec'] / COWOS_29['total'] * 100:.0f} percent. ASE's share falls from 79 percent in 2027 to 77 and then {COWOS_29['ase'] / COWOS_29['total'] * 100:.0f} percent. "
+                         f"Click three: but because the total keeps growing with TSMC's capacity, and we assume TSMC keeps its own back-end flat, ASE's wafer volume still rises, about {(COWOS_ASE[4] / COWOS_ASE[3] - 1) * 100:.0f} percent in 2028 and {(COWOS_29['ase'] / COWOS_ASE[4] - 1) * 100:.0f} percent in 2029. So the honest statement is: share falls, volume does not. 2029 is beyond our valuation year, so it does not change the target price, but it is when Xintec starts to matter, so we track it."))
     S.append(chart_slide("5-2b Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Competitive threats by timing and impact on ASE (team view)", thr_svg, "",
                          "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Placement is the team's judgement.",
-                         "To close the competition point, here is when each threat could bite. Click one: Xintec in 2028, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. This one matters more than Xintec, because it is not in our numbers. In 2028 we have ASE taking about 560 thousand of roughly 730 thousand CoWoS-class wafers made outside TSMC, which leaves only about 160 thousand for Amkor and everyone else. If Amkor's new capacity fills up, our full-process forecast, the one place we are above guidance, is what gives; below about 3.3 billion dollars we would move to hold. "
+                         "To close the competition point, here is when each threat could bite. Click one: Xintec, 7 percent in 2028 and about 19 percent in 2029, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. This one matters more than Xintec, because it is not in our numbers. In 2028 we have ASE taking about 560 thousand of roughly 730 thousand CoWoS-class wafers made outside TSMC, which leaves only about 160 thousand for Amkor and everyone else. If Amkor's new capacity fills up, our full-process forecast, the one place we are above guidance, is what gives; below about 3.3 billion dollars we would move to hold. "
                          "Click three: the other peers. JCET has 2.5D in production, TFME is AMD's main packager, but they get little TSMC CoWoS work. Low impact. "
                          "Click four: the long-term one is the shift to 3D packaging like SoIC, which TSMC leads and OSATs find harder to enter. So Xintec is small and already in our numbers; Amkor is the threat to watch in 2028, and it hits exactly where our view differs from the market; 3D comes later."))
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
