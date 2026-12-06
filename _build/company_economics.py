@@ -275,7 +275,8 @@ def mix_chart():
 
 
 def cash_chart():
-    years=gov_val.YEARS10[5:];fcf=gov_val.FCF[5:];div=gov_val.DIV_PAID[5:]
+    years=[year+'E' if year=='2026' else year for year in gov_val.YEARS10[5:]]
+    fcf=gov_val.FCF[5:];div=gov_val.DIV_PAID[5:]
     x0,x1,yt,yb=100,1090,60,460
     sy=lambda v:yb-(v+200)/400*(yb-yt)
     body=text(45,23,'Cash flow and dividends (NT$bn)',26,NAVY,600)
@@ -284,7 +285,13 @@ def cash_chart():
     xs=[170,365,560,755,950]
     for i,(x,yr,free,paid) in enumerate(zip(xs,years,fcf,div)):
         y=sy(free);zero=sy(0)
-        part=rect(x-53,min(y,zero),70,max(1,abs(zero-y)),TEAL,3)+text(x-18,y-15 if free>=0 else y+30,f'{free:.1f}',27,TEAL,700,'middle')
+        if yr=='2026E' and hasattr(gov_val,'FCF26_ACT'):
+            actual_y=sy(gov_val.FCF26_ACT)
+            part=rect(x-53,zero,70,actual_y-zero,TEAL,3)
+            part+='<g style="opacity:.4">'+rect(x-53,actual_y,70,y-actual_y,TEAL,3)+'</g>'
+        else:
+            part=rect(x-53,min(y,zero),70,max(1,abs(zero-y)),TEAL,3)
+        part+=text(x-18,y-15 if free>=0 else y+30,f'{free:.1f}',27,TEAL,700,'middle')
         body+=group(part,1)
         yp=sy(paid);body+=group(rect(x+25,yp,40,zero-yp,NAVY,3)+text(x+45,yp-17,f'{paid:.1f}',24,NAVY,600,'middle'),2)
         body+=text(x,500,yr,26,anchor='middle')
@@ -314,7 +321,7 @@ def build_sections(chart_slide, divider, wafers):
       ('3-4 Full-process growth','Key point 1 · Economics','Full-process expands with server CPU ramps','Revenue uses the shared model; customer split is a research assumption',full_chart(),swatches([('Full-process revenue',TEAL),('YoY growth',ORANGE)]),'Source: shared team model, Sales-buildup row 11; supplied broker-based customer assumptions, not confirmed orders.',8,'Revenue and growth override the original PPTX with build_samples.NT[Full]. Customer volume assumptions sum to 258 thousand wafers, matching chapter 4-2b. Customer names and allocations remain unconfirmed research assumptions.'),
       ('3-5 Peer margins','Key point 1 · Economics','ASE ATM gross margin reaches 30.6% in 3Q26','FY2021–25 annual results and 2026 single-quarter results shown separately',margins_chart(),swatches([(r['name'],r['color']) for r in SOURCE['peer_margin']]),'Source: ASEH, Amkor, PTI and JCET reported results and supplied research. ASE uses ATM segment margins; peers are consolidated.',9,''),
       ('3-6 Mix and margins','Key point 1 · Economics','LEAP mix rises as ATM profitability improves','Annual model mix and quarterly reported margins use different bases',mix_chart(),'','Source: existing chapter 02 team-model mix assumptions; ASEH 2026 quarterly earnings releases.',10,'The supplied 2027–28E annual margin forecast is not carried forward because the complete corresponding GitHub model series is unavailable. This slide instead shows the repository’s 2024–26E mix assumptions and reported 2026 quarterly margins. It does not quantify attribution or claim that the series have the same period basis. The source PPTX used 23.4% for 2025 model GM, versus 23.5% reported ATM GM on the preceding slide.'),
-      ('3-7 Cash generation','Key point 1 · Economics','Expansion keeps free cash flow negative through 2027E','2024–25 actuals and 2026–28E estimates',cash_chart(),swatches([('Free cash flow',TEAL),('Cash dividends paid',NAVY)]),'Source: shared team model, Model (C) rows 163 + 171, 173 and 176; FCF definition and values match chapter 6-2.',11,'The supplied forward NI and OCF series are not mixed with a different GitHub model version. FCF is replaced by gov_val.FCF, dividends by gov_val.DIV_PAID. FCF here equals operating plus all investing cash flow, not OCF minus capex and not FCFF. The original D&A and working-capital amounts are not retained as current forecasts. 2027E capex of NT$400bn is supported by the existing DCF notes. Original source notes above are retained for provenance; these overrides govern this merged slide.'),
+      ('3-7 Cash generation','Key point 1 · Economics','Expansion keeps free cash flow negative through 2027E','2024–25 actuals; 2026E includes a 4Q estimate; 2027–28E forecasts',cash_chart(),swatches([('Free cash flow',TEAL),('Cash dividends paid',NAVY)]),'Source: shared team model, Model (C) rows 163 + 171, 173 and 176. Light teal = 4Q26 estimate; 1–3Q26 FCF is actual. Definition and values match 6-2.',11,'The supplied forward NI and OCF series are not mixed with a different GitHub model version. FCF is replaced by gov_val.FCF, dividends by gov_val.DIV_PAID. FCF here equals operating plus all investing cash flow, not OCF minus capex and not FCFF. The original D&A and working-capital amounts are not retained as current forecasts. 2027E capex of NT$400bn is supported by the existing DCF notes. Original source notes above are retained for provenance; these overrides govern this merged slide.'),
     ]
     for title_attr,kicker,title,caption,figure,legend,source,number,extra in entries:
         slide=chart_slide(title_attr,kicker,title,caption,figure,legend,source,note(number,extra))
