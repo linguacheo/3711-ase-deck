@@ -21,6 +21,7 @@ build_samples.SERIES[:] = [("WoS", "oS for TSMC (WoS)", "c1"), ("Full", "Full-pr
                            ("Test", "Advanced test", "c5"), ("Other", "CPO & other", "c4")]
 from build_samples_v2 import leap_chart  # noqa: E402
 from build_samples_v3 import STYLES as V3  # noqa: E402
+import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLE_CSS = next(s for s in V3 if s["key"] == "J+")["css"]
@@ -485,10 +486,9 @@ def build():
                          "To close the competition point, here is when each threat could bite. Click one: Xintec in 2028, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. We keep Amkor qualitative. "
                          "Click three: the other peers. JCET has 2.5D in production, TFME is AMD's main packager, but they get little TSMC CoWoS work. Low impact. "
                          "Click four: the long-term one is the shift to 3D packaging like SoIC, which TSMC leads and OSATs find harder to enter. So the threats are real, but apart from a small Xintec effect that is already in our numbers, they arrive after our 2027–28 forecast window."))
-    S.append(placeholder("06", "Governance", "Family control and good disclosure; the issue is paying dividends with borrowed money",
-                         "At least one slide on governance is required."))
-    S.append(placeholder("07", "Valuation", "Return-based valuation first, DCF as a cross-check",
-                         "EV/IC–ROIC (main), PB–ROE, EV/GCI–CROCI; DCF cross-check."))
+    gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
+    S.append(gov_html)
+    S.append(val_html)
     S.append(placeholder("08", "Back to conclusion", "Risks, what we track, and our call",
                          "Restate rating and target price; risks and monitoring indicators."))
     S.append(placeholder("A", "Appendix", "Financial statements, sales build-up, mainstream ATM, sensitivity",
@@ -570,7 +570,7 @@ def page(body):
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" id="theme-link" href="assets/themes/corporate-clean.css">
 <link rel="stylesheet" href="assets/deck.css">
-<style>{STYLE_CSS}{EXTRA_CSS}</style>
+<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}</style>
 </head>
 <body>
 <div class="deck">
