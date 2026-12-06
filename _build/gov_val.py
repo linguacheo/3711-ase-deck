@@ -293,19 +293,22 @@ def dcf_chart():
              f'<rect class="seg c1" x="{rx}" y="{y_tv:.1f}" width="{rw}" height="{d["pv_tv"] * rs:.1f}"/></g>'
              f'<line class="baseline" x1="{rx - 20}" x2="{rx + rw + 20}" y1="{AXIS_Y1}" y2="{AXIS_Y1}"/>')
     o.append(f'<g data-step="2" data-fx="fade" data-delay=".6">'
-             f'<text class="seg-lab on-dark" x="{rx + rw / 2}" y="{(y_tv + y_pv) / 2 - 4:.1f}" text-anchor="middle">Terminal</text>'
+             f'<text class="seg-lab on-dark" x="{rx + rw / 2}" y="{(y_tv + y_pv) / 2 - 30:.1f}" text-anchor="middle">Terminal</text>'
+             f'<text class="seg-lab on-dark" x="{rx + rw / 2}" y="{(y_tv + y_pv) / 2 - 4:.1f}" text-anchor="middle">value</text>'
              f'<text class="seg-val on-dark" x="{rx + rw / 2}" y="{(y_tv + y_pv) / 2 + 28:.1f}" text-anchor="middle">{d["pv_tv"]:,.0f}</text>'
              f'<text class="seg-val on-dark" x="{rx + rw / 2}" y="{(y_pv + AXIS_Y1) / 2 + 10:.1f}" text-anchor="middle">{d["pv_fcff"]:,.0f}</text>'
              f'<text class="val" x="{rx + rw / 2}" y="{y_tv - 14:.1f}" text-anchor="middle">EV {d["ev"]:,.0f}</text>'
              f'<text class="share-br" x="{rx + rw + 18}" y="{(y_tv + y_pv) / 2 + 10:.1f}">{d["tv_share"] * 100:.0f}%</text>'
-             f'<text class="anno-sub" x="{rx + rw + 18}" y="{(y_tv + y_pv) / 2 + 40:.1f}">of EV</text></g>')
+             f'<text class="anno-sub" x="{rx + rw + 18}" y="{(y_tv + y_pv) / 2 + 40:.1f}">of EV</text>'
+             f'<text class="anno-sub" x="{rx + rw + 18}" y="{(y_pv + AXIS_Y1) / 2 - 4:.1f}">PV of FCFF</text>'
+             f'<text class="anno-sub" x="{rx + rw + 18}" y="{(y_pv + AXIS_Y1) / 2 + 24:.1f}">2027–33E</text></g>')
     # step 3: result
     o.append(f'<g data-step="3" data-fx="pop"><rect class="callout-bg" x="440" y="{sy(-25):.1f}" width="560" height="96" rx="10"/>'
              f'<text class="callout-tx" x="720" y="{sy(-25) + 40:.1f}" text-anchor="middle">12-month DCF target {nt(d["tp"])}</text>'
              f'<text class="callout-tx sub" x="720" y="{sy(-25) + 76:.1f}" text-anchor="middle">EV/IC target {nt(TP["evic"])}: gap {(d["tp"] / TP["evic"] - 1) * 100:.1f}%</text></g>')
     o.append('</svg>')
-    legend = ('<span><i style="background:var(--c1)"></i>Stage I / terminal value</span>'
-              '<span><i style="background:var(--c2)"></i>Stage II / PV of FCFF</span>')
+    legend = ('<span><i style="background:var(--c1)"></i>Stage I · team model, 2027–28E</span>'
+              '<span><i style="background:var(--c2)"></i>Stage II · fade to long run, 2029–33E</span>')
     return '\n'.join(o), legend
 
 
