@@ -12,6 +12,8 @@ from pathlib import Path
 import build_samples as model
 import gov_val
 
+MODEL = model.MODEL
+
 SOURCE = json.loads((Path(__file__).parent / 'data/company_economics_source.json').read_text(encoding='utf-8'))
 W, H = 1600, 600
 BLUE, TEAL, NAVY, GRAY, ORANGE = 'var(--c1)', 'var(--c2)', 'var(--text-1)', '#a8b6c5', '#b96832'
@@ -54,14 +56,14 @@ def banner(body, headline):
 def note(slide, extra=''):
     updated = {
         3: ['LEAP contains advanced packaging and leading testing. CPO is separately classified within LEAP and must not be double counted. Mainstream FCBGA can also serve AI peripheral applications.',
-            'Sources: supplied packaging portfolio and broker research. Annual LEAP / ATM assumptions from the existing chapter 02 model snapshot: 6% in 2024, 13% in 2025 and approximately 26% in 2026E. These are annual model ratios, not an exact company-reported quarterly split.'],
+            f"Sources: supplied packaging portfolio and {MODEL['source_file']}, Sales-buildup. Annual LEAP / ATM = row 8 divided by rows 7 + 8: {MODEL['leap_mix'][0]*100:.1f}% in 2024, {MODEL['leap_mix'][1]*100:.1f}% in 2025 and {MODEL['leap_mix'][2]*100:.1f}% in 2026E. 3Q26 model share is {MODEL['q3_2026_leap_mix']*100:.1f}%, from BR8 / (BR7 + BR8), not an exact company-reported split."],
         7: ['The volume assumption rises from 750 thousand wafers in 2026E to 1.655 million in 2027E. Qualified capacity and TSMC order allocation determine how much demand ASE captures. The 2025 figure is a modeled allocation, not separately disclosed company revenue.',
-            'Sources: shared repository model, build_samples.NT[WoS] and FX, and build_deck.COWOS_ASE. Revenue and YoY growth use the same series as chapter 4-1. Implied ASP equals annual NT$ revenue divided by wafers and the matching annual FX rate. This research thesis does not represent confirmed orders.'],
+            f"Sources: {MODEL['source_file']}, Sales-buildup rows 10, 66 and 97. Annual revenue is the saved row-10 value and growth is calculated from that series. ASP is the model's direct US$/wafer assumption in row 97, not annual NT$ revenue divided by an annual average FX. Quarterly timing and FX can cause those measures to differ. Revenue uses the same series as chapter 4-1. This research thesis does not represent confirmed orders."],
         8: ['Full-process broadens the scope of services beyond partial outsourcing. The customer split is a research assumption: AMD 110, NVIDIA 58, Broadcom 40, AWS 36 and Marvell 14 thousand wafers, totaling 258 thousand. CPU-related share is 168 / 258 = 65.1%. These are not confirmed customers or orders.',
             'Sources: shared repository model, build_samples.NT[Full], Sales-buildup row 11. Wafer assumptions from supplied broker-based research. The 2025 figure is a modeled back-estimate.'],
-        10: ['The two exhibits have different periods and denominators. The left uses annual model LEAP share of ATM revenue. The right uses company-reported single-quarter ATM gross margin. Their co-movement does not quantify attribution. Materials, yield and depreciation also affect margins.',
-             'Sources: existing chapter 02 model assumptions for 2024–26E mix; ASEH quarterly results for 2026 ATM margins. The earlier PPTX’s 2027–28E margin estimates are omitted because a complete matching model series is not published in this repository.'],
-        11: ['The capex cycle absorbs cash before the new capacity fully contributes. Free cash flow is negative in 2025–27E and only NT$2.5bn in 2028E, below that year’s NT$105.0bn cash dividends. This is conditional on the team model assumptions.',
+        10: [f"LEAP increases from {MODEL['leap_mix'][1]*100:.1f}% of ATM revenue in 2025 to {MODEL['leap_mix'][4]*100:.1f}% in 2028E. On the same annual model basis, ATM gross margin rises from {MODEL['atm_gross_margin'][1]*100:.1f}% to {MODEL['atm_gross_margin'][4]*100:.1f}%. This is forecast co-movement, not a quantified causal attribution. Materials, yield and depreciation also affect margins.",
+             f"Source: {MODEL['source_file']}, Sales-buildup CQ:CU. LEAP mix = row 8 / (row 7 + row 8). ATM gross margin = row 110 / (row 7 + row 8), weighted annual margin. 2024–25 are model historical values; 2026–28E are estimates. Model historical margin differs slightly from the reported ATM segment basis on slide 3-5."],
+        11: [f"The capex cycle absorbs cash before the new capacity fully contributes. Free cash flow is negative in 2025–27E and NT${MODEL['fcf'][-1]/1000:.1f}bn in 2028E, below that year's NT${MODEL['dividends_paid'][-1]/1000:.1f}bn cash dividends. This is conditional on the team model assumptions.",
              'Sources: shared repository model, gov_val.FCF and DIV_PAID; Model (C) row 173 = operating cash flow (row 163) plus all investing cash flow (row 171). The definition matches chapter 6-2. This is neither OCF minus only capex nor free cash flow to the firm. 2027E capex of NT$400bn is supported by the chapter 07 DCF notes.'],
     }
     original = updated.get(slide, SOURCE['slides'][slide-1]['notes'])
@@ -129,10 +131,12 @@ def portfolio_chart():
         (820,'Non-LEAP',NAVY,['Mainstream packaging','Mainstream testing & others'],[['Wire bonding, mainstream FCBGA / flip chip,','QFN, SiP and related services'],['Mainstream testing, materials','and other services']]),
     ]:
         part=text(x+24,142,heading,38,color,700)
+        share=MODEL['q3_2026_leap_mix'] if heading=='LEAP' else 1-MODEL['q3_2026_leap_mix']
+        part+=text(x+400,140,f'{share*100:.1f}% of ATM in 3Q26',23,color,600)
         for j in range(2):part+=text(x+24,208+j*135,titles[j],29,NAVY,600)+lines(x+24,249+j*135,details[j],25)
         body+=group(part,1 if x==20 else 2)
     body+=line(800,115,800,465)
-    body+=group(text(44,493,'LEAP / ATM: 6% in 2024, 13% in 2025 and approximately 26% in 2026E',29,TEAL,600),3)
+    body+=group(text(44,493,f"Annual LEAP / ATM: {MODEL['leap_mix'][0]*100:.1f}% in 2024, {MODEL['leap_mix'][1]*100:.1f}% in 2025 and {MODEL['leap_mix'][2]*100:.1f}% in 2026E",29,TEAL,600),3)
     return svg(banner(body,'Mainstream FCBGA also serves AI peripheral applications'), 'Packaging and testing portfolio and LEAP classification')
 
 
@@ -188,17 +192,17 @@ def drivers_chart():
 
 def revenue_chart(key, color, right, maxrev, maxgrowth):
     vals=model.NT[key];growth=[None]+[(vals[i]/vals[i-1]-1)*100 for i in range(1,4)]
-    left,rightedge,top,bottom=100,1000,75,455
+    left,rightedge,top,bottom=130,1000,75,455
     sy=lambda v:bottom-(bottom-top)*v/maxrev
     gy=lambda v:bottom-(bottom-top)*v/maxgrowth
-    body=text(left,30,'Revenue (NT$bn)',25,NAVY,600)+text(rightedge,30,'YoY growth',23,ORANGE,600,'end')
+    body=text(left,30,'Revenue (NT$mn)',25,NAVY,600)+text(rightedge,30,'YoY growth',23,ORANGE,600,'end')
     for i in range(5):
         v=maxrev*i/4;y=sy(v)
-        body+=line(left,y,rightedge,y)+text(left-18,y+8,f'{v:g}',23,anchor='end')+text(rightedge+18,y+8,f'{maxgrowth*i/4:g}%',22,ORANGE)
-    centers=[195,435,675,915]
+        body+=line(left,y,rightedge,y)+text(left-18,y+8,f'{v*1000:,.0f}',23,anchor='end')+text(rightedge+18,y+8,f'{maxgrowth*i/4:g}%',22,ORANGE)
+    centers=[230,460,690,920]
     for i,(x,v) in enumerate(zip(centers,vals)):
         y=sy(v/1000)
-        body+=group(rect(x-62,y,124,bottom-y,color,5)+text(x,y-17,f'{v/1000:.1f}',30,NAVY,700,'middle'),1)
+        body+=group(rect(x-62,y,124,bottom-y,color,5)+text(x,y-17,f'{v:,.0f}',30,NAVY,700,'middle'),1)
         body+=text(x,bottom+41,model.YEARS[i],26,anchor='middle')
     pts=[(centers[i],gy(growth[i])) for i in range(1,4)]
     path='M'+' L'.join(f'{x:.2f},{y:.2f}' for x,y in pts)
@@ -212,12 +216,12 @@ def revenue_chart(key, color, right, maxrev, maxgrowth):
 
 def os_chart(wafers):
     vals=model.NT['WoS'];vol26,vol27=wafers[2:4]
-    asp26=vals[1]*1000/vol26/model.FX[1];asp27=vals[2]*1000/vol27/model.FX[2]
+    asp26,asp27=MODEL['os_asp_usd'][2:4]
     right=text(1150,78,'Volume drives growth',32,BLUE,700)+lines(1150,125,['TSMC expansion increases','downstream outsourcing demand'],25)
     right+=text(1150,234,f'{vol26:,.0f} to {vol27:,.0f}',42,BLUE,700)+text(1150,275,"oS wafers (’000), 2026E to 2027E",23)+text(1150,314,f'+{(vol27/vol26-1)*100:.1f}% volume',29,BLUE,600)
-    right+=text(1150,397,f'US${asp26:,.0f} to {asp27:,.0f}',33,NAVY,700)+text(1150,439,f'Implied ASP per wafer, +{(asp27/asp26-1)*100:.1f}%',24)
+    right+=text(1150,397,f'US${asp26:,.0f} to {asp27:,.0f}',33,NAVY,700)+text(1150,439,f'Model ASP per wafer, +{(asp27/asp26-1)*100:.1f}%',24)
     body=revenue_chart('WoS',BLUE,right,240,240)
-    return svg(banner(body,f'oS adds NT${(vals[2]-vals[1])/1000:.1f}bn of revenue in 2027E'),'oS revenue and year-on-year growth using the shared model')
+    return svg(banner(body,f'oS adds NT${vals[2]-vals[1]:,.0f}mn of revenue in 2027E'),'oS revenue and year-on-year growth using the shared model')
 
 
 def full_chart():
@@ -260,18 +264,35 @@ def margins_chart():
 
 
 def mix_chart():
-    body=text(40,40,'Annual LEAP share of ATM revenue',30,NAVY,600)
-    vals=[6,13,26];years=['2024','2025','2026E']
-    for k,(v,yr) in enumerate(zip(vals,years)):
-        x=100+k*245;yb=438;h=300
-        body+=rect(x,yb-h,130,h,'#e3eaf1',5)
-        body+=group(rect(x,yb-h*v/100,130,h*v/100,TEAL,5)+text(x+65,yb-h*v/100-18,('~' if k==2 else '')+f'{v}%',36,TEAL,700,'middle'),1)
-        body+=text(x+65,480,yr,28,anchor='middle')
-    body+=group(text(980,40,'Company-reported ATM gross margin',30,NAVY,600),2)
-    for i,(yr,v) in enumerate(zip(['1Q26','2Q26','3Q26'],[26.0,27.3,30.6])):
-        y=130+i*110;body+=group(text(980,y,yr,27)+rect(1100,y-30,v/35*360,42,BLUE,5)+text(1480,y+2,f'{v:.1f}%',32,BLUE,700),2)
-    body+=group(lines(980,459,['Richer service mix and higher utilization','support fixed-cost absorption'],27),3)
-    return svg(banner(body,'LEAP mix and reported profitability rise on different annual and quarterly bases'),'Annual model LEAP mix and quarterly reported ATM gross margin')
+    x0,x1,yt,yb=100,1030,75,450
+    sy=lambda p:yb-(yb-yt)*p
+    gm_y=lambda p:yb-(yb-yt)*p/.4
+    mix=MODEL['leap_mix'];gm=MODEL['atm_gross_margin'];xs=[190,380,570,760,950]
+    body=text(x0,30,'ATM revenue mix',26,NAVY,600)+text(x1,30,'ATM gross margin',24,ORANGE,600,'end')
+    for v in [0,.25,.5,.75,1]:
+        y=sy(v)
+        body+=line(x0,y,x1,y)+text(x0-18,y+8,f'{v*100:.0f}%',22,anchor='end')
+        body+=text(x1+15,y+8,f'{v*40:.0f}%',22,ORANGE)
+    for x,yr,share in zip(xs,MODEL['years'],mix):
+        part=rect(x-51,yt,102,yb-yt,GRAY,3)+rect(x-51,sy(share),102,yb-sy(share),TEAL,3)
+        part+=text(x,sy(share)-18,f'{(1-share)*100:.1f}%',25,NAVY,600,'middle')
+        if share>.1:
+            part+=text(x,sy(share/2)+9,f'{share*100:.1f}%',25,'#fff',700,'middle')
+        else:
+            part+=text(x,yb+20,f'{share*100:.1f}%',23,TEAL,600,'middle')
+        body+=group(part,1)+text(x,501,yr,25,anchor='middle')
+    path='M'+' L'.join(f'{x},{gm_y(v):.2f}' for x,v in zip(xs,gm))
+    curve=f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
+    for x,v in zip(xs,gm):
+        y=gm_y(v)
+        curve+=f'<circle cx="{x}" cy="{y:.2f}" r="6" style="fill:{ORANGE}"/>'
+        curve+=rect(x-55,y-52,110,39,'#fff',4)+text(x,y-24,f'{v*100:.1f}%',25,ORANGE,600,'middle')
+    body+=group(curve,2)+line(1130,35,1130,507)
+    right=text(1170,80,f'{mix[1]*100:.1f}% to {mix[-1]*100:.1f}%',38,TEAL,700)+lines(1170,123,['LEAP / ATM, 2025 to 2028E'],24)
+    for y,title,detail in [(240,'Product mix',['Higher LEAP share']),(345,'Service scope',['Full-process expands services']),(450,'Operating leverage',['Volumes spread fixed costs'])]:
+        right+=text(1170,y,title,30,NAVY,600)+lines(1170,y+37,detail,24)
+    body+=group(right,3)
+    return svg(banner(body,'Annual mix and gross margin use matching periods and the same model basis'),'Annual ATM revenue mix and gross margin, 2024 to 2028E')
 
 
 def cash_chart():
@@ -296,7 +317,7 @@ def cash_chart():
         yp=sy(paid);body+=group(rect(x+25,yp,40,zero-yp,NAVY,3)+text(x+45,yp-17,f'{paid:.1f}',24,NAVY,600,'middle'),2)
         body+=text(x,500,yr,26,anchor='middle')
     body+=line(460,50,460,468,'var(--grid)',1.5,'6 6')
-    right=text(1170,100,'NT$400bn',48,NAVY,700)+text(1170,142,'2027E capital expenditure',25)
+    right=text(1170,100,f"NT${MODEL['capex'][3]/1000:,.0f}bn",48,NAVY,700)+text(1170,142,'2027E capital expenditure',25)
     right+=text(1170,249,'FCF definition',30,TEAL,600)+lines(1170,292,['Operating cash flow plus','all investing cash flow'],25)
     right+=text(1170,407,f'NT${fcf[-1]:.1f}bn',43,TEAL,700)+lines(1170,449,['2028E FCF turns positive,','but remains below dividends'],25)
     body+=group(line(1125,45,1125,493)+right,3)
@@ -313,14 +334,14 @@ def build_sections(chart_slide, divider, wafers):
     entries=[
       ('2-1 Value chain','Company overview','ASE connects chip manufacturing to system integration','The semiconductor value chain',chain_chart(),'','Source: company business overview; DIGITIMES, 29 Jul 2026.',1,''),
       ('2-2 Group structure','Company overview','ATM generates most of ASE’s gross profit','FY2021–25 and 9M26 consolidated mix; gross profit mix is estimated',structure_chart(),swatches([('ATM',BLUE),('EMS',NAVY),('Others',GRAY)]),'Source: ASEH full-year and 3Q26 earnings releases. Gross profit allocation is estimated, not a disclosed segment split.',2,'Mix percentages are rounded and may not sum to exactly 100%. 3Q26 gross margins and 9M26 mix refer to different periods.'),
-      ('2-3 Portfolio','Company overview','ATM combines LEAP with mainstream packaging and testing','Portfolio classification used in the team model',portfolio_chart(),'','Source: supplied company overview; team model classification; existing chapter 02 LEAP mix assumptions.',3,'The original 3Q26 24.3% model estimate is replaced by the repository’s annual mix assumptions: 6%, 13%, approximately 26%. The 2026E mix is approximate, not a reported quarterly share. CPO is counted only once within LEAP.'),
+      ('2-3 Portfolio','Company overview','ATM combines LEAP with mainstream packaging and testing','Portfolio classification; 3Q26 shares are model estimates',portfolio_chart(),'','Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup BR7:BR8 and CQ7:CS8; supplied technology classification.',3,''),
       ('2-4 End markets','Company overview','Computing reaches 34% of ATM revenue in 3Q26','Company-reported ATM application mix, 1Q25–3Q26',applications_chart(),swatches([('Communications',GRAY),('Computing',TEAL),('Auto, consumer & others','#739bc4')]),'Source: ASEH 3Q26 earnings presentation, ATM Revenue by Application; source chart supplied in the PPTX.',4,''),
       ('3-1 Business model','Key point 1 · Economics','Customers outsource expertise and capacity to ASE','Business model and customer value',business_chart(),'','Source: ASE Technology Holding FY2025 Form 20-F, Item 4.',5,''),
       ('3-2 Revenue drivers','Key point 1 · Economics','Volume, pricing and service mix determine revenue','Packaging and testing have different billable units',drivers_chart(),'','Source: supplied economics framework; company business model disclosures.',6,''),
-      ('3-3 oS growth','Key point 1 · Economics','oS volume more than doubles in 2027E','Shared team model, 2025 modeled allocation and 2026–28E estimates',os_chart(wafers),swatches([('oS revenue',BLUE),('YoY growth',ORANGE)]),'Source: shared team model, Sales-buildup rows 10, 66 and FX; same revenue series as chapter 4-1.',7,'Revenue and growth override the original PPTX with build_samples.NT[WoS]. Wafers use build_deck.COWOS_ASE. ASP is implied from revenue, wafers and the matching annual FX. The original slide’s assertion that oS is the single largest incremental source is narrowed to the supported volume-growth statement.'),
+      ('3-3 oS growth','Key point 1 · Economics','oS volume more than doubles in 2027E','Shared team model, 2025 modeled allocation and 2026–28E estimates',os_chart(wafers),swatches([('oS revenue',BLUE),('YoY growth',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup rows 10, 66 and 97; same revenue series as chapter 4-1.',7,''),
       ('3-4 Full-process growth','Key point 1 · Economics','Full-process expands with server CPU ramps','Revenue uses the shared model; customer split is a research assumption',full_chart(),swatches([('Full-process revenue',TEAL),('YoY growth',ORANGE)]),'Source: shared team model, Sales-buildup row 11; supplied broker-based customer assumptions, not confirmed orders.',8,'Revenue and growth override the original PPTX with build_samples.NT[Full]. Customer volume assumptions sum to 258 thousand wafers, matching chapter 4-2b. Customer names and allocations remain unconfirmed research assumptions.'),
       ('3-5 Peer margins','Key point 1 · Economics','ASE ATM gross margin reaches 30.6% in 3Q26','FY2021–25 annual results and 2026 single-quarter results shown separately',margins_chart(),swatches([(r['name'],r['color']) for r in SOURCE['peer_margin']]),'Source: ASEH, Amkor, PTI and JCET reported results and supplied research. ASE uses ATM segment margins; peers are consolidated.',9,''),
-      ('3-6 Mix and margins','Key point 1 · Economics','LEAP mix rises as ATM profitability improves','Annual model mix and quarterly reported margins use different bases',mix_chart(),'','Source: existing chapter 02 team-model mix assumptions; ASEH 2026 quarterly earnings releases.',10,'The supplied 2027–28E annual margin forecast is not carried forward because the complete corresponding GitHub model series is unavailable. This slide instead shows the repository’s 2024–26E mix assumptions and reported 2026 quarterly margins. It does not quantify attribution or claim that the series have the same period basis. The source PPTX used 23.4% for 2025 model GM, versus 23.5% reported ATM GM on the preceding slide.'),
+      ('3-6 Mix and margins','Key point 1 · Economics',f"LEAP mix rises to {MODEL['leap_mix'][-1]*100:.1f}% of ATM revenue in 2028E",'2024–25 model historical values; 2026–28E estimates',mix_chart(),swatches([('Non-LEAP',GRAY),('LEAP',TEAL),('ATM GM',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup CQ:CU. LEAP mix = row 8 / (7 + 8); ATM GM = row 110 / (7 + 8).',10,''),
       ('3-7 Cash generation','Key point 1 · Economics','Expansion keeps free cash flow negative through 2027E','2024–25 actuals; 2026E includes a 4Q estimate; 2027–28E forecasts',cash_chart(),swatches([('Free cash flow',TEAL),('Cash dividends paid',NAVY)]),'Source: shared team model, Model (C) rows 163 + 171, 173 and 176. Light teal = 4Q26 estimate; 1–3Q26 FCF is actual. Definition and values match 6-2.',11,'The supplied forward NI and OCF series are not mixed with a different GitHub model version. FCF is replaced by gov_val.FCF, dividends by gov_val.DIV_PAID. FCF here equals operating plus all investing cash flow, not OCF minus capex and not FCFF. The original D&A and working-capital amounts are not retained as current forecasts. 2027E capex of NT$400bn is supported by the existing DCF notes. Original source notes above are retained for provenance; these overrides govern this merged slide.'),
     ]
     for title_attr,kicker,title,caption,figure,legend,source,number,extra in entries:

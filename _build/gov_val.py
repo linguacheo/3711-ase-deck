@@ -22,7 +22,7 @@ GOV, VAL = "Governance", "Valuation"
 
 # ------------------------------------------------------------------ model data
 YEARS10 = ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027E", "2028E"]
-FCF26_ACT = -122.4   # 1Q-3Q26 actual FCF (Model (C) BP:BR r173); 4Q26E -45.4 is the model estimate
+FCF26_ACT = -122.312452   # 1Q-3Q26 actual FCF, _line workbook Model (C) BP173:BR173 / 1000
 PAYOUT = [None, 0.51, 0.66, 0.47, 0.61, 0.71, 0.71, 0.71, 0.70, 0.70]   # dividends paid / prior-year net income (r176 / r35);
 #   2019 left out: 2018 net income covers 2Q-4Q only (ASEH formed Apr 2018). 2027E+ = Forecast drivers row 27 (70%)
 DIV_PAID = [10.6, 8.5, 18.1, 30.0, 37.8, 22.5, 23.0, 29.0, 65.5, 108.6]        # NT$bn, Model (C) r176

@@ -7,7 +7,8 @@
 
 第 2、3 段請改 `_build/company_economics.py`；公司歷史資料與原始講者備註位於 `_build/data/company_economics_source.json`。
 oS / Full-process 營收與成長率直接共用 `build_samples.NT`，FCF 與股利共用 `gov_val` 數列。
-依整合要求，以 GitHub 現有模型為準：原檔未能與此模型核對的 2027–28E ATM 毛利率與 NI / OCF 預測，改以既有模型 mix、已公布季度毛利率和 FCF / 股利圖呈現。FCF 定義與 6-2 相同，為營業現金流加全部投資現金流。
+模型數字以使用者指定的 `3711_Model_Final_latest_line.xlsx` 為準。可離線重建的來源快照位於 `_build/data/model_line_snapshot.json`，保留檔案 SHA-256、來源儲存格與完整精度；共用營收數列由此讀取。
+3-6 使用相同年度口徑的 LEAP / ATM mix 與 ATM 毛利率（2024–25 model historical、2026–28E 預估）；3-7 的 FCF 定義與 6-2 相同，為營業現金流加全部投資現金流。oS ASP 取自模型 row 97，與依全年平均匯率倒推的 ASP 區分。
 
 版面規則：一頁一張全寬圖、不放列點；結論寫在標題，重點用圖內標註逐步出現，細節放講者備註（英文，按 S）。
 
@@ -79,6 +80,7 @@ git merge main                # 把別人已合併的最新內容帶進來
 | `講稿.md` | 自動產生的講稿，**不要手動修改** |
 | `_build/company_economics.py` | 第 2 段公司介紹與第 3 段 Economics 的 SVG 圖表與講者備註 |
 | `_build/data/company_economics_source.json` | 第 2、3 段的歷史資料、同業毛利率與原始 PPTX 備註，供追溯來源 |
+| `_build/data/model_line_snapshot.json` | 指定 `_line.xlsx` 模型的數字快照、來源儲存格與檔案 SHA-256 |
 | `_build/shoot.sh`、`shoot_deck.sh` | 用 headless Chrome 截圖檢查（樣張／本體） |
 
 `data-fx` 可用：`rise`（預設）、`fade`、`grow-y`（長條長高）、`grow-x`、`draw`（線條畫出）、`count`（數字跳動，配 `data-to`）、`pop`。
