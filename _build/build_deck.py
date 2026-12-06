@@ -427,12 +427,19 @@ def build():
     thr_svg, _ = threat_chart()
     K2, K3 = "Key point 2 · Duration", "Key point 3 · Competition"
     S = []
-    S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): rating ___, target price NT$___",
-                         "Company, recommendation, target price; one thesis and three key points."))
-    S.append(placeholder("02", "Company overview", "Where ASE sits in the chain, and how its revenue mix is shifting to AI",
-                         "Value-chain position (ATM + EMS) and revenue mix."))
-    S.append(placeholder("03", "Key point 1 · Economics", "Half of the ATM margin gain is structural, half is cyclical",
-                         "ATM gross margin 22.6% → 30.6%: LEAP mix vs. utilisation and pricing; funding the capex."))
+    # Sections 01-03 follow Outline.md (2026/12/06): HOLD at NT$579, thesis = "will new capacity keep a ~17% ROIC?"
+    S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): HOLD, target price NT$611 (+6%)",
+                         "A good company at a fair price: its new capacity should earn ~17%, but at NT$579 the market already prices it. "
+                         "Each key point says why we would not sell, and why we would not chase."))
+    S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market already prices ASE's 2027 returns, more generously than we do",
+                         "Market-implied ROIC (EV/IC ÷ 15.7× median): 2027E 18.4% vs. our 17.2%; 2028E 16.4% vs. our 17.1%. "
+                         "Earnings in line with the street; brokers rate it a buy on P/E (NT$755–820)."))
+    S.append(placeholder("02", "Company overview", "ASE makes its money in ATM, and ATM is turning into LEAP",
+                         "One slide: ATM is 62% of revenue but 91% of operating profit (3Q26); ATM = LEAP + mainstream; "
+                         "LEAP 6% → 13% → ~26% of ATM (2024–26E)."))
+    S.append(placeholder("03", "Key point 1 · Economics", "The old margin ceiling is the new base, and the price already knows it",
+                         "3-1: management calls 30% the base; FX was 3.3 pts of the 8-pt gain; even if cycle and FX reverse, 2028E ATM margin holds ~25.5–27%. "
+                         "3-2: new capital earns ~17% (the price implies ~8%); capex and dividends are debt-funded."))
     S.append(divider("04", K2, "LEAP growth is durable",
                      "TSMC keeps outsourcing back-end work, and ASE takes most of it through 2028E.",
                      '',
