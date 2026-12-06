@@ -15,7 +15,7 @@ import build_samples  # noqa: E402
 from build_samples import TOTAL, wafer_svg  # noqa: E402
 
 # One colour meaning across the deck: c1 blue = ASE oS (WoS), c2 teal = ASE full-process, c3 orange = Xintec,
-# grey = TSMC in-house / peers; c5 violet and c4 pink appear only in 4-1 (advanced test, CPO & other).
+# grey = TSMC in-house / peers; c5 violet and c4 pink appear only in 3-3 LEAP growth (advanced test, CPO & other).
 # Stack order validated with dataviz validate_palette.js (light, all checks pass).
 build_samples.SERIES[:] = [("WoS", "oS for TSMC (WoS)", "c1"), ("Full", "Full-process", "c2"),
                            ("Test", "Advanced test", "c5"), ("Other", "CPO & other", "c4")]
@@ -427,7 +427,7 @@ def build():
     tam_svg, tam_leg = tam_chart()
     xin_svg, xin_leg = xintec_chart()
     thr_svg, _ = threat_chart()
-    K2, K3 = "Key point 2 · Duration", "Key point 3 · Competition"
+    K1, K2, K3 = "Key point 1 · Economics", "Key point 2 · Duration", "Key point 3 · Competition"
     S = []
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
     S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)",
@@ -436,7 +436,19 @@ def build():
     S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market prices a 16.4% return on capital; we expect 18.1%",
                          "Market-implied 2028E ROIC (EV/IC ÷ 15.7× median) 16.4% vs. our 18.1%: +1.8 pp ≈ NT$78. The price implies 2028E full-process of ~US$1.5bn, below the 2.0 guided (our 3.9); at guidance ASE is still worth ~NT$595. "
                          "Earnings in line with the street; brokers also rate it a buy, on P/E (NT$755–820)."))
-    company_html, economics_html = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
+    econ_insert = [chart_slide("3-3 LEAP growth", K1, "LEAP more than doubles in 2027E; we are 31% above guidance, mostly on full-process",
+                         "LEAP revenue by source, US$bn", leap_svg, leap_leg,
+                         "Source: company guidance (3Q26 earnings call); team model (Sales-buildup rows 8–14), converted at ≈NT$32/US$. 2025 is actual.",
+                         "LEAP is ASE's AI business: advanced packaging and test. The bars are our model. Click one: LEAP grows from 4.5 billion dollars this year to 10.5 billion next year. "
+                         "Click two: the dashed marks are management guidance; we are about 31 percent above it, mostly because of full-process. Full-process is one of our key drivers: it is the fastest-growing part of LEAP, and it is where our view differs from management and from the market. "
+                         "Click three: growth is about 180 percent this year, 134 percent in 2027, then slows to 35 percent in 2028. oS for TSMC is still the base, but full-process and CPO grow fastest."),
+                   chart_slide("3-4 TSMC outsources", K1, "TSMC keeps in-house back-end flat; almost all CoWoS growth goes to ASE",
+                         "TSMC CoWoS wafers by who does the back-end (oS), '000 wafers", out_svg, out_leg,
+                         "Source: TSMC earnings calls (2Q24, 2Q26, 3Q26: back-end capacity short, expanding OSAT cooperation); Fubon (2024–26E), Morgan Stanley (2027E); team model (Sales-buildup rows 66, 80, 82, 84).",
+                         "Why do we believe the growth lasts? Because TSMC is not taking the back-end back. Click one: these are TSMC's CoWoS wafers, split by who does the final on-substrate step. "
+                         "Click two: TSMC's own back-end stays at about 400 thousand wafers a year. TSMC said in three earnings calls that back-end capacity is short and it is expanding work with OSAT partners; its capex goes to front-end wafers. "
+                         "Click three: so ASE's share of the back-end rises from about 40 percent in 2025 to about 80 percent in 2027. Switching is also slow: a new supplier must be qualified with TSMC and the customer, which takes quarters.")]
+    company_html, economics_html, duration_html = company_economics.build_sections(chart_slide, divider, COWOS_ASE, econ_insert)
     S.extend([company_html, economics_html])
     S.append(divider("04", K2, "Capacity fills; full-process tops guidance",
                      "TSMC keeps outsourcing as its CoWoS capacity grows. At NT$579 the market assumes full-process misses guidance; even at guidance ASE is worth ~NT$595.",
@@ -444,19 +456,8 @@ def build():
                      "Our second key point is duration: will the new capacity be filled? We think yes, through at least 2028. "
                      "TSMC is adding wafer capacity faster than back-end capacity, so it keeps outsourcing, and ASE wins most of that work. In 2028 we assume TSMC ships what its CoWoS capacity allows, about 2.6 million wafers. "
                      "Where do we differ from the market? Full-process. In 2028 it is close to 60 percent of LEAP growth in our model, and we expect it to beat management guidance clearly. Today's price implies it does not even reach guidance. If it only meets guidance, our model still gives about 595, above today's price; at our forecast it gives 657. That asymmetry is the core of our buy. "
-                     "Four slides: how big, why TSMC outsources, how ASE takes part, and how much of the market that is."))
-    S.append(chart_slide("4-1 LEAP growth", K2, "LEAP more than doubles in 2027E; we are 31% above guidance, mostly on full-process",
-                         "LEAP revenue by source, US$bn", leap_svg, leap_leg,
-                         "Source: company guidance (3Q26 earnings call); team model (Sales-buildup rows 8–14), converted at ≈NT$32/US$. 2025 is actual.",
-                         "LEAP is ASE's AI business: advanced packaging and test. The bars are our model. Click one: LEAP grows from 4.5 billion dollars this year to 10.5 billion next year. "
-                         "Click two: the dashed marks are management guidance; we are about 31 percent above it, mostly because of full-process. Full-process is one of our key drivers: it is the fastest-growing part of LEAP, and it is where our view differs from management and from the market. "
-                         "Click three: growth is about 180 percent this year, 134 percent in 2027, then slows to 35 percent in 2028. oS for TSMC is still the base, but full-process and CPO grow fastest."))
-    S.append(chart_slide("4-2a TSMC outsources", K2, "TSMC keeps in-house back-end flat; almost all CoWoS growth goes to ASE",
-                         "TSMC CoWoS wafers by who does the back-end (oS), '000 wafers", out_svg, out_leg,
-                         "Source: TSMC earnings calls (2Q24, 2Q26, 3Q26: back-end capacity short, expanding OSAT cooperation); Fubon (2024–26E), Morgan Stanley (2027E); team model (Sales-buildup rows 66, 80, 82, 84).",
-                         "Why do we believe the growth lasts? Because TSMC is not taking the back-end back. Click one: these are TSMC's CoWoS wafers, split by who does the final on-substrate step. "
-                         "Click two: TSMC's own back-end stays at about 400 thousand wafers a year. TSMC said in three earnings calls that back-end capacity is short and it is expanding work with OSAT partners; its capex goes to front-end wafers. "
-                         "Click three: so ASE's share of the back-end rises from about 40 percent in 2025 to about 80 percent in 2027. Switching is also slow: a new supplier must be qualified with TSMC and the customer, which takes quarters."))
+                     "Four slides: oS growth, full-process growth, how the two compare per wafer, and whether it fits the market."))
+    S.append(duration_html)  # 4-1 oS growth, 4-2a Full-process growth (company_economics.py)
     S.append(chart_slide("4-2b Two ways in", K2, f"Full-process earns ~{rpw_full / rpw_wos:.1f}× per wafer, and the price assumes it misses guidance",
                          "Two ways ASE takes part in CoWoS-class demand, 2027E", two_svg, two_leg,
                          "Source: team model (Sales-buildup rows 10, 11, 66, 67); revenue ÷ wafers at ≈NT$32/US$. *Customer named in broker reports, not confirmed by AMD. Target sensitivity (notes): team model recalculated, EV/IC-ROIC; market-implied full-process interpolated.",
