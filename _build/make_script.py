@@ -17,11 +17,12 @@ OUT = ROOT / "講稿.md"
 WPM = 140          # assumed English speaking pace, words per minute
 TOTAL_MIN = 15     # presentation length
 
-# Who presents each section. Fill in names here (section number -> name).
-SPEAKERS = {
-    "01": "待定", "02": "待定", "03": "待定", "04": "待定",
-    "05": "待定", "06": "待定", "07": "待定", "08": "待定",
-}
+# Sections included in 講稿.md. Each presenter adds their own section number
+# here when their notes are ready to read out (e.g. "06").
+INCLUDE = ["04", "05"]
+
+# Who presents each section (section number -> name).
+SPEAKERS = {"04": "待定", "05": "待定"}
 
 SECTION_RE = re.compile(r'<section class="slide([^"]*)" data-title="([^"]*)">(.*?)</section>', re.S)
 NOTES_RE = re.compile(r'<div class="notes">(.*?)</div>', re.S)
@@ -69,9 +70,10 @@ def render(slides):
         "",
         "這份檔案由 `_build/make_script.py` 從 `index.html` 的講者備註產生，每次執行 `python -I _build/build_deck.py` 都會一起更新。",
         "要改講稿，請改自己段落的 build 程式裡的 notes（`build_deck.py`、`company_economics.py`、`gov_val.py`），重建後再提交。",
-        "講者名字填在 `_build/make_script.py` 的 `SPEAKERS`。",
+        f"目前收錄的段落：{'、'.join(INCLUDE)}。要把自己的段落放進來，在 `_build/make_script.py` 的 `INCLUDE` 加上段落編號，講者名字填在 `SPEAKERS`。",
+        "頁碼是整份簡報的頁碼。",
         "",
-        f"時間以每分鐘 {WPM} 個英文字估算；佔位頁（還沒寫講稿）不計。",
+        f"時間以每分鐘 {WPM} 個英文字估算；佔位頁（還沒寫講稿）不計。整場 {TOTAL_MIN} 分鐘。",
         "",
         "## 各段時間",
         "",
@@ -85,7 +87,7 @@ def render(slides):
         status = f"{todo} 頁待寫" if todo else "已有講稿"
         out.append(f"| {sec} {name} | {SPEAKERS.get(sec, '待定')} | {len(ss)} | {w} | {w / WPM:.1f} 分 | {status} |")
     out += [
-        f"| **合計** | | **{len(slides)}** | **{total_words}** | **{total_words / WPM:.1f} 分** | 目標 {TOTAL_MIN} 分 |",
+        f"| **已收段落合計** | | **{len(slides)}** | **{total_words}** | **{total_words / WPM:.1f} 分** | |",
         "",
         "## 數字對照",
         "",
@@ -102,6 +104,8 @@ def render(slides):
     for v in sorted(where, key=lambda x: (x[:3], float(re.sub(r'[^\d.]', '', x) or 0))):
         pages = sorted(set(where[v]), key=int)
         out.append(f"| {v} | {', '.join(pages)} |")
+    if not where:
+        out[-2:] = ["（目前收錄的段落裡，標題和講稿沒有寫成 NT$／US$ 的金額。）"]
     out += ["", "## 逐頁講稿", ""]
     for sec, ss in by_sec.items():
         out += [f"### {ss[0]['label']}（講者：{SPEAKERS.get(sec, '待定')}）", ""]
@@ -118,7 +122,8 @@ def render(slides):
 
 def main():
     page = (ROOT / "index.html").read_text(encoding="utf-8")
-    OUT.write_text(render(parse(page)), encoding="utf-8")
+    slides = [s for s in parse(page) if s["section"] in INCLUDE]
+    OUT.write_text(render(slides), encoding="utf-8")
     print(f"wrote {OUT.name}")
 
 
