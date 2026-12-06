@@ -455,7 +455,7 @@ def build():
                          "Click two: the dashed marks are management guidance; we are about 31 percent above it, mostly because of full-process. Full-process is one of our key drivers: it is the fastest-growing part of LEAP, and it is where our view differs from management and from the market. "
                          "Click three: growth is about 190 percent this year, 124 percent in 2027, then slows to 28 percent in 2028. oS for TSMC is still the base, but full-process and CPO grow fastest."))
     S.append(chart_slide("4-2a TSMC outsources", K2, "TSMC keeps in-house back-end flat; almost all CoWoS growth goes to ASE",
-                         "TSMC CoWoS wafers by who does the back-end (oS), '000 wafers; in 2024 TSMC did all of it", out_svg, out_leg,
+                         "TSMC CoWoS wafers by who does the back-end (oS), '000 wafers", out_svg, out_leg,
                          "Source: TSMC earnings calls (2Q24, 2Q26, 3Q26: back-end capacity short, expanding OSAT cooperation); Fubon (2024–26E), Morgan Stanley (2027E); team model (Sales-buildup rows 66, 80, 82, 84).",
                          "Why do we believe the growth lasts? Because TSMC is not taking the back-end back. Click one: these are TSMC's CoWoS wafers, split by who does the final on-substrate step. "
                          "Click two: TSMC's own back-end stays at about 400 thousand wafers a year. TSMC said in three earnings calls that back-end capacity is short and it is expanding work with OSAT partners; its capex goes to front-end wafers. "
