@@ -1,7 +1,7 @@
 """Build the style-sample decks (Slides/samples/*.html).
 
 Same three slides in five visual styles so the team can compare.
-Numbers come from 3711_Model_Final_latest.xlsx (12/02):
+Numbers come from 3711_Model_Final_latest_line.xlsx (12/06 evening; replaced the 12/02 latest.xlsx):
   LEAP by source  = Sales-buildup rows 10-14 (NT$mn) / FX (row 8 ÷ Market share row 7)
   OSAT share      = 3711_同業營收預測.xlsx「市占檢查」(as quoted in Outline.md 5-1)
 Run:  python -I _build/build_samples.py   (from the Slides folder)
