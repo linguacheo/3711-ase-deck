@@ -1,0 +1,126 @@
+"""Generate 講稿.md (the speaking script) from the speaker notes in index.html.
+
+講稿.md is a generated file, like index.html: do not edit it by hand.
+To change what someone says, edit the slide's notes in the build scripts
+(build_deck.py, company_economics.py, gov_val.py) and rebuild.
+
+Runs automatically at the end of `python -I _build/build_deck.py`;
+can also be run on its own: `python -I _build/make_script.py` (from the Slides folder).
+"""
+import html
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "講稿.md"
+
+WPM = 140          # assumed English speaking pace, words per minute
+TOTAL_MIN = 15     # presentation length
+
+# Who presents each section. Fill in names here (section number -> name).
+SPEAKERS = {
+    "01": "待定", "02": "待定", "03": "待定", "04": "待定",
+    "05": "待定", "06": "待定", "07": "待定", "08": "待定",
+}
+
+SECTION_RE = re.compile(r'<section class="slide([^"]*)" data-title="([^"]*)">(.*?)</section>', re.S)
+NOTES_RE = re.compile(r'<div class="notes">(.*?)</div>', re.S)
+TITLE_RE = re.compile(r'<h[12] class="h[12][^"]*"[^>]*>(.*?)</h[12]>', re.S)
+MONEY_RE = re.compile(r'(?:NT|US)\$\s?\d{1,3}(?:,\d{3})*(?:\.\d+)?(?:bn|mn)?')
+
+
+def clean(fragment):
+    text = re.sub(r'<br\s*/?>', '\n', fragment)
+    text = re.sub(r'<[^>]+>', '', text)
+    return re.sub(r'[ \t]+', ' ', html.unescape(text)).strip()
+
+
+def parse(page):
+    slides, section = [], "00"
+    for no, (cls, data_title, body) in enumerate(SECTION_RE.findall(page), 1):
+        m = re.match(r'(\d\d) · ', data_title)
+        if m:
+            section = m.group(1)
+        notes = NOTES_RE.search(body)
+        title = TITLE_RE.search(body)
+        slides.append({
+            "no": no,
+            "section": section,
+            "label": html.unescape(data_title),
+            "title": clean(title.group(1)) if title else "",
+            "notes": clean(notes.group(1)) if notes else "",
+            "todo": "s-todo" in cls,
+            "divider": "s-divider" in cls,
+        })
+    return slides
+
+
+def words(text):
+    return len(re.findall(r"[A-Za-z0-9$%.,'’\-–]+", text))
+
+
+def render(slides):
+    by_sec = {}
+    for s in slides:
+        by_sec.setdefault(s["section"], []).append(s)
+    total_words = sum(words(s["notes"]) for s in slides if not s["todo"])
+    out = [
+        "# 講稿（自動產生，請勿手動修改）",
+        "",
+        "這份檔案由 `_build/make_script.py` 從 `index.html` 的講者備註產生，每次執行 `python -I _build/build_deck.py` 都會一起更新。",
+        "要改講稿，請改自己段落的 build 程式裡的 notes（`build_deck.py`、`company_economics.py`、`gov_val.py`），重建後再提交。",
+        "講者名字填在 `_build/make_script.py` 的 `SPEAKERS`。",
+        "",
+        f"時間以每分鐘 {WPM} 個英文字估算；佔位頁（還沒寫講稿）不計。",
+        "",
+        "## 各段時間",
+        "",
+        "| 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |",
+        "|---|---|---:|---:|---:|---|",
+    ]
+    for sec, ss in by_sec.items():
+        w = sum(words(s["notes"]) for s in ss if not s["todo"])
+        todo = sum(s["todo"] for s in ss)
+        name = ss[0]["label"].split(" · ", 1)[-1]
+        status = f"{todo} 頁待寫" if todo else "已有講稿"
+        out.append(f"| {sec} {name} | {SPEAKERS.get(sec, '待定')} | {len(ss)} | {w} | {w / WPM:.1f} 分 | {status} |")
+    out += [
+        f"| **合計** | | **{len(slides)}** | **{total_words}** | **{total_words / WPM:.1f} 分** | 目標 {TOTAL_MIN} 分 |",
+        "",
+        "## 數字對照",
+        "",
+        "講稿與標題裡出現的 NT$ 和 US$ 金額，以及出現在哪幾頁。同一件事在不同頁寫成不同數字時，從這裡最容易看出來。",
+        "",
+        "| 數字 | 頁 |",
+        "|---|---|",
+    ]
+    where = {}
+    for s in slides:
+        for v in MONEY_RE.findall(s["title"] + " " + s["notes"]):
+            if v.startswith("NT$") or v.startswith("US$"):
+                where.setdefault(v.replace(" ", ""), []).append(str(s["no"]))
+    for v in sorted(where, key=lambda x: (x[:3], float(re.sub(r'[^\d.]', '', x) or 0))):
+        pages = sorted(set(where[v]), key=int)
+        out.append(f"| {v} | {', '.join(pages)} |")
+    out += ["", "## 逐頁講稿", ""]
+    for sec, ss in by_sec.items():
+        out += [f"### {ss[0]['label']}（講者：{SPEAKERS.get(sec, '待定')}）", ""]
+        for s in ss:
+            w = words(s["notes"])
+            head = f"**第 {s['no']} 頁 · {s['label']}**"
+            if s["todo"]:
+                out += [head, "", f"> 標題：{s['title']}", "", "（佔位頁，講稿待寫；草稿見 `Outline.md`）", ""]
+                continue
+            out += [head, "", f"> 標題：{s['title']}", "", s["notes"] or "（沒有講者備註）", "",
+                    f"<sub>{w} 字，約 {w / WPM * 60:.0f} 秒</sub>", ""]
+    return "\n".join(out).rstrip() + "\n"
+
+
+def main():
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    OUT.write_text(render(parse(page)), encoding="utf-8")
+    print(f"wrote {OUT.name}")
+
+
+if __name__ == "__main__":
+    main()
