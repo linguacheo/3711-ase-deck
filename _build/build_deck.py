@@ -78,65 +78,51 @@ def y_axis(o, x0, x1, sy, ticks, fmt=str):
     o.append(f'<line class="baseline" x1="{x0}" x2="{x1}" y1="{AXIS_Y1}" y2="{AXIS_Y1}"/>')
 
 
-# ------------------------------------------------------------------ 4-4 two ways to take part
-def two_ways_chart():
-    """Left: who places the order with ASE (order chain). Right: ASE revenue per wafer on one scale."""
-    o = svg_open("Two ways ASE takes part in CoWoS-class demand, 2027E")
-    rpw_wos = WOS_REV27 * 1e6 / (WOS_W27 * 1e3) / FX27
-    rpw_full = FULL_REV27 * 1e6 / (FULL_W27 * 1e3) / FX27
-    bx0, scale = 900, 560 / 8000                      # revenue-per-wafer bars, US$
-    nh = 112                                           # node height
-    o.append('<text class="colhead" x="40" y="30">Who places the order with ASE</text>'
-             f'<text class="colhead" x="{bx0}" y="30">ASE revenue per wafer, 2027E</text>'
-             '<line class="divider-line" x1="40" x2="1590" y1="318" y2="318"/>')
+# ------------------------------------------------------------------ 4-4 what the gap to guidance is worth
+# Outline.md "全製程的敏感性" (12/06 evening): model copy with only Sales-buildup CU167 (2028E full-process wafers) changed,
+# Excel recalculated; EV/IC-ROIC target price (Valuation rows 86, 94). Revenue in NT$100m (億元); market-implied point interpolated.
+PRICE = 579
+FULL_SENS = [   # (2028E full-process revenue, NT$100m; target price, NT$; key)
+    (490, 579, "implied"), (577, 589, ""), (639, 595, "guide"), (686, 600, ""), (1059, 636, "hold"), (1257, 657, "ours")]
 
-    def node(x, y, w, title, sub, cls):
-        tcls = "on-dark" if cls in ("c1", "c2") else ""
-        return (f'<rect class="node {cls}" x="{x}" y="{y}" width="{w}" height="{nh}" rx="12"/>'
-                f'<text class="node-t {tcls}" x="{x + w / 2}" y="{y + 50}" text-anchor="middle">{title}</text>'
-                f'<text class="node-s {tcls}" x="{x + w / 2}" y="{y + 84}" text-anchor="middle">{sub}</text>')
 
-    def arrow(x1, x2, y, cls, label):
-        return (f'<line class="flow {cls}" x1="{x1}" x2="{x2 - 14}" y1="{y}" y2="{y}"/>'
-                f'<path class="flow-head {cls}" d="M{x2 - 16},{y - 10} L{x2},{y} L{x2 - 16},{y + 10} z"/>'
-                f'<text class="flow-lab {cls}" x="{(x1 + x2) / 2}" y="{y - 16}" text-anchor="middle">{label}</text>')
+def full_sens_chart():
+    o = svg_open("Target price against 2028E full-process revenue, team model recalculated")
+    x0, x1, y0 = 120, 1330, 40
+    xmin, xmax, ymin, ymax = 0.5, 4.5, 540, 680
+    sx = lambda v: x0 + (x1 - x0) * (v - xmin) / (xmax - xmin)
+    sy = lambda v: AXIS_Y1 - (AXIS_Y1 - y0) * (v - ymin) / (ymax - ymin)
+    y_axis(o, x0, x1, sy, (540, 560, 580, 600, 620, 640, 660, 680), lambda v: f"{v}")
+    for v in (0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5):
+        o.append(f'<text class="axis" x="{sx(v):.1f}" y="{AXIS_Y1 + 38}" text-anchor="middle">{v:g}</text>')
+    o.append(f'<text class="axis-title" x="{x1 + 28}" y="{AXIS_Y1 + 38}">US$bn</text>')
+    pts = {k: (r / FX27 / 10, tp) for r, tp, k in FULL_SENS if k}
+    # step 0: today's price
+    o.append(f'<line class="flatline" x1="{x0}" x2="{x1}" y1="{sy(PRICE):.1f}" y2="{sy(PRICE):.1f}"/>'
+             f'<text class="lab lab-main" x="{x1}" y="{sy(PRICE) + 34:.1f}" text-anchor="end">Today NT${PRICE}</text>')
+    # step 1: the model line, and what today's price implies
+    d = " ".join(f"{'M' if k == 0 else 'L'}{sx(r / FX27 / 10):.1f},{sy(tp):.1f}" for k, (r, tp, _) in enumerate(FULL_SENS))
+    o.append(f'<path class="sens-line" data-step="1" data-fx="draw" d="{d}"/>')
+    for r, tp, _ in FULL_SENS:
+        o.append(f'<circle class="sens-dot" data-step="1" data-fx="fade" data-delay=".6" cx="{sx(r / FX27 / 10):.1f}" cy="{sy(tp):.1f}" r="7"/>')
 
-    rows = [
-        dict(y=80, step=1, name="TSMC-outsourced oS", cls="c1", rpw=rpw_wos, wafers=WOS_W27, rev=WOS_REV27 / FX27,
-             chain=lambda y: (node(40, y, 210, "AI chip firm", "end customer", "cust")
-                              + arrow(256, 336, y + nh / 2, "grey", "orders")
-                              + node(336, y, 190, "TSMC", "CoW step", "peer")
-                              + arrow(532, 612, y + nh / 2, "grey", "orders")
-                              + node(612, y, 190, "ASE", "oS step only", "c1"))),
-        dict(y=362, step=2, name="Full-process", cls="c2", rpw=rpw_full, wafers=FULL_W27, rev=FULL_REV27 / FX27,
-             chain=lambda y: (node(40, y, 210, "AMD*", "end customer", "cust")
-                              + arrow(256, 336, y + nh / 2, "main", "orders")
-                              + node(336, y, 466, "ASE", "CoW + oS, both steps", "c2"))),
-    ]
-    for r in rows:
-        y, ny = r["y"], r["y"] + 34
-        bl = r["rpw"] * scale
-        o.append(f'<g data-step="{r["step"]}" data-fx="rise">'
-                 f'<text class="lane-name" x="40" y="{y + 12}">{r["name"]}</text>' + r["chain"](ny) + '</g>')
-        o.append(f'<rect class="mbar {r["cls"]}" data-step="{r["step"]}" data-fx="grow-x" data-delay=".3" '
-                 f'x="{bx0}" y="{ny + 14}" width="{bl:.1f}" height="64" rx="4"/>'
-                 f'<text class="rpw" data-step="{r["step"]}" data-fx="fade" data-delay=".8" x="{bx0 + bl + 18:.1f}" y="{ny + 60}">'
-                 f'US${r["rpw"] / 1000:.1f}k</text>'
-                 f'<text class="lane-sub" data-step="{r["step"]}" data-fx="fade" data-delay=".9" x="{bx0}" y="{ny + 112}">'
-                 f'{r["wafers"]:,}k wafers → US${r["rev"] / 1000:.1f}bn revenue</text>')
-    # step 3: same scale, 1.9x
-    x37 = bx0 + rpw_wos * scale
-    x70 = bx0 + rpw_full * scale
-    yb = rows[1]["y"] + 34
-    o.append(f'<g data-step="3" data-fx="fade">'
-             f'<line class="flatline" x1="{x37:.1f}" x2="{x37:.1f}" y1="{rows[0]["y"] + 34 + 128}" y2="{yb + 86}"/>'
-             f'<line class="anno-line" x1="{x37:.1f}" x2="{x70:.1f}" y1="{yb - 6}" y2="{yb - 6}"/>'
-             f'<line class="anno-line" x1="{x37:.1f}" x2="{x37:.1f}" y1="{yb - 16}" y2="{yb + 4}"/>'
-             f'<line class="anno-line" x1="{x70:.1f}" x2="{x70:.1f}" y1="{yb - 16}" y2="{yb + 4}"/></g>'
-             f'<text class="anno-big" data-step="3" data-fx="pop" data-delay=".2" x="{(x37 + x70) / 2:.1f}" y="{yb - 22}" '
-             f'text-anchor="middle">{rpw_full / rpw_wos:.1f}×</text>')
+    def callout(key, step, name, sub, cls, dx, dy, anc="start"):
+        v, tp = pts[key]
+        cx, cy = sx(v), sy(tp)
+        return (f'<g data-step="{step}" data-fx="pop"><circle class="pt {cls}" cx="{cx:.1f}" cy="{cy:.1f}" r="16"/>'
+                f'<text class="pt-name" x="{cx + dx:.1f}" y="{cy + dy:.1f}" text-anchor="{anc}">{name}</text>'
+                f'<text class="pt-sub" x="{cx + dx:.1f}" y="{cy + dy + 30:.1f}" text-anchor="{anc}">{sub}</text></g>')
+    v, _ = pts["implied"]
+    o.append(callout("implied", 1, f"Price implies ~US${v:.1f}bn", "below the guidance path", "navy", 0, 56))
+    v, tp = pts["guide"]
+    o.append(callout("guide", 2, f"Guidance path ~US${v:.1f}bn → NT${tp}", f"+{(tp / PRICE - 1) * 100:.0f}%: over US$1bn in 2027, doubled", "peer", -26, -44, "end"))
+    v, tp = pts["hold"]
+    o.append(f'<g data-step="3" data-fx="fade"><line class="fcline" x1="{sx(v):.1f}" x2="{sx(v):.1f}" y1="{y0}" y2="{AXIS_Y1}"/>'
+             f'<text class="pt-sub" x="{sx(v) - 14:.1f}" y="{y0 + 24}" text-anchor="end">Below ~US${v:.1f}bn: hold</text></g>')
+    v, tp = pts["ours"]
+    o.append(callout("ours", 3, f"Ours US${v:.1f}bn → NT${tp}", f"+{(tp / PRICE - 1) * 100:.0f}%", "c2", 28, 8))
     o.append('</svg>')
-    return '\n'.join(o), '', rpw_wos, rpw_full
+    return '\n'.join(o), ''
 
 
 # ------------------------------------------------------------------ 4-3 TAM layers (2027E)
@@ -393,7 +379,7 @@ def placeholder(num, kicker, title, note):
 def build():
     leap_svg, leap_leg = leap_chart()
     share_svg, share_leg = share_chart()
-    two_svg, two_leg, rpw_wos, rpw_full = two_ways_chart()
+    sens_svg, sens_leg = full_sens_chart()
     tam_svg, tam_leg = tam_chart()
     xin_svg, xin_leg = xintec_chart()
     thr_svg, _ = threat_chart()
@@ -423,19 +409,22 @@ def build():
                      "Where do we differ from the market? Full-process. We expect it to beat management guidance clearly; today's price implies it does not even reach guidance. "
                      "Four slides: who orders full-process, what the lines add up to, whether that fits the market, and what the gap to guidance is worth."))
     S.extend([dur["full"], leap_slide])   # 4-1 Full-process growth is built in company_economics.py; old 4-1 TSMC outsources dropped 12/07 (same chart as 3-4)
-    two_ways = (chart_slide("4-4 Two ways in", K2, f"Full-process earns ~{rpw_full / rpw_wos:.1f}× per wafer, and the price assumes it misses guidance",
-                         "Two ways ASE takes part in CoWoS-class demand, 2027E", two_svg, two_leg,
-                         "Source: team model (Sales-buildup rows 10, 11, 66, 67); revenue ÷ wafers at ≈NT$32/US$. *Customer named in broker reports, not confirmed by AMD. Target sensitivity (notes): team model recalculated, EV/IC-ROIC; market-implied full-process interpolated.",
-                         "Start with what one wafer is worth, using the two order flows from slide 3-3, in 2027. Click one: oS, where TSMC decides who gets the work: 1.65 million wafers at about 3,700 dollars each. "
-                         "Click two: full-process, where the customer orders directly: only about 260 thousand wafers, but about 7 thousand dollars each. "
-                         "Click three: so dependence on TSMC starts to spread, but slowly: the TSMC-decided part of LEAP, oS and advanced test, goes from about 80 percent this year to 76 percent in 2027. In 2028 full-process is close to 60 percent of LEAP growth in our model, so it is what the valuation turns on. If it only follows management's guidance path, over 1 billion dollars in 2027 and doubling to about 2 billion in 2028, our model still gives about 595 Taiwan dollars. We expect about 3.9 billion, worth 657. Today's price implies only about 1.5 billion, below even that path. So we see about 13 percent upside, and even on the guidance path the stock is still about 3 percent above today's price: the downside on this driver is limited. That asymmetry is why we rate it a buy. If full-process tracks below about 3.3 billion, we would move to hold. Full-process is where we are furthest above guidance, so it is where the competition section starts."))
+    gap_slide = chart_slide("4-4 What the gap is worth", K2, f"NT${PRICE} assumes full-process misses guidance; at our US$3.9bn it is worth NT$657",
+                         "Target price (NT$) against 2028E full-process revenue (US$bn); each dot is the model recalculated", sens_svg, sens_leg,
+                         "Source: team model, only Sales-buildup CU167 (2028E full-process wafers) changed and recalculated; EV/IC-ROIC target (Valuation rows 86, 94). Market-implied point interpolated. US$ at NT$31.96.",
+                         "Slide 3-3 showed that a full-process wafer brings about 1.9 times the revenue of an oS wafer, and in our model full-process is close to 60 percent of LEAP growth in 2028. So it is the driver the valuation turns on. "
+                         "Each dot is our model recalculated with a different full-process number for 2028; the line is the target price it gives. The dashed line is today's price. "
+                         "Click one: 579 Taiwan dollars implies only about 1.5 billion dollars of full-process in 2028. "
+                         "Click two: management guides over 1 billion in 2027. If that simply doubles to about 2 billion in 2028, our model still gives 595, about 3 percent above today's price. So the market prices full-process below even the guidance path, and the downside on this driver is limited. "
+                         "Click three: we expect about 3.9 billion, worth 657, about 13 percent upside. That asymmetry is why we rate it a buy. If full-process tracks below about 3.3 billion, we would move to hold. "
+                         "Full-process is where we are furthest above guidance, so it is where the competition section starts.")
     S.append(chart_slide("4-3 TAM", K2, "ASE does 79% of TSMC's CoWoS <span style=\"white-space:nowrap\">back-end</span> in 2027E, and 54% of the rest",
                          "CoWoS-class wafers in 2027E, '000 wafers (bar length = wafers)", tam_svg, tam_leg,
                          "Source: team model (Sales-buildup rows 66, 67, 82, 83); TSMC CoWoS total from Morgan Stanley (10/30), non-TSMC CoW from Goldman Sachs / Morgan Stanley.",
                          "This is the TAM check our professor asks for: does the revenue forecast fit inside the market? Click one: TSMC's CoWoS in 2027, 2.09 million wafers. ASE does the back-end for 1.65 million, TSMC keeps 420 thousand, and Xintec starts with 15 thousand. "
                          "Click two: the non-TSMC CoWoS-class market from slide 3-5, about 480 thousand wafers, shared by ASE full-process, Amkor, UMC and others. "
                          "Click three: ASE's share is 79 percent of the first layer and 54 percent of the second. The forecast is ambitious, but it fits the market. So the last question is what the gap to guidance is worth."))
-    S.append(two_ways)   # 4-4: valuation payoff closes section 04 and leads into competition
+    S.append(gap_slide)   # 4-4: valuation payoff closes section 04 and leads into competition
     S.append(divider("05", K3, "ASE is pulling away from peers",
                      "The gap is widening because of LEAP. Xintec is already in our numbers; Amkor is the test for full-process.",
                      '',
@@ -495,7 +484,7 @@ EXTRA_CSS = """
 .fig svg .zone-lab{font-size:18px;font-weight:600;fill:var(--c1);letter-spacing:.08em;text-transform:uppercase}
 .fig svg .axis-title{font-size:19px;font-weight:600;fill:var(--text-3)}
 .fig svg .pt{stroke:#fff;stroke-width:4}
-.fig svg .pt.c2{fill:var(--c2)}.fig svg .pt.c3{fill:var(--c3)}.fig svg .pt.c4{fill:var(--c4)}
+.fig svg .pt.c2{fill:var(--c2)}.fig svg .pt.navy{fill:var(--text-1)}.fig svg .sens-line{fill:none;stroke:var(--c2);stroke-width:4}.fig svg .sens-dot{fill:var(--c2)}.fig svg .pt.c3{fill:var(--c3)}.fig svg .pt.c4{fill:var(--c4)}
 .fig svg .pt-name{font-size:24px;font-weight:700;fill:var(--text-1)}
 .fig svg .pt-sub{font-size:19px;fill:var(--text-2)}
 .s-todo .dv-num{color:var(--text-3)!important}
