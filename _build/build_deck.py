@@ -78,12 +78,14 @@ def y_axis(o, x0, x1, sy, ticks, fmt=str):
     o.append(f'<line class="baseline" x1="{x0}" x2="{x1}" y1="{AXIS_Y1}" y2="{AXIS_Y1}"/>')
 
 
-# ------------------------------------------------------------------ 4-4 what the gap to guidance is worth
-# Outline.md "全製程的敏感性" (12/06 evening): model copy with only Sales-buildup CU167 (2028E full-process wafers) changed,
-# Excel recalculated; EV/IC-ROIC target price (Valuation rows 86, 94). Revenue in NT$100m (億元); market-implied point interpolated.
+# ------------------------------------------------------------------ A-3 full-process sensitivity (appendix)
+# Recalculated 12/07 in Excel on a copy of 3711_Model_Final_latest_line.xlsx: only Sales-buildup CU167 (2028E full-process
+# shipment factor, base 0.95; drives BX67:CA67) changed, full recalculation; target = Valuation J94 (EV/IC-ROIC, 2028 column).
+# CU167 per point: implied 0.3688 (solved for NT$579), 2028E wafers = 2027E 0.4361, guidance path (US$2.0bn x 31.96) 0.4829,
+# 0.80, base 0.95. Revenue = Sales-buildup CU11 in NT$100m (億元).
 PRICE = 579
 FULL_SENS = [   # (2028E full-process revenue, NT$100m; target price, NT$; key)
-    (490, 579, "implied"), (577, 589, ""), (639, 595, "guide"), (686, 600, ""), (1059, 636, "hold"), (1257, 657, "ours")]
+    (488, 579, "implied"), (577, 589, ""), (639, 595, "guide"), (1059, 636, "hold"), (1257, 657, "ours")]
 
 
 def full_sens_chart():
@@ -407,24 +409,23 @@ def build():
                      "Section three showed the two ways ASE takes part in CoWoS, oS for TSMC and full-process, and how fast each grows. Our second key point is duration: will the new capacity stay filled? We think yes, through at least 2028. "
                      "TSMC is adding wafer capacity faster than back-end capacity, so it keeps outsourcing, and ASE wins most of that work. TSMC said in three earnings calls that back-end capacity is short and it is expanding work with OSAT partners; its capex goes to front-end wafers. Switching is also slow: a new supplier must be qualified with TSMC and the customer, which takes quarters. In 2028 we assume TSMC ships what its CoWoS capacity allows, about 2.6 million wafers. "
                      "Where do we differ from the market? Full-process. We expect it to beat management guidance clearly; today's price implies it does not even reach guidance. "
-                     "Four slides: who orders full-process, what the lines add up to, whether that fits the market, and what the gap to guidance is worth."))
+                     "Three slides: who orders full-process, what the lines add up to, and whether that fits the market."))
     S.extend([dur["full"], leap_slide])   # 4-1 Full-process growth is built in company_economics.py; old 4-1 TSMC outsources dropped 12/07 (same chart as 3-4)
-    gap_slide = chart_slide("4-4 What the gap is worth", K2, f"NT${PRICE} assumes full-process misses guidance; at our US$3.9bn it is worth NT$657",
+    gap_slide = chart_slide("A-3 Full-process sensitivity", "Appendix", f"NT${PRICE} assumes full-process misses guidance; at our US$3.9bn it is worth NT$657",
                          "Target price (NT$) against 2028E full-process revenue (US$bn); each dot is the model recalculated", sens_svg, sens_leg,
-                         "Source: team model, only Sales-buildup CU167 (2028E full-process wafers) changed and recalculated; EV/IC-ROIC target (Valuation rows 86, 94). Market-implied point interpolated. US$ at NT$31.96.",
-                         "Slide 3-3 showed that a full-process wafer brings about 1.9 times the revenue of an oS wafer, and in our model full-process is close to 60 percent of LEAP growth in 2028. So it is the driver the valuation turns on. "
-                         "Each dot is our model recalculated with a different full-process number for 2028; the line is the target price it gives. The dashed line is today's price. "
-                         "Click one: 579 Taiwan dollars implies only about 1.5 billion dollars of full-process in 2028. "
-                         "Click two: management guides over 1 billion in 2027. If that simply doubles to about 2 billion in 2028, our model still gives 595, about 3 percent above today's price. So the market prices full-process below even the guidance path, and the downside on this driver is limited. "
-                         "Click three: we expect about 3.9 billion, worth 657, about 13 percent upside. That asymmetry is why we rate it a buy. If full-process tracks below about 3.3 billion, we would move to hold. "
-                         "Full-process is where we are furthest above guidance, so it is where the competition section starts.")
+                         "Source: team model recalculated in Excel (12/07), only Sales-buildup CU167 (2028E full-process shipment factor) changed; target = Valuation J94 (EV/IC-ROIC). The NT$579 point is solved in the model. US$ at NT$31.96.",
+                         "Backup for Q&A, if asked how much of the target rests on full-process. Each dot is our model recalculated with only the 2028 full-process volume changed; the line is the target price it gives. "
+                         "Click one: today's price, 579 Taiwan dollars, implies only about 1.5 billion dollars of full-process in 2028. "
+                         "Click two: management guides over 1 billion in 2027. If that simply doubles to about 2 billion in 2028, the model still gives 595, about 3 percent above today's price, so the downside on this driver is limited. "
+                         "Click three: our forecast, about 3.9 billion, is worth 657, about 13 percent upside. Below about 3.3 billion the upside falls to about 10 percent, and we would move to hold.")
     S.append(chart_slide("4-3 TAM", K2, "ASE does 79% of TSMC's CoWoS <span style=\"white-space:nowrap\">back-end</span> in 2027E, and 54% of the rest",
                          "CoWoS-class wafers in 2027E, '000 wafers (bar length = wafers)", tam_svg, tam_leg,
                          "Source: team model (Sales-buildup rows 66, 67, 82, 83); TSMC CoWoS total from Morgan Stanley (10/30), non-TSMC CoW from Goldman Sachs / Morgan Stanley.",
                          "This is the TAM check our professor asks for: does the revenue forecast fit inside the market? Click one: TSMC's CoWoS in 2027, 2.09 million wafers. ASE does the back-end for 1.65 million, TSMC keeps 420 thousand, and Xintec starts with 15 thousand. "
                          "Click two: the non-TSMC CoWoS-class market from slide 3-5, about 480 thousand wafers, shared by ASE full-process, Amkor, UMC and others. "
-                         "Click three: ASE's share is 79 percent of the first layer and 54 percent of the second. The forecast is ambitious, but it fits the market. So the last question is what the gap to guidance is worth."))
-    S.append(gap_slide)   # 4-4: valuation payoff closes section 04 and leads into competition
+                         "Click three: ASE's share is 79 percent of the first layer and 54 percent of the second. The forecast is ambitious, but it fits the market, so the new capacity gets filled. "
+                         "That is also where we differ from the price: 579 Taiwan dollars implies full-process of only about 1.5 billion dollars in 2028, below even management's guidance path; the sensitivity is in the appendix. "
+                         "Full-process is where we are furthest above guidance, so it is where the competition section starts."))
     S.append(divider("05", K3, "ASE is pulling away from peers",
                      "The gap is widening because of LEAP. Xintec is already in our numbers; Amkor is the test for full-process.",
                      '',
@@ -457,6 +458,7 @@ def build():
                          "Three statements must go in the appendix."))
     S.append(dur["os"])   # A-1 oS growth (company_economics.py)
     S.append(dur["mix"])  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
+    S.append(gap_slide)   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
     return '\n'.join(S)
 
 
