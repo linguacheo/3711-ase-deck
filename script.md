@@ -13,11 +13,11 @@
 
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
-| 04 Key point 2 · Duration | 林冠丞 | 3 | 233 | 1.7 分 | 已有講稿 |
+| 04 Key point 2 · Duration | 林冠丞 | 3 | 214 | 1.5 分 | 已有講稿 |
 | 05 Key point 3 · Competition | 林冠丞 | 3 | 199 | 1.4 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 447 | 3.2 分 | 已有講稿 |
-| **已收段落合計** | | **14** | **1210** | **8.6 分** | |
+| **已收段落合計** | | **14** | **1191** | **8.5 分** | |
 
 ## 數字對照
 
@@ -40,13 +40,13 @@
 
 **English**
 
-Our second key point is duration: will the new capacity stay filled? We think so, through 2028, and the market has two worries. First, that TSMC takes the work back or hands it to Xintec. TSMC has said on three earnings calls that its back-end capacity is short and it is expanding work with OSAT partners, and a new supplier needs quarters of qualification. Second, that full-process is a story without orders. One slide on each.
+Our second key point is duration: will the new capacity stay filled? We think so, through 2028, and the market has two worries. First, that TSMC takes the work back or hands it to Xintec. TSMC has said on three earnings calls that its back-end capacity is short and it is expanding work with OSAT partners, and a new supplier needs quarters of qualification. Second, that full-process is a story without orders.
 
 **中文**
 
-我們的第二個重點是 Duration：新產能能不能一直填滿？我們認為可以，至少到 2028 年；市場有兩個擔心。第一，台積電把工作收回，或交給精材。台積電在三次法說會都說後段產能不足、正在擴大和封測夥伴的合作；新供應商也要好幾季才能通過認證。第二，全製程只是題材，沒有真的訂單。每個擔心一頁。
+我們的第二個重點是 Duration：新產能能不能一直填滿？我們認為可以，至少到 2028 年；市場有兩個擔心。第一，台積電把工作收回，或交給精材。台積電在三次法說會都說後段產能不足、正在擴大和封測夥伴的合作；新供應商也要好幾季才能通過認證。第二，全製程只是題材，沒有真的訂單。
 
-<sub>76 字，約 33 秒</sub>
+<sub>72 字，約 31 秒</sub>
 
 **第 18 頁 · 4-1 Xintec**
 
@@ -55,13 +55,13 @@ Our second key point is duration: will the new capacity stay filled? We think so
 
 **English**
 
-The first worry: will TSMC keep sending ASE the work? These are the same bars as slide 3-4, now split by who gets the work. Click one: ASE and TSMC's own back-end. Click two: the one new supplier is Xintec, a TSMC group company; it reaches 7 percent in 2028 and 19 percent in 2029, so ASE's share falls from 79 to 67 percent. Click three: but the total keeps growing, so ASE's wafers still rise, about 20 percent in 2028 and 6 percent in 2029. Share falls; volume does not.
+The first worry: will TSMC keep sending ASE the work? Click one: ASE and TSMC's own back-end. Click two: the one new supplier is Xintec, a TSMC group company; it reaches 7 percent in 2028 and 19 percent in 2029, so ASE's share falls from 79 to 67 percent. Click three: but the total keeps growing, so ASE's wafers still rise, about 20 percent in 2028 and 6 percent in 2029. Share falls; volume does not.
 
 **中文**
 
-第一個擔心：台積電會不會繼續把工作交給日月光？這跟 3-4 頁是同一組長條，這次拆開看誰拿到。（點一下）日月光和台積電自做的後段。（點兩下）唯一的新供應商是精材，台積電集團的公司；2028 年占 7%、2029 年占 19%，所以日月光的占比從 79% 降到 67%。（點三下）但總量持續成長，所以日月光的片數仍在增加：2028 年約 20%，2029 年約 6%。占比會降，片數不會。
+第一個擔心：台積電會不會繼續把工作交給日月光？（點一下）日月光和台積電自做的後段。（點兩下）唯一的新供應商是精材，台積電集團的公司；2028 年占 7%、2029 年占 19%，所以日月光的占比從 79% 降到 67%。（點三下）但總量持續成長，所以日月光的片數仍在增加：2028 年約 20%，2029 年約 6%。占比會降，片數不會。
 
-<sub>91 字，約 39 秒</sub>
+<sub>76 字，約 33 秒</sub>
 
 **第 19 頁 · 4-2 Full-process customers**
 
