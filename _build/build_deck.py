@@ -16,11 +16,10 @@ import build_samples  # noqa: E402
 from build_samples import TOTAL, wafer_svg  # noqa: E402
 
 # One colour meaning across the deck: c1 blue = ASE oS (WoS), c2 teal = ASE full-process, c3 orange = Xintec,
-# grey = TSMC in-house / peers; c5 violet and c4 pink appear only in 4-2 LEAP growth (advanced test, CPO & other).
+# grey = TSMC in-house / peers.
 # Stack order validated with dataviz validate_palette.js (light, all checks pass).
 build_samples.SERIES[:] = [("WoS", "oS for TSMC (WoS)", "c1"), ("Full", "Full-process", "c2"),
                            ("Test", "Advanced test", "c5"), ("Other", "CPO & other", "c4")]
-from build_samples_v2 import leap_chart  # noqa: E402
 from build_samples_v3 import STYLES as V3  # noqa: E402
 import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
 import company_economics  # noqa: E402  legacy charts used in section 04 and appendix
@@ -337,7 +336,6 @@ def placeholder(num, kicker, title, note):
 
 
 def build():
-    leap_svg, leap_leg = leap_chart()
     share_svg, share_leg = share_chart()
     sens_svg, sens_leg = full_sens_chart()
     xin_svg, xin_leg = xintec_chart()
@@ -351,18 +349,13 @@ def build():
     S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market prices a 16.4% return on capital; we expect 18.1%",
                          "Market-implied 2028E ROIC (EV/IC ÷ 15.7× median) 16.4% vs. our 18.1%: +1.8 pp ≈ NT$78. The price implies 2028E full-process of ~US$1.5bn, below the 2.0 guided (our 3.9); at guidance ASE is still worth ~NT$595. "
                          "Earnings in line with the street; brokers also rate it a buy, on P/E (NT$755–820)."))
-    leap_slide = chart_slide("4-2 LEAP growth", K2, "LEAP more than doubles in 2027E; we are 31% above guidance",
-                         "LEAP revenue by source, US$bn", leap_svg, leap_leg,
-                         "Source: company guidance (3Q26 earnings call); team model (Sales-buildup rows 8–14), converted at ≈NT$32/US$. 2025 is actual.",
-                         "Add oS, full-process, advanced test and CPO, and you get LEAP. Click one: it grows from 4.5 billion dollars this year to 10.4 billion next year. Click two: that is about 31 percent above management guidance; about a third of the gap is full-process, 1.8 billion against over 1 billion guided. Click three: growth slows to 35 percent in 2028. Does it fit the market? In 2027 it means ASE does 79 percent of TSMC's CoWoS back-end and about half of the CoWoS-class work outside TSMC: ambitious, but it fits.")
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
     company_html, economics_html = company_economics_pptx.build_sections(divider)
     S.extend([company_html, economics_html])
     S.append(divider("04", K2, "TSMC likely keeps outsourcing; full-process could extend it",
-                     "TSMC's back-end is short, so it is likely to keep sending work to ASE. At NT$579 the market assumes full-process misses guidance; even at guidance ASE is worth ~NT$595.",
+                     "TSMC's back-end is short, so it is likely to keep sending work to ASE; full-process adds customers outside TSMC.",
                      '',
-                     "Our second key point is duration: will the new capacity stay filled? Our base case is yes, through 2028. TSMC is adding wafer capacity faster than back-end capacity, so it is likely to keep outsourcing, and switching suppliers takes quarters of qualification. We assume TSMC ships what its CoWoS capacity allows; for full-process we already take 5 percent off 2028. Where we differ from the market is full-process: we expect it above guidance, while today's price implies it falls short."))
-    S.extend([dur["full"], leap_slide])   # 4-1 Full-process growth is built in company_economics.py; old 4-1 TSMC outsources dropped 12/07 (same chart as 3-4)
+                     "Our second key point is duration: will the new capacity stay filled? We think so, through 2028, and the market has two worries. First, that TSMC takes the work back or hands it to Xintec. TSMC has said on three earnings calls that its back-end capacity is short and it is expanding work with OSAT partners, and a new supplier needs quarters of qualification. Second, that full-process is a story without orders. One slide on each."))
     gap_slide = chart_slide("A-3 Full-process sensitivity", "Appendix", f"NT${PRICE} assumes full-process misses guidance; at our US$3.9bn it is worth NT$657",
                          "Target price (NT$) against 2028E full-process revenue (US$bn); each dot is the model recalculated", sens_svg, sens_leg,
                          "Source: team model recalculated in Excel (12/07), only Sales-buildup CU167 (2028E full-process shipment factor) changed; target = Valuation J94 (EV/IC-ROIC). The NT$579 point is solved in the model. US$ at NT$31.96.",
@@ -370,28 +363,35 @@ def build():
                          "Click one: today's price, 579 Taiwan dollars, implies only about 1.5 billion dollars of full-process in 2028. "
                          "Click two: management guides over 1 billion in 2027. If that simply doubles to about 2 billion in 2028, the model still gives 595, about 3 percent above today's price, so the downside on this driver is limited. "
                          "Click three: our forecast, about 3.9 billion, is worth 657, about 13 percent upside. Below about 3.3 billion the upside falls to about 10 percent, and we would move to hold.")
-    S.append(chart_slide("4-3 Xintec", K2, f"In our model ASE's wafers still grow through 2029E, even as Xintec reaches ~{COWOS_29['xintec'] / COWOS_29['total'] * 100:.0f}%",
+    S.append(chart_slide("4-1 Xintec", K2, f"In our model ASE's wafers still grow through 2029E, even as Xintec reaches ~{COWOS_29['xintec'] / COWOS_29['total'] * 100:.0f}%",
                          "TSMC CoWoS back-end by supplier, '000 wafers", xin_svg, xin_leg,
                          "Source: team model (Sales-buildup rows 66, 77, 80, 82, 84–86); 2026E total from Fubon, 2027E from Morgan Stanley (10/30), 2028E from Morgan Stanley year-end capacity (200→260 kwpm), 2029E = 260 kwpm × 12 (model column CV, beyond the valuation year); Xintec capacity (40→50 kwpm) is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).",
-                         "Will TSMC keep sending ASE the work? The one new supplier is Xintec, a TSMC group company. Click one: TSMC's CoWoS back-end by supplier. Click two: Xintec reaches 7 percent in 2028 and 19 percent in 2029, so ASE's share falls from 79 to 67 percent. Click three: but the total keeps growing, so ASE's wafers still rise, about 20 percent in 2028 and 6 percent in 2029. Share falls; volume does not. The main risk is TSMC shipping less than its capacity: if ASE's 2028 oS were 10 percent lower, the target would be about 632, below our buy threshold. Where we differ from the price is full-process: 579 Taiwan dollars implies only about 1.5 billion dollars in 2028, below even the guidance path. That is also where competition could bite."))
+                         "The first worry: will TSMC keep sending ASE the work? These are the same bars as slide 3-4, now split by who gets the work. Click one: ASE and TSMC's own back-end. Click two: the one new supplier is Xintec, a TSMC group company; it reaches 7 percent in 2028 and 19 percent in 2029, so ASE's share falls from 79 to 67 percent. Click three: but the total keeps growing, so ASE's wafers still rise, about 20 percent in 2028 and 6 percent in 2029. Share falls; volume does not."))
+    S.append(dur["full"])   # 4-2 Full-process customers (company_economics.py)
     S.append(divider("05", K3, "ASE is pulling away from peers",
-                     "The gap is widening because of LEAP. Xintec is already in our numbers; Amkor is the test for full-process.",
+                     "The gap is widening because of LEAP; Amkor is the competitor to watch.",
                      '',
-                     "Our third key point: what could cut the duration short? Each line has one threat. Xintec on oS is already in our numbers; Amkor on full-process is not."))
+                     "Our third key point: can competitors cut the duration short? Two slides: how far ASE is ahead, then what could close the gap."))
     S.append(chart_slide("5-1 Market share", K3, "Flat at ~25% through 2025, ASE gains 11 pp of global OSAT share by 2028E",
                          "Share of global OSAT market by company, % (bars sum to 100%)", share_svg, share_leg,
                          "Source: team model (Market share rows 59–68); Gartner (outsourced OSAT, 2023–24); 2025 extrapolated; 2026E+ = ASE ATM + 9 listed top-10 peers + others (team estimates). Rest of top 10 = PTI, Huatian, Hana Micron, KYEC, ChipMOS.",
-                         "Click one: the global outsourced packaging and test market by company. Click two: ASE's share was flat at about 25 percent through 2025, then climbs to 36 percent in 2028 as LEAP ramps. Click three: Amkor, the number two, shrinks from 16 to 10 percent, so ASE goes from 1.5 times Amkor's size to 3.7 times. The gain is all LEAP, about 12 points; in mainstream packaging ASE slips about 1.5 points. So the edge, and the threat, sit in advanced packaging."))
+                         "Slide 3-7 showed the margin gap; this is the scale gap. Click one: the global outsourced packaging and test market by company. Click two: ASE's share was flat at about 25 percent through 2025, then climbs to 36 percent in 2028 as LEAP ramps. Click three: Amkor, the number two, shrinks from 16 to 10 percent, so ASE goes from 1.5 times Amkor's size to 3.7 times. The gain is all LEAP, about 12 points; in mainstream packaging ASE slips about 1.5 points. So the lead, and the threat, sit in advanced packaging."))
     S.append(chart_slide("5-2 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Competitive threats by timing and impact on ASE (team view)", thr_svg, "",
                          "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Placement is the team's judgement.",
-                         "When could each threat bite? Click one: Xintec, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. It matters more, because it is not in our numbers and it hits full-process, where we are furthest above guidance; if full-process falls below about 3.3 billion dollars, we would move to hold. Click three: JCET and TFME get little TSMC CoWoS work; low impact. Click four: the long-term risk is 3D packaging like SoIC, which TSMC leads. So Amkor is the one to watch in 2028."))
+                         "When could each threat bite? Click one: Xintec, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. It matters more, because it is not in our numbers and it hits full-process, where we are furthest above guidance. Click three: JCET and TFME get little TSMC CoWoS work; low impact. Click four: the long-term risk is 3D packaging like SoIC, which TSMC leads. So Amkor is the one to watch in 2028."))
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
     S.append(gov_html)
     S.append(val_html)
+    # RISK NOTE for section 08 (from sections 04-05, 12/08; moved out of Duration on purpose, see PR):
+    #   Base case: a data-center slowdown does not touch TSMC CoWoS / ASE oS (Sales-buildup CU161 = 1);
+    #   2028E full-process already takes 5% off (CU167 = 0.95). Target price, Excel recalculation on a model copy (Valuation J94):
+    #     base 656.8 (+13.4%) | full-process x0.9 649.7 (+12.2%) | ASE oS x0.9 632.0 (+9.1%, hold)
+    #     oS and full-process both x0.9 624.9 (+7.9%) | 2028E full-process ~US$3.3bn (CU167 0.80) 635.6 (+9.8%, hold)
     S.append(placeholder("08", "Back to conclusion", "BUY, NT$657: what would change our view",
                          "To hold (< ~NT$637): 2028E full-process below ~US$3.3bn, TSMC 2028E CoWoS ~7% below our capacity estimate, or ~200k more back-end kept by TSMC and other OSATs. "
-                         "To sell (< NT$579): full-process only at guidance and CoWoS −10%. Upside: ATM margin at guidance, NT$686."))
+                         "To sell (< NT$579): full-process only at guidance and CoWoS −10%. Upside: ATM margin at guidance, NT$686. "
+                         "Risk (from 04–05): base case has no slowdown in CoWoS, full-process 2028E already −5%; ASE 2028E oS −10% → NT$632."))
     S.append(placeholder("A", "Appendix", "Financial statements, sales build-up, mainstream ATM, sensitivity",
                          "Three statements must go in the appendix."))
     S.append(dur["os"])   # A-1 oS growth (company_economics.py)
