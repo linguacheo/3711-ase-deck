@@ -105,8 +105,8 @@ So who could realistically take ASE's AI work? These are the six largest OSATs b
 
 ### English
 
-So when could the remaining threats materialise? Click one: Xintec, already reflected in our estimates. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it targets full-process, where we sit furthest above guidance. Click three: longer term, the shift to 3D packaging such as SoIC, which TSMC leads, could narrow the OSAT role. Net, Amkor is the key risk to monitor through 2028.
+So when could the remaining threats materialise? Click one: Xintec, already reflected in our estimates. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it targets full-process, where we sit furthest above guidance. Click three: longer term, the shift to 3D packaging such as SoIC, which TSMC leads, could narrow the OSAT role. Click four: one risk that is not about competition is a slowdown in data-centre spending. Our base case already trims 2028 full-process by 5 percent; if ASE's TSMC volume also fell 10 percent, the target would drop to about 632, so we will keep a close eye on hyperscaler capex. Net, on competition, Amkor is the key risk to monitor through 2028.
 
 ### 中文
 
-那剩下的威脅什麼時候可能浮現？（點一下）精材，已反映在我們的預估中。（點兩下）Amkor，一家券商預期它在 2028 年底的類 CoWoS 產能將追上日月光。這是較大的風險：它不在我們的數字裡，而且直接衝擊全製程，也就是我們高出指引最多的部分。（點三下）較長期來看，轉向台積電主導的 SoIC 等 3D 封裝，可能壓縮封測廠的角色。整體而言，2028 年前最需要追蹤的是 Amkor。
+那剩下的威脅什麼時候可能浮現？（點一下）精材，已反映在我們的預估中。（點兩下）Amkor，一家券商預期它在 2028 年底的類 CoWoS 產能將追上日月光。這是較大的風險：它不在我們的數字裡，而且直接衝擊全製程，也就是我們高出指引最多的部分。（點三下）較長期來看，轉向台積電主導的 SoIC 等 3D 封裝，可能壓縮封測廠的角色。（點四下）另一個風險和競爭無關，是資料中心支出放緩。我們的基準情境已經把 2028 年全製程下修 5%；如果日月光承接的台積電量再少 10%，目標價會降到約 632 元，所以我們會密切留意雲端大廠的資本支出。整體而言，就競爭來說，2028 年前最需要追蹤的是 Amkor。
