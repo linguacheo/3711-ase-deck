@@ -58,14 +58,16 @@ def note(slide, extra=''):
         3: ['LEAP contains advanced packaging and leading testing. CPO is separately classified within LEAP and must not be double counted. Mainstream FCBGA can also serve AI peripheral applications.',
             f"Sources: supplied packaging portfolio and {MODEL['source_file']}, Sales-buildup. Annual LEAP / ATM = row 8 divided by rows 7 + 8: {MODEL['leap_mix'][0]*100:.1f}% in 2024, {MODEL['leap_mix'][1]*100:.1f}% in 2025 and {MODEL['leap_mix'][2]*100:.1f}% in 2026E. 3Q26 model share is {MODEL['q3_2026_leap_mix']*100:.1f}%, from BR8 / (BR7 + BR8), not an exact company-reported split."],
         7: ['The volume assumption rises from 750 thousand wafers in 2026E to 1.655 million in 2027E. Qualified capacity and TSMC order allocation determine how much demand ASE captures. The 2025 figure is a modeled allocation, not separately disclosed company revenue.',
-            f"Sources: {MODEL['source_file']}, Sales-buildup rows 10, 66 and 97. Annual revenue is the saved row-10 value and growth is calculated from that series. ASP is the model's direct US$/wafer assumption in row 97, not annual NT$ revenue divided by an annual average FX. Quarterly timing and FX can cause those measures to differ. Revenue uses the same series as 4-4 LEAP growth. This research thesis does not represent confirmed orders."],
-        8: ["The second line is full-process, and it is where we differ from the market. "
-            "Click one: full-process revenue grows from about 23 billion Taiwan dollars this year to 58 billion in 2027 and 126 billion in 2028, about 3.9 billion US dollars, against management guidance of about 2 billion. "
-            "Click two: growth stays above 100 percent a year through 2028. "
-            "Click three: who orders it. About two thirds of 2027 wafers are server CPUs, led by AMD's Venice and NVIDIA's Vera, then Broadcom, AWS and Marvell. "
-            "The split comes from broker research, not confirmed orders, but these are new programs ramping in 2027 and 2028, which is why we expect full-process to beat guidance.", ''],
-        10: [f"LEAP increases from {MODEL['leap_mix'][1]*100:.1f}% of ATM revenue in 2025 to {MODEL['leap_mix'][4]*100:.1f}% in 2028E. On the same annual model basis, ATM gross margin rises from {MODEL['atm_gross_margin'][1]*100:.1f}% to {MODEL['atm_gross_margin'][4]*100:.1f}%. This is forecast co-movement, not a quantified causal attribution. Materials, yield and depreciation also affect margins.",
-             f"Source: {MODEL['source_file']}, Sales-buildup CQ:CU. LEAP mix = row 8 / (row 7 + row 8). ATM gross margin = row 110 / (row 7 + row 8), weighted annual margin. 2024–25 are model historical values; 2026–28E are estimates. Model historical margin differs slightly from the reported ATM segment basis on slide 3-3."],
+            f"Sources: {MODEL['source_file']}, Sales-buildup rows 10, 66 and 97. Annual revenue is the saved row-10 value and growth is calculated from that series. ASP is the model's direct US$/wafer assumption in row 97, not annual NT$ revenue divided by an annual average FX. Quarterly timing and FX can cause those measures to differ. Revenue uses the same series as 4-2 LEAP growth. This research thesis does not represent confirmed orders."],
+        8: ["Slides 3-4 and 3-6 showed both lines growing. Full-process is where we differ from the market, so the question here is who orders it. "
+            "Click one: two server CPUs, AMD's Venice and NVIDIA's Vera, are about two thirds of 2027 wafers. "
+            "Click two: then Broadcom's Tomahawk 6 switch, AWS and Marvell. "
+            "The split comes from broker research, not confirmed orders, but these are new programs ramping in 2027 and 2028. That is why we expect full-process to beat guidance; what that is worth comes at the end of this section.", ''],
+        10: ["Slide 3-7 showed ATM gross margin passing 30 percent this quarter. Does it hold? "
+             f"Click one: LEAP's share of ATM revenue rises from {MODEL['leap_mix'][1]*100:.1f} percent in 2025 to {MODEL['leap_mix'][4]*100:.1f} percent in 2028. "
+             f"Click two: on the same annual model basis, ATM gross margin rises from {MODEL['atm_gross_margin'][1]*100:.1f} to {MODEL['atm_gross_margin'][4]*100:.1f} percent. "
+             "Click three: three reasons they move together: a richer product mix, a wider service scope as full-process grows, and fixed costs spread over more volume. "
+             "These two lines move together in our forecast; we do not claim to measure the cause. Materials, yield and depreciation matter too.", ''],
         11: [f"The capex cycle absorbs cash before the new capacity fully contributes. Free cash flow is negative in 2025–27E and NT${MODEL['fcf'][-1]/1000:.1f}bn in 2028E, below that year's NT${MODEL['dividends_paid'][-1]/1000:.1f}bn cash dividends. This is conditional on the team model assumptions.",
              'Sources: shared repository model, gov_val.FCF and DIV_PAID; Model (C) row 173 = operating cash flow (row 163) plus all investing cash flow (row 171). The definition matches chapter 6-2. This is neither OCF minus only capex nor free cash flow to the firm. 2027E capex of NT$400bn is supported by the chapter 07 DCF notes.'],
     }
@@ -228,13 +230,18 @@ def os_chart(wafers):
 
 
 def full_chart():
-    right=text(1150,60,'2027E customer mix',29,NAVY,700)+text(1150,96,'Research assumptions by wafer volume',22)
+    # 12/07: revenue bars removed (already on 3-6); the slide now shows only who orders full-process.
     firms=[('AMD Venice CPU',110),('NVIDIA Vera CPU',58),('Broadcom Tomahawk 6',40),('AWS / Annapurna',36),('Marvell',14)]
-    total=sum(v for _,v in firms)
+    total=sum(v for _,v in firms); cpu=firms[0][1]+firms[1][1]
+    body=text(20,40,f'2027E full-process wafers by customer, {total}k wafers',27,NAVY,700)+text(20,76,'Research assumptions by wafer volume, not confirmed orders',22)
+    x0,scale=400,820/firms[0][1]
     for i,(name,val) in enumerate(firms):
-        y=142+i*58;right+=text(1150,y,name,23)+rect(1150,y+12,val/total*725,13,TEAL)+text(1570,y+20,f'{val/total*100:.1f}%',24,NAVY,600,'end')
-    right+=text(1150,491,f'{168/total*100:.1f}% CPU-related shipments',29,TEAL,700)
-    return svg(banner(revenue_chart('Full',TEAL,right,140,700),'Server CPU ramps and a broader customer base support Full-process growth'),'Full-process revenue and customer shipment assumptions')
+        y=110+i*80; w=val*scale; color=TEAL if i<2 else '#739bc4'
+        part=text(x0-24,y+40,name,27,NAVY,600 if i<2 else 400,'end')+rect(x0,y+12,w,40,color,4)
+        part+=text(x0+w+16,y+42,f'{val/total*100:.1f}%  ({val}k)',25,NAVY,600)
+        body+=group(part,1 if i<2 else 2)
+    body+=group(text(1580,290,f'{cpu/total*100:.0f}%',64,TEAL,700,'end')+text(1580,330,'server CPUs',26,TEAL,600,'end'),1)
+    return svg(banner(body,'Server CPU ramps and a broader customer base support Full-process growth'),'Full-process customer shipment assumptions, 2027E')
 
 
 def margins_chart():
@@ -329,7 +336,7 @@ def cash_chart():
 
 def build_sections(chart_slide, divider, wafers):
     """Return (company, economics, duration). duration is a dict of slides shown in section 04
-    (build_deck.py places them): "full" 4-2 Full-process growth, "mix" 4-5 Mix and margins; "os" A-1 in the appendix."""
+    (build_deck.py places them): "full" 4-1 Full-process growth; "os" A-1 and "mix" A-2 in the appendix."""
     company=[divider('02','Company overview','ASE earns its profit in ATM',
                      'Packaging and testing connect chip manufacturing to the finished system.', '',
                      'This chapter covers the value chain, group structure, portfolio and end markets. Revenue mix is consolidated; application mix is within ATM.')]
@@ -344,9 +351,9 @@ def build_sections(chart_slide, divider, wafers):
       ('3-1 Business model','Key point 1 · Economics','Customers outsource expertise and capacity to ASE','Business model and customer value',business_chart(),'','Source: ASE Technology Holding FY2025 Form 20-F, Item 4.',5,''),
       ('3-2 Revenue drivers','Key point 1 · Economics','Volume, pricing and service mix determine revenue','Packaging and testing have different billable units',drivers_chart(),'','Source: supplied economics framework; company business model disclosures.',6,''),
       ('A-1 oS growth','Appendix','oS volume more than doubles in 2027E','Shared team model, 2025 modeled allocation and 2026–28E estimates',os_chart(wafers),swatches([('oS revenue',BLUE),('YoY growth',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup rows 10, 66 and 97; same revenue series as 4-4.',7,''),
-      ('4-2 Full-process growth','Key point 2 · Duration','Full-process expands with server CPU ramps','Revenue uses the shared model; customer split is a research assumption',full_chart(),swatches([('Full-process revenue',TEAL),('YoY growth',ORANGE)]),'Source: shared team model, Sales-buildup row 11; supplied broker-based customer assumptions, not confirmed orders.',8,'Revenue and growth override the original PPTX with build_samples.NT[Full]. Customer volume assumptions sum to 258 thousand wafers, matching chapter 4-2b. Customer names and allocations remain unconfirmed research assumptions.'),
+      ('4-1 Full-process growth','Key point 2 · Duration','Server CPUs are about two thirds of 2027E full-process wafers','Customer split is a research assumption; growth path is on slide 3-6',full_chart(),swatches([('Server CPU',TEAL),('Other customers','#739bc4')]),'Source: supplied broker-based customer assumptions (258k wafers, matching the team model 2027E full-process volume), not confirmed orders.',8,''),
       ('3-3 Peer margins','Key point 1 · Economics','ASE ATM gross margin reaches 30.6% in 3Q26','FY2021–25 annual results and 2026 single-quarter results shown separately',margins_chart(),swatches([(r['name'],r['color']) for r in SOURCE['peer_margin']]),'Source: ASEH, Amkor, PTI and JCET reported results and supplied research. ASE uses ATM segment margins; peers are consolidated.',9,''),
-      ('4-5 Mix and margins','Key point 2 · Duration',f"LEAP mix rises to {MODEL['leap_mix'][-1]*100:.1f}% of ATM revenue in 2028E",'2024–25 model historical values; 2026–28E estimates',mix_chart(),swatches([('Non-LEAP',GRAY),('LEAP',TEAL),('ATM GM',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup CQ:CU. LEAP mix = row 8 / (7 + 8); ATM GM = row 110 / (7 + 8).',10,''),
+      ('A-2 Mix and margins','Appendix',f"LEAP mix rises to {MODEL['leap_mix'][-1]*100:.1f}% of ATM revenue in 2028E",'2024–25 model historical values; 2026–28E estimates',mix_chart(),swatches([('Non-LEAP',GRAY),('LEAP',TEAL),('ATM GM',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup CQ:CU. LEAP mix = row 8 / (7 + 8); ATM GM = row 110 / (7 + 8).',10,''),
       ('3-4 Cash generation','Key point 1 · Economics','Expansion keeps free cash flow negative through 2027E','2024–25 actuals; 2026E includes a 4Q estimate; 2027–28E forecasts',cash_chart(),swatches([('Free cash flow',TEAL),('Cash dividends paid',NAVY)]),'Source: shared team model, Model (C) rows 163 + 171, 173 and 176. Light teal = 4Q26 estimate; 1–3Q26 FCF is actual. Definition and values match 6-2.',11,'The supplied forward NI and OCF series are not mixed with a different GitHub model version. FCF is replaced by gov_val.FCF, dividends by gov_val.DIV_PAID. FCF here equals operating plus all investing cash flow, not OCF minus capex and not FCFF. The original D&A and working-capital amounts are not retained as current forecasts. 2027E capex of NT$400bn is supported by the existing DCF notes. Original source notes above are retained for provenance; these overrides govern this merged slide.'),
     ]
     duration={}
@@ -355,7 +362,7 @@ def build_sections(chart_slide, divider, wafers):
         slide=slide.replace('class="slide s-chart s-full"','class="slide s-chart s-full ce-slide"')
         if number<=4:
             company.append(slide)
-        elif number in (7,8,10):       # oS / Full-process growth, Mix and margins: shown in section 04
+        elif number in (7,8,10):       # Full-process growth: section 04; oS growth, Mix and margins: appendix
             duration[{7:'os',8:'full',10:'mix'}[number]]=slide
         elif number==11:               # 3-4 Cash generation: removed from the deck (12/06); FCF is shown in 6-2
             continue
