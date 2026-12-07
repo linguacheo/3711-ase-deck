@@ -1,8 +1,8 @@
-"""Generate 講稿.md (the speaking script) from the speaker notes in index.html.
+"""Generate script.md (the speaking script) from the speaker notes in index.html.
 
-講稿.md is a generated file, like index.html: do not edit it by hand.
-To change what someone says, edit the slide's notes in the build scripts
-(build_deck.py, company_economics.py, gov_val.py) and rebuild.
+script.md is a generated file, like index.html: do not edit it by hand.
+To change what someone says, edit Slides/script_edit.md (see script_edit.py), or, for slides
+not listed there, the notes in the build scripts (build_deck.py, company_economics.py, gov_val.py), and rebuild.
 
 Runs automatically at the end of `python -I _build/build_deck.py`;
 can also be run on its own: `python -I _build/make_script.py` (from the Slides folder).
@@ -11,16 +11,18 @@ import hashlib
 import html
 import json
 import re
+
+import script_edit
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "講稿.md"
+OUT = ROOT / "script.md"
 ZH = Path(__file__).resolve().parent / "data" / "講稿_zh.json"   # Chinese side of the script
 
 WPM = 140          # assumed English speaking pace, words per minute
 TOTAL_MIN = 15     # presentation length
 
-# Sections included in 講稿.md. Each presenter adds their own section number
+# Sections included in script.md. Each presenter adds their own section number
 # here when their notes are ready to read out (e.g. "06").
 INCLUDE = ["04", "05", "06", "07"]
 
@@ -71,20 +73,20 @@ def fingerprint(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
 
 
-def render(slides, zh):
+def render(slides, zh, edits):
     by_sec = {}
     for s in slides:
         by_sec.setdefault(s["section"], []).append(s)
     total_words = sum(words(s["notes"]) for s in slides if not s["todo"])
     out = [
-        "# 講稿（自動產生，請勿手動修改）",
+        "# script：講稿（自動產生，請勿手動修改）",
         "",
         "這份檔案由 `_build/make_script.py` 從 `index.html` 的講者備註產生，每次執行 `python -I _build/build_deck.py` 都會一起更新。",
-        "要改講稿，請改自己段落的 build 程式裡的 notes（`build_deck.py`、`company_economics.py`、`gov_val.py`），重建後再提交。",
+        "要改講稿，直接改 `script_edit.md`（格式見檔頭說明），重建後再提交。還沒搬進 `script_edit.md` 的頁面，講稿仍在 build 程式的 notes 裡（`build_deck.py`、`company_economics.py`、`gov_val.py`）。",
         f"目前收錄的段落：{'、'.join(INCLUDE)}。要把自己的段落放進來，在 `_build/make_script.py` 的 `INCLUDE` 加上段落編號，講者名字填在 `SPEAKERS`。",
         "頁碼是整份簡報的頁碼。",
         "",
-        "中文對照寫在 `_build/data/講稿_zh.json`，以投影片的 data-title 對應（就是每頁粗體「第 N 頁 · 」後面那串）。英文講稿改了之後，該頁會標「中文需更新」；改好中文後，把那一頁的 `en` 欄位刪掉，重建時會重新記錄。",
+        "中文對照：`script_edit.md` 裡的頁面，中英文寫在同一段。其他頁面的中文寫在 `_build/data/講稿_zh.json`，以投影片的 data-title 對應（就是每頁粗體「第 N 頁 · 」後面那串）；那些頁的英文改了，會標「中文需更新」，改好中文後，把那一頁的 `en` 欄位刪掉，重建時會重新記錄。",
         "",
         f"時間以每分鐘 {WPM} 個英文字估算；佔位頁（還沒寫講稿）不計。整場 {TOTAL_MIN} 分鐘。",
         "",
@@ -128,8 +130,11 @@ def render(slides, zh):
             if s["todo"]:
                 out += [head, "", f"> 標題：{s['title']}", "", "（佔位頁，講稿待寫；草稿見 `Outline.md`）", ""]
                 continue
-            z = zh.get(s["label"], {})
             fp = fingerprint(s["notes"])
+            if s["label"] in edits:   # script_edit.md: English and Chinese are kept together
+                z = {"title": edits[s["label"]]["zh_title"] or "（待補）", "notes": edits[s["label"]]["zh"] or "（中文待補）", "en": fp}
+            else:
+                z = zh.get(s["label"], {})
             if z and "en" not in z:
                 z["en"] = fp
             if not z:
@@ -152,7 +157,7 @@ def main():
     slides = [s for s in parse(page) if s["section"] in INCLUDE]
     zh = json.loads(ZH.read_text(encoding="utf-8")) if ZH.exists() else {}
     before = json.dumps(zh, ensure_ascii=False, sort_keys=True)
-    OUT.write_text(render(slides, zh), encoding="utf-8")
+    OUT.write_text(render(slides, zh, script_edit.load()), encoding="utf-8")
     if json.dumps(zh, ensure_ascii=False, sort_keys=True) != before:   # first fingerprint of new translations
         ZH.write_text(json.dumps(zh, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {OUT.name}")

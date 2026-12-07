@@ -355,7 +355,7 @@ def build():
     S.append(divider("04", K2, "TSMC likely keeps outsourcing; full-process could extend it",
                      "TSMC's back-end is short, so it is likely to keep sending work to ASE; full-process adds customers outside TSMC.",
                      '',
-                     "Our second key point is duration: will the new capacity stay filled? We think so, through 2028, and the market has two worries. First, that TSMC takes the work back or hands it to Xintec. TSMC has said on three earnings calls that its back-end capacity is short and it is expanding work with OSAT partners, and a new supplier needs quarters of qualification. Second, that full-process is a story without orders. One slide on each."))
+                     ""))  # notes: script_edit.md
     gap_slide = chart_slide("A-3 Full-process sensitivity", "Appendix", f"NT${PRICE} assumes full-process misses guidance; at our US$3.9bn it is worth NT$657",
                          "Target price (NT$) against 2028E full-process revenue (US$bn); each dot is the model recalculated", sens_svg, sens_leg,
                          "Source: team model recalculated in Excel (12/07), only Sales-buildup CU167 (2028E full-process shipment factor) changed; target = Valuation J94 (EV/IC-ROIC). The NT$579 point is solved in the model. US$ at NT$31.96.",
@@ -366,20 +366,20 @@ def build():
     S.append(chart_slide("4-1 Xintec", K2, f"In our model ASE's wafers still grow through 2029E, even as Xintec reaches ~{COWOS_29['xintec'] / COWOS_29['total'] * 100:.0f}%",
                          "TSMC CoWoS back-end by supplier, '000 wafers", xin_svg, xin_leg,
                          "Source: team model (Sales-buildup rows 66, 77, 80, 82, 84–86); 2026E total from Fubon, 2027E from Morgan Stanley (10/30), 2028E from Morgan Stanley year-end capacity (200→260 kwpm), 2029E = 260 kwpm × 12 (model column CV, beyond the valuation year); Xintec capacity (40→50 kwpm) is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).",
-                         "The first worry: will TSMC keep sending ASE the work? These are the same bars as slide 3-4, now split by who gets the work. Click one: ASE and TSMC's own back-end. Click two: the one new supplier is Xintec, a TSMC group company; it reaches 7 percent in 2028 and 19 percent in 2029, so ASE's share falls from 79 to 67 percent. Click three: but the total keeps growing, so ASE's wafers still rise, about 20 percent in 2028 and 6 percent in 2029. Share falls; volume does not."))
+                         ""))  # notes: script_edit.md
     S.append(dur["full"])   # 4-2 Full-process customers (company_economics.py)
     S.append(divider("05", K3, "ASE is pulling away from peers",
                      "The gap is widening because of LEAP; Amkor is the competitor to watch.",
                      '',
-                     "Our third key point: can competitors cut the duration short? Two slides: how far ASE is ahead, then what could close the gap."))
+                     ""))  # notes: script_edit.md
     S.append(chart_slide("5-1 Market share", K3, "Flat at ~25% through 2025, ASE gains 11 pp of global OSAT share by 2028E",
                          "Share of global OSAT market by company, % (bars sum to 100%)", share_svg, share_leg,
                          "Source: team model (Market share rows 59–68); Gartner (outsourced OSAT, 2023–24); 2025 extrapolated; 2026E+ = ASE ATM + 9 listed top-10 peers + others (team estimates). Rest of top 10 = PTI, Huatian, Hana Micron, KYEC, ChipMOS.",
-                         "Slide 3-7 showed the margin gap; this is the scale gap. Click one: the global outsourced packaging and test market by company. Click two: ASE's share was flat at about 25 percent through 2025, then climbs to 36 percent in 2028 as LEAP ramps. Click three: Amkor, the number two, shrinks from 16 to 10 percent, so ASE goes from 1.5 times Amkor's size to 3.7 times. The gain is all LEAP, about 12 points; in mainstream packaging ASE slips about 1.5 points. So the lead, and the threat, sit in advanced packaging."))
+                         ""))  # notes: script_edit.md
     S.append(chart_slide("5-2 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Competitive threats by timing and impact on ASE (team view)", thr_svg, "",
                          "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Placement is the team's judgement.",
-                         "When could each threat bite? Click one: Xintec, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. It matters more, because it is not in our numbers and it hits full-process, where we are furthest above guidance. Click three: JCET and TFME get little TSMC CoWoS work; low impact. Click four: the long-term risk is 3D packaging like SoIC, which TSMC leads. So Amkor is the one to watch in 2028."))
+                         ""))  # notes: script_edit.md
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
     S.append(gov_html)
     S.append(val_html)
@@ -497,7 +497,8 @@ def unique_marker_ids(html):
 
 
 if __name__ == "__main__":
-    (ROOT / "index.html").write_text(unique_marker_ids(page(build())), encoding="utf-8")
+    import script_edit  # noqa: E402  speaker notes edited directly in Slides/script_edit.md
+    (ROOT / "index.html").write_text(script_edit.apply(unique_marker_ids(page(build()))), encoding="utf-8")
     print("wrote index.html")
-    import make_script  # noqa: E402  講稿.md from the speaker notes
+    import make_script  # noqa: E402  script.md from the speaker notes
     make_script.main()
