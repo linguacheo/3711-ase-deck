@@ -77,11 +77,11 @@ Our third key point is competition: can peers shorten that duration? We look at 
 
 ### English
 
-Slide 3-7 showed ASE's margin lead; this is its scale lead. Click one: global outsourced packaging and test, by company. Click two: ASE's share held at around 25 percent through 2025 and rises to 36 percent by 2028 as LEAP ramps. Click three: Amkor, the number two, falls from 16 to 10 percent, so ASE goes from 1.5 times Amkor's size to 3.7 times. The gain is driven by LEAP, about 12 points, while mainstream revenue still grows about 75 percent, nearly keeping pace with the market. ASE is widening its lead where the industry is growing fastest: advanced packaging.
+Slide 3-7 showed ASE's margin lead; this is its scale lead. Click one: global outsourced packaging and test, by company. Click two: ASE's share held at around 25 percent through 2025 and rises to 36 percent by 2028 as LEAP ramps. Click three: Amkor, the number two, falls from 16 to 10 percent, so ASE goes from 1.5 times Amkor's size to 3.7 times. The gain is driven by LEAP, about 12 points, and mainstream revenue still grows about 75 percent by 2028. ASE is widening its lead where the industry is growing fastest: advanced packaging.
 
 ### 中文
 
-3-7 頁看的是毛利率的領先，這頁看規模的領先。（點一下）全球委外封測市場，依公司拆分。（點兩下）日月光的市占到 2025 年大致維持在 25% 左右，隨 LEAP 放量，2028 年升至 36%。（點三下）第二大的 Amkor 從 16% 降到 10%，日月光的規模因此從 Amkor 的 1.5 倍擴大到 3.7 倍。增量主要來自 LEAP，約 12 個百分點；主流封裝營收仍成長約 75%，幾乎跟上市場。日月光正是在產業成長最快的先進封裝拉開差距。
+3-7 頁看的是毛利率的領先，這頁看規模的領先。（點一下）全球委外封測市場，依公司拆分。（點兩下）日月光的市占到 2025 年大致維持在 25% 左右，隨 LEAP 放量，2028 年升至 36%。（點三下）第二大的 Amkor 從 16% 降到 10%，日月光的規模因此從 Amkor 的 1.5 倍擴大到 3.7 倍。增量主要來自 LEAP，約 12 個百分點；主流封裝營收到 2028 年也仍成長約 75%。日月光正是在產業成長最快的先進封裝拉開差距。
 
 ## 5-2 Threats
 
