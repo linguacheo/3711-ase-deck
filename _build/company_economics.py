@@ -62,7 +62,7 @@ def note(slide, extra=''):
         8: ["Slides 3-4 and 3-6 showed both lines growing. Full-process is where we differ from the market, so the question here is who orders it. "
             "Click one: two server CPUs, AMD's Venice and NVIDIA's Vera, are about two thirds of 2027 wafers. "
             "Click two: then Broadcom's Tomahawk 6 switch, AWS and Marvell. "
-            "The split comes from broker research, not confirmed orders, but these are new programs ramping in 2027 and 2028. That is why we expect full-process to beat guidance; what that is worth comes at the end of this section.", ''],
+            "The split comes from broker research, not confirmed orders, but these are new programs ramping in 2027 and 2028. That is why we expect full-process to beat guidance. Next: what the two lines add up to.", ''],
         10: ["Slide 3-7 showed ATM gross margin passing 30 percent this quarter. Does it hold? "
              f"Click one: LEAP's share of ATM revenue rises from {MODEL['leap_mix'][1]*100:.1f} percent in 2025 to {MODEL['leap_mix'][4]*100:.1f} percent in 2028. "
              f"Click two: on the same annual model basis, ATM gross margin rises from {MODEL['atm_gross_margin'][1]*100:.1f} to {MODEL['atm_gross_margin'][4]*100:.1f} percent. "
