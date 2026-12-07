@@ -52,6 +52,7 @@
 .fig svg .pt{stroke:#fff;stroke-width:4}
 .fig svg .pt.c2{fill:var(--c2)}.fig svg .pt.navy{fill:var(--text-1)}.fig svg .sens-line{fill:none;stroke:var(--c2);stroke-width:4}.fig svg .sens-dot{fill:var(--c2)}.fig svg .pt.c3{fill:var(--c3)}.fig svg .pt.c4{fill:var(--c4)}
 .fig svg .pt-name{font-size:24px;font-weight:700;fill:var(--text-1)}
+.fig svg .pt-name.lab-ase{fill:var(--c1)}.fig svg .veil{fill:#fff;fill-opacity:.72}
 .fig svg .pt-sub{font-size:19px;fill:var(--text-2)}
 .s-todo .dv-num{color:var(--text-3)!important}
 .fig svg .node.cust{fill:#fff;stroke:var(--text-3);stroke-width:2}
@@ -413,7 +414,7 @@
 <rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="656" y="380" width="40" height="40"/>
 <rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="656" y="426" width="40" height="40"/>
 </svg>
-  <div class="notes">Our second key point is duration: will the new capacity stay filled? We think so, through 2028, and the market has two worries. First, that TSMC takes the work back or hands it to Xintec. TSMC has said on three earnings calls that its back-end capacity is short and it is expanding work with OSAT partners, and a new supplier needs quarters of qualification. Second, that full-process is a story without orders. One slide on each.</div>
+  <div class="notes">Our second key point is duration: can ASE keep its new capacity full? Our base case is yes, at least through 2028. The bear case rests on two concerns: that TSMC brings the work back in-house or shifts it to Xintec, and that full-process is a narrative without orders behind it. On the first, TSMC has flagged tight back-end capacity on three earnings calls and is expanding its work with OSAT partners, and any new supplier faces a qualification cycle measured in quarters.</div>
 </section>
 
 <section class="slide s-chart s-full" data-title="4-1 Xintec">
@@ -477,7 +478,7 @@
 </svg>
   </figure>
   <p class="src">Source: team model (Sales-buildup rows 66, 77, 80, 82, 84–86); 2026E total from Fubon, 2027E from Morgan Stanley (10/30), 2028E from Morgan Stanley year-end capacity (200→260 kwpm), 2029E = 260 kwpm × 12 (model column CV, beyond the valuation year); Xintec capacity (40→50 kwpm) is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).</p>
-  <div class="notes">The first worry: will TSMC keep sending ASE the work? These are the same bars as slide 3-4, now split by who gets the work. Click one: ASE and TSMC's own back-end. Click two: the one new supplier is Xintec, a TSMC group company; it reaches 7 percent in 2028 and 19 percent in 2029, so ASE's share falls from 79 to 67 percent. Click three: but the total keeps growing, so ASE's wafers still rise, about 20 percent in 2028 and 6 percent in 2029. Share falls; volume does not.</div>
+  <div class="notes">Start with TSMC. Click one: this is TSMC's CoWoS back-end, split between ASE and TSMC's in-house capacity. Click two: the only new entrant is Xintec, a TSMC affiliate. We model it at 7 percent of volume in 2028 and 19 percent in 2029, which takes ASE's share from 79 percent to 67. Click three: but the pool keeps growing with TSMC's capacity, so ASE's wafer volume still rises, by about 20 percent in 2028 and 6 percent in 2029. ASE gives up share, not volume, and it is volume that fills the capacity.</div>
 </section>
 
 <section class="slide s-chart s-full ce-slide" data-title="4-2 Full-process customers">
@@ -488,7 +489,7 @@
     <svg class="ce-svg" viewBox="0 0 1600 600" role="img" aria-label="Full-process customer shipment assumptions, 2027E"><text x="20.00" y="40.00" text-anchor="start" style="font-size:27px;fill:var(--text-1);font-weight:700">2027E full-process wafers by customer, 258k wafers</text><text x="20.00" y="76.00" text-anchor="start" style="font-size:22px;fill:var(--text-1);font-weight:400">Research assumptions by wafer volume, not confirmed orders</text><g data-step="1" data-fx="fade"><text x="376.00" y="150.00" text-anchor="end" style="font-size:27px;fill:var(--text-1);font-weight:600">AMD Venice CPU</text><rect x="400.00" y="122.00" width="820.00" height="40.00" rx="4" style="fill:var(--c2);stroke:none"/><text x="1236.00" y="152.00" text-anchor="start" style="font-size:25px;fill:var(--text-1);font-weight:600">42.6%  (110k)</text></g><g data-step="1" data-fx="fade"><text x="376.00" y="230.00" text-anchor="end" style="font-size:27px;fill:var(--text-1);font-weight:600">NVIDIA Vera CPU</text><rect x="400.00" y="202.00" width="432.36" height="40.00" rx="4" style="fill:var(--c2);stroke:none"/><text x="848.36" y="232.00" text-anchor="start" style="font-size:25px;fill:var(--text-1);font-weight:600">22.5%  (58k)</text></g><g data-step="2" data-fx="fade"><text x="376.00" y="310.00" text-anchor="end" style="font-size:27px;fill:var(--text-1);font-weight:400">Broadcom Tomahawk 6</text><rect x="400.00" y="282.00" width="298.18" height="40.00" rx="4" style="fill:#739bc4;stroke:none"/><text x="714.18" y="312.00" text-anchor="start" style="font-size:25px;fill:var(--text-1);font-weight:600">15.5%  (40k)</text></g><g data-step="2" data-fx="fade"><text x="376.00" y="390.00" text-anchor="end" style="font-size:27px;fill:var(--text-1);font-weight:400">AWS / Annapurna</text><rect x="400.00" y="362.00" width="268.36" height="40.00" rx="4" style="fill:#739bc4;stroke:none"/><text x="684.36" y="392.00" text-anchor="start" style="font-size:25px;fill:var(--text-1);font-weight:600">14.0%  (36k)</text></g><g data-step="2" data-fx="fade"><text x="376.00" y="470.00" text-anchor="end" style="font-size:27px;fill:var(--text-1);font-weight:400">Marvell</text><rect x="400.00" y="442.00" width="104.36" height="40.00" rx="4" style="fill:#739bc4;stroke:none"/><text x="520.36" y="472.00" text-anchor="start" style="font-size:25px;fill:var(--text-1);font-weight:600">5.4%  (14k)</text></g><g data-step="1" data-fx="fade"><text x="1580.00" y="290.00" text-anchor="end" style="font-size:64px;fill:var(--c2);font-weight:700">65%</text><text x="1580.00" y="330.00" text-anchor="end" style="font-size:26px;fill:var(--c2);font-weight:600">server CPUs</text></g><rect x="20.00" y="528.00" width="1560.00" height="58.00" rx="8" style="fill:#edf3fa;stroke:none"/><text x="42.00" y="566.00" text-anchor="start" style="font-size:28px;fill:var(--text-1);font-weight:600">Server CPU ramps and a broader customer base support Full-process growth</text></svg>
   </figure>
   <p class="src">Source: supplied broker-based customer assumptions (258k wafers, matching the team model 2027E full-process volume), not confirmed orders.</p>
-  <div class="notes"><p>The second worry: is full-process real? Click one: two server CPUs, AMD&#x27;s Venice and NVIDIA&#x27;s Vera, are about two thirds of 2027 wafers. Click two: then Broadcom, AWS and Marvell. The split is from broker research, not confirmed orders, but these programs ramp in 2027 and 2028, so full-process adds customers outside TSMC and can make the period longer. It is also where competition could bite.</p></div>
+  <div class="notes">The second concern is whether full-process demand is real. Click one: by our estimates, two server CPU programs, AMD's Venice and NVIDIA's Vera, account for roughly two thirds of 2027 full-process wafers. Click two: the balance comes from Broadcom, AWS and Marvell. This split is based on broker research, not confirmed orders, but these programs ramp through 2027 and 2028. Full-process brings in customers beyond TSMC, which diversifies demand and could extend the cycle. It is also where we are most exposed to competition.</div>
 </section>
 
 <section class="slide s-divider" data-title="05 · Key point 3 · Competition">
@@ -652,7 +653,7 @@
 <rect class="die" data-step="0" data-fx="fade" data-delay="0.64" x="656" y="380" width="40" height="40"/>
 <rect class="die" data-step="0" data-fx="fade" data-delay="0.67" x="656" y="426" width="40" height="40"/>
 </svg>
-  <div class="notes">Our third key point: can competitors cut the duration short? Two slides: how far ASE is ahead, then what could close the gap.</div>
+  <div class="notes">Our third key point is competition: can peers shorten that duration? We look at how far ASE is ahead, which peers could realistically compete, and when that competition could bite.</div>
 </section>
 
 <section class="slide s-chart s-full" data-title="5-1 Market share">
@@ -767,15 +768,55 @@
 </svg>
   </figure>
   <p class="src">Source: team model (Market share rows 59–68); Gartner (outsourced OSAT, 2023–24); 2025 extrapolated; 2026E+ = ASE ATM + 9 listed top-10 peers + others (team estimates). Rest of top 10 = PTI, Huatian, Hana Micron, KYEC, ChipMOS.</p>
-  <div class="notes">Slide 3-7 showed the margin gap; this is the scale gap. Click one: the global outsourced packaging and test market by company. Click two: ASE's share was flat at about 25 percent through 2025, then climbs to 36 percent in 2028 as LEAP ramps. Click three: Amkor, the number two, shrinks from 16 to 10 percent, so ASE goes from 1.5 times Amkor's size to 3.7 times. The gain is all LEAP, about 12 points; in mainstream packaging ASE slips about 1.5 points. So the lead, and the threat, sit in advanced packaging.</div>
+  <div class="notes">Slide 3-7 showed ASE's margin lead; this is its scale lead. Click one: global outsourced packaging and test, by company. Click two: ASE's share held at around 25 percent through 2025 and rises to 36 percent by 2028 as LEAP ramps. Click three: Amkor, the number two, falls from 16 to 10 percent, so ASE goes from 1.5 times Amkor's size to 3.7 times. The gain is driven by LEAP, about 12 points, and mainstream revenue still grows about 75 percent by 2028. ASE is widening its lead where the industry is growing fastest: advanced packaging.</div>
 </section>
 
-<section class="slide s-chart s-full" data-title="5-2 Threats">
+<section class="slide s-chart s-full" data-title="5-2 Peer screen">
+  <div class="top"><span class="kicker">Key point 3 · Competition</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">Among the top six OSATs, Amkor looks like the only head-on rival for ASE's AI work</h2>
+  <figure class="fig">
+    <div class="figrow"><figcaption class="figcap">TrendForce top six OSATs: what each mainly does and where it meets ASE's AI packaging (team view)</figcaption></div>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="TrendForce top six OSATs: what each does and where it meets ASE's AI work"><defs><marker id="arw6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+<text class="colhead" x="24" y="44" text-anchor="start">Company</text>
+<text class="colhead" x="360" y="44" text-anchor="end">2025 rev.</text>
+<text class="colhead" x="400" y="44" text-anchor="start">Main business</text>
+<text class="colhead" x="860" y="44" text-anchor="start">Where it meets ASE's AI work</text>
+<text class="colhead" x="1590" y="44" text-anchor="end">Verdict</text>
+<text class="colhead" x="360" y="70" text-anchor="end">US$bn</text>
+<line class="divider-line" x1="0" x2="1600" y1="84" y2="84"/>
+<text class="pt-name lab-ase" x="24" y="136">ASE (ATM)</text><text class="mval" x="360" y="136" text-anchor="end">12.4</text><text class="pt-sub" x="400" y="135">#1; LEAP US$1.6bn in 2025</text><text class="pt-sub" x="860" y="135">TSMC CoWoS oS + full-process</text>
+<line class="divider-line" x1="0" x2="1600" y1="170" y2="170"/>
+<rect class="zone" data-step="5" data-fx="fade" x="0" y="170" width="1600" height="86"/>
+<text class="pt-name" x="24" y="222">Amkor</text><text class="mval" x="360" y="222" text-anchor="end">6.7</text><text class="pt-sub" x="400" y="221">Mobile 46% of sales; Apple 30%</text><text class="pt-sub" x="860" y="221">In TSMC 3DFabric; 2.5D, 11 customers</text>
+<g class="chip chip-main" data-step="5" data-fx="pop" data-delay=".2"><rect x="1453" y="191" width="137" height="44" rx="22"/><text x="1522" y="221" text-anchor="middle">Main rival</text></g>
+<line class="divider-line" x1="0" x2="1600" y1="256" y2="256"/>
+<text class="pt-name" x="24" y="308">JCET</text><text class="mval" x="360" y="308" text-anchor="end">5.5</text><text class="pt-sub" x="400" y="307">2.5D ramping; no TSMC link disclosed</text><text class="pt-sub" x="860" y="307">Domestic sales +22%, overseas +5%</text>
+<g class="chip" data-step="2" data-fx="pop" data-delay=".2"><rect x="1343" y="277" width="247" height="44" rx="22"/><text x="1467" y="307" text-anchor="middle">Different customers</text></g>
+<rect class="veil" data-step="2" data-fx="fade" x="0" y="257" width="1327" height="84"/>
+<line class="divider-line" x1="0" x2="1600" y1="342" y2="342"/>
+<text class="pt-name" x="24" y="394">TFME</text><text class="mval" x="360" y="394" text-anchor="end">3.9</text><text class="pt-sub" x="400" y="393">AMD's main OSAT (80%+ of its work)</text><text class="pt-sub" x="860" y="393">Large CPU FCBGA; no 2.5D disclosed</text>
+<g class="chip" data-step="3" data-fx="pop" data-delay=".2"><rect x="1368" y="363" width="222" height="44" rx="22"/><text x="1479" y="393" text-anchor="middle">Different product</text></g>
+<rect class="veil" data-step="3" data-fx="fade" x="0" y="343" width="1352" height="84"/>
+<line class="divider-line" x1="0" x2="1600" y1="428" y2="428"/>
+<text class="pt-name" x="24" y="480">Powertech</text><text class="mval" x="360" y="480" text-anchor="end">2.4</text><text class="pt-sub" x="400" y="479">Memory ~48% of sales (3Q26)</text><text class="pt-sub" x="860" y="479">Panel-level fan-out, volume from 2027</text>
+<g class="chip" data-step="4" data-fx="pop" data-delay=".2"><rect x="1392" y="449" width="198" height="44" rx="22"/><text x="1491" y="479" text-anchor="middle">Different track</text></g>
+<rect class="veil" data-step="4" data-fx="fade" x="0" y="429" width="1376" height="84"/>
+<line class="divider-line" x1="0" x2="1600" y1="514" y2="514"/>
+<text class="pt-name" x="24" y="566">Huatian</text><text class="mval" x="360" y="566" text-anchor="end">2.4</text><text class="pt-sub" x="400" y="565">63.5% of sales in China</text><text class="pt-sub" x="860" y="565">Mostly local customers</text>
+<g class="chip" data-step="1" data-fx="pop" data-delay=".2"><rect x="1392" y="535" width="198" height="44" rx="22"/><text x="1491" y="565" text-anchor="middle">Domestic market</text></g>
+<rect class="veil" data-step="1" data-fx="fade" x="0" y="515" width="1376" height="84"/>
+</svg>
+  </figure>
+  <p class="src">Source: revenue from team model (Market share G9, G49–G53); Amkor 10-K and investor day; JCET 2025 annual report p.11–16; TFME 2025 annual report p.14–22; Huatian 2025 annual report; Powertech 3Q26 call (product mix; panel-level fan-out volume target 2027); TSMC 3DFabric Alliance list. Verdicts are the team's judgement.</p>
+  <div class="notes">So who could realistically take ASE's AI work? These are the six largest OSATs by revenue, and we screen them one at a time. Click one: Huatian sells about two thirds of its output in China, so it is largely a domestic play. Click two: JCET has 2.5D in production, but its growth is coming from Chinese AI customers and it discloses no link to TSMC, so the customer base is different. Click three: TFME is AMD's main packager, but what it discloses is large CPU substrate packaging, not 2.5D; at AMD it looks more like a division of labour with ASE than a contest for the same orders. Click four: Powertech overlaps in part, but memory is still about half its sales, and its AI bet is panel-level fan-out, a different format that only targets volume from 2027. Click five: that leaves Amkor, a member of TSMC's packaging alliance, with 2.5D work for eleven customers and a US plant coming in 2028. This is the competitor we track on the next slide.</div>
+</section>
+
+<section class="slide s-chart s-full" data-title="5-3 Threats">
   <div class="top"><span class="kicker">Key point 3 · Competition</span><span class="ticker">ASE Technology (3711 TT)</span></div>
   <h2 class="h2 action" data-step="0" data-fx="rise">Xintec is already in our numbers; Amkor is the real test of our full-process forecast</h2>
   <figure class="fig">
-    <div class="figrow"><figcaption class="figcap">Competitive threats by timing and impact on ASE (team view)</figcaption></div>
-    <svg viewBox="0 0 1600 600" role="img" aria-label="Competitive threats to ASE by timing and impact"><defs><marker id="arw6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+    <div class="figrow"><figcaption class="figcap">Threats by timing and impact on ASE: competition, plus data-centre demand (team view)</figcaption></div>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="Competitive threats to ASE by timing and impact"><defs><marker id="arw7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
 <rect class="zone" x="520.0" y="40" width="900.0" height="293.3333333333333" data-step="0" data-fx="fade"/>
 <text class="zone-lab" x="1404" y="74" text-anchor="end">Watch zone</text>
 <line class="gridline" x1="220.0" x2="220.0" y1="40" y2="480"/>
@@ -797,12 +838,12 @@
 <text class="axis-title" x="40" y="60">Impact on ASE</text><text class="axis-title" x="1420" y="556" text-anchor="end">When it could bite →</text>
 <g data-step="1" data-fx="pop" data-delay="0"><circle class="pt c3" cx="895.0" cy="260.0" r="18"/><text class="pt-name" x="925.0" y="258.0" text-anchor="start">Xintec enters TSMC oS</text><text class="pt-sub" x="925.0" y="288.0" text-anchor="start">7% of 2028E, ~19% of 2029E; in our model</text></g>
 <g data-step="2" data-fx="pop" data-delay="0"><circle class="pt peer" cx="670.0" cy="76.7" r="18"/><text class="pt-name" x="700.0" y="74.7" text-anchor="start">Amkor matches CoWoS-class capacity</text><text class="pt-sub" x="700.0" y="104.7" text-anchor="start">Our 2028E full-process leaves it little volume</text></g>
-<g data-step="3" data-fx="pop" data-delay="0"><circle class="pt peer" cx="445.0" cy="406.7" r="18"/><text class="pt-name" x="475.0" y="404.7" text-anchor="start">JCET, TFME, PTI</text><text class="pt-sub" x="475.0" y="434.7" text-anchor="start">2.5D in progress; little TSMC work</text></g>
-<g data-step="4" data-fx="pop" data-delay="0"><circle class="pt peer" cx="1240.0" cy="157.3" r="18"/><text class="pt-name" x="1210.0" y="155.3" text-anchor="end">Shift to SoIC / CoPoS</text><text class="pt-sub" x="1210.0" y="185.3" text-anchor="end">TSMC-led 3D; harder for OSATs</text></g>
+<g data-step="3" data-fx="pop" data-delay="0"><circle class="pt peer" cx="1240.0" cy="157.3" r="18"/><text class="pt-name" x="1210.0" y="155.3" text-anchor="end">Shift to SoIC / CoPoS</text><text class="pt-sub" x="1210.0" y="185.3" text-anchor="end">TSMC-led 3D; harder for OSATs</text></g>
+<g data-step="4" data-fx="pop" data-delay="0"><circle class="pt navy" cx="460.0" cy="296.7" r="18"/><text class="pt-name" x="490.0" y="294.7" text-anchor="start">Data-centre demand slows</text><text class="pt-sub" x="490.0" y="324.7" text-anchor="start">Not competition; full-process 2028E already −5%</text></g>
 </svg>
   </figure>
-  <p class="src">Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Placement is the team's judgement.</p>
-  <div class="notes">When could each threat bite? Click one: Xintec, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. It matters more, because it is not in our numbers and it hits full-process, where we are furthest above guidance. Click three: JCET and TFME get little TSMC CoWoS work; low impact. Click four: the long-term risk is 3D packaging like SoIC, which TSMC leads. So Amkor is the one to watch in 2028.</div>
+  <p class="src">Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model, Excel recalculation (Sales-buildup CU161/CU167; Valuation J94). Placement is the team's judgement.</p>
+  <div class="notes">So when could the remaining threats materialise? Click one: Xintec, already reflected in our estimates. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it targets full-process, where we sit furthest above guidance. Click three: longer term, the shift to 3D packaging such as SoIC, which TSMC leads, could narrow the OSAT role. Click four: one risk that is not about competition is a slowdown in data-centre spending. Our base case already trims 2028 full-process by 5 percent; if ASE's TSMC volume also fell 10 percent, the target would drop to about 632, just below our 10 percent buy threshold, so we will keep a close eye on hyperscaler capex. Net, on competition, Amkor is the key risk to monitor through 2028.</div>
 </section>
 
 <section class="slide s-divider" data-title="06 · Governance">
@@ -974,7 +1015,7 @@
   <h2 class="h2 action" data-step="0" data-fx="rise">ASE passes four of five governance questions; the flag is a dividend above free cash flow</h2>
   <figure class="fig">
     <div class="figrow"><figcaption class="figcap">Five governance questions, answered from ASE's FY2025 annual report (Form 20-F)</figcaption><div class="legend"><span><i style="background:var(--accent)"></i>Chang family seat</span><span><i style="background:var(--muted)"></i>Other executive</span><span><i style="background:var(--c2)"></i>Independent</span></div></div>
-    <svg viewBox="0 0 1600 600" role="img" aria-label="Five governance questions and what we found for ASE"><defs><marker id="arw8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="Five governance questions and what we found for ASE"><defs><marker id="arw9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
 <text class="colhead" x="40" y="30">Question</text><text class="colhead" x="520" y="30">What we found (FY2025 20-F)</text><text class="colhead" x="1370" y="30">Verdict</text>
 <g data-step="1" data-fx="rise" data-delay="0.00"><rect class="sc-row" x="20" y="70" width="1560" height="84" rx="10"/><text class="sc-q" x="40" y="122">Board: diverse background?</text><text class="sc-f" x="520" y="106">9 seats, 3 independent; 4 are Chang family</text><text class="sc-f2" x="520" y="138">chairman, his brother, daughter, son-in-law</text><rect class="vchip v-watch" x="1370" y="90" width="170" height="44" rx="22"/><text class="vchip-t v-watch" x="1455" y="120" text-anchor="middle">Watch</text>
 <rect class="seat seat-fam" x="1095" y="100" width="22" height="22" rx="4"/>
@@ -1006,7 +1047,7 @@
   <h2 class="h2 action" data-step="0" data-fx="rise">Since 2024 dividends exceed free cash flow, so ASE borrows to pay them</h2>
   <figure class="fig">
     <div class="figrow"><figcaption class="figcap">Cash dividends paid and free cash flow (NT$bn, left); payout ratio (right)</figcaption><div class="legend"><span><i style="background:var(--accent)"></i>Cash dividends paid</span><span><i style="background:var(--c2)"></i>Free cash flow</span><span><i style="background:var(--c2);opacity:.4"></i>4Q26 estimate</span><span><i class="ln" style="background:var(--c3)"></i>Payout (right)</span></div></div>
-    <svg viewBox="0 0 1600 600" role="img" aria-label="Cash dividends paid versus free cash flow, 2019 to 2028E"><defs><marker id="arw9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="Cash dividends paid versus free cash flow, 2019 to 2028E"><defs><marker id="arw10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
 <line class="gridline" x1="110" x2="1260" y1="500.0" y2="500.0"/><text class="axis" x="94" y="507.0" text-anchor="end">-200</text>
 <line class="gridline" x1="110" x2="1260" y1="434.3" y2="434.3"/><text class="axis" x="94" y="441.3" text-anchor="end">-150</text>
 <line class="gridline" x1="110" x2="1260" y1="368.6" y2="368.6"/><text class="axis" x="94" y="375.6" text-anchor="end">-100</text>
@@ -1238,7 +1279,7 @@
   <h2 class="h2 action" data-step="0" data-fx="rise">EV/IC moves with ROIC; at NT$579 the market pays 16.3× ROIC, just above the 15.7× median</h2>
   <figure class="fig">
     <div class="figrow"><figcaption class="figcap">Forward EV/IC (left axis) vs. forward ROIC (right axis), weekly, 2019 – 4 Dec 2026</figcaption><div class="legend"><span><i class="ln" style="background:var(--c1)"></i>EV/IC</span><span><i class="ln" style="background:var(--c2)"></i>ROIC</span><span><i class="ln dash"></i>Median</span></div></div>
-    <svg viewBox="0 0 1600 600" role="img" aria-label="ASE 12-month forward EV/IC and ROIC, weekly, 2019 to 2026"><defs><marker id="arw11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="ASE 12-month forward EV/IC and ROIC, weekly, 2019 to 2026"><defs><marker id="arw12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
 <line class="gridline" x1="100" x2="1300" y1="500.0" y2="500.0"/><text class="axis ax-l" x="84" y="507.0" text-anchor="end">0.0×</text><text class="axis ax-r" x="1316" y="507.0">0%</text>
 <line class="gridline" x1="100" x2="1300" y1="385.0" y2="385.0"/><text class="axis ax-l" x="84" y="392.0" text-anchor="end">1.0×</text><text class="axis ax-r" x="1316" y="392.0">5%</text>
 <line class="gridline" x1="100" x2="1300" y1="270.0" y2="270.0"/><text class="axis ax-l" x="84" y="277.0" text-anchor="end">2.0×</text><text class="axis ax-r" x="1316" y="277.0">10%</text>
@@ -1276,7 +1317,7 @@
   <h2 class="h2 action" data-step="0" data-fx="rise">2028E ROIC of 18% × the 15.7× median gives a target EV/IC of 2.85× and NT$657</h2>
   <figure class="fig">
     <div class="figrow"><figcaption class="figcap">EV/IC vs. ROIC target price, 12 months out (end-2027, on 2028E)</figcaption></div>
-    <svg viewBox="0 0 1600 600" role="img" aria-label="How the EV/IC target price is built, 2028E"><defs><marker id="arw12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="How the EV/IC target price is built, 2028E"><defs><marker id="arw13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
 <g data-step="1" data-fx="rise" data-delay="0.00"><rect class="node cust" x="40" y="60" width="260" height="120" rx="12"/><text class="node-s" x="170.0" y="100" text-anchor="middle">ROIC, 2028E</text><text class="node-big" x="170.0" y="152" text-anchor="middle">18.1%</text></g>
 <text class="op" data-step="1" data-fx="fade" data-delay="0.15" x="335" y="140" text-anchor="middle">×</text>
 <g data-step="1" data-fx="rise" data-delay="0.20"><rect class="node cust" x="370" y="60" width="300" height="120" rx="12"/><text class="node-s" x="520.0" y="100" text-anchor="middle">Median EV/IC ÷ ROIC</text><text class="node-big" x="520.0" y="152" text-anchor="middle">15.7×</text></g>
@@ -1301,7 +1342,7 @@
   <h2 class="h2 action" data-step="0" data-fx="rise">DCF gives NT$656, in line with NT$657 from EV/IC; 83% of the value is in the terminal year</h2>
   <figure class="fig">
     <div class="figrow"><figcaption class="figcap">WACC 8.03%, g 2.0%, long-run margin 15.2%, terminal capex = D&A</figcaption><div class="legend"><span><i style="background:var(--c1)"></i>Stage I · team model, 2027–28E</span><span><i style="background:var(--c2)"></i>Stage II · fade to long run, 2029–33E</span></div></div>
-    <svg viewBox="0 0 1600 600" role="img" aria-label="DCF: free cash flow to firm 2027E to 2033E, and enterprise value"><defs><marker id="arw13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="DCF: free cash flow to firm 2027E to 2033E, and enterprise value"><defs><marker id="arw14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
 <text class="colhead" x="40" y="20">Free cash flow to firm, NT$bn</text>
 <line class="gridline" x1="100" x2="1000" y1="500.0" y2="500.0"/><text class="axis" x="84" y="507.0" text-anchor="end">-150</text>
 <line class="gridline" x1="100" x2="1000" y1="397.8" y2="397.8"/><text class="axis" x="84" y="404.8" text-anchor="end">-50</text>
@@ -1348,7 +1389,7 @@
   <h2 class="h2 action" data-step="0" data-fx="rise">EV/IC (NT$657) and DCF (NT$656) both sit well above the NT$579 share price</h2>
   <figure class="fig">
     <div class="figrow"><figcaption class="figcap">12-month target price, EV/IC vs. DCF (end-2027, on 2028E), NT$</figcaption><div class="legend"><span><i style="background:var(--c1)"></i>12-month target price</span><span><i class="ln dash"></i>Share price</span></div></div>
-    <svg viewBox="0 0 1600 600" role="img" aria-label="12-month target price by valuation method versus the share price"><defs><marker id="arw14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="12-month target price by valuation method versus the share price"><defs><marker id="arw15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
 <line class="gridline" x1="520.0" x2="520.0" y1="50" y2="440"/><text class="axis" x="520.0" y="478" text-anchor="middle">550</text>
 <line class="gridline" x1="716.0" x2="716.0" y1="50" y2="440"/><text class="axis" x="716.0" y="478" text-anchor="middle">600</text>
 <line class="gridline" x1="912.0" x2="912.0" y1="50" y2="440"/><text class="axis" x="912.0" y="478" text-anchor="middle">650</text>
@@ -1371,7 +1412,7 @@
     <div>
       <p class="kicker">Back to conclusion</p>
       <h1 class="h1">BUY, NT$657: what would change our view</h1>
-      <p class="lede">To hold (< ~NT$637): 2028E full-process below ~US$3.3bn, TSMC 2028E CoWoS ~7% below our capacity estimate, or ~200k more back-end kept by TSMC and other OSATs. To sell (< NT$579): full-process only at guidance and CoWoS −10%. Upside: ATM margin at guidance, NT$686. Risk (from 04–05): base case has no slowdown in CoWoS, full-process 2028E already −5%; ASE 2028E oS −10% → NT$632.</p>
+      <p class="lede">To hold (< ~NT$637): 2028E full-process below ~US$3.3bn, TSMC 2028E CoWoS ~7% below our capacity estimate, or ~200k more back-end kept by TSMC and other OSATs. To sell (< NT$579): full-process only at guidance and CoWoS −10%. Upside: ATM margin at guidance, NT$686.</p>
       <span class="todo-tag">To be completed by ____</span>
     </div>
   </div>
@@ -1418,7 +1459,7 @@
   <h2 class="h2 action" data-step="0" data-fx="rise">NT$579 assumes full-process misses guidance; at our US$3.9bn it is worth NT$657</h2>
   <figure class="fig">
     <div class="figrow"><figcaption class="figcap">Target price (NT$) against 2028E full-process revenue (US$bn); each dot is the model recalculated</figcaption></div>
-    <svg viewBox="0 0 1600 600" role="img" aria-label="Target price against 2028E full-process revenue, team model recalculated"><defs><marker id="arw17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+    <svg viewBox="0 0 1600 600" role="img" aria-label="Target price against 2028E full-process revenue, team model recalculated"><defs><marker id="arw18" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
 <line class="gridline" x1="120" x2="1330" y1="500.0" y2="500.0"/><text class="axis" x="104" y="507.0" text-anchor="end">540</text>
 <line class="gridline" x1="120" x2="1330" y1="434.3" y2="434.3"/><text class="axis" x="104" y="441.3" text-anchor="end">560</text>
 <line class="gridline" x1="120" x2="1330" y1="368.6" y2="368.6"/><text class="axis" x="104" y="375.6" text-anchor="end">580</text>

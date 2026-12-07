@@ -181,7 +181,49 @@ def xintec_chart():
     return '\n'.join(o), legend
 
 
-# ------------------------------------------------------------------ 5-2 threat map
+# ------------------------------------------------------------------ 5-2 peer screen (TrendForce top six; revenue = model Market share G9, G49-G53)
+PEERS = [  # name, 2025 revenue US$bn, what it mainly does, where it meets ASE's AI work, verdict, step
+    ("ASE (ATM)", 12.4, "#1; LEAP US$1.6bn in 2025", "TSMC CoWoS oS + full-process", "", 0),
+    ("Amkor", 6.7, "Mobile 46% of sales; Apple 30%", "In TSMC 3DFabric; 2.5D, 11 customers", "Main rival", 5),
+    ("JCET", 5.5, "2.5D ramping; no TSMC link disclosed", "Domestic sales +22%, overseas +5%", "Different customers", 2),
+    ("TFME", 3.9, "AMD's main OSAT (80%+ of its work)", "Large CPU FCBGA; no 2.5D disclosed", "Different product", 3),
+    ("Powertech", 2.4, "Memory ~48% of sales (3Q26)", "Panel-level fan-out, volume from 2027", "Different track", 4),
+    ("Huatian", 2.4, "63.5% of sales in China", "Mostly local customers", "Domestic market", 1),
+]
+
+
+def peer_chart():
+    o = svg_open("TrendForce top six OSATs: what each does and where it meets ASE's AI work")
+    cols = [(24, "Company"), (360, "2025 rev."), (400, "Main business"), (860, "Where it meets ASE's AI work"), (1590, "Verdict")]
+    y0, rh = 44, 86
+    for x, h in cols:
+        anc = "end" if h in ("2025 rev.", "Verdict") else "start"
+        o.append(f'<text class="colhead" x="{x}" y="{y0}" text-anchor="{anc}">{h}</text>')
+    o.append(f'<text class="colhead" x="360" y="{y0 + 26}" text-anchor="end">US$bn</text>')
+    for k, (name, rev, what, meet, verdict, step) in enumerate(PEERS):
+        yt = y0 + 40 + k * rh
+        yc = yt + rh / 2
+        main = name.startswith("ASE")
+        o.append(f'<line class="divider-line" x1="0" x2="1600" y1="{yt:.0f}" y2="{yt:.0f}"/>')
+        if step == 5:
+            o.append(f'<rect class="zone" data-step="5" data-fx="fade" x="0" y="{yt:.0f}" width="1600" height="{rh}"/>')
+        o.append(f'<text class="pt-name{" lab-ase" if main else ""}" x="24" y="{yc + 9:.0f}">{name}</text>'
+                 f'<text class="mval" x="360" y="{yc + 9:.0f}" text-anchor="end">{rev:.1f}</text>'
+                 f'<text class="pt-sub" x="400" y="{yc + 8:.0f}">{what}</text>'
+                 f'<text class="pt-sub" x="860" y="{yc + 8:.0f}">{meet}</text>')
+        if verdict:
+            w = 15 + 12.2 * len(verdict)
+            chip = "chip chip-main" if step == 5 else "chip"
+            o.append(f'<g class="{chip}" data-step="{step}" data-fx="pop" data-delay=".2">'
+                     f'<rect x="{1590 - w:.0f}" y="{yc - 22:.0f}" width="{w:.0f}" height="44" rx="22"/>'
+                     f'<text x="{1590 - w / 2:.0f}" y="{yc + 8:.0f}" text-anchor="middle">{verdict}</text></g>')
+            if step < 5:   # screened out: grey the row
+                o.append(f'<rect class="veil" data-step="{step}" data-fx="fade" x="0" y="{yt + 1:.0f}" width="{1590 - w - 16:.0f}" height="{rh - 2}"/>')
+    o.append('</svg>')
+    return '\n'.join(o), ''
+
+
+# ------------------------------------------------------------------ 5-3 threat map
 def threat_chart():
     o = svg_open("Competitive threats to ASE by timing and impact")
     x0, x1, y0, y1 = 220, 1420, 40, 480
@@ -205,8 +247,8 @@ def threat_chart():
     pts = [
         (1, 2028.75, 1.0, "Xintec enters TSMC oS", "7% of 2028E, ~19% of 2029E; in our model", "c3"),
         (2, 2028.0, 2.25, "Amkor matches CoWoS-class capacity", "Our 2028E full-process leaves it little volume", "peer"),
-        (3, 2027.25, 0.0, "JCET, TFME, PTI", "2.5D in progress; little TSMC work", "peer"),
-        (4, 2029.9, 1.7, "Shift to SoIC / CoPoS", "TSMC-led 3D; harder for OSATs", "peer"),
+        (3, 2029.9, 1.7, "Shift to SoIC / CoPoS", "TSMC-led 3D; harder for OSATs", "peer"),
+        (4, 2027.3, 0.75, "Data-centre demand slows", "Not competition; full-process 2028E already −5%", "navy"),
     ]
     for step, t, lvl, name, sub, cls in pts:
         cxp, cyp = X(t), Y(lvl)
@@ -340,6 +382,7 @@ def build():
     sens_svg, sens_leg = full_sens_chart()
     xin_svg, xin_leg = xintec_chart()
     thr_svg, _ = threat_chart()
+    peer_svg, _ = peer_chart()
     K1, K2, K3 = "Key point 1 · Economics", "Key point 2 · Duration", "Key point 3 · Competition"
     S = []
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
@@ -355,7 +398,7 @@ def build():
     S.append(divider("04", K2, "TSMC likely keeps outsourcing; full-process could extend it",
                      "TSMC's back-end is short, so it is likely to keep sending work to ASE; full-process adds customers outside TSMC.",
                      '',
-                     "Our second key point is duration: will the new capacity stay filled? We think so, through 2028, and the market has two worries. First, that TSMC takes the work back or hands it to Xintec. TSMC has said on three earnings calls that its back-end capacity is short and it is expanding work with OSAT partners, and a new supplier needs quarters of qualification. Second, that full-process is a story without orders. One slide on each."))
+                     ""))  # notes: script_edit.md
     gap_slide = chart_slide("A-3 Full-process sensitivity", "Appendix", f"NT${PRICE} assumes full-process misses guidance; at our US$3.9bn it is worth NT$657",
                          "Target price (NT$) against 2028E full-process revenue (US$bn); each dot is the model recalculated", sens_svg, sens_leg,
                          "Source: team model recalculated in Excel (12/07), only Sales-buildup CU167 (2028E full-process shipment factor) changed; target = Valuation J94 (EV/IC-ROIC). The NT$579 point is solved in the model. US$ at NT$31.96.",
@@ -366,32 +409,35 @@ def build():
     S.append(chart_slide("4-1 Xintec", K2, f"In our model ASE's wafers still grow through 2029E, even as Xintec reaches ~{COWOS_29['xintec'] / COWOS_29['total'] * 100:.0f}%",
                          "TSMC CoWoS back-end by supplier, '000 wafers", xin_svg, xin_leg,
                          "Source: team model (Sales-buildup rows 66, 77, 80, 82, 84–86); 2026E total from Fubon, 2027E from Morgan Stanley (10/30), 2028E from Morgan Stanley year-end capacity (200→260 kwpm), 2029E = 260 kwpm × 12 (model column CV, beyond the valuation year); Xintec capacity (40→50 kwpm) is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).",
-                         "The first worry: will TSMC keep sending ASE the work? These are the same bars as slide 3-4, now split by who gets the work. Click one: ASE and TSMC's own back-end. Click two: the one new supplier is Xintec, a TSMC group company; it reaches 7 percent in 2028 and 19 percent in 2029, so ASE's share falls from 79 to 67 percent. Click three: but the total keeps growing, so ASE's wafers still rise, about 20 percent in 2028 and 6 percent in 2029. Share falls; volume does not."))
+                         ""))  # notes: script_edit.md
     S.append(dur["full"])   # 4-2 Full-process customers (company_economics.py)
     S.append(divider("05", K3, "ASE is pulling away from peers",
                      "The gap is widening because of LEAP; Amkor is the competitor to watch.",
                      '',
-                     "Our third key point: can competitors cut the duration short? Two slides: how far ASE is ahead, then what could close the gap."))
+                     ""))  # notes: script_edit.md
     S.append(chart_slide("5-1 Market share", K3, "Flat at ~25% through 2025, ASE gains 11 pp of global OSAT share by 2028E",
                          "Share of global OSAT market by company, % (bars sum to 100%)", share_svg, share_leg,
                          "Source: team model (Market share rows 59–68); Gartner (outsourced OSAT, 2023–24); 2025 extrapolated; 2026E+ = ASE ATM + 9 listed top-10 peers + others (team estimates). Rest of top 10 = PTI, Huatian, Hana Micron, KYEC, ChipMOS.",
-                         "Slide 3-7 showed the margin gap; this is the scale gap. Click one: the global outsourced packaging and test market by company. Click two: ASE's share was flat at about 25 percent through 2025, then climbs to 36 percent in 2028 as LEAP ramps. Click three: Amkor, the number two, shrinks from 16 to 10 percent, so ASE goes from 1.5 times Amkor's size to 3.7 times. The gain is all LEAP, about 12 points; in mainstream packaging ASE slips about 1.5 points. So the lead, and the threat, sit in advanced packaging."))
-    S.append(chart_slide("5-2 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
-                         "Competitive threats by timing and impact on ASE (team view)", thr_svg, "",
-                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Placement is the team's judgement.",
-                         "When could each threat bite? Click one: Xintec, already in our numbers. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. It matters more, because it is not in our numbers and it hits full-process, where we are furthest above guidance. Click three: JCET and TFME get little TSMC CoWoS work; low impact. Click four: the long-term risk is 3D packaging like SoIC, which TSMC leads. So Amkor is the one to watch in 2028."))
+                         ""))  # notes: script_edit.md
+    S.append(chart_slide("5-2 Peer screen", K3, "Among the top six OSATs, Amkor looks like the only head-on rival for ASE's AI work",
+                         "TrendForce top six OSATs: what each mainly does and where it meets ASE's AI packaging (team view)", peer_svg, "",
+                         "Source: revenue from team model (Market share G9, G49–G53); Amkor 10-K and investor day; JCET 2025 annual report p.11–16; TFME 2025 annual report p.14–22; Huatian 2025 annual report; Powertech 3Q26 call (product mix; panel-level fan-out volume target 2027); TSMC 3DFabric Alliance list. Verdicts are the team's judgement.",
+                         ""))  # notes: script_edit.md
+    S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
+                         "Threats by timing and impact on ASE: competition, plus data-centre demand (team view)", thr_svg, "",
+                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model, Excel recalculation (Sales-buildup CU161/CU167; Valuation J94). Placement is the team's judgement.",
+                         ""))  # notes: script_edit.md
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
     S.append(gov_html)
     S.append(val_html)
-    # RISK NOTE for section 08 (from sections 04-05, 12/08; moved out of Duration on purpose, see PR):
+    # Demand-slowdown risk now sits on 5-3 Threats (click 4, 12/08). Backup numbers for Q&A:
     #   Base case: a data-center slowdown does not touch TSMC CoWoS / ASE oS (Sales-buildup CU161 = 1);
     #   2028E full-process already takes 5% off (CU167 = 0.95). Target price, Excel recalculation on a model copy (Valuation J94):
     #     base 656.8 (+13.4%) | full-process x0.9 649.7 (+12.2%) | ASE oS x0.9 632.0 (+9.1%, hold)
     #     oS and full-process both x0.9 624.9 (+7.9%) | 2028E full-process ~US$3.3bn (CU167 0.80) 635.6 (+9.8%, hold)
     S.append(placeholder("08", "Back to conclusion", "BUY, NT$657: what would change our view",
                          "To hold (< ~NT$637): 2028E full-process below ~US$3.3bn, TSMC 2028E CoWoS ~7% below our capacity estimate, or ~200k more back-end kept by TSMC and other OSATs. "
-                         "To sell (< NT$579): full-process only at guidance and CoWoS −10%. Upside: ATM margin at guidance, NT$686. "
-                         "Risk (from 04–05): base case has no slowdown in CoWoS, full-process 2028E already −5%; ASE 2028E oS −10% → NT$632."))
+                         "To sell (< NT$579): full-process only at guidance and CoWoS −10%. Upside: ATM margin at guidance, NT$686."))
     S.append(placeholder("A", "Appendix", "Financial statements, sales build-up, mainstream ATM, sensitivity",
                          "Three statements must go in the appendix."))
     S.append(dur["os"])   # A-1 oS growth (company_economics.py)
@@ -426,6 +472,7 @@ EXTRA_CSS = """
 .fig svg .pt{stroke:#fff;stroke-width:4}
 .fig svg .pt.c2{fill:var(--c2)}.fig svg .pt.navy{fill:var(--text-1)}.fig svg .sens-line{fill:none;stroke:var(--c2);stroke-width:4}.fig svg .sens-dot{fill:var(--c2)}.fig svg .pt.c3{fill:var(--c3)}.fig svg .pt.c4{fill:var(--c4)}
 .fig svg .pt-name{font-size:24px;font-weight:700;fill:var(--text-1)}
+.fig svg .pt-name.lab-ase{fill:var(--c1)}.fig svg .veil{fill:#fff;fill-opacity:.72}
 .fig svg .pt-sub{font-size:19px;fill:var(--text-2)}
 .s-todo .dv-num{color:var(--text-3)!important}
 .fig svg .node.cust{fill:#fff;stroke:var(--text-3);stroke-width:2}
@@ -497,7 +544,8 @@ def unique_marker_ids(html):
 
 
 if __name__ == "__main__":
-    (ROOT / "index.html").write_text(unique_marker_ids(page(build())), encoding="utf-8")
+    import script_edit  # noqa: E402  speaker notes edited directly in Slides/script_edit.md
+    (ROOT / "index.html").write_text(script_edit.apply(unique_marker_ids(page(build()))), encoding="utf-8")
     print("wrote index.html")
-    import make_script  # noqa: E402  講稿.md from the speaker notes
+    import make_script  # noqa: E402  script.md from the speaker notes
     make_script.main()
