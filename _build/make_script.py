@@ -31,7 +31,7 @@ SPEAKERS = {
     "06": "黃杉彬", "07": "黃杉彬", "08": "黃杉彬",
 }
 
-SECTION_RE = re.compile(r'<section class="slide([^"]*)" data-title="([^"]*)">(.*?)</section>', re.S)
+SECTION_RE = re.compile(r'<section class="slide([^"]*)" data-title="([^"]*)"[^>]*>(.*?)</section>', re.S)
 NOTES_RE = re.compile(r'<div class="notes">(.*?)</div>', re.S)
 TITLE_RE = re.compile(r'<h[12] class="h[12][^"]*"[^>]*>(.*?)</h[12]>', re.S)
 MONEY_RE = re.compile(r'(?:NT|US)\$\s?\d{1,3}(?:,\d{3})*(?:\.\d+)?(?:bn|mn)?')
