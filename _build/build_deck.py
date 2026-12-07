@@ -181,7 +181,49 @@ def xintec_chart():
     return '\n'.join(o), legend
 
 
-# ------------------------------------------------------------------ 5-2 threat map
+# ------------------------------------------------------------------ 5-2 peer screen (TrendForce top six; revenue = model Market share G9, G49-G53)
+PEERS = [  # name, 2025 revenue US$bn, what it mainly does, where it meets ASE's AI work, verdict, step
+    ("ASE (ATM)", 12.4, "#1; LEAP US$1.6bn in 2025", "TSMC CoWoS oS + full-process", "", 0),
+    ("Amkor", 6.7, "Mobile 46% of sales; Apple 30%", "In TSMC 3DFabric; 2.5D, 11 customers", "Main rival", 5),
+    ("JCET", 5.5, "2.5D ramping; no TSMC link disclosed", "Domestic sales +22%, overseas +5%", "Different customers", 2),
+    ("TFME", 3.9, "AMD's main OSAT (80%+ of its work)", "Large CPU FCBGA; no 2.5D disclosed", "Different product", 3),
+    ("Powertech", 2.4, "Memory ~48% of sales (3Q26)", "Panel-level fan-out, volume from 2027", "Different track", 4),
+    ("Huatian", 2.4, "63.5% of sales in China", "Mostly local customers", "Domestic market", 1),
+]
+
+
+def peer_chart():
+    o = svg_open("TrendForce top six OSATs: what each does and where it meets ASE's AI work")
+    cols = [(24, "Company"), (360, "2025 rev."), (400, "Main business"), (860, "Where it meets ASE's AI work"), (1590, "Verdict")]
+    y0, rh = 44, 86
+    for x, h in cols:
+        anc = "end" if h in ("2025 rev.", "Verdict") else "start"
+        o.append(f'<text class="colhead" x="{x}" y="{y0}" text-anchor="{anc}">{h}</text>')
+    o.append(f'<text class="colhead" x="360" y="{y0 + 26}" text-anchor="end">US$bn</text>')
+    for k, (name, rev, what, meet, verdict, step) in enumerate(PEERS):
+        yt = y0 + 40 + k * rh
+        yc = yt + rh / 2
+        main = name.startswith("ASE")
+        o.append(f'<line class="divider-line" x1="0" x2="1600" y1="{yt:.0f}" y2="{yt:.0f}"/>')
+        if step == 5:
+            o.append(f'<rect class="zone" data-step="5" data-fx="fade" x="0" y="{yt:.0f}" width="1600" height="{rh}"/>')
+        o.append(f'<text class="pt-name{" lab-ase" if main else ""}" x="24" y="{yc + 9:.0f}">{name}</text>'
+                 f'<text class="mval" x="360" y="{yc + 9:.0f}" text-anchor="end">{rev:.1f}</text>'
+                 f'<text class="pt-sub" x="400" y="{yc + 8:.0f}">{what}</text>'
+                 f'<text class="pt-sub" x="860" y="{yc + 8:.0f}">{meet}</text>')
+        if verdict:
+            w = 15 + 12.2 * len(verdict)
+            chip = "chip chip-main" if step == 5 else "chip"
+            o.append(f'<g class="{chip}" data-step="{step}" data-fx="pop" data-delay=".2">'
+                     f'<rect x="{1590 - w:.0f}" y="{yc - 22:.0f}" width="{w:.0f}" height="44" rx="22"/>'
+                     f'<text x="{1590 - w / 2:.0f}" y="{yc + 8:.0f}" text-anchor="middle">{verdict}</text></g>')
+            if step < 5:   # screened out: grey the row
+                o.append(f'<rect class="veil" data-step="{step}" data-fx="fade" x="0" y="{yt + 1:.0f}" width="{1590 - w - 16:.0f}" height="{rh - 2}"/>')
+    o.append('</svg>')
+    return '\n'.join(o), ''
+
+
+# ------------------------------------------------------------------ 5-3 threat map
 def threat_chart():
     o = svg_open("Competitive threats to ASE by timing and impact")
     x0, x1, y0, y1 = 220, 1420, 40, 480
@@ -205,8 +247,7 @@ def threat_chart():
     pts = [
         (1, 2028.75, 1.0, "Xintec enters TSMC oS", "7% of 2028E, ~19% of 2029E; in our model", "c3"),
         (2, 2028.0, 2.25, "Amkor matches CoWoS-class capacity", "Our 2028E full-process leaves it little volume", "peer"),
-        (3, 2027.25, 0.0, "JCET, TFME, PTI", "2.5D in progress; little TSMC work", "peer"),
-        (4, 2029.9, 1.7, "Shift to SoIC / CoPoS", "TSMC-led 3D; harder for OSATs", "peer"),
+        (3, 2029.9, 1.7, "Shift to SoIC / CoPoS", "TSMC-led 3D; harder for OSATs", "peer"),
     ]
     for step, t, lvl, name, sub, cls in pts:
         cxp, cyp = X(t), Y(lvl)
@@ -340,6 +381,7 @@ def build():
     sens_svg, sens_leg = full_sens_chart()
     xin_svg, xin_leg = xintec_chart()
     thr_svg, _ = threat_chart()
+    peer_svg, _ = peer_chart()
     K1, K2, K3 = "Key point 1 · Economics", "Key point 2 · Duration", "Key point 3 · Competition"
     S = []
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
@@ -376,7 +418,11 @@ def build():
                          "Share of global OSAT market by company, % (bars sum to 100%)", share_svg, share_leg,
                          "Source: team model (Market share rows 59–68); Gartner (outsourced OSAT, 2023–24); 2025 extrapolated; 2026E+ = ASE ATM + 9 listed top-10 peers + others (team estimates). Rest of top 10 = PTI, Huatian, Hana Micron, KYEC, ChipMOS.",
                          ""))  # notes: script_edit.md
-    S.append(chart_slide("5-2 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
+    S.append(chart_slide("5-2 Peer screen", K3, "Among the top six OSATs, Amkor looks like the only head-on rival for ASE's AI work",
+                         "TrendForce top six OSATs: what each mainly does and where it meets ASE's AI packaging (team view)", peer_svg, "",
+                         "Source: revenue from team model (Market share G9, G49–G53); Amkor 10-K and investor day; JCET 2025 annual report p.11–16; TFME 2025 annual report p.14–22; Huatian 2025 annual report; Powertech 3Q26 call (product mix; panel-level fan-out volume target 2027); TSMC 3DFabric Alliance list. Verdicts are the team's judgement.",
+                         ""))  # notes: script_edit.md
+    S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Competitive threats by timing and impact on ASE (team view)", thr_svg, "",
                          "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Placement is the team's judgement.",
                          ""))  # notes: script_edit.md
@@ -426,6 +472,7 @@ EXTRA_CSS = """
 .fig svg .pt{stroke:#fff;stroke-width:4}
 .fig svg .pt.c2{fill:var(--c2)}.fig svg .pt.navy{fill:var(--text-1)}.fig svg .sens-line{fill:none;stroke:var(--c2);stroke-width:4}.fig svg .sens-dot{fill:var(--c2)}.fig svg .pt.c3{fill:var(--c3)}.fig svg .pt.c4{fill:var(--c4)}
 .fig svg .pt-name{font-size:24px;font-weight:700;fill:var(--text-1)}
+.fig svg .pt-name.lab-ase{fill:var(--c1)}.fig svg .veil{fill:#fff;fill-opacity:.72}
 .fig svg .pt-sub{font-size:19px;fill:var(--text-2)}
 .s-todo .dv-num{color:var(--text-3)!important}
 .fig svg .node.cust{fill:#fff;stroke:var(--text-3);stroke-width:2}

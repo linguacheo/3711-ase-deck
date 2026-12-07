@@ -14,10 +14,10 @@
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
 | 04 Key point 2 · Duration | 林冠丞 | 3 | 260 | 1.9 分 | 已有講稿 |
-| 05 Key point 3 · Competition | 林冠丞 | 3 | 219 | 1.6 分 | 已有講稿 |
+| 05 Key point 3 · Competition | 林冠丞 | 4 | 382 | 2.7 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 447 | 3.2 分 | 已有講稿 |
-| **已收段落合計** | | **14** | **1257** | **9.0 分** | |
+| **已收段落合計** | | **15** | **1420** | **10.1 分** | |
 
 ## 數字對照
 
@@ -25,9 +25,9 @@
 
 | 數字 | 頁 |
 |---|---|
-| NT$579 | 27, 30 |
-| NT$656 | 29, 30 |
-| NT$657 | 26, 28, 29, 30 |
+| NT$579 | 28, 31 |
+| NT$656 | 30, 31 |
+| NT$657 | 27, 29, 30, 31 |
 
 ## 逐頁講稿
 
@@ -87,13 +87,13 @@ The second concern is whether full-process demand is real. Click one: by our est
 
 **English**
 
-Our third key point is competition: can peers shorten that duration? We look at how far ASE is ahead, and at what could narrow the gap.
+Our third key point is competition: can peers shorten that duration? We look at how far ASE is ahead, which peers could realistically compete, and when that competition could bite.
 
 **中文**
 
-第三個重點是競爭：同業能不能縮短這段持續期？我們先看日月光領先多少，再看什麼可能縮小差距。
+第三個重點是競爭：同業能不能縮短這段持續期？我們先看日月光領先多少，再看哪些同業真的能競爭，以及競爭什麼時候可能浮現。
 
-<sub>26 字，約 11 秒</sub>
+<sub>30 字，約 13 秒</sub>
 
 **第 21 頁 · 5-1 Market share**
 
@@ -106,28 +106,43 @@ Slide 3-7 showed ASE's margin lead; this is its scale lead. Click one: global ou
 
 **中文**
 
-3-7 頁看的是毛利率的領先，這頁看規模的領先。（點一下）全球委外封測市場，依公司拆分。（點兩下）日月光的市占到 2025 年大致維持在 25% 左右，隨 LEAP 放量，2028 年升至 36%。（點三下）第二大的 Amkor 從 16% 降到 10%，日月光的規模因此從 Amkor 的 1.5 倍擴大到 3.7 倍。增量主要來自 LEAP，約 12 個百分點；主流封裝營收到 2028 年也仍成長約 75%。日月光正是在產業成長最快的先進封裝拉開差距。
+（點一下）全球委外封測市場，依公司拆分。（點兩下）日月光的市占到 2025 年大致維持在 25% 左右，隨 LEAP 放量，2028 年升至 36%。（點三下）第二大的 Amkor 從 16% 降到 10%，日月光的規模因此從 Amkor 的 1.5 倍擴大到 3.7 倍。增量主要來自 LEAP，約 12 個百分點；主流封裝營收到 2028 年也仍成長約 75%。日月光正是在產業成長最快的先進封裝拉開差距。
 
 <sub>96 字，約 41 秒</sub>
 
-**第 22 頁 · 5-2 Threats**
+**第 22 頁 · 5-2 Peer screen**
+
+> 標題：Among the top six OSATs, Amkor looks like the only head-on rival for ASE's AI work  
+> 中文：前六大封測廠中，Amkor 看來是日月光 AI 業務唯一的正面對手
+
+**English**
+
+So who could realistically take ASE's AI work? These are the six largest OSATs by revenue, and we screen them one at a time. Click one: Huatian sells about two thirds of its output in China, so it is largely a domestic play. Click two: JCET has 2.5D in production, but its growth is coming from Chinese AI customers and it discloses no link to TSMC, so the customer base is different. Click three: TFME is AMD's main packager, but what it discloses is large CPU substrate packaging, not 2.5D; at AMD it looks more like a division of labour with ASE than a contest for the same orders. Click four: Powertech overlaps in part, but memory is still about half its sales, and its AI bet is panel-level fan-out, a different format that only targets volume from 2027. Click five: that leaves Amkor, a member of TSMC's packaging alliance, with 2.5D work for eleven customers and a US plant coming in 2028. This is the competitor we track on the next slide.
+
+**中文**
+
+那麼，誰真的有能力拿走日月光的 AI 訂單？這是營收前六大的封測廠，我們逐一篩選。（點一下）華天約三分之二的營收在中國，主要是內需市場。（點兩下）長電有 2.5D 量產，但成長來自中國本土 AI 客戶，年報也沒有提到台積電，客戶群不同。（點三下）通富是 AMD 最主要的封測廠，但揭露的是 CPU 的大尺寸載板封裝，不是 2.5D；在 AMD 比較像是和日月光分工，而不是搶同一張訂單。（點四下）力成有部分重疊，但記憶體仍約占一半營收，AI 押的是面板級扇出型封裝，屬於不同的技術路線，2027 年才以量產為目標。（點五下）剩下的是 Amkor：台積電先進封裝聯盟成員、2.5D 有 11 家客戶，美國廠 2028 年投產。這是我們下一頁要追蹤的對手。
+
+<sub>173 字，約 74 秒</sub>
+
+**第 23 頁 · 5-3 Threats**
 
 > 標題：Xintec is already in our numbers; Amkor is the real test of our full-process forecast  
 > 中文：精材已在我們的數字裡；Amkor 才是全製程預估真正的考驗
 
 **English**
 
-So when could each threat materialise? Click one: Xintec, already reflected in our estimates. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it targets full-process, where we sit furthest above guidance. Click three: JCET and TFME win little TSMC CoWoS work, so we see limited impact. Click four: longer term, the shift to 3D packaging such as SoIC, which TSMC leads, could narrow the OSAT role. Net, Amkor is the key risk to monitor through 2028.
+So when could the remaining threats materialise? Click one: Xintec, already reflected in our estimates. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it targets full-process, where we sit furthest above guidance. Click three: longer term, the shift to 3D packaging such as SoIC, which TSMC leads, could narrow the OSAT role. Net, Amkor is the key risk to monitor through 2028.
 
 **中文**
 
-那這些威脅什麼時候可能浮現？（點一下）精材，已反映在我們的預估中。（點兩下）Amkor，一家券商預期它在 2028 年底的類 CoWoS 產能將追上日月光。這是較大的風險：它不在我們的數字裡，而且直接衝擊全製程，也就是我們高出指引最多的部分。（點三下）長電和通富微電拿到的台積電 CoWoS 訂單很少，影響有限。（點四下）較長期來看，轉向台積電主導的 SoIC 等 3D 封裝，可能壓縮封測廠的角色。整體而言，2028 年前最需要追蹤的是 Amkor。
+那剩下的威脅什麼時候可能浮現？（點一下）精材，已反映在我們的預估中。（點兩下）Amkor，一家券商預期它在 2028 年底的類 CoWoS 產能將追上日月光。這是較大的風險：它不在我們的數字裡，而且直接衝擊全製程，也就是我們高出指引最多的部分。（點三下）較長期來看，轉向台積電主導的 SoIC 等 3D 封裝，可能壓縮封測廠的角色。整體而言，2028 年前最需要追蹤的是 Amkor。
 
-<sub>97 字，約 42 秒</sub>
+<sub>83 字，約 36 秒</sub>
 
 ### 06 · Governance（講者：黃杉彬）
 
-**第 23 頁 · 06 · Governance**
+**第 24 頁 · 06 · Governance**
 
 > 標題：Fair governance, stretched dividend  
 > 中文：治理公平，股利吃緊
@@ -142,7 +157,7 @@ Before valuation, governance. We used the five governance questions from class. 
 
 <sub>43 字，約 18 秒</sub>
 
-**第 24 頁 · 6-1 Governance check**
+**第 25 頁 · 6-1 Governance check**
 
 > 標題：ASE passes four of five governance questions; the flag is a dividend above free cash flow  
 > 中文：日月光五個治理問題過了四個；唯一的紅旗是股利高於自由現金流
@@ -157,7 +172,7 @@ Click one: the board and minority shareholders. The board has nine seats and thr
 
 <sub>131 字，約 56 秒</sub>
 
-**第 25 頁 · 6-2 Dividends vs FCF**
+**第 26 頁 · 6-2 Dividends vs FCF**
 
 > 標題：Since 2024 dividends exceed free cash flow, so ASE borrows to pay them  
 > 中文：2024 年起股利超過自由現金流，日月光借錢發股利
@@ -174,7 +189,7 @@ Does ASE pay more than it can? Click one: the navy bars are cash dividends paid:
 
 ### 07 · Valuation（講者：黃杉彬）
 
-**第 26 頁 · 07 · Valuation**
+**第 27 頁 · 07 · Valuation**
 
 > 標題：NT$657 target,
 +13% upside  
@@ -190,7 +205,7 @@ Now valuation. Our primary method is return-based: EV to invested capital agains
 
 <sub>51 字，約 22 秒</sub>
 
-**第 27 頁 · 7-1 EV/IC vs ROIC**
+**第 28 頁 · 7-1 EV/IC vs ROIC**
 
 > 標題：EV/IC moves with ROIC; at NT$579 the market pays 16.3× ROIC, just above the 15.7× median  
 > 中文：EV/IC 跟著 ROIC 走；股價 579 元時，市場付的是 ROIC 的 16.3 倍，略高於 15.7 倍的中位數
@@ -205,7 +220,7 @@ Why EV to invested capital? ASE is a capital-heavy company, and the market pays 
 
 <sub>126 字，約 54 秒</sub>
 
-**第 28 頁 · 7-2 EV/IC target**
+**第 29 頁 · 7-2 EV/IC target**
 
 > 標題：2028E ROIC of 18% × the 15.7× median gives a target EV/IC of 2.85× and NT$657  
 > 中文：2028E ROIC 18% × 15.7 倍中位數，得到目標 EV/IC 2.85 倍和 657 元
@@ -220,7 +235,7 @@ Here is how we get the number. Click one: our model has ROIC of 18.1 percent in 
 
 <sub>86 字，約 37 秒</sub>
 
-**第 29 頁 · 7-3 DCF**
+**第 30 頁 · 7-3 DCF**
 
 > 標題：DCF gives NT$656, in line with NT$657 from EV/IC; 83% of the value is in the terminal year  
 > 中文：DCF 得到 656 元，和 EV/IC 的 657 元一致；83% 的價值來自終值
@@ -235,7 +250,7 @@ DCF 是我們的交叉驗證。主要假設寫在圖說：WACC 8.0%、永續成�
 
 <sub>114 字，約 49 秒</sub>
 
-**第 30 頁 · 7-4 Methods**
+**第 31 頁 · 7-4 Methods**
 
 > 標題：EV/IC (NT$657) and DCF (NT$656) both sit well above the NT$579 share price  
 > 中文：EV/IC（657 元）和 DCF（656 元）都明顯高於 579 元的股價
