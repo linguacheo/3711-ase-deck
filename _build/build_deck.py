@@ -435,9 +435,7 @@ def build():
     #   2028E full-process already takes 5% off (CU167 = 0.95). Target price, Excel recalculation on a model copy (Valuation J94):
     #     base 656.8 (+13.4%) | full-process x0.9 649.7 (+12.2%) | ASE oS x0.9 632.0 (+9.1%, hold)
     #     oS and full-process both x0.9 624.9 (+7.9%) | 2028E full-process ~US$3.3bn (CU167 0.80) 635.6 (+9.8%, hold)
-    S.append(placeholder("08", "Back to conclusion", "BUY, NT$657: what would change our view",
-                         "To hold (< ~NT$637): 2028E full-process below ~US$3.3bn, TSMC 2028E CoWoS ~7% below our capacity estimate, or ~200k more back-end kept by TSMC and other OSATs. "
-                         "To sell (< NT$579): full-process only at guidance and CoWoS −10%. Upside: ATM margin at guidance, NT$686."))
+    S.append(gov_val.conclusion_slide(chart_slide))   # 08 back to conclusion (gov_val.py; triggers and prices kept from the former placeholder, 12/08)
     S.append(placeholder("A", "Appendix", "Financial statements, sales build-up, mainstream ATM, sensitivity",
                          "Three statements must go in the appendix."))
     S.append(dur["os"])   # A-1 oS growth (company_economics.py)

@@ -2,7 +2,7 @@
 
 這份檔案由 `_build/make_script.py` 從 `index.html` 的講者備註產生，每次執行 `python -I _build/build_deck.py` 都會一起更新。
 要改講稿，直接改 `script_edit.md`（格式見檔頭說明），重建後再提交。還沒搬進 `script_edit.md` 的頁面，講稿仍在 build 程式的 notes 裡（`build_deck.py`、`company_economics.py`、`gov_val.py`）。
-目前收錄的段落：04、05、06、07。要把自己的段落放進來，在 `_build/make_script.py` 的 `INCLUDE` 加上段落編號，講者名字填在 `SPEAKERS`。
+目前收錄的段落：04、05、06、07、08。要把自己的段落放進來，在 `_build/make_script.py` 的 `INCLUDE` 加上段落編號，講者名字填在 `SPEAKERS`。
 頁碼是整份簡報的頁碼。
 
 中文對照：`script_edit.md` 裡的頁面，中英文寫在同一段。其他頁面的中文寫在 `_build/data/講稿_zh.json`，以投影片的 data-title 對應（就是每頁粗體「第 N 頁 · 」後面那串）；那些頁的英文改了，會標「中文需更新」，改好中文後，把那一頁的 `en` 欄位刪掉，重建時會重新記錄。
@@ -16,8 +16,9 @@
 | 04 Key point 2 · Duration | 林冠丞 | 3 | 231 | 1.6 分 | 已有講稿 |
 | 05 Key point 3 · Competition | 林冠丞 | 4 | 443 | 3.2 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
-| 07 Valuation | 黃杉彬 | 5 | 447 | 3.2 分 | 已有講稿 |
-| **已收段落合計** | | **15** | **1452** | **10.4 分** | |
+| 07 Valuation | 黃杉彬 | 5 | 511 | 3.6 分 | 已有講稿 |
+| 08 Back to conclusion | 黃杉彬 | 1 | 133 | 0.9 分 | 已有講稿 |
+| **已收段落合計** | | **16** | **1649** | **11.8 分** | |
 
 ## 數字對照
 
@@ -25,9 +26,9 @@
 
 | 數字 | 頁 |
 |---|---|
-| NT$579 | 28, 31 |
+| NT$579 | 31 |
 | NT$656 | 30, 31 |
-| NT$657 | 27, 29, 30, 31 |
+| NT$657 | 27, 29, 30, 31, 32 |
 
 ## 逐頁講稿
 
@@ -207,18 +208,18 @@ Now valuation. Our primary method is return-based: EV to invested capital agains
 
 **第 28 頁 · 7-1 EV/IC vs ROIC**
 
-> 標題：EV/IC moves with ROIC; at NT$579 the market pays 16.3× ROIC, just above the 15.7× median  
-> 中文：EV/IC 跟著 ROIC 走；股價 579 元時，市場付的是 ROIC 的 16.3 倍，略高於 15.7 倍的中位數
+> 標題：EV/IC is in line with ROIC; P/B is already ahead of ROE  
+> 中文：EV/IC 和 ROIC 同步；P/B 已經跑在 ROE 前面
 
 **English**
 
-Why EV to invested capital? ASE is a capital-heavy company, and the market pays for the return it earns on that capital. Click one: the blue line is forward EV over invested capital. The median since 2019 is 1.3 times; today it is 2.9 times. Click two: the teal line is forward ROIC. It moved from about 10 percent to 17 percent, so the higher multiple is backed by higher returns. Click three: that is why we value the ratio between the two. Over seven years the market paid a median 15.7 times ROIC; at 579 it pays 16.3 times, a little above history, so the stock is no longer cheap on this measure; the upside comes from ROIC rising to about 18 percent in 2028.
+Why EV to invested capital? ASE is capital-heavy, and the market pays for the return it earns on that capital. The top chart is EV to invested capital against ROIC; the bottom one is price to book against ROE. Click one: the blue line is forward EV over invested capital. The median since 2019 is 1.3 times; today it is 2.9 times. Click two: the teal line is forward ROIC. It moved from about 10 percent to 17 percent, and the dashed part is our model, 18 percent by 2028. So the higher multiple is backed by higher returns. Click three: the market has paid a median 15.7 times ROIC; at 579 it pays 16.3 times, close to history. Applied to our 2028 ROIC, the median gives 2.85 times at the end of 2027, our 12-month target. Click four: price to book against ROE tells the same story, but on book value the stock is already full: 15.9 times ROE against a 12.3 times median. ROE is lifted by the debt we saw in 6-2, and ROIC is not, so we use EV to invested capital as the primary method.
 
 **中文**
 
-為什麼用 EV/IC？日月光是資本密集的公司，市場買單的是它投入資本能賺到的報酬。（點一下）藍線是未來 12 個月的 EV/IC，2019 年以來的中位數是 1.3 倍，現在是 2.9 倍。（點兩下）綠線是未來 12 個月的 ROIC，從約 10% 升到 17%，所以倍數變高是有報酬率支撐的。（點三下）因此我們看兩者的比值。過去七年市場付的中位數是 ROIC 的 15.7 倍；以 579 元計算是 16.3 倍，略高於歷史水準，所以從這個指標看股價已經不便宜；上漲空間來自 2028 年 ROIC 升到約 18%。
+為什麼用 EV/IC？日月光是資本密集的公司，市場買單的是它投入資本能賺到的報酬。上面是 EV/IC 對 ROIC，下面是股價淨值比 P/B 對 ROE。（點一下）藍線是未來 12 個月的 EV/IC，2019 年以來的中位數是 1.3 倍，現在是 2.9 倍。（點兩下）綠線是未來 12 個月的 ROIC，從約 10% 升到 17%；虛線是我們模型的預估，2028 年到 18%。所以倍數變高是有報酬率支撐的。（點三下）市場過去給的中位數是 ROIC 的 15.7 倍；以 579 元計算是 16.3 倍，和歷史差不多。把中位數套到 2028 年的 ROIC，2027 年底的 EV/IC 是 2.85 倍，也就是我們 12 個月的目標。（點四下）P/B 對 ROE 也是同樣的關係，但以淨值來看股價已經不便宜：現在是 ROE 的 15.9 倍，中位數只有 12.3 倍。ROE 被 6-2 看到的負債墊高了，ROIC 不會，所以我們用 EV/IC 當主要方法。
 
-<sub>126 字，約 54 秒</sub>
+<sub>190 字，約 81 秒</sub>
 
 **第 29 頁 · 7-2 EV/IC target**
 
@@ -264,3 +265,20 @@ Both methods on one line. The dashed line is the share price, 579. Click one: ou
 兩種方法放在同一條線上。虛線是股價 579 元。（點一下）主要方法 EV/IC 得到 657 元。（點兩下）DCF 得到 656 元。WACC 上下調 0.5 個百分點，區間是 587 到 737 元，連最低點都高於目前股價。兩種獨立的方法相差不到 1 元，所以我們的 12 個月目標價是 657 元，上漲空間 13%。
 
 <sub>70 字，約 30 秒</sub>
+
+### 08 · Back to conclusion（講者：黃杉彬）
+
+**第 32 頁 · 08 · Back to conclusion**
+
+> 標題：BUY, NT$657: what would change our view  
+> 中文：買進，目標價 657 元：什麼情況會改變我們的看法
+
+**English**
+
+Back to our conclusion: BUY, with a 12-month target of 657, 13 percent above 579. Here is what would change our view. Click one: this bar is the share price. Above 637, which is 10 percent upside, we stay BUY; between 579 and 637 we would move to HOLD; below 579, to SELL. Click two: any one of three things would move us to HOLD: full-process revenue in 2028 below about 3.3 billion US dollars, TSMC's 2028 CoWoS about 7 percent below our capacity estimate, or about 200 thousand more back-end wafers kept by TSMC and other OSATs. Click three: we would turn SELL only if full-process just meets company guidance and CoWoS is 10 percent lower. Click four: on the upside, if the ATM margin reaches company guidance, the value is 686.
+
+**中文**
+
+回到我們的結論：買進，12 個月目標價 657 元，比 579 元高 13%。接下來說明什麼情況會改變我們的看法。（點一下）這條是股價區間：高於 637 元，也就是上漲空間 10% 以上，我們維持買進；在 579 到 637 元之間會改成持有；低於 579 元則改成賣出。（點兩下）以下三件事只要發生一件，我們就改成持有：2028 年全製程營收低於約 33 億美元；台積電 2028 年 CoWoS 比我們估的產能低約 7%；或台積電和其他封測廠多留下約 20 萬片後段。（點三下）只有在全製程只達到公司指引、而且 CoWoS 再少 10% 的情況下，我們才會改成賣出。（點四下）往上看，如果 ATM 毛利率達到公司指引，價值是 686 元。
+
+<sub>133 字，約 57 秒</sub>
