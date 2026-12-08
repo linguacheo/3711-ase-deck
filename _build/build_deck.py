@@ -433,14 +433,17 @@ def build():
     thr_svg, _ = threat_chart()
     peer_svg, _ = peer_chart()
     K1, K2, K3 = "Key point 1 · Economics", "Investment thesis 2 · LEAP sustainability", "Investment thesis 3 · Competitors"
+    thesis2_title = "TSMC likely keeps outsourcing to ASE"
+    thesis3_title = "ASE is pulling away from peers"
     S = [cover()]
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
     S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)", ""))
     S.append(placeholder("01", "1-2 · Market consensus", "At NT$579 the market prices a 16.4% return on capital; we expect 18.1%", ""))
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
-    company_html, economics_html = company_economics_pptx.build_sections(divider)
+    company_html, economics_html = company_economics_pptx.build_sections(
+        divider, thesis2=(K2, thesis2_title), thesis3=(K3, thesis3_title))
     S.extend([company_html, economics_html])
-    S.append(divider("04", K2, "TSMC likely keeps outsourcing to ASE",
+    S.append(divider("04", K2, thesis2_title,
                      "",   # 12/08: no lede on thesis dividers, the title carries it
                      '',
                      ""))  # notes: script_edit.md
@@ -456,7 +459,7 @@ def build():
                          "Source: team model (Sales-buildup rows 66, 77, 80, 82, 84–86); 2026E total from Fubon, 2027E from Morgan Stanley (10/30), 2028E from Morgan Stanley year-end capacity (200→260 kwpm), 2029E = 260 kwpm × 12 (model column CV, beyond the valuation year); Xintec capacity (40→50 kwpm) is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).",
                          ""))  # notes: script_edit.md
     S.append(dur["full"])   # 4-2 Full-process customers (company_economics.py)
-    S.append(divider("05", K3, "ASE is pulling away from peers",
+    S.append(divider("05", K3, thesis3_title,
                      "",
                      '',
                      ""))  # notes: script_edit.md

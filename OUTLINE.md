@@ -26,7 +26,7 @@
 |---|---|---|
 | 01 Conclusion | 01 Conclusion、1-2 Market consensus | 結論頁要列出三個投資論點，順序和 03–05 一致 |
 | 02 Introduction | 依使用者 12/08 最新原稿更新為 2-1～2-5：價值鏈、集團結構、ATM/LEAP mix、商業模式、服務營收驅動 | 第 2 章 Company overview 保留原稿前 5 頁順序 |
-| 03 Thesis 1 | 依同份原稿更新為 3-1～3-9：投資論點總覽、CoWoS 示意與類型、兩種服務模式、外包需求、Full Process、營收成長、毛利率、現金流 | 第 3 章 Economics 保留原稿後 9 頁順序；原稿 Investment Thesis 總覽頁取代舊的額外過場頁 |
+| 03 Thesis 1 | Investment Thesis 總覽置於本章分隔頁之前；本章正文為原稿 3-2～3-9：CoWoS 示意與類型、兩種服務模式、外包需求、Full Process、營收成長、毛利率、現金流 | 分隔頁改為「Investment thesis 1 · LEAP growth」，格式與第 4/5 章一致。總覽 02/03 欄位使用第 4/5 章的名稱與結論 |
 | 04 Thesis 2 | 4-1 Xintec、4-2 Full-process customers | 已改名為「Investment thesis 2 · LEAP sustainability」。維持兩頁；「台積電會繼續外包」在 4-1 講稿口頭說明，不另做一頁 |
 | 05 Thesis 3 | 5-1 Market share、5-2 Peer screen、5-3 Threats | 已改名為「Investment thesis 3 · Competitors」。5-3 只點出威脅（精材、SoIC、需求放緩、Amkor），不寫價格；價格影響交給 08 Risk |
 | 06 Governance | 6-1、6-2 | 不變 |
