@@ -14,10 +14,10 @@
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
 | 04 Key point 2 · Duration | 林冠丞 | 3 | 262 | 1.9 分 | 已有講稿 |
-| 05 Key point 3 · Competition | 林冠丞 | 4 | 467 | 3.3 分 | 已有講稿 |
+| 05 Key point 3 · Competition | 林冠丞 | 4 | 509 | 3.6 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 447 | 3.2 分 | 已有講稿 |
-| **已收段落合計** | | **15** | **1507** | **10.8 分** | |
+| **已收段落合計** | | **15** | **1549** | **11.1 分** | |
 
 ## 數字對照
 
@@ -26,7 +26,6 @@
 | 數字 | 頁 |
 |---|---|
 | NT$579 | 28, 31 |
-| NT$632 | 23 |
 | NT$656 | 30, 31 |
 | NT$657 | 27, 29, 30, 31 |
 
@@ -118,13 +117,13 @@ Slide 3-7 showed that ASE earns higher margins than its peers; this slide shows 
 
 **English**
 
-Which rivals could actually take ASE's AI business? We check the six largest packaging companies one by one. Click one: Huatian makes about two thirds of its sales in China, so it mainly serves the domestic market. Click two: JCET already produces 2.5D packages, the type used for AI chips, but its growth comes from Chinese AI customers and it reports no work with TSMC, so it serves different customers. Click three: TFME is AMD's main packager, but mostly for CPUs, not 2.5D; at AMD it works alongside ASE rather than against it. Click four: Powertech overlaps somewhat, but memory chips are still about half its sales, and its AI bet is a different packaging technology that only aims for volume from 2027. Click five: that leaves Amkor: a TSMC packaging partner, with 2.5D work for eleven customers and a US plant opening in 2028. Amkor is the one we watch on the next slide.
+Which rivals could actually take ASE's AI business? We check the six largest packaging companies one by one. Click one: Huatian makes about two thirds of its sales in China and serves mostly local customers. Click two: so it mainly serves the domestic market, and we take it out. Click three: JCET already produces 2.5D packages, the type used for AI chips, but it reports no work with TSMC and its growth comes from Chinese AI customers. Click four: it serves different customers. Click five: TFME is AMD's main packager, but mostly for large CPUs, with no 2.5D disclosed. Click six: a different product; at AMD it works alongside ASE rather than against it. Click seven: Powertech still makes about half its sales from memory, and its AI bet, panel-level fan-out, only aims for volume from 2027. Click eight: a different track, so it is out too. Click nine: that leaves Amkor: a TSMC packaging partner, with 2.5D work for eleven customers and a US plant opening in 2028. Click ten: Amkor is the main rival, and the one we watch on the next slide.
 
 **中文**
 
-哪些對手真的能拿走日月光的 AI 業務？我們把前六大封測廠逐一檢查。（點一下）華天約三分之二的營收在中國，主要做內需市場。（點兩下）長電已經量產 2.5D，也就是 AI 晶片用的封裝，但成長來自中國本土 AI 客戶，也沒有揭露和台積電合作，客戶群不同。（點三下）通富是 AMD 最主要的封測廠，但以 CPU 為主，不是 2.5D；在 AMD，它和日月光是分工，不是互搶。（點四下）力成有部分重疊，但記憶體仍約占一半營收，AI 押的是另一種封裝技術，2027 年才打算量產。（點五下）剩下的是 Amkor：台積電的封裝合作夥伴，2.5D 有 11 家客戶，美國廠 2028 年投產。下一頁要看的就是 Amkor。
+哪些對手真的能拿走日月光的 AI 業務？我們把前六大封測廠逐一檢查。（點一下）華天約三分之二的營收在中國，客戶多是本土廠商。（點兩下）所以它主要做內需市場，先排除。（點三下）長電已經量產 2.5D，也就是 AI 晶片用的封裝，但沒有揭露和台積電合作，成長來自中國本土 AI 客戶。（點四下）客戶群不同，排除。（點五下）通富是 AMD 最主要的封測廠，但以大型 CPU 為主，沒有揭露 2.5D。（點六下）產品不同；在 AMD，它和日月光是分工，不是互搶。（點七下）力成仍約一半營收來自記憶體，AI 押的是面板級扇出型封裝，2027 年才打算量產。（點八下）路線不同，也排除。（點九下）剩下的是 Amkor：台積電的封裝合作夥伴，2.5D 有 11 家客戶，美國廠 2028 年投產。（點十下）Amkor 是主要對手，也是下一頁要看的對象。
 
-<sub>155 字，約 66 秒</sub>
+<sub>185 字，約 79 秒</sub>
 
 **第 23 頁 · 5-3 Threats**
 
@@ -133,13 +132,13 @@ Which rivals could actually take ASE's AI business? We check the six largest pac
 
 **English**
 
-So when could these threats show up? Click one: Xintec is already in our numbers. Click two: Amkor, which one broker expects to match ASE's AI packaging capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it competes for full-process, where our forecast is furthest above company guidance. Click three: longer term, TSMC's newer 3D stacking technology, SoIC, keeps more of the work inside TSMC; but today SoIC is still used together with CoWoS, so we see this as an issue after 2030. Click four: the main risk outside competition is a slowdown in data-centre spending. Our base case already trims 2028 full-process by 5 percent; if ASE's TSMC volume also fell 10 percent, our target price would drop to about NT$632, just below our 10 percent buy threshold. So we watch the big cloud companies' capital spending closely. Overall, Amkor is the main competitive risk to watch through 2028.
+So when could these threats show up? Click one: Xintec is already in our numbers. Click two: longer term, TSMC's newer 3D stacking technology, SoIC, keeps more of the work inside TSMC; but today SoIC is still used together with CoWoS, so we see this as an issue after 2030. Click three: the main risk outside competition is a slowdown in data-centre spending. It would hit full-process and mainstream packaging and testing first; TSMC's CoWoS volume is capacity-constrained, so we hold it. Our base case already trims 2028 full-process by 5 percent, and the sensitivity analysis shows what a deeper cut does to the target price. So we watch the big cloud companies' capital spending closely. Click four: that leaves Amkor, which one broker expects to match ASE's AI packaging capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it competes for full-process, where our forecast is furthest above company guidance. So Amkor is the main competitive risk to watch through 2028.
 
 **中文**
 
-那這些威脅什麼時候可能出現？（點一下）精材已經算在我們的數字裡。（點兩下）Amkor：一家券商預期它到 2028 年底的 AI 封裝產能會追上日月光。這是比較大的風險：它不在我們的數字裡，而且搶的是全製程，也就是我們的預估比公司指引高最多的部分。（點三下）長期來看，台積電較新的 3D 堆疊技術 SoIC，會把更多工作留在台積電自己手上；但目前 SoIC 仍要和 CoWoS 一起用，所以我們看作 2030 年以後的議題。（點四下）競爭以外，主要的風險是資料中心支出放緩。我們的基準情境已經把 2028 年全製程下修 5%；如果日月光承接的台積電量再少 10%，目標價會降到約 632 元，略低於 10% 的買進門檻。所以我們會密切追蹤雲端大廠的資本支出。整體來說，2028 年前最需要注意的競爭風險是 Amkor。
+那這些威脅什麼時候可能出現？（點一下）精材已經算在我們的數字裡。（點兩下）長期來看，台積電較新的 3D 堆疊技術 SoIC，會把更多工作留在台積電自己手上；但目前 SoIC 仍要和 CoWoS 一起用，所以我們看作 2030 年以後的議題。（點三下）競爭以外，主要的風險是資料中心支出放緩。它會先影響全製程和主流封測；台積電 CoWoS 量受產能限制，我們維持不變。我們的基準情境已經把 2028 年全製程下修 5%，更大幅度的下修對目標價的影響，會在敏感性分析說明。所以我們會密切追蹤雲端大廠的資本支出。（點四下）剩下的是 Amkor：一家券商預期它到 2028 年底的 AI 封裝產能會追上日月光。這是比較大的風險：它不在我們的數字裡，而且搶的是全製程，也就是我們的預估比公司指引高最多的部分。所以 2028 年前最需要注意的競爭風險是 Amkor。
 
-<sub>159 字，約 68 秒</sub>
+<sub>171 字，約 73 秒</sub>
 
 ### 06 · Governance（講者：黃杉彬）
 
