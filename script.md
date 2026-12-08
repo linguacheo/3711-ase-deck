@@ -14,10 +14,10 @@
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
 | 04 Key point 2 · Duration | 林冠丞 | 3 | 231 | 1.6 分 | 已有講稿 |
-| 05 Key point 3 · Competition | 林冠丞 | 4 | 443 | 3.2 分 | 已有講稿 |
+| 05 Key point 3 · Competition | 林冠丞 | 4 | 453 | 3.2 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 447 | 3.2 分 | 已有講稿 |
-| **已收段落合計** | | **15** | **1452** | **10.4 分** | |
+| **已收段落合計** | | **15** | **1462** | **10.4 分** | |
 
 ## 數字對照
 
@@ -102,13 +102,13 @@ Our third key point is competition: can peers shorten that duration? We look at 
 
 **English**
 
-Slide 3-7 showed ASE's margin lead; this is its scale lead. Click one: global outsourced packaging and test, by company. Click two: ASE's share held at around 25 percent through 2025 and rises to 36 percent by 2028 as LEAP ramps. Click three: Amkor, the number two, falls from 16 to 10 percent. The gain is driven by LEAP, about 12 points, and mainstream revenue still grows about 75 percent by 2028. ASE is widening its lead where the industry is growing fastest: advanced packaging.
+Slide 3-7 showed ASE's margin lead; this is its scale lead. ASE wins on capacity and qualification lock-in, not proprietary technology. Click one: global outsourced packaging and test, by company. Click two: ASE's share held at around 25 percent through 2025 and rises to 36 percent by 2028 as LEAP ramps. Click three: Amkor, the number two, falls from 16 to 10 percent. The gain is driven by LEAP, about 12 points, and mainstream revenue still grows about 75 percent by 2028. ASE is widening its lead where the industry is growing fastest: advanced packaging.
 
 **中文**
 
-（點一下）全球委外封測市場，依公司拆分。（點兩下）日月光的市占到 2025 年大致維持在 25% 左右，隨 LEAP 放量，2028 年升至 36%。（點三下）第二大的 Amkor 從 16% 降到 10%。增量主要來自 LEAP，約 12 個百分點；主流封裝營收到 2028 年也仍成長約 75%。日月光正是在產業成長最快的先進封裝拉開差距。
+3-7 頁看的是日月光的毛利領先，這頁看規模領先。日月光贏在產能和認證綁定，不是獨家技術。（點一下）全球委外封測市場，依公司拆分。（點兩下）日月光的市占到 2025 年大致維持在 25% 左右，隨 LEAP 放量，2028 年升至 36%。（點三下）第二大的 Amkor 從 16% 降到 10%。增量主要來自 LEAP，約 12 個百分點；主流封裝營收到 2028 年也仍成長約 75%。日月光正是在產業成長最快的先進封裝拉開差距。
 
-<sub>85 字，約 36 秒</sub>
+<sub>95 字，約 41 秒</sub>
 
 **第 22 頁 · 5-2 Peer screen**
 
