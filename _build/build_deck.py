@@ -407,7 +407,7 @@ def build():
     xin_svg, xin_leg = xintec_chart()
     thr_svg, _ = threat_chart()
     peer_svg, _ = peer_chart()
-    K1, K2, K3 = "Key point 1 · Economics", "Key point 2 · Duration", "Key point 3 · Competition"
+    K1, K2, K3 = "Key point 1 · Economics", "Investment thesis 2 · LEAP sustainability", "Investment thesis 3 · Competitors"
     S = []
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
     S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)",
@@ -449,7 +449,7 @@ def build():
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Threats by timing and impact on ASE: competition, plus data-centre demand (team view)", thr_svg, "",
-                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model (TSMC CoWoS held, capacity-constrained; base already includes 2028E full-process −5%); price impact in the sensitivity analysis. Placement is the team's judgement.",
+                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model (TSMC CoWoS held, capacity-constrained; base already includes 2028E full-process −5%); price impact in the Risk section. Placement is the team's judgement.",
                          ""))  # notes: script_edit.md
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
     S.append(gov_html)

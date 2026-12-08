@@ -1,6 +1,6 @@
 # Slides：期末簡報（html-ppt + GSAP）
 
-**簡報本體：`index.html`**。目前共 38 頁。
+**簡報本體：`index.html`**。段落架構與分工見 `OUTLINE.md`（2026/12/08 改版）。目前共 38 頁。
 第 2 段 Company overview：分隔頁＋4 頁；第 3 段 Economics：分隔頁＋8 頁，完整採用使用者指定的 `ASE_Company_Overview_Economics.pptx` 內容與版面。
 第 4 段 Duration、第 5 段 Competition、第 6 段 Governance、第 7 段 Valuation 保留既有內容。
 01 結論／市場共識、08 回到結論、附錄仍是由組員補充的預留頁。
