@@ -268,7 +268,7 @@ def threat_chart():
         (1, 2028.75, y0 + rh + 62, "Xintec enters TSMC oS", "Already in our model: 7% of 2028E, ~19% of 2029E", "c3"),
         (2, 2028.0, y0 + 64, "Amkor matches ASE's CoWoS-class capacity", "Not in our numbers; competes for full-process", "rival"),
         (3, 2030.0, y0 + 168, "Shift to SoIC / CoPoS", "TSMC-led 3D; an issue after 2030", "peer"),
-        (4, 2027.25, y0 + rh + 162, "Data-centre demand slows", "Not competition; mainstream ATM −5% → target ~NT$632", "hollow"),
+        (4, 2027.25, y0 + rh + 162, "Data-centre demand slows", "Not competition; hits full-process and mainstream ATM, not CoWoS", "hollow"),
     ]
     for step, t, cyp, name, sub, cls in pts:
         cxp = X(t)
@@ -449,7 +449,7 @@ def build():
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Threats by timing and impact on ASE: competition, plus data-centre demand (team view)", thr_svg, "",
-                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model, sheet 'sensative analyst' (TSMC CoWoS held; base already includes 2028E full-process −5%; Valuation J94). Placement is the team's judgement.",
+                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model (TSMC CoWoS held, capacity-constrained; base already includes 2028E full-process −5%); price impact in the sensitivity analysis. Placement is the team's judgement.",
                          ""))  # notes: script_edit.md
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
     S.append(gov_html)
