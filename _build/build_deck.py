@@ -397,14 +397,13 @@ def cover():
       <span class="cv-tp"><b>NT$657</b><small>12-month target</small></span>
       <span class="cv-up"><b>+13%</b><small>vs NT${PRICE} share price</small></span>
     </div>
-    <p class="cv-line" data-step="0" data-fx="fade" data-delay=".4">New capacity earns ~18% on capital; the share price assumes 16.4%.</p>
   </div>
   <div class="cv-foot">
     <span>Equity research analyst training · NCU · December 2026</span>
     <span class="todo-tag">Team: ____</span>
   </div>
   {wafer_svg()}
-  <div class="notes"><p>Good afternoon. Our company is ASE Technology, ticker 3711. Our call is BUY, with a 12-month target of 657 Taiwan dollars, 13% above today's 579. In one line: ASE's new capacity earns about 18% on capital, while the share price assumes 16.4%.</p></div>
+  <div class="notes"><p>Good afternoon. Our company is ASE Technology, ticker 3711. Our call is BUY, with a 12-month target of 657 Taiwan dollars, 13% above today's 579.</p></div>
 </section>'''
 
 
@@ -578,10 +577,9 @@ EXTRA_CSS = """
 .s-cover .cv-call>span{display:flex;flex-direction:column;justify-content:center;padding:22px 40px}
 .s-cover .cv-buy{background:var(--c1);color:#fff;font-size:64px;font-weight:800;letter-spacing:.02em}
 .s-cover .cv-call b{font-size:64px;font-weight:800;line-height:1;color:var(--text-1);letter-spacing:-.02em}
-.s-cover .cv-up b{color:var(--c1)}
+.s-cover .cv-up b{color:var(--good)}
 .s-cover .cv-call small{font-size:20px;color:var(--text-2);margin-top:8px}
 .s-cover .cv-tp{border-right:1px solid var(--border)}
-.s-cover .cv-line{font-size:30px;color:var(--text-1);margin:40px 0 0;max-width:34ch;line-height:1.35}
 .s-cover .cv-foot{position:absolute;left:120px;bottom:64px;display:flex;align-items:center;gap:32px;font-size:22px;color:var(--text-2);z-index:2}
 .s-cover .cv-foot .todo-tag{margin:0;padding:6px 14px;border:2px dashed var(--text-3);color:var(--text-2)}
 .s-todo .h1{font-size:64px!important;max-width:22ch}
