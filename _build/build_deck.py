@@ -184,27 +184,28 @@ def xintec_chart():
 # ------------------------------------------------------------------ 5-2 peer screen (TrendForce top six; revenue = 1-3Q26 actuals)
 # ASE ATM: model Sales-buildup BP19:BR19 / quarterly FX BP102:BR102; LEAP: BP8:BR8 / same FX.
 # Peers: 3711_同業營收預測.xlsx 輸入 D5:D8 (RMB / 7.129, NT$ / 31.167, the FX the model uses for 2026E peers); Amkor C13:C15.
-PEERS = [  # name, 1-3Q26 revenue US$bn, verdict, reason (before, key difference, after), step (0 = always shown)
-    ("ASE (ATM)", 12.2, "Benchmark", ("", "TSMC CoWoS oS + full-process", "; LEAP US$2.8bn in 1–3Q26"), 0),
-    ("Amkor", 5.6, "Main rival", ("", "In TSMC 3DFabric", "; 2.5D for 11 customers; US plant from 2028"), 5),
-    ("JCET", 4.3, "Different customers", ("2.5D ramping, but ", "no TSMC link disclosed", "; growth is domestic"), 2),
-    ("TFME", 3.5, "Different product", ("AMD's main OSAT, but ", "large CPUs, no 2.5D disclosed", ""), 3),
-    ("Huatian", 2.4, "Domestic market", ("", "63.5% of sales in China", "; mostly local customers"), 1),
-    ("Powertech", 2.2, "Different track", ("", "Memory ~48% of sales", "; panel-level fan-out only from 2027"), 4),
+PEERS = [  # name, 1-3Q26 revenue US$bn, verdict, description (two lines of (text, bold) parts), step (0 = always shown)
+    ("ASE (ATM)", 12.2, "Benchmark", ([("TSMC CoWoS oS + full-process", 1)], [("LEAP US$2.8bn in 1–3Q26", 0)]), 0),
+    ("Amkor", 5.6, "Main rival", ([("In TSMC 3DFabric", 1), ("; 2.5D for 11 customers", 0)], [("US plant from 2028", 0)]), 5),
+    ("JCET", 4.3, "Different customers", ([("2.5D ramping, but ", 0), ("no TSMC link disclosed", 1)], [("growth is domestic", 0)]), 2),
+    ("TFME", 3.5, "Different product", ([("AMD's main OSAT, but ", 0), ("large CPUs", 1)], [("no 2.5D disclosed", 1)]), 3),
+    ("Huatian", 2.4, "Domestic market", ([("63.5% of sales in China", 1)], [("mostly local customers", 0)]), 1),
+    ("Powertech", 2.2, "Different track", ([("Memory ~48% of sales", 1)], [("panel-level fan-out only from 2027", 0)]), 4),
 ]
 
 
 def peer_chart():
-    """12/08 redesign v2: all six start in contention. Each click strikes one peer out (row fades, red line
-    through it, bar turns grey) and shows the verdict with its key difference highlighted; the last click
-    marks Amkor as the one left standing."""
+    """12/08 redesign v3. One click per peer, in three beats: what the company does (key fact in bold),
+    then the strike-through, then the verdict in its own column. Amkor, last, turns navy instead."""
     o = svg_open("TrendForce top six OSATs by 1-3Q26 revenue, screened one by one against ASE's AI packaging")
-    xn, xb, xr = 24, 200, 880          # name, bar start, verdict column
-    scale = 560 / PEERS[0][1]
+    xn, xb, xd, xv = 24, 190, 700, 1250   # name, bar start, description, verdict
+    scale = 400 / PEERS[0][1]
     y0, rh, bh = 62, 80, 40
+    t_strike, t_verdict = 1.2, 2.0       # seconds after the click
     o.append(f'<text class="colhead" x="{xb}" y="44">1–3Q26 revenue, US$bn</text>'
-             f'<text class="colhead" x="{xr}" y="44">Why it is, or is not, a head-on rival</text>')
-    for k, (name, rev, verdict, (pre, key, post), step) in enumerate(PEERS):
+             f'<text class="colhead" x="{xd}" y="44">What it does</text>'
+             f'<text class="colhead" x="{xv}" y="44">Verdict</text>')
+    for k, (name, rev, verdict, desc, step) in enumerate(PEERS):
         yt = y0 + k * rh
         yc = yt + rh / 2
         w = rev * scale
@@ -213,30 +214,31 @@ def peer_chart():
         if k:
             o.append(f'<line class="divider-line" x1="0" x2="1600" y1="{yt:.0f}" y2="{yt:.0f}"/>')
         if rival:
-            o.append(f'<rect class="zone" data-step="5" data-fx="fade" data-delay="1.2" x="0" y="{yt + 1:.0f}" width="1600" height="{rh - 2}"/>')
+            o.append(f'<rect class="zone" data-step="5" data-fx="fade" data-delay="{t_strike}" x="0" y="{yt + 1:.0f}" width="1600" height="{rh - 2}"/>')
         o.append(f'<text class="pt-name{" lab-ase" if ase else ""}" x="{xn}" y="{yc + 9:.0f}">{name}</text>')
         o.append(f'<rect class="seg {"c1" if ase else "p1"}" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"><title>{name}: US${rev:.1f}bn</title></rect>')
         o.append(f'<text class="mval" x="{xb + w + 14:.1f}" y="{yc + 9:.0f}">{rev:.1f}</text>')
         if rival:
-            o.append(f'<rect class="seg ps-rival" data-step="5" data-fx="fade" data-delay="1.2" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>')
-        # one click per peer: first what the company does (key fact in bold), then ~1.2 s later the verdict
-        # and, for screened-out peers, the strike-through; Amkor instead turns navy
-        late = 1.2
-        if out:
+            o.append(f'<rect class="seg ps-rival" data-step="5" data-fx="fade" data-delay="{t_strike}" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>')
+        if out:   # beat 2: fade name, bar and value, grey the bar, draw a line through them
             xe = xb + w + 80
-            o.append(f'<g data-step="{step}" data-fx="fade" data-delay="{late}">'
+            o.append(f'<g data-step="{step}" data-fx="fade" data-delay="{t_strike}">'
                      f'<rect class="seg p4" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>'
                      f'<rect class="ps-veil" x="0" y="{yt + 1:.0f}" width="{xe + 10:.0f}" height="{rh - 2}"/></g>')
-            o.append(f'<line class="ps-strike" data-step="{step}" data-fx="draw" data-delay="{late}" x1="{xn - 8}" x2="{xe:.0f}" y1="{yc:.0f}" y2="{yc:.0f}"/>')
-        desc = f'<text class="ps-reason" x="{xr}" y="{yc - 8:.0f}">{pre}<tspan class="ps-key">{key}</tspan>{post}</text>'
+            o.append(f'<line class="ps-strike" data-step="{step}" data-fx="draw" data-delay="{t_strike}" x1="{xn - 8}" x2="{xe:.0f}" y1="{yc:.0f}" y2="{yc:.0f}"/>')
+        # beat 1: what it does
+        lines = ''.join(f'<text class="ps-reason" x="{xd}" y="{yc + dy:.0f}">'
+                        + ''.join(f'<tspan class="ps-key">{t}</tspan>' if b else t for t, b in parts) + '</text>'
+                        for dy, parts in zip((-6, 24), desc))
+        # beat 3: verdict in its own column
         vcls = "ps-verdict " + ("ps-ase" if ase else "ps-main" if rival else "ps-out")
         tag = '<tspan class="ps-tag">OUT  </tspan>' if out else ""
-        verd = f'<text class="{vcls}" x="{xr}" y="{yc + 26:.0f}">{tag}{verdict}</text>'
+        verd = f'<text class="{vcls}" x="{xv}" y="{yc + 9:.0f}">{tag}{verdict}</text>'
         if ase:
-            o.append(desc + verd)
+            o.append(lines + verd)
         else:
-            o.append(f'<g data-step="{step}" data-fx="rise">{desc}</g>')
-            o.append(f'<g data-step="{step}" data-fx="{"pop" if rival else "rise"}" data-delay="{late + .2:.1f}">{verd}</g>')
+            o.append(f'<g data-step="{step}" data-fx="rise">{lines}</g>')
+            o.append(f'<g data-step="{step}" data-fx="{"pop" if rival else "rise"}" data-delay="{t_strike + .4 if rival else t_verdict}">{verd}</g>')
     o.append('</svg>')
     return '\n'.join(o), ''
 
