@@ -228,17 +228,27 @@ def os_chart(wafers):
 
 def full_chart():
     # 12/07: revenue bars removed (already on 3-6); the slide now shows only who orders full-process.
+    # 12/08: heading, sub-heading and bottom banner removed (they repeated the title and the caveat);
+    #        the 65% is a brace on the two CPU bars, drawn like the braces on 4-1.
     firms=[('AMD Venice CPU',110),('NVIDIA Vera CPU',58),('Broadcom Tomahawk 6',40),('AWS / Annapurna',36),('Marvell',14)]
     total=sum(v for _,v in firms); cpu=firms[0][1]+firms[1][1]
-    body=text(20,40,f'2027E full-process wafers by customer, {total}k wafers',27,NAVY,700)+text(20,76,'Research assumptions by wafer volume, not confirmed orders',22)
-    x0,scale=400,820/firms[0][1]
+    x0,scale=370,720/firms[0][1]
+    y0,rh,bh=20,128,58
+    body=''
     for i,(name,val) in enumerate(firms):
-        y=110+i*80; w=val*scale; color=TEAL if i<2 else '#739bc4'
-        part=text(x0-24,y+40,name,27,NAVY,600 if i<2 else 400,'end')+rect(x0,y+12,w,40,color,4)
-        part+=text(x0+w+16,y+42,f'{val/total*100:.1f}%  ({val}k)',25,NAVY,600)
+        y=y0+i*rh; w=val*scale; color=TEAL if i<2 else '#739bc4'
+        part=text(x0-26,y+bh/2+11,name,30,NAVY,700 if i<2 else 400,'end')+rect(x0,y,w,bh,color,4)
+        part+=text(x0+w+18,y+bh/2+10,f'{val/total*100:.1f}%  ({val}k)',28,NAVY,600)
         body+=group(part,1 if i<2 else 2)
-    body+=group(text(1580,290,f'{cpu/total*100:.0f}%',64,TEAL,700,'end')+text(1580,330,'server CPUs',26,TEAL,600,'end'),1)
-    return svg(banner(body,'Server CPU ramps and a broader customer base support Full-process growth'),'Full-process customer shipment assumptions, 2027E')
+    # brace over the two CPU rows, right of the longest label
+    bx=x0+firms[0][1]*scale+250; yt,yb=y0+4,y0+rh+bh-4; ym=(yt+yb)/2; bw=20
+    d=(f"M{bx:.1f},{yt:.1f} C{bx+bw:.1f},{yt:.1f} {bx:.1f},{ym:.1f} {bx+bw:.1f},{ym:.1f} "
+       f"C{bx:.1f},{ym:.1f} {bx+bw:.1f},{yb:.1f} {bx:.1f},{yb:.1f}")
+    brace=(f'<path d="{d}" style="fill:none;stroke:{TEAL};stroke-width:3.5;stroke-linecap:round"/>'
+           +text(bx+bw+16,ym+6,f'{cpu/total*100:.0f}%',60,TEAL,800)
+           +text(bx+bw+18,ym+44,'server CPUs',26,TEAL,600))
+    body+=group(brace,1)
+    return svg(body,'ASE full-process customer shipment assumptions, 2027E')
 
 
 def margins_chart():
@@ -348,7 +358,7 @@ def build_sections(chart_slide, divider, wafers):
       ('3-1 Business model','Key point 1 · Economics','Customers outsource expertise and capacity to ASE','Business model and customer value',business_chart(),'','Source: ASE Technology Holding FY2025 Form 20-F, Item 4.',5,''),
       ('3-2 Revenue drivers','Key point 1 · Economics','Volume, pricing and service mix determine revenue','Packaging and testing have different billable units',drivers_chart(),'','Source: supplied economics framework; company business model disclosures.',6,''),
       ('A-1 oS growth','Appendix','oS volume more than doubles in 2027E','Shared team model, 2025 modeled allocation and 2026–28E estimates',os_chart(wafers),swatches([('oS revenue',BLUE),('YoY growth',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup rows 10, 66 and 97; same revenue series as 3-6.',7,''),
-      ('4-2 Full-process customers','Key point 2 · Duration','Server CPUs are about two thirds of 2027E full-process wafers','Customer split is a research assumption; growth path is on slide 3-6',full_chart(),swatches([('Server CPU',TEAL),('Other customers','#739bc4')]),'Source: supplied broker-based customer assumptions (258k wafers, matching the team model 2027E full-process volume), not confirmed orders.',8,''),
+      ('4-2 Full-process customers','Key point 2 · Duration','Server CPUs are about two thirds of ASE’s 2027E full-process wafers','ASE’s 2027E full-process wafers by customer (258k) · research assumption, not confirmed orders',full_chart(),swatches([('Server CPU',TEAL),('Other customers','#739bc4')]),'Source: supplied broker-based customer assumptions for ASE (258k wafers, matching the team model’s ASE 2027E full-process volume), not confirmed orders.',8,''),
       ('3-3 Peer margins','Key point 1 · Economics','ASE ATM gross margin reaches 30.6% in 3Q26','FY2021–25 annual results and 2026 single-quarter results shown separately',margins_chart(),swatches([(r['name'],r['color']) for r in SOURCE['peer_margin']]),'Source: ASEH, Amkor, PTI and JCET reported results and supplied research. ASE uses ATM segment margins; peers are consolidated.',9,''),
       ('A-2 Mix and margins','Appendix',f"LEAP mix rises to {MODEL['leap_mix'][-1]*100:.1f}% of ATM revenue in 2028E",'2024–25 model historical values; 2026–28E estimates',mix_chart(),swatches([('Non-LEAP',GRAY),('LEAP',TEAL),('ATM GM',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup CQ:CU. LEAP mix = row 8 / (7 + 8); ATM GM = row 110 / (7 + 8).',10,''),
       ('3-4 Cash generation','Key point 1 · Economics','Expansion keeps free cash flow negative through 2027E','2024–25 actuals; 2026E includes a 4Q estimate; 2027–28E forecasts',cash_chart(),swatches([('Free cash flow',TEAL),('Cash dividends paid',NAVY)]),'Source: shared team model, Model (C) rows 163 + 171, 173 and 176. Light teal = 4Q26 estimate; 1–3Q26 FCF is actual. Definition and values match 6-2.',11,'The supplied forward NI and OCF series are not mixed with a different GitHub model version. FCF is replaced by gov_val.FCF, dividends by gov_val.DIV_PAID. FCF here equals operating plus all investing cash flow, not OCF minus capex and not FCFF. The original D&A and working-capital amounts are not retained as current forecasts. 2027E capex of NT$400bn is supported by the existing DCF notes. Original source notes above are retained for provenance; these overrides govern this merged slide.'),
