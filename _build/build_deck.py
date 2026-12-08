@@ -245,42 +245,46 @@ def peer_chart():
 
 # ------------------------------------------------------------------ 5-3 threat map
 def threat_chart():
+    """12/08 polish: Low row dropped (empty); watch zone replaced by a navy outline on Amkor, the slide's
+    subject and 5-2's colour for it; demand slowdown drawn hollow because it is not competition."""
     o = svg_open("Competitive threats to ASE by timing and impact")
-    x0, x1, y0, y1 = 220, 1420, 40, 480
+    x0, x1, y0, y1 = 220, 1560, 30, 480
     cols = ["2027", "2028", "2029", "2030+"]
-    rows = ["High", "Medium", "Low"]
-    cw, rh = (x1 - x0) / 4, (y1 - y0) / 3
-    o.append(f'<rect class="zone" x="{x0 + cw}" y="{y0}" width="{x1 - x0 - cw}" height="{2 * rh}" data-step="0" data-fx="fade"/>')
-    o.append(f'<text class="zone-lab" x="{x1 - 16}" y="{y0 + 34}" text-anchor="end">Watch zone</text>')
+    rows = ["High", "Medium"]
+    cw, rh = (x1 - x0) / 4, (y1 - y0) / 2
     for k in range(5):
         o.append(f'<line class="gridline" x1="{x0 + k * cw:.1f}" x2="{x0 + k * cw:.1f}" y1="{y0}" y2="{y1}"/>')
-    for k in range(4):
+    for k in range(3):
         o.append(f'<line class="gridline" x1="{x0}" x2="{x1}" y1="{y0 + k * rh:.1f}" y2="{y0 + k * rh:.1f}"/>')
     for k, c in enumerate(cols):
         o.append(f'<text class="axis" x="{x0 + (k + .5) * cw:.1f}" y="{y1 + 38}" text-anchor="middle">{c}</text>')
     for k, r in enumerate(rows):
         o.append(f'<text class="axis" x="{x0 - 20}" y="{y0 + (k + .5) * rh + 7:.1f}" text-anchor="end">{r}</text>')
-    o.append(f'<text class="axis-title" x="40" y="{y0 + 20}">Impact on ASE</text>'
-             f'<text class="axis-title" x="{x1}" y="{y1 + 76}" text-anchor="end">When it could bite →</text>')
+    o.append(f'<text class="axis-title" x="{x0 - 20}" y="{y0 - 2}" text-anchor="end">Impact on ASE</text>'
+             f'<text class="axis-title" x="{x1}" y="{y1 + 80}" text-anchor="end">When it could bite →</text>')
     X = lambda t: x0 + (t - 2027 + .5) * cw
-    Y = lambda lvl: y0 + (2 - lvl + .5) * rh   # lvl 0 low, 1 medium, 2 high
+    # step, year, y (px), name, note, style
     pts = [
-        (1, 2028.75, 1.0, "Xintec enters TSMC oS", "7% of 2028E, ~19% of 2029E; in our model", "c3"),
-        (2, 2028.0, 2.25, "Amkor matches CoWoS-class capacity", "Our 2028E full-process leaves it little volume", "peer"),
-        (3, 2029.9, 1.7, "Shift to SoIC / CoPoS", "TSMC-led 3D; harder for OSATs", "peer"),
-        (4, 2027.3, 0.75, "Data-centre demand slows", "Not competition; full-process 2028E already −5%", "navy"),
+        (1, 2028.75, y0 + rh + 62, "Xintec enters TSMC oS", "Already in our model: 7% of 2028E, ~19% of 2029E", "c3"),
+        (2, 2028.0, y0 + 64, "Amkor matches ASE's CoWoS-class capacity", "Not in our numbers; competes for full-process", "rival"),
+        (3, 2030.0, y0 + 168, "Shift to SoIC / CoPoS", "TSMC-led 3D; an issue after 2030", "peer"),
+        (4, 2027.25, y0 + rh + 162, "Data-centre demand slows", "Not competition; 2028E full-process already trimmed 5%", "hollow"),
     ]
-    for step, t, lvl, name, sub, cls in pts:
-        cxp, cyp = X(t), Y(lvl)
+    for step, t, cyp, name, sub, cls in pts:
+        cxp = X(t)
         right = t < 2029.5
-        tx = cxp + 30 if right else cxp - 30
+        tx = cxp + 34 if right else cxp - 34
         anc = "start" if right else "end"
-        o.append(f'<g data-step="{step}" data-fx="pop" data-delay="0">'
-                 f'<circle class="pt {cls}" cx="{cxp:.1f}" cy="{cyp:.1f}" r="18"/>'
-                 f'<text class="pt-name" x="{tx:.1f}" y="{cyp - 2:.1f}" text-anchor="{anc}">{name}</text>'
-                 f'<text class="pt-sub" x="{tx:.1f}" y="{cyp + 28:.1f}" text-anchor="{anc}">{sub}</text></g>')
+        rival = cls == "rival"
+        g = f'<g data-step="{step}" data-fx="pop" data-delay="0">'
+        if rival:   # navy outline around dot and label, as Amkor's row on 5-2
+            g += f'<rect class="th-box" x="{cxp - 40:.0f}" y="{cyp - 42:.0f}" width="{x1 - cxp + 20:.0f}" height="96" rx="12"/>'
+        g += (f'<circle class="pt {cls}" cx="{cxp:.1f}" cy="{cyp:.1f}" r="{22 if rival else 16}"/>'
+              f'<text class="pt-name th-lab{" th-main" if rival else ""}" x="{tx:.1f}" y="{cyp - 2:.1f}" text-anchor="{anc}">{name}</text>'
+              f'<text class="pt-sub th-lab" x="{tx:.1f}" y="{cyp + 30:.1f}" text-anchor="{anc}">{sub}</text></g>')
+        o.append(g)
     o.append('</svg>')
-    return '\n'.join(o), ''
+    return chr(10).join(o), ''
 
 
 # ------------------------------------------------------------------ 5-1 global OSAT share, 2023-2028E (100% stacked, as in the model)
@@ -520,6 +524,9 @@ EXTRA_CSS = """
 .fig svg .chip text{font-size:22px}.fig svg .callout-tx{font-size:22px}
 .fig svg .zone-lab{font-size:21px}.fig svg .axis-title{font-size:22px}
 .fig svg .pt-sub{font-size:22px}.fig svg .anno-sub{font-size:23px;fill:var(--text-2)}
+.fig svg .pt.rival{fill:var(--accent)}.fig svg .pt.hollow{fill:#fff;stroke:var(--text-2);stroke-width:4}
+.fig svg .th-box{fill:#fff;stroke:var(--accent);stroke-width:2.5}.fig svg .pt-name.th-main{fill:var(--accent);font-size:27px;font-weight:800}
+.fig svg .th-lab{paint-order:stroke;stroke:#fff;stroke-width:10px;stroke-linejoin:round}
 .fig svg .ps-verdict{font-size:24px;font-weight:700;fill:var(--text-1)}.fig svg .ps-verdict.ps-ase{fill:var(--c1)}.fig svg .ps-verdict.ps-main{fill:var(--accent);font-size:30px;font-weight:800}
 .fig svg .ps-zone-rival{fill:color-mix(in srgb,var(--accent) 9%,transparent);stroke:var(--accent);stroke-width:2.5}
 .fig svg .ps-verdict.ps-out{fill:#b42318}.fig svg .ps-tag{font-size:19px;font-weight:800;letter-spacing:.1em;fill:#b42318}
