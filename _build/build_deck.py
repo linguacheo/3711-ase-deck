@@ -468,6 +468,7 @@ def build():
     S.append(dur["os"])   # A-1 oS growth (company_economics.py)
     S.append(dur["mix"])  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
     S.append(gap_slide)   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
+    S += gov_val.appendix_slides(chart_slide)   # A-4 to A-7: multiple history, stress bridge, 2023 downturn, DCF inputs (gov_val_appendix.py, 12/08)
     return '\n'.join(S)
 
 

@@ -694,3 +694,7 @@ EXTRA_CSS = """
 .fig svg .rng-lab{font-size:22px;fill:var(--text-2)}
 .fig svg .tp-val{font-size:26px;font-weight:700;fill:var(--text-2)}.fig svg .tp-val.main{font-size:30px;font-weight:800;fill:var(--text-1)}
 """
+
+# ------------------------------------------------------------------ appendix A-4 to A-7 (12/08, Q&A back-up for 07 / 7-5)
+from gov_val_appendix import appendix_slides, APPENDIX_CSS  # noqa: E402,F401  (imported last: it reads the constants above)
+EXTRA_CSS += APPENDIX_CSS
