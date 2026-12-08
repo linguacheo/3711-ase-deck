@@ -26,6 +26,7 @@ import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
 import company_economics  # noqa: E402  legacy charts used in section 04 and appendix
 import company_economics_pptx  # noqa: E402  exact user-provided chapters 02-03
 import appendix_pptx  # noqa: E402  user-provided Appendix pages, appended after existing backups
+import conclusion  # noqa: E402  user-provided chapter 01 summary with blue charts
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLE_CSS = next(s for s in V3 if s["key"] == "J+")["css"]
@@ -437,7 +438,7 @@ def build():
     thesis3_title = "ASE is pulling away from peers"
     S = [cover()]
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
-    S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)", ""))
+    S.append(conclusion.build_slide())
     S.append(placeholder("01", "1-2 · Market consensus", "At NT$579 the market prices a 16.4% return on capital; we expect 18.1%", ""))
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
     company_html, economics_html = company_economics_pptx.build_sections(
@@ -598,7 +599,7 @@ def page(body):
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" id="theme-link" href="assets/themes/corporate-clean.css">
 <link rel="stylesheet" href="assets/deck.css">
-<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}{company_economics_pptx.EXTRA_CSS}</style>
+<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}{company_economics_pptx.EXTRA_CSS}{conclusion.EXTRA_CSS}</style>
 </head>
 <body>
 <div class="deck">
