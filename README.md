@@ -19,11 +19,14 @@
 ## 協作規則（請務必遵守）
 
 1. **不要直接在 `main` 上改。** 每個人開自己的分支，改完確認沒問題，再合併回 `main`。
-2. **每次開始做事前，先確認自己是最新版本。** 先拉一次 `main`，再從最新的 `main` 開分支或更新自己的分支。
+2. **每次開始改之前，一定要先做兩件事：**
+   - **確認有沒有還沒合併的 PR。** 到 GitHub 的 Pull requests 頁面看（或執行 `gh pr list`）。如果有人正在改同一段或同一個檔案，先等那個 PR 合併，或先跟對方說好再動手，避免改到一半才發現衝突。
+   - **抓最新的 `main`。** 先拉一次 `main`，再從最新的 `main` 開分支或更新自己的分支。
 
 ### 每次開工
 
 ```bash
+gh pr list                    # 先看有沒有還沒合併的 PR（或到 GitHub 的 Pull requests 頁面看）
 git checkout main
 git pull                      # 先確認版本：把 main 更新到 GitHub 上的最新版
 git checkout -b 你的名字-要改的東西   # 例：git checkout -b amy-valuation
@@ -32,6 +35,7 @@ git checkout -b 你的名字-要改的東西   # 例：git checkout -b amy-valua
 如果分支已經開過、要接著做：
 
 ```bash
+gh pr list                    # 一樣先看有沒有還沒合併的 PR
 git checkout main && git pull
 git checkout 你的分支
 git merge main                # 把別人已合併的最新內容帶進來
