@@ -13,11 +13,11 @@
 
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
-| 04 Key point 2 · Duration | 林冠丞 | 3 | 231 | 1.6 分 | 已有講稿 |
-| 05 Key point 3 · Competition | 林冠丞 | 4 | 443 | 3.2 分 | 已有講稿 |
+| 04 Key point 2 · Duration | 林冠丞 | 3 | 262 | 1.9 分 | 已有講稿 |
+| 05 Key point 3 · Competition | 林冠丞 | 4 | 467 | 3.3 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 447 | 3.2 分 | 已有講稿 |
-| **已收段落合計** | | **15** | **1452** | **10.4 分** | |
+| **已收段落合計** | | **15** | **1507** | **10.8 分** | |
 
 ## 數字對照
 
@@ -26,6 +26,7 @@
 | 數字 | 頁 |
 |---|---|
 | NT$579 | 28, 31 |
+| NT$632 | 23 |
 | NT$656 | 30, 31 |
 | NT$657 | 27, 29, 30, 31 |
 
@@ -40,13 +41,13 @@
 
 **English**
 
-Our second key point is duration: can ASE keep its new capacity full? Our base case is yes, at least through 2028. The bear case rests on two concerns: that TSMC takes the work back or shifts it to Xintec, and that full-process has no real orders behind it. We take them in turn.
+Our second key point is duration: we expect ASE's new capacity to stay full through at least 2028. Bears have two concerns: that TSMC brings this work back in-house or hands it to its affiliate Xintec, and that full-process demand is not backed by real orders. We take each in turn.
 
 **中文**
 
-我們的第二個重點是持續性：日月光能不能讓新產能維持滿載？我們的基準情境是可以，至少到 2028 年。看空的論點主要有兩個：一是台積電把後段收回自做，或轉給精材；二是全製程只有題材，沒有訂單支撐。我們逐一來看。
+第二個重點是持續性：我們預期日月光的新產能至少到 2028 年都會滿載。看空的人有兩個擔心：一是台積電把這段工作收回自己做，或交給轉投資的精材；二是全製程的需求沒有實際訂單支撐。以下逐一說明。
 
-<sub>54 字，約 23 秒</sub>
+<sub>51 字，約 22 秒</sub>
 
 **第 18 頁 · 4-1 Xintec**
 
@@ -55,13 +56,13 @@ Our second key point is duration: can ASE keep its new capacity full? Our base c
 
 **English**
 
-Start with TSMC. Click one: this is TSMC's CoWoS back-end, split between ASE and TSMC's in-house capacity. Click two: the only new entrant is Xintec, a TSMC affiliate. We model it at 7 percent of volume in 2028 and 19 percent in 2029, which takes ASE's share from 79 percent to 67. Click three: but the pool keeps growing with TSMC's capacity, so ASE's wafer volume still rises, by about 20 percent in 2028 and 6 percent in 2029. ASE gives up share, not volume, and it is volume that fills the capacity.
+First, TSMC. Click one: this is the back-end of TSMC's CoWoS, the final packaging step for AI chips, split between ASE and TSMC itself. Click two: the only new player is Xintec, a TSMC affiliate. We assume it takes 7 percent of the work in 2028 and 19 percent in 2029, so ASE's share falls from 79 to 67 percent. Click three: but the total keeps growing with TSMC's capacity, so ASE still ships about 20 percent more wafers in 2028 and 6 percent more in 2029. ASE gives up share, not volume, and volume is what keeps its factories full.
 
 **中文**
 
-先看台積電。（點一下）這是台積電 CoWoS 的後段，由日月光和台積電自有產能分攤。（點兩下）唯一的新進者是台積電轉投資的精材。我們假設它 2028 年占 7%、2029 年占 19%，日月光的占比因此從 79% 降到 67%。（點三下）但總量隨台積電產能持續擴大，日月光的片數仍在成長：2028 年約 20%，2029 年約 6%。日月光讓出的是占比，不是片數；而填滿產能靠的是片數。
+先看台積電。（點一下）這是台積電 CoWoS 的後段，也就是 AI 晶片最後的封裝步驟，由日月光和台積電自己分著做。（點兩下）唯一的新進者是台積電轉投資的精材。我們假設它 2028 年拿走 7%、2029 年拿走 19%，日月光的占比因此從 79% 降到 67%。（點三下）但總量隨台積電擴產持續變大，日月光的出貨片數 2028 年仍多約 20%、2029 年多約 6%。日月光讓出的是占比，不是片數；讓工廠滿載的是片數。
 
-<sub>93 字，約 40 秒</sub>
+<sub>101 字，約 43 秒</sub>
 
 **第 19 頁 · 4-2 Full-process customers**
 
@@ -70,13 +71,13 @@ Start with TSMC. Click one: this is TSMC's CoWoS back-end, split between ASE and
 
 **English**
 
-The second concern is whether full-process demand is real. Click one: by our estimates, two server CPU programs, AMD's Venice and NVIDIA's Vera, account for roughly two thirds of 2027 full-process wafers. Click two: the balance comes from Broadcom, AWS and Marvell. This split is based on broker research, not confirmed orders, but these programs ramp through 2027 and 2028. Full-process brings in customers beyond TSMC, which diversifies demand and could extend the cycle. It is also where we are most exposed to competition.
+The second concern is whether full-process demand is real. Full-process means ASE handles the whole packaging job and takes orders directly from chip designers, not through TSMC. Click one: we estimate that two server CPUs, AMD's Venice and NVIDIA's Vera, make up about two thirds of 2027 full-process volume. Click two: the rest comes from Broadcom, AWS and Marvell. This split comes from broker research, not confirmed orders, but all of these products ramp in 2027 and 2028. Full-process gives ASE customers beyond TSMC, which spreads its risk and could make this growth phase last longer. It is also where competition matters most, which brings us to our third point.
 
 **中文**
 
-第二個疑慮是全製程的需求是否真實。（點一下）依我們的估計，AMD Venice 和 NVIDIA Vera 兩個伺服器 CPU 專案，約占 2027 年全製程片數的三分之二。（點兩下）其餘來自 Broadcom、AWS 和 Marvell。這個拆分依據券商研究，並非已確認的訂單，但這些專案都在 2027 到 2028 年放量。全製程把客戶延伸到台積電以外，分散了需求來源，也可能拉長這一輪週期。同時，這也是我們最容易受到競爭影響的地方。
+第二個擔心是全製程的需求是否真實。全製程是指整段封裝都由日月光做，訂單直接來自晶片設計公司，不經過台積電。（點一下）我們估計 AMD Venice 和 NVIDIA Vera 兩款伺服器 CPU，約占 2027 年全製程量的三分之二。（點兩下）其餘來自 Broadcom、AWS 和 Marvell。這個拆分來自券商研究，不是已確認的訂單，但這些產品都在 2027 到 2028 年放量。全製程讓日月光有台積電以外的客戶，分散風險，也可能讓這一輪成長走得更久。這也是競爭最關鍵的地方，也就是我們的第三個重點。
 
-<sub>84 字，約 36 秒</sub>
+<sub>110 字，約 47 秒</sub>
 
 ### 05 · Key point 3 · Competition（講者：林冠丞）
 
@@ -87,13 +88,13 @@ The second concern is whether full-process demand is real. Click one: by our est
 
 **English**
 
-Our third key point is competition: can peers shorten that duration? We look at how far ASE is ahead, which peers could realistically compete, and when that competition could bite.
+Our third key point is competition: can rivals cut this growth short? We look at three things: how far ASE is ahead, which rivals could really compete, and when that could happen.
 
 **中文**
 
-第三個重點是競爭：同業能不能縮短這段持續期？我們先看日月光領先多少，再看哪些同業真的能競爭，以及競爭什麼時候可能浮現。
+第三個重點是競爭：對手能不能讓這段成長提早結束？我們看三件事：日月光領先多少、哪些對手真的能競爭，以及什麼時候可能發生。
 
-<sub>30 字，約 13 秒</sub>
+<sub>32 字，約 14 秒</sub>
 
 **第 21 頁 · 5-1 Market share**
 
@@ -102,13 +103,13 @@ Our third key point is competition: can peers shorten that duration? We look at 
 
 **English**
 
-Slide 3-7 showed ASE's margin lead; this is its scale lead. Click one: global outsourced packaging and test, by company. Click two: ASE's share held at around 25 percent through 2025 and rises to 36 percent by 2028 as LEAP ramps. Click three: Amkor, the number two, falls from 16 to 10 percent. The gain is driven by LEAP, about 12 points, and mainstream revenue still grows about 75 percent by 2028. ASE is widening its lead where the industry is growing fastest: advanced packaging.
+Slide 3-7 showed that ASE earns higher margins than its peers; this slide shows it is also pulling ahead in size. In our view, ASE wins because it has the capacity and is already approved by its customers, not because it owns unique technology. Click one: market share in outsourced chip packaging and testing, by company. Click two: ASE held about 25 percent through 2025; we expect 36 percent by 2028 as its AI packaging business, LEAP, grows. Click three: Amkor, the number two, drops from 16 to 10 percent. About 12 points of ASE's gain come from LEAP, and its traditional business still grows about 75 percent by 2028. ASE is pulling ahead in the fastest-growing part of the market.
 
 **中文**
 
-（點一下）全球委外封測市場，依公司拆分。（點兩下）日月光的市占到 2025 年大致維持在 25% 左右，隨 LEAP 放量，2028 年升至 36%。（點三下）第二大的 Amkor 從 16% 降到 10%。增量主要來自 LEAP，約 12 個百分點；主流封裝營收到 2028 年也仍成長約 75%。日月光正是在產業成長最快的先進封裝拉開差距。
+3-7 頁看到日月光的毛利比同業高，這頁看到它的規模也在拉開。我們認為日月光贏在有產能、而且已經通過客戶認證，不是靠獨家技術。（點一下）全球委外封測市場，各公司的市占。（點兩下）日月光到 2025 年大致維持在 25%；隨著 AI 封裝業務 LEAP 成長，我們預估 2028 年升到 36%。（點三下）第二大的 Amkor 從 16% 降到 10%。日月光增加的市占約 12 個百分點來自 LEAP，傳統業務到 2028 年也仍成長約 75%。日月光正在市場成長最快的地方拉開差距。
 
-<sub>85 字，約 36 秒</sub>
+<sub>121 字，約 52 秒</sub>
 
 **第 22 頁 · 5-2 Peer screen**
 
@@ -117,13 +118,13 @@ Slide 3-7 showed ASE's margin lead; this is its scale lead. Click one: global ou
 
 **English**
 
-So who could realistically take ASE's AI work? These are the six largest OSATs by revenue, and we screen them one at a time. Click one: Huatian sells about two thirds of its output in China, so it is largely a domestic play. Click two: JCET has 2.5D in production, but its growth is coming from Chinese AI customers and it discloses no link to TSMC, so the customer base is different. Click three: TFME is AMD's main packager, but what it discloses is large CPU substrate packaging, not 2.5D; at AMD it looks more like a division of labour with ASE than a contest for the same orders. Click four: Powertech overlaps in part, but memory is still about half its sales, and its AI bet is panel-level fan-out, a different format that only targets volume from 2027. Click five: that leaves Amkor, a member of TSMC's packaging alliance, with 2.5D work for eleven customers and a US plant coming in 2028. This is the competitor we track on the next slide.
+Which rivals could actually take ASE's AI business? We check the six largest packaging companies one by one. Click one: Huatian makes about two thirds of its sales in China, so it mainly serves the domestic market. Click two: JCET already produces 2.5D packages, the type used for AI chips, but its growth comes from Chinese AI customers and it reports no work with TSMC, so it serves different customers. Click three: TFME is AMD's main packager, but mostly for CPUs, not 2.5D; at AMD it works alongside ASE rather than against it. Click four: Powertech overlaps somewhat, but memory chips are still about half its sales, and its AI bet is a different packaging technology that only aims for volume from 2027. Click five: that leaves Amkor: a TSMC packaging partner, with 2.5D work for eleven customers and a US plant opening in 2028. Amkor is the one we watch on the next slide.
 
 **中文**
 
-那麼，誰真的有能力拿走日月光的 AI 訂單？這是營收前六大的封測廠，我們逐一篩選。（點一下）華天約三分之二的營收在中國，主要是內需市場。（點兩下）長電有 2.5D 量產，但成長來自中國本土 AI 客戶，年報也沒有提到台積電，客戶群不同。（點三下）通富是 AMD 最主要的封測廠，但揭露的是 CPU 的大尺寸載板封裝，不是 2.5D；在 AMD 比較像是和日月光分工，而不是搶同一張訂單。（點四下）力成有部分重疊，但記憶體仍約占一半營收，AI 押的是面板級扇出型封裝，屬於不同的技術路線，2027 年才以量產為目標。（點五下）剩下的是 Amkor：台積電先進封裝聯盟成員、2.5D 有 11 家客戶，美國廠 2028 年投產。這是我們下一頁要追蹤的對手。
+哪些對手真的能拿走日月光的 AI 業務？我們把前六大封測廠逐一檢查。（點一下）華天約三分之二的營收在中國，主要做內需市場。（點兩下）長電已經量產 2.5D，也就是 AI 晶片用的封裝，但成長來自中國本土 AI 客戶，也沒有揭露和台積電合作，客戶群不同。（點三下）通富是 AMD 最主要的封測廠，但以 CPU 為主，不是 2.5D；在 AMD，它和日月光是分工，不是互搶。（點四下）力成有部分重疊，但記憶體仍約占一半營收，AI 押的是另一種封裝技術，2027 年才打算量產。（點五下）剩下的是 Amkor：台積電的封裝合作夥伴，2.5D 有 11 家客戶，美國廠 2028 年投產。下一頁要看的就是 Amkor。
 
-<sub>173 字，約 74 秒</sub>
+<sub>155 字，約 66 秒</sub>
 
 **第 23 頁 · 5-3 Threats**
 
@@ -132,13 +133,13 @@ So who could realistically take ASE's AI work? These are the six largest OSATs b
 
 **English**
 
-So when could the remaining threats materialise? Click one: Xintec, already reflected in our estimates. Click two: Amkor, which one broker expects to match ASE's CoWoS-class capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it targets full-process, where we sit furthest above guidance. Click three: longer term, TSMC-led 3D stacking such as SoIC keeps more of the integration inside the fab; but today SoIC still sits on top of CoWoS, so this is a post-2030 question. Click four: one risk that is not about competition is a slowdown in data-centre spending. Our base case already trims 2028 full-process by 5 percent; if ASE's TSMC volume also fell 10 percent, the target would drop to about 632, just below our 10 percent buy threshold, so we will keep a close eye on hyperscaler capex. Net, on competition, Amkor is the key risk to monitor through 2028.
+So when could these threats show up? Click one: Xintec is already in our numbers. Click two: Amkor, which one broker expects to match ASE's AI packaging capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it competes for full-process, where our forecast is furthest above company guidance. Click three: longer term, TSMC's newer 3D stacking technology, SoIC, keeps more of the work inside TSMC; but today SoIC is still used together with CoWoS, so we see this as an issue after 2030. Click four: the main risk outside competition is a slowdown in data-centre spending. Our base case already trims 2028 full-process by 5 percent; if ASE's TSMC volume also fell 10 percent, our target price would drop to about NT$632, just below our 10 percent buy threshold. So we watch the big cloud companies' capital spending closely. Overall, Amkor is the main competitive risk to watch through 2028.
 
 **中文**
 
-那剩下的威脅什麼時候可能浮現？（點一下）精材，已反映在我們的預估中。（點兩下）Amkor，一家券商預期它在 2028 年底的類 CoWoS 產能將追上日月光。這是較大的風險：它不在我們的數字裡，而且直接衝擊全製程，也就是我們高出指引最多的部分。（點三下）較長期來看，台積電主導的 SoIC 等 3D 堆疊技術，會把更多整合步驟留在晶圓廠內完成；不過目前 SoIC 仍要搭配 CoWoS 使用，所以這是 2030 年以後的議題。（點四下）另一個風險和競爭無關，是資料中心支出放緩。我們的基準情境已經把 2028 年全製程下修 5%；如果日月光承接的台積電量再少 10%，目標價會降到約 632 元，略低於 10% 的買進門檻，所以我們會密切留意雲端大廠的資本支出。整體而言，就競爭來說，2028 年前最需要追蹤的是 Amkor。
+那這些威脅什麼時候可能出現？（點一下）精材已經算在我們的數字裡。（點兩下）Amkor：一家券商預期它到 2028 年底的 AI 封裝產能會追上日月光。這是比較大的風險：它不在我們的數字裡，而且搶的是全製程，也就是我們的預估比公司指引高最多的部分。（點三下）長期來看，台積電較新的 3D 堆疊技術 SoIC，會把更多工作留在台積電自己手上；但目前 SoIC 仍要和 CoWoS 一起用，所以我們看作 2030 年以後的議題。（點四下）競爭以外，主要的風險是資料中心支出放緩。我們的基準情境已經把 2028 年全製程下修 5%；如果日月光承接的台積電量再少 10%，目標價會降到約 632 元，略低於 10% 的買進門檻。所以我們會密切追蹤雲端大廠的資本支出。整體來說，2028 年前最需要注意的競爭風險是 Amkor。
 
-<sub>155 字，約 66 秒</sub>
+<sub>159 字，約 68 秒</sub>
 
 ### 06 · Governance（講者：黃杉彬）
 
