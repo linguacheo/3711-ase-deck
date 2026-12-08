@@ -233,8 +233,7 @@ def peer_chart():
                         for dy, parts in zip((-6, 24), desc))
         # beat 3: verdict in its own column
         vcls = "ps-verdict " + ("ps-ase" if ase else "ps-main" if rival else "ps-out")
-        tag = '<tspan class="ps-tag">OUT  </tspan>' if out else ""
-        verd = f'<text class="{vcls}" x="{xv}" y="{yc + 9:.0f}">{tag}{verdict}</text>'
+        verd = f'<text class="{vcls}" x="{xv}" y="{yc + 9:.0f}">{verdict}</text>'
         if ase:
             o.append(lines + verd)
         else:
@@ -522,7 +521,7 @@ EXTRA_CSS = """
 .fig svg .zone-lab{font-size:21px}.fig svg .axis-title{font-size:22px}
 .fig svg .pt-sub{font-size:22px}.fig svg .anno-sub{font-size:23px;fill:var(--text-2)}
 .fig svg .ps-verdict{font-size:24px;font-weight:700;fill:var(--text-1)}.fig svg .ps-verdict.ps-ase{fill:var(--c1)}.fig svg .ps-verdict.ps-main{fill:var(--accent);font-size:26px}
-.fig svg .ps-verdict.ps-out{fill:var(--text-1)}.fig svg .ps-tag{font-size:19px;font-weight:800;letter-spacing:.1em;fill:#b42318}
+.fig svg .ps-verdict.ps-out{fill:#b42318}.fig svg .ps-tag{font-size:19px;font-weight:800;letter-spacing:.1em;fill:#b42318}
 .fig svg .ps-reason{font-size:22px;fill:var(--text-2)}.fig svg .ps-key{font-weight:700;fill:var(--text-1)}
 .fig svg .seg.ps-rival{fill:var(--accent)}.fig svg .ps-veil{fill:#fff;fill-opacity:.6}
 .fig svg .ps-strike{stroke:#b42318;stroke-width:4;stroke-linecap:round}
