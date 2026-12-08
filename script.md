@@ -14,10 +14,10 @@
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
 | 04 Key point 2 · Duration | 林冠丞 | 3 | 262 | 1.9 分 | 已有講稿 |
-| 05 Key point 3 · Competition | 林冠丞 | 4 | 497 | 3.5 分 | 已有講稿 |
+| 05 Key point 3 · Competition | 林冠丞 | 4 | 507 | 3.6 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 447 | 3.2 分 | 已有講稿 |
-| **已收段落合計** | | **15** | **1537** | **11.0 分** | |
+| **已收段落合計** | | **15** | **1547** | **11.1 分** | |
 
 ## 數字對照
 
@@ -133,13 +133,13 @@ Which rivals could actually take ASE's AI business? We check the six largest pac
 
 **English**
 
-So when could these threats show up? Click one: Xintec is already in our numbers. Click two: Amkor, which one broker expects to match ASE's AI packaging capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it competes for full-process, where our forecast is furthest above company guidance. Click three: longer term, TSMC's newer 3D stacking technology, SoIC, keeps more of the work inside TSMC; but today SoIC is still used together with CoWoS, so we see this as an issue after 2030. Click four: the main risk outside competition is a slowdown in data-centre spending. Our base case already trims 2028 full-process by 5 percent; if ASE's TSMC volume also fell 10 percent, our target price would drop to about NT$632, just below our 10 percent buy threshold. So we watch the big cloud companies' capital spending closely. Overall, Amkor is the main competitive risk to watch through 2028.
+So when could these threats show up? Click one: Xintec is already in our numbers. Click two: Amkor, which one broker expects to match ASE's AI packaging capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it competes for full-process, where our forecast is furthest above company guidance. Click three: longer term, TSMC's newer 3D stacking technology, SoIC, keeps more of the work inside TSMC; but today SoIC is still used together with CoWoS, so we see this as an issue after 2030. Click four: the main risk outside competition is a slowdown in data-centre spending. Our base case already trims 2028 full-process by 5 percent; we hold TSMC CoWoS volume, which is capacity-constrained; if mainstream packaging and testing revenue also fell 5 percent, our target price would drop to about NT$632, just below our 10 percent buy threshold. So we watch the big cloud companies' capital spending closely. Overall, Amkor is the main competitive risk to watch through 2028.
 
 **中文**
 
-那這些威脅什麼時候可能出現？（點一下）精材已經算在我們的數字裡。（點兩下）Amkor：一家券商預期它到 2028 年底的 AI 封裝產能會追上日月光。這是比較大的風險：它不在我們的數字裡，而且搶的是全製程，也就是我們的預估比公司指引高最多的部分。（點三下）長期來看，台積電較新的 3D 堆疊技術 SoIC，會把更多工作留在台積電自己手上；但目前 SoIC 仍要和 CoWoS 一起用，所以我們看作 2030 年以後的議題。（點四下）競爭以外，主要的風險是資料中心支出放緩。我們的基準情境已經把 2028 年全製程下修 5%；如果日月光承接的台積電量再少 10%，目標價會降到約 632 元，略低於 10% 的買進門檻。所以我們會密切追蹤雲端大廠的資本支出。整體來說，2028 年前最需要注意的競爭風險是 Amkor。
+那這些威脅什麼時候可能出現？（點一下）精材已經算在我們的數字裡。（點兩下）Amkor：一家券商預期它到 2028 年底的 AI 封裝產能會追上日月光。這是比較大的風險：它不在我們的數字裡，而且搶的是全製程，也就是我們的預估比公司指引高最多的部分。（點三下）長期來看，台積電較新的 3D 堆疊技術 SoIC，會把更多工作留在台積電自己手上；但目前 SoIC 仍要和 CoWoS 一起用，所以我們看作 2030 年以後的議題。（點四下）競爭以外，主要的風險是資料中心支出放緩。我們的基準情境已經把 2028 年全製程下修 5%；台積電 CoWoS 量受產能限制，我們維持不變；如果主流封測營收再少 5%，目標價會降到約 632 元，略低於 10% 的買進門檻。所以我們會密切追蹤雲端大廠的資本支出。整體來說，2028 年前最需要注意的競爭風險是 Amkor。
 
-<sub>159 字，約 68 秒</sub>
+<sub>169 字，約 72 秒</sub>
 
 ### 06 · Governance（講者：黃杉彬）
 

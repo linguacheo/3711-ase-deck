@@ -268,7 +268,7 @@ def threat_chart():
         (1, 2028.75, y0 + rh + 62, "Xintec enters TSMC oS", "Already in our model: 7% of 2028E, ~19% of 2029E", "c3"),
         (2, 2028.0, y0 + 64, "Amkor matches ASE's CoWoS-class capacity", "Not in our numbers; competes for full-process", "rival"),
         (3, 2030.0, y0 + 168, "Shift to SoIC / CoPoS", "TSMC-led 3D; an issue after 2030", "peer"),
-        (4, 2027.25, y0 + rh + 162, "Data-centre demand slows", "Not competition; 2028E full-process already trimmed 5%", "hollow"),
+        (4, 2027.25, y0 + rh + 162, "Data-centre demand slows", "Not competition; mainstream ATM −5% → target ~NT$632", "hollow"),
     ]
     for step, t, cyp, name, sub, cls in pts:
         cxp = X(t)
@@ -449,7 +449,7 @@ def build():
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Threats by timing and impact on ASE: competition, plus data-centre demand (team view)", thr_svg, "",
-                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model, Excel recalculation (Sales-buildup CU161/CU167; Valuation J94). Placement is the team's judgement.",
+                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model, sheet 'sensative analyst' (TSMC CoWoS held; base already includes 2028E full-process −5%; Valuation J94). Placement is the team's judgement.",
                          ""))  # notes: script_edit.md
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
     S.append(gov_html)
@@ -458,6 +458,8 @@ def build():
     #   Base case: a data-center slowdown does not touch TSMC CoWoS / ASE oS (Sales-buildup CU161 = 1);
     #   2028E full-process already takes 5% off (CU167 = 0.95). Target price, Excel recalculation on a model copy (Valuation J94):
     #     base 656.8 (+13.4%) | full-process x0.9 649.7 (+12.2%) | ASE oS x0.9 632.0 (+9.1%, hold)
+    #   12/08: sensitivity now holds TSMC CoWoS / ASE oS (capacity-constrained) and flexes full-process x mainstream ATM
+    #     (sheet 'sensative analyst'): mainstream ATM -5% alone -> 631.6 (+9.1%, hold); each -5% ATM ~ -NT$25, each -5% FP ~ -NT$6.
     #     oS and full-process both x0.9 624.9 (+7.9%) | 2028E full-process ~US$3.3bn (CU167 0.80) 635.6 (+9.8%, hold)
     S.append(placeholder("08", "Back to conclusion", "BUY, NT$657: what would change our view",
                          "To hold (< ~NT$637): 2028E full-process below ~US$3.3bn, TSMC 2028E CoWoS ~7% below our capacity estimate, or ~200k more back-end kept by TSMC and other OSATs. "
