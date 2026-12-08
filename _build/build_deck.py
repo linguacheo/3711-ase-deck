@@ -215,7 +215,7 @@ def peer_chart():
         if k:
             o.append(f'<line class="divider-line" x1="0" x2="1600" y1="{yt:.0f}" y2="{yt:.0f}"/>')
         if rival:
-            o.append(f'<rect class="zone" data-step="{s2}" data-fx="fade" x="0" y="{yt + 1:.0f}" width="1600" height="{rh - 2}"/>')
+            o.append(f'<rect class="ps-zone-rival" data-step="{s2}" data-fx="fade" x="2" y="{yt + 3:.0f}" width="1596" height="{rh - 6}" rx="10"/>')
         o.append(f'<text class="pt-name{" lab-ase" if ase else ""}" x="{xn}" y="{yc + 9:.0f}">{name}</text>')
         o.append(f'<rect class="seg {"c1" if ase else "p1"}" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"><title>{name}: US${rev:.1f}bn</title></rect>')
         o.append(f'<text class="mval" x="{xb + w + 14:.1f}" y="{yc + 9:.0f}">{rev:.1f}</text>')
@@ -234,6 +234,9 @@ def peer_chart():
         # beat 3: verdict in its own column
         vcls = "ps-verdict " + ("ps-ase" if ase else "ps-main" if rival else "ps-out")
         verd = f'<text class="{vcls}" x="{xv}" y="{yc + 9:.0f}">{verdict}</text>'
+        if rival:   # filled navy pill, the only one on the slide
+            verd = (f'<rect class="ps-pill" x="{xv - 4}" y="{yc - 26:.0f}" width="220" height="52" rx="26"/>'
+                    f'<text class="ps-verdict ps-pill-t" x="{xv + 106}" y="{yc + 10:.0f}" text-anchor="middle">{verdict}</text>')
         if ase:
             o.append(lines + verd)
         else:
@@ -521,6 +524,8 @@ EXTRA_CSS = """
 .fig svg .zone-lab{font-size:21px}.fig svg .axis-title{font-size:22px}
 .fig svg .pt-sub{font-size:22px}.fig svg .anno-sub{font-size:23px;fill:var(--text-2)}
 .fig svg .ps-verdict{font-size:24px;font-weight:700;fill:var(--text-1)}.fig svg .ps-verdict.ps-ase{fill:var(--c1)}.fig svg .ps-verdict.ps-main{fill:var(--accent);font-size:26px}
+.fig svg .ps-zone-rival{fill:color-mix(in srgb,var(--accent) 9%,transparent);stroke:var(--accent);stroke-width:2.5}
+.fig svg .ps-pill{fill:var(--accent)}.fig svg .ps-verdict.ps-pill-t{fill:#fff;font-size:27px;font-weight:800}
 .fig svg .ps-verdict.ps-out{fill:#b42318}.fig svg .ps-tag{font-size:19px;font-weight:800;letter-spacing:.1em;fill:#b42318}
 .fig svg .ps-reason{font-size:22px;fill:var(--text-2)}.fig svg .ps-key{font-weight:700;fill:var(--text-1)}
 .fig svg .seg.ps-rival{fill:var(--accent)}.fig svg .ps-veil{fill:#fff;fill-opacity:.6}
