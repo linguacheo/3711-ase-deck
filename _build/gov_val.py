@@ -247,8 +247,8 @@ def valuation_history_chart():
         if yr > 2019:
             o.append(f'<line class="tick" x1="{sx(f"{yr}-01-01"):.1f}" x2="{sx(f"{yr}-01-01"):.1f}" y1="532" y2="542"/>')
     o.append('</svg>')
-    legend = ('<span><i class="ln" style="background:var(--c1)"></i>Multiple (left)</span>'
-              '<span><i class="ln" style="background:var(--c2)"></i>Return (right)</span>'
+    legend = ('<span><i class="ln" style="background:var(--c1)"></i>EV/IC · P/B</span>'
+              '<span><i class="ln" style="background:var(--c2)"></i>ROIC · ROE</span>'
               '<span><i class="ln dash"></i>Median</span>'
               '<span><i class="ln dash" style="border-color:var(--c1)"></i>Forecast</span>')
     return '\n'.join(o), legend, q_ev, q_pb, pb_t
@@ -528,14 +528,10 @@ def risk_slide(chart_slide):
     return chart_slide("7-5 Risk: 2023 stress test", "Risk", f"If 2023 repeats, the target falls to ~NT${v23}; mainstream ATM, not full-process, drives the risk",
                        "2028E target price (NT$): mainstream ATM growth × full-process utilization", svg, legend,
                        "",   # source line removed at the presenter's request (12/08); method and anchors in the comment above RISK_COLS
-                       "Before we close, the risks. We stress-test the two parts of our forecast that are not capacity-constrained, and we use the last real downturn, 2023, as the guide. "
-                       "Click one: across the top is mainstream packaging and testing growth in 2028, from our plus 15 percent down to minus 20. "
-                       "Down the side is how full the new full-process lines run, from our 91 percent down to 50. Green is BUY, amber HOLD, red SELL. "
-                       f"Click two: in 2023, ASE's ATM revenue fell 15 percent and its key equipment ran at about 60 percent. If both happen again in 2028, the target falls to about {v23}, "
-                       f"{abs(v23 / r['price'] - 1) * 100:.0f} percent below today's price. "
-                       f"Click three: the colours show what drives the rating. If mainstream ATM merely stops growing, we are at HOLD, {RISK_TP[0][1]}. "
-                       f"Full-process alone, even at 50 percent utilization, still gives {RISK_TP[4][0]}, above today's price. "
-                       "So the thing to watch is mainstream demand, not only AI.")
+                       "Now the risk. We stress-test the two parts of the forecast that capacity does not protect, using 2023, the last real downturn. "
+                       "Click one: across the top, mainstream packaging and testing growth in 2028, from our plus 15 percent to minus 20; down the side, utilization of the new full-process lines, from our 91 percent to 50. "
+                       f"Click two: in 2023, ATM revenue fell 15 percent and utilization was about 60 percent. If both repeat, the target falls to about {v23}, {abs(v23 / r['price'] - 1) * 100:.0f} percent below today. "
+                       f"Click three: the rating is driven by mainstream ATM. If it merely stops growing, we are at HOLD, {RISK_TP[0][1]}; full-process alone, even at 50 percent, still gives {RISK_TP[4][0]}.")
 
 
 def conclusion_slide(chart_slide):
@@ -545,13 +541,11 @@ def conclusion_slide(chart_slide):
                        "12-month target price and rating bands (NT$), and the three key points behind the call", conclusion_chart(), "",
                        f"Rating bands: BUY at +10% or more (NT${r['buy']:.0f}), HOLD 0–10%, SELL below today's NT${r['price']:.0f} (TWSE close 4 Dec 2026). "
                        "Key points from sections 03–05; risk from 7-5; dividend from 6-2.",
-                       f"Back to our conclusion: BUY, with a 12-month target of {r['tp']:.0f}, {up:.0f} percent above {r['price']:.0f}. "
-                       f"Click one: on this bar, above {r['buy']:.0f} is BUY, between {r['price']:.0f} and {r['buy']:.0f} HOLD, and below {r['price']:.0f} SELL. Our target sits in the BUY zone. "
-                       "Click two: first, economics. ASE's new capacity should earn about 18 percent on capital, while today's price implies only 16.4. "
-                       "Click three: second, duration. TSMC's own back-end is short, so it keeps sending work to ASE, and full-process brings customers beyond TSMC. "
-                       "Click four: third, competition. LEAP lets ASE gain about 11 points of global share by 2028, and Amkor is the one rival to watch. "
-                       "Click five: what we watch: mainstream packaging and testing demand, where a repeat of 2023 would take the target to about 484, "
-                       "and a dividend that is still funded with debt. Thank you.")
+                       f"Our conclusion: BUY, target {r['tp']:.0f}, {up:.0f} percent upside. Click one: anything above {r['buy']:.0f} is BUY, so we are in the BUY zone. "
+                       "Click two: economics. New capacity should earn about 18 percent on capital; today's price implies 16.4. "
+                       "Click three: duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. "
+                       "Click four: competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. "
+                       "Click five: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.")
 
 
 def build_sections(chart_slide, divider):
@@ -571,63 +565,53 @@ def build_sections(chart_slide, divider):
     G.append(divider("06", GOV, "Fair governance, stretched dividend",
                      "Family control is disclosed and litigation is clean; the flag is a 70% payout funded with debt during the capex cycle.",
                      '',
-                     "Before valuation, governance. We used the five governance questions from class. Four of them are fine. "
-                     "The one we flag is the dividend: ASE keeps a 70 percent payout while free cash flow is negative, so the dividend is paid with borrowed money."))
+                     "Governance. Four of the five governance questions from class are fine; the one we flag is the dividend."))
     G.append(chart_slide("6-1 Governance check", GOV, "ASE passes four of five governance questions; the flag is a dividend above free cash flow",
                          "Five governance questions, answered from ASE's FY2025 annual report (Form 20-F)", sc_svg, sc_leg,
                          "Source: ASE FY2025 Form 20-F (filed 1 Apr 2026): Item 6 (directors, as of 18 Mar 2026), Item 7 (major shareholders), Item 8 (legal proceedings, dividend policy); team model for FCF.",
-                         "Click one: the board and minority shareholders. The board has nine seats and three independent directors, which is what the articles require. "
-                         "Four of the nine seats belong to the Chang family: the chairman, his brother, his daughter and his son-in-law. So we call the board a watch item, not a red flag. "
-                         "The chairman controls 21.4 percent, there is one vote per share, the audit committee is all independent, and ASE files a full 20-F because its ADR trades in New York. "
-                         "Click two: there is no material pending litigation. The only case in the 20-F, the K7 wastewater fine from 2013, was settled in July 2024. "
-                         "ASE is private and family-controlled; no state or private-equity owner. "
-                         "Click three: the one flag is the dividend, which is the next slide."))
+                         "Click one: three of nine directors are independent and the audit committee is all independent, but four seats are Chang family, so the board is a watch item, not a red flag. "
+                         "Click two: no material litigation; the only case, a 2013 wastewater fine, was settled in 2024. "
+                         "Click three: the one flag is the dividend."))
     G.append(chart_slide("6-2 Dividends vs FCF", GOV, "Since 2024 dividends exceed free cash flow, so ASE borrows to pay them",
                          "Cash dividends paid and free cash flow (NT$bn, left); payout ratio (right)", dv_svg, dv_leg,
                          "Source: team model (Model (C) rows 35, 138, 173, 176). Payout = dividends paid ÷ prior-year net income. 2026 dividend NT$6.6/share paid in 3Q26 (FY2025 20-F); 2026 FCF = 1–3Q actual −NT$122bn + 4Q estimate. 2027E+ assume a 70% payout. FCF = operating + investing cash flow.",
-                         "Does ASE pay more than it can? Click one: the navy bars are cash dividends paid: about 29 billion this year, 66 billion in 2027 and 109 billion in 2028. "
-                         "Click two: the orange line is the payout ratio. Since 2024 ASE has paid about 70 percent of last year's profit, and our model keeps it there. So dividends rise only because earnings rise; the payout itself is not higher than before. "
-                         "Click three: the teal bars are free cash flow. Until 2023 it covered the dividend easily. From 2024 it does not, because the AI capex cycle takes the operating cash: minus 168 billion this year and minus 133 billion next year. "
-                         f"Click four: so from 2024 ASE borrows to pay the dividend, and net debt goes from {NET_DEBT[5]:.0f} to {NET_DEBT[9]:.0f} billion by 2028. "
-                         "Net debt to equity stays below one times, so this is affordable, but it is a risk if the AI cycle turns."))
+                         "Click one: navy bars are dividends paid, rising to 109 billion by 2028. "
+                         "Click two: the orange line is the payout ratio, steady at about 70 percent, so dividends grow only because profits grow. "
+                         "Click three: teal is free cash flow. Since 2024 it no longer covers the dividend, because AI capex takes the cash: minus 168 billion this year. "
+                         f"Click four: so ASE borrows to pay, and net debt rises to {NET_DEBT[9]:.0f} billion by 2028. Net debt to equity stays below one times, so it is affordable, but it is a risk if the cycle turns."))
 
     V = []
     V.append(divider("07", VAL, f"NT${TP['evic']:.0f} target,<br>+{up:.0f}% upside",
                      f"EV/IC on ROIC is the primary method (NT${TP['evic']:.0f}); the DCF cross-check gives NT${TP['dcf']:.0f}.",
                      '',
-                     f"Now valuation. Our primary method is return-based: EV to invested capital against ROIC. It gives a 12-month target of {TP['evic']:.0f} dollars, {up:.0f} percent above today's price of 579. "
-                     f"The DCF, our cross-check, gives {TP['dcf']:.0f}. Four slides: why this multiple, how we get {TP['evic']:.0f}, the DCF, and all methods side by side."))
+                     f"Valuation. Our primary method, EV to invested capital against ROIC, gives a 12-month target of {TP['evic']:.0f}, {up:.0f} percent above 579. The DCF cross-check gives {TP['dcf']:.0f}."))
     V.append(chart_slide("7-1 EV/IC vs ROIC", VAL, "EV/IC is in line with ROIC; P/B is already ahead of ROE",
                          "Forward multiple (left) vs. forward return (right), weekly, 2019 – 2028E", ev_svg, ev_leg,
                          "Source: team model (Input_Data Q, R, W, Y, BM, BO; Valuation C31, C96–C97); TWSE weekly closes to 4 Dec 2026. Forecast: model ROIC / ROE (2028 has no 2029E, so it stays at 2028E); multiple = median ratio × return. IC = equity + debt − cash; ROIC = EBIAT incl. inv. income ÷ avg IC. 411 weeks.",
-                         "Why EV to invested capital? ASE is capital-heavy, and the market pays for the return it earns on that capital. The top chart is EV to invested capital against ROIC; the bottom one is price to book against ROE. "
-                         f"Click one: the blue line is forward EV over invested capital. The median since 2019 is 1.3 times; today it is {ev_now_txt} times. "
-                         "Click two: the teal line is forward ROIC. It moved from about 10 percent to 17 percent, and the dashed part is our model, 18 percent by 2028. So the higher multiple is backed by higher returns. "
-                         f"Click three: the market has paid a median {EVIC['ratio']:.1f} times ROIC; at 579 it pays {ratio_now:.1f} times, close to history. Applied to our 2028 ROIC, the median gives {EVIC['evic']:.2f} times at the end of 2027, our 12-month target. "
-                         f"Click four: price to book against ROE tells the same story, but on book value the stock is already full: {ratio_pb:.1f} times ROE against a {PB_RATIO_MDN:.1f} times median. "
-                         "ROE is lifted by the debt we saw in 6-2, and ROIC is not, so we use EV to invested capital as the primary method."))
+                         "ASE is capital-heavy, so we value it on the return it earns on capital. "
+                         f"Click one: forward EV to invested capital has a median of 1.3 times since 2019; today it is {ev_now_txt}. "
+                         "Click two: but ROIC rose too, from about 10 to 17 percent, and our model has 18 percent in 2028. "
+                         f"Click three: so we use the ratio. The market has paid a median {EVIC['ratio']:.1f} times ROIC; today it pays {ratio_now:.1f}, close to history. So we assume no re-rating; the upside comes from higher ROIC. "
+                         f"Click four: on price to book against ROE the stock already looks full, {ratio_pb:.1f} against a {PB_RATIO_MDN:.1f} median, but ROE is lifted by debt, so we use EV to invested capital."))
     V.append(chart_slide("7-2 EV/IC target", VAL, f"2028E ROIC of {EVIC['roic'] * 100:.0f}% × the {EVIC['ratio']:.1f}× median gives a target EV/IC of {EVIC['evic']:.2f}× and NT${EVIC['tp']:.0f}",
                          "EV/IC vs. ROIC target price, 12 months out (end-2027, on 2028E)", tb_svg, tb_leg,
                          "Source: team model (Valuation rows 78–97, column J = 2028E, the NTM year at the target date; Model (C) rows 50, 138, 142, 265). Price NT$579 = TWSE close on 4 Dec 2026.",
-                         f"Here is how we get the number. Click one: our model has ROIC of {EVIC['roic'] * 100:.1f} percent in 2028, which is the next twelve months at the end of 2027. "
-                         f"Multiply by the {EVIC['ratio']:.1f} times historical median and the target EV to invested capital is {EVIC['evic']:.2f} times. "
-                         f"Click two: invested capital in 2028 is {EVIC['ic'] / 1000:.1f} trillion, so enterprise value is {EVIC['ev'] / 1000:.1f} trillion. "
-                         f"Click three: we subtract {EVIC['nd']:.0f} billion of net debt and divide by 4.69 billion shares. The target price is {EVIC['tp']:.0f} dollars, {up:.0f} percent above 579."))
+                         f"Click one: 2028 is the next twelve months at our target date. ROIC of {EVIC['roic'] * 100:.1f} percent times the {EVIC['ratio']:.1f} times median gives a target EV to invested capital of {EVIC['evic']:.2f} times. "
+                         f"Click two: on {EVIC['ic'] / 1000:.1f} trillion of invested capital, that is {EVIC['ev'] / 1000:.1f} trillion of enterprise value. "
+                         f"Click three: less {EVIC['nd']:.0f} billion of net debt, over 4.69 billion shares: {EVIC['tp']:.0f} dollars, {up:.0f} percent upside."))
     V.append(chart_slide("7-3 DCF", VAL, f"DCF gives NT${DCF['tp']:.0f}, in line with NT${TP['evic']:.0f} from EV/IC; {DCF['tv_share'] * 100:.0f}% of the value is in the terminal year",
                          f"WACC {DCF['wacc'] * 100:.2f}%, g {DCF['g'] * 100:.1f}%, long-run margin {DCF['opm'] * 100:.1f}%, terminal capex = D&A",
                          dcf_svg, dcf_leg,
                          "Source: team model (DCF rows 6–69). β 1.35, D/V 12% (end-2026E capital structure), Rf 1.96% (10-yr TGB), ERP 5.01% (Damodaran), Rd 3.6%, tax 18%; 2033E capex = D&A = 11.1% of sales. Value per share end-2026 NT$617 × (1 + Re 8.72%) − 2027E DPS = 12-month target.",
-                         "The DCF is our cross-check. The assumptions are in the caption: WACC 8.0 percent, terminal growth 2 percent, and in the final year capex equals depreciation. "
-                         "Click one: free cash flow to the firm. 2027 is still negative because of capex of 400 billion; it turns positive in 2028 and grows as capex fades to 11 percent of sales. "
-                         f"Click two: enterprise value is {DCF['ev'] / 1000:.1f} trillion, and {DCF['tv_share'] * 100:.0f} percent of it is terminal value, so the DCF is very sensitive to long-run assumptions. That is why it is a cross-check, not the main method. "
-                         f"Click three: the 12-month DCF value is {DCF['tp']:.0f} dollars, within one dollar of the {TP['evic']:.0f} from EV to invested capital."))
+                         "The DCF is our cross-check: WACC 8 percent, terminal growth 2 percent. "
+                         "Click one: free cash flow is negative in 2027 on 400 billion of capex, then turns positive as capex fades. "
+                         f"Click two: {DCF['tv_share'] * 100:.0f} percent of the {DCF['ev'] / 1000:.1f} trillion EV is terminal value, which is why the DCF is only a cross-check. "
+                         f"Click three: it gives {DCF['tp']:.0f}, within a dollar of EV to invested capital."))
     V.append(chart_slide("7-4 Methods", VAL, f"EV/IC (NT${TP['evic']:.0f}) and DCF (NT${TP['dcf']:.0f}) both sit well above the NT$579 share price",
                          "12-month target price, EV/IC vs. DCF (end-2027, on 2028E), NT$", mt_svg, mt_leg,
                          "Source: team model (Valuation C103–C109; DCF sensitivity rows 73–75 at g = 2.0%). EV/IC median from 411 weeks, Jan 2019 – Dec 2026. Price = TWSE close 4 Dec 2026.",
-                         "Both methods on one line. The dashed line is the share price, 579. "
-                         f"Click one: our primary method, EV to invested capital, gives {TP['evic']:.0f}. "
-                         f"Click two: the DCF gives {TP['dcf']:.0f}. Moving WACC by half a point either way gives {DCF_WACC_RANGE[0]:.0f} to {DCF_WACC_RANGE[1]:.0f}, so even the low end is above today's price. "
-                         f"Two independent methods land within one dollar of each other, so our 12-month target is {TP['evic']:.0f}, {up:.0f} percent upside."))
+                         f"Click one: EV to invested capital gives {TP['evic']:.0f}. "
+                         f"Click two: the DCF gives {TP['dcf']:.0f}; moving WACC half a point either way gives {DCF_WACC_RANGE[0]:.0f} to {DCF_WACC_RANGE[1]:.0f}, all above the 579 price. So our target is {TP['evic']:.0f}."))
     return '\n'.join(G), '\n'.join(V)
 
 

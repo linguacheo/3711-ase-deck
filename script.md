@@ -15,10 +15,10 @@
 |---|---|---:|---:|---:|---|
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 315 | 2.2 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 509 | 3.6 分 | 已有講稿 |
-| 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
-| 07 Valuation | 黃杉彬 | 6 | 666 | 4.8 分 | 已有講稿 |
-| 08 Back to conclusion | 黃杉彬 | 1 | 139 | 1.0 分 | 已有講稿 |
-| **已收段落合計** | | **17** | **1960** | **14.0 分** | |
+| 06 Governance | 黃杉彬 | 3 | 171 | 1.2 分 | 已有講稿 |
+| 07 Valuation | 黃杉彬 | 6 | 420 | 3.0 分 | 已有講稿 |
+| 08 Back to conclusion | 黃杉彬 | 1 | 94 | 0.7 分 | 已有講稿 |
+| **已收段落合計** | | **17** | **1509** | **10.8 分** | |
 
 ## 數字對照
 
@@ -151,13 +151,13 @@ So when could these threats show up? Click one: Xintec is already in our numbers
 
 **English**
 
-Before valuation, governance. We used the five governance questions from class. Four of them are fine. The one we flag is the dividend: ASE keeps a 70 percent payout while free cash flow is negative, so the dividend is paid with borrowed money.
+Governance. Four of the five governance questions from class are fine; the one we flag is the dividend.
 
 **中文**
 
-談估值之前，先看治理。我們用課堂上的五個治理問題逐一檢查，其中四題沒有問題。我們標記的是股利：自由現金流是負的，日月光仍維持 70% 的配息率，等於借錢發股利。
+治理。課堂上的五個治理問題，四題沒有問題；我們標記的是股利。
 
-<sub>43 字，約 18 秒</sub>
+<sub>18 字，約 8 秒</sub>
 
 **第 28 頁 · 6-1 Governance check**
 
@@ -166,13 +166,13 @@ Before valuation, governance. We used the five governance questions from class. 
 
 **English**
 
-Click one: the board and minority shareholders. The board has nine seats and three independent directors, which is what the articles require. Four of the nine seats belong to the Chang family: the chairman, his brother, his daughter and his son-in-law. So we call the board a watch item, not a red flag. The chairman controls 21.4 percent, there is one vote per share, the audit committee is all independent, and ASE files a full 20-F because its ADR trades in New York. Click two: there is no material pending litigation. The only case in the 20-F, the K7 wastewater fine from 2013, was settled in July 2024. ASE is private and family-controlled; no state or private-equity owner. Click three: the one flag is the dividend, which is the next slide.
+Click one: three of nine directors are independent and the audit committee is all independent, but four seats are Chang family, so the board is a watch item, not a red flag. Click two: no material litigation; the only case, a 2013 wastewater fine, was settled in 2024. Click three: the one flag is the dividend.
 
 **中文**
 
-（點一下）先看董事會和小股東。董事會 9 席，其中 3 席獨立董事，符合公司章程的要求。9 席裡有 4 席是張家人：董事長、他的弟弟、女兒和女婿，所以我們把董事會列為「觀察」，不算紅旗。董事長掌控 21.4% 的股權，一股一票，審計委員會全由獨立董事組成；日月光的 ADR 在紐約掛牌，所以要交完整的 20-F 年報。（點兩下）沒有重大的未決訴訟。20-F 唯一揭露的案子是 2013 年 K7 廠的廢水罰款，已在 2024 年 7 月和解。日月光是家族控制的民營公司，沒有政府或私募基金股東。（點三下）唯一的紅旗是股利，下一頁說明。
+（點一下）9 席董事有 3 席獨立董事，審計委員會全由獨立董事組成；但 4 席是張家人，所以董事會列為「觀察」，不算紅旗。（點兩下）沒有重大訴訟；唯一的案子是 2013 年的廢水罰款，已在 2024 年和解。（點三下）唯一的旗標是股利。
 
-<sub>131 字，約 56 秒</sub>
+<sub>56 字，約 24 秒</sub>
 
 **第 29 頁 · 6-2 Dividends vs FCF**
 
@@ -181,13 +181,13 @@ Click one: the board and minority shareholders. The board has nine seats and thr
 
 **English**
 
-Does ASE pay more than it can? Click one: the navy bars are cash dividends paid: about 29 billion this year, 66 billion in 2027 and 109 billion in 2028. Click two: the orange line is the payout ratio. Since 2024 ASE has paid about 70 percent of last year's profit, and our model keeps it there. So dividends rise only because earnings rise; the payout itself is not higher than before. Click three: the teal bars are free cash flow. Until 2023 it covered the dividend easily. From 2024 it does not, because the AI capex cycle takes the operating cash: minus 168 billion this year and minus 133 billion next year. Click four: so from 2024 ASE borrows to pay the dividend, and net debt goes from 116 to 619 billion by 2028. Net debt to equity stays below one times, so this is affordable, but it is a risk if the AI cycle turns.
+Click one: navy bars are dividends paid, rising to 109 billion by 2028. Click two: the orange line is the payout ratio, steady at about 70 percent, so dividends grow only because profits grow. Click three: teal is free cash flow. Since 2024 it no longer covers the dividend, because AI capex takes the cash: minus 168 billion this year. Click four: so ASE borrows to pay, and net debt rises to 619 billion by 2028. Net debt to equity stays below one times, so it is affordable, but it is a risk if the cycle turns.
 
 **中文**
 
-日月光發的股利超過它的能力嗎？（點一下）深藍色長條是實際發放的現金股利：今年約 290 億元，2027 年 660 億元，2028 年 1,090 億元。（點兩下）橘色線是配息率。2024 年起日月光大約配出前一年獲利的 70%，我們的模型也維持在這個水準。所以股利增加只是因為獲利增加，配息率本身沒有比以前高。（點三下）綠色長條是自由現金流。2023 年以前都足以支應股利；2024 年起就不夠了，因為 AI 擴產的資本支出吃掉了營業現金流：今年是負 1,680 億元，明年是負 1,330 億元。（點四下）所以 2024 年起日月光是借錢發股利，淨負債從 1,160 億元升到 2028 年的 6,190 億元。淨負債對股東權益仍低於 1 倍，負擔得起；但萬一 AI 景氣反轉，這就是風險。
+（點一下）深藍長條是實際發放的股利，2028 年升到 1,090 億元。（點兩下）橘線是配息率，穩定在約 70%，所以股利增加只是因為獲利增加。（點三下）綠色是自由現金流。2024 年起已經不夠支應股利，因為 AI 資本支出吃掉了現金：今年是負 1,680 億元。（點四下）所以日月光借錢發股利，淨負債到 2028 年升到 6,190 億元。淨負債對股東權益仍低於 1 倍，負擔得起，但景氣反轉時就是風險。
 
-<sub>157 字，約 67 秒</sub>
+<sub>97 字，約 42 秒</sub>
 
 ### 07 · Valuation（講者：黃杉彬）
 
@@ -199,13 +199,13 @@ Does ASE pay more than it can? Click one: the navy bars are cash dividends paid:
 
 **English**
 
-Now valuation. Our primary method is return-based: EV to invested capital against ROIC. It gives a 12-month target of 657 dollars, 13 percent above today's price of 579. The DCF, our cross-check, gives 656. Four slides: why this multiple, how we get 657, the DCF, and all methods side by side.
+Valuation. Our primary method, EV to invested capital against ROIC, gives a 12-month target of 657, 13 percent above 579. The DCF cross-check gives 656.
 
 **中文**
 
-接著是估值。我們的主要方法是報酬率法：EV/IC 對 ROIC，得到 12 個月目標價 657 元，比目前股價 579 元高 13%。交叉驗證的 DCF 得到 656 元。接下來四頁：為什麼用這個倍數、657 元怎麼算出來、DCF，以及兩種方法並排比較。
+估值。主要方法是 EV/IC 對 ROIC，12 個月目標價 657 元，比 579 元高 13%。交叉驗證的 DCF 得到 656 元。
 
-<sub>51 字，約 22 秒</sub>
+<sub>25 字，約 11 秒</sub>
 
 **第 31 頁 · 7-1 EV/IC vs ROIC**
 
@@ -214,13 +214,13 @@ Now valuation. Our primary method is return-based: EV to invested capital agains
 
 **English**
 
-Why EV to invested capital? ASE is capital-heavy, and the market pays for the return it earns on that capital. The top chart is EV to invested capital against ROIC; the bottom one is price to book against ROE. Click one: the blue line is forward EV over invested capital. The median since 2019 is 1.3 times; today it is 2.9 times. Click two: the teal line is forward ROIC. It moved from about 10 percent to 17 percent, and the dashed part is our model, 18 percent by 2028. So the higher multiple is backed by higher returns. Click three: the market has paid a median 15.7 times ROIC; at 579 it pays 16.3 times, close to history. Applied to our 2028 ROIC, the median gives 2.85 times at the end of 2027, our 12-month target. Click four: price to book against ROE tells the same story, but on book value the stock is already full: 15.9 times ROE against a 12.3 times median. ROE is lifted by the debt we saw in 6-2, and ROIC is not, so we use EV to invested capital as the primary method.
+ASE is capital-heavy, so we value it on the return it earns on capital. Click one: forward EV to invested capital has a median of 1.3 times since 2019; today it is 2.9. Click two: but ROIC rose too, from about 10 to 17 percent, and our model has 18 percent in 2028. Click three: so we use the ratio. The market has paid a median 15.7 times ROIC; today it pays 16.3, close to history. So we assume no re-rating; the upside comes from higher ROIC. Click four: on price to book against ROE the stock already looks full, 15.9 against a 12.3 median, but ROE is lifted by debt, so we use EV to invested capital.
 
 **中文**
 
-為什麼用 EV/IC？日月光是資本密集的公司，市場買單的是它投入資本能賺到的報酬。上面是 EV/IC 對 ROIC，下面是股價淨值比 P/B 對 ROE。（點一下）藍線是未來 12 個月的 EV/IC，2019 年以來的中位數是 1.3 倍，現在是 2.9 倍。（點兩下）綠線是未來 12 個月的 ROIC，從約 10% 升到 17%；虛線是我們模型的預估，2028 年到 18%。所以倍數變高是有報酬率支撐的。（點三下）市場過去給的中位數是 ROIC 的 15.7 倍；以 579 元計算是 16.3 倍，和歷史差不多。把中位數套到 2028 年的 ROIC，2027 年底的 EV/IC 是 2.85 倍，也就是我們 12 個月的目標。（點四下）P/B 對 ROE 也是同樣的關係，但以淨值來看股價已經不便宜：現在是 ROE 的 15.9 倍，中位數只有 12.3 倍。ROE 被 6-2 看到的負債墊高了，ROIC 不會，所以我們用 EV/IC 當主要方法。
+日月光是資本密集的公司，所以我們看它投入資本能賺多少報酬來估值。（點一下）未來 12 個月 EV/IC，2019 年以來中位數 1.3 倍，現在是 2.9 倍。（點兩下）但 ROIC 也升了，從約 10% 升到 17%，我們的模型 2028 年是 18%。（點三下）所以看兩者的比值。市場過去付的中位數是 ROIC 的 15.7 倍，現在是 16.3 倍，和歷史接近。所以我們不假設倍數上修，上漲空間來自 ROIC 提高。（點四下）用 P/B 對 ROE 看，股價已經偏滿，15.9 倍對中位數 12.3 倍；但 ROE 被負債墊高，所以我們用 EV/IC。
 
-<sub>190 字，約 81 秒</sub>
+<sub>118 字，約 51 秒</sub>
 
 **第 32 頁 · 7-2 EV/IC target**
 
@@ -229,13 +229,13 @@ Why EV to invested capital? ASE is capital-heavy, and the market pays for the re
 
 **English**
 
-Here is how we get the number. Click one: our model has ROIC of 18.1 percent in 2028, which is the next twelve months at the end of 2027. Multiply by the 15.7 times historical median and the target EV to invested capital is 2.85 times. Click two: invested capital in 2028 is 1.3 trillion, so enterprise value is 3.7 trillion. Click three: we subtract 619 billion of net debt and divide by 4.69 billion shares. The target price is 657 dollars, 13 percent above 579.
+Click one: 2028 is the next twelve months at our target date. ROIC of 18.1 percent times the 15.7 times median gives a target EV to invested capital of 2.85 times. Click two: on 1.3 trillion of invested capital, that is 3.7 trillion of enterprise value. Click three: less 619 billion of net debt, over 4.69 billion shares: 657 dollars, 13 percent upside.
 
 **中文**
 
-目標價這樣算。（點一下）模型預估 2028 年的 ROIC 是 18.1%，也就是 2027 年底往後看 12 個月。乘上歷史中位數 15.7 倍，目標 EV/IC 是 2.85 倍。（點兩下）2028 年的投入資本是 1.3 兆元，所以企業價值是 3.7 兆元。（點三下）扣掉 6,190 億元的淨負債，再除以 46.9 億股，目標價是 657 元，比 579 元高 13%。
+（點一下）2028 年就是目標日往後看的 12 個月。ROIC 18.1% 乘上 15.7 倍中位數，目標 EV/IC 是 2.85 倍。（點兩下）投入資本 1.3 兆元，企業價值 3.7 兆元。（點三下）扣掉 6,190 億元淨負債，除以 46.9 億股：657 元，上漲空間 13%。
 
-<sub>86 字，約 37 秒</sub>
+<sub>63 字，約 27 秒</sub>
 
 **第 33 頁 · 7-3 DCF**
 
@@ -244,13 +244,13 @@ Here is how we get the number. Click one: our model has ROIC of 18.1 percent in 
 
 **English**
 
-The DCF is our cross-check. The assumptions are in the caption: WACC 8.0 percent, terminal growth 2 percent, and in the final year capex equals depreciation. Click one: free cash flow to the firm. 2027 is still negative because of capex of 400 billion; it turns positive in 2028 and grows as capex fades to 11 percent of sales. Click two: enterprise value is 3.1 trillion, and 83 percent of it is terminal value, so the DCF is very sensitive to long-run assumptions. That is why it is a cross-check, not the main method. Click three: the 12-month DCF value is 656 dollars, within one dollar of the 657 from EV to invested capital.
+The DCF is our cross-check: WACC 8 percent, terminal growth 2 percent. Click one: free cash flow is negative in 2027 on 400 billion of capex, then turns positive as capex fades. Click two: 83 percent of the 3.1 trillion EV is terminal value, which is why the DCF is only a cross-check. Click three: it gives 656, within a dollar of EV to invested capital.
 
 **中文**
 
-DCF 是我們的交叉驗證。主要假設寫在圖說：WACC 8.0%、永續成長率 2%，最後一年資本支出等於折舊。（點一下）這是公司自由現金流。2027 年因為 4,000 億元的資本支出仍是負的；2028 年轉正，之後資本支出降到營收的 11%，現金流逐年增加。（點兩下）企業價值 3.1 兆元，其中 83% 是終值，所以 DCF 對長期假設非常敏感，這也是它只當交叉驗證、不當主要方法的原因。（點三下）DCF 的 12 個月目標價是 656 元，和 EV/IC 的 657 元相差不到 1 元。
+DCF 是交叉驗證：WACC 8%、永續成長率 2%。（點一下）2027 年因為 4,000 億元的資本支出，自由現金流是負的，之後資本支出下降就轉正。（點兩下）3.1 兆元的 EV 裡有 83% 是終值，所以 DCF 只當交叉驗證。（點三下）DCF 得到 656 元，和 EV/IC 相差不到 1 元。
 
-<sub>114 字，約 49 秒</sub>
+<sub>66 字，約 28 秒</sub>
 
 **第 34 頁 · 7-4 Methods**
 
@@ -259,13 +259,13 @@ DCF 是我們的交叉驗證。主要假設寫在圖說：WACC 8.0%、永續成�
 
 **English**
 
-Both methods on one line. The dashed line is the share price, 579. Click one: our primary method, EV to invested capital, gives 657. Click two: the DCF gives 656. Moving WACC by half a point either way gives 587 to 737, so even the low end is above today's price. Two independent methods land within one dollar of each other, so our 12-month target is 657, 13 percent upside.
+Click one: EV to invested capital gives 657. Click two: the DCF gives 656; moving WACC half a point either way gives 587 to 737, all above the 579 price. So our target is 657.
 
 **中文**
 
-兩種方法放在同一條線上。虛線是股價 579 元。（點一下）主要方法 EV/IC 得到 657 元。（點兩下）DCF 得到 656 元。WACC 上下調 0.5 個百分點，區間是 587 到 737 元，連最低點都高於目前股價。兩種獨立的方法相差不到 1 元，所以我們的 12 個月目標價是 657 元，上漲空間 13%。
+（點一下）EV/IC 得到 657 元。（點兩下）DCF 得到 656 元；WACC 上下調 0.5 個百分點，區間 587 到 737 元，全部高於股價 579 元。所以目標價是 657 元。
 
-<sub>70 字，約 30 秒</sub>
+<sub>35 字，約 15 秒</sub>
 
 **第 35 頁 · 7-5 Risk: 2023 stress test**
 
@@ -274,13 +274,13 @@ Both methods on one line. The dashed line is the share price, 579. Click one: ou
 
 **English**
 
-Before we close, the risks. We stress-test the two parts of our forecast that are not capacity-constrained, and we use the last real downturn, 2023, as the guide. Click one: across the top is mainstream packaging and testing growth in 2028, from our plus 15 percent down to minus 20. Down the side is how full the new full-process lines run, from our 91 percent down to 50. Green is BUY, amber HOLD, red SELL. Click two: in 2023, ASE's ATM revenue fell 15 percent and its key equipment ran at about 60 percent. If both happen again in 2028, the target falls to about 484, 16 percent below today's price. Click three: the colours show what drives the rating. If mainstream ATM merely stops growing, we are at HOLD, 590. Full-process alone, even at 50 percent utilization, still gives 605, above today's price. So the thing to watch is mainstream demand, not only AI.
+Now the risk. We stress-test the two parts of the forecast that capacity does not protect, using 2023, the last real downturn. Click one: across the top, mainstream packaging and testing growth in 2028, from our plus 15 percent to minus 20; down the side, utilization of the new full-process lines, from our 91 percent to 50. Click two: in 2023, ATM revenue fell 15 percent and utilization was about 60 percent. If both repeat, the target falls to about 484, 16 percent below today. Click three: the rating is driven by mainstream ATM. If it merely stops growing, we are at HOLD, 590; full-process alone, even at 50 percent, still gives 605.
 
 **中文**
 
-結論之前，先看風險。我們對預估裡「不受產能限制」的兩塊做壓力測試，並以上一次真實的衰退，也就是 2023 年，作為參考。（點一下）橫軸是 2028 年主流封測營收的成長率，從我們預估的 +15% 一路到 −20%；縱軸是新的全製程產線稼動率，從我們預估的 91% 到 50%。綠色是買進、黃色持有、紅色賣出。（點兩下）2023 年日月光 ATM 營收衰退 15%，關鍵設備稼動率約 60%。如果 2028 年兩者同時重演，目標價會掉到約 484 元，比現價低 16%。（點三下）顏色告訴我們真正決定評等的是主流 ATM：只要它不再成長，我們就變成持有，590 元；全製程單獨發生，即使稼動率只有 50%，仍有 605 元，高於現價。所以要盯的是主流需求，不只是 AI。
+接著是風險。我們對預估裡產能保護不到的兩塊做壓力測試，以上一次真實的衰退 2023 年為參考。（點一下）橫軸是 2028 年主流封測營收成長率，從我們預估的 +15% 到 −20%；縱軸是新全製程產線的稼動率，從我們預估的 91% 到 50%。（點兩下）2023 年 ATM 營收衰退 15%、稼動率約 60%。兩者同時重演，目標價掉到約 484 元，比現價低 16%。（點三下）決定評等的是主流 ATM：只要它不再成長，就變成持有，590 元；全製程單獨發生，即使稼動率只有 50%，仍有 605 元。
 
-<sub>155 字，約 66 秒</sub>
+<sub>113 字，約 48 秒</sub>
 
 ### 08 · Back to conclusion（講者：黃杉彬）
 
@@ -291,10 +291,10 @@ Before we close, the risks. We stress-test the two parts of our forecast that ar
 
 **English**
 
-Back to our conclusion: BUY, with a 12-month target of 657, 13 percent above 579. Click one: on this bar, above 637 is BUY, between 579 and 637 HOLD, and below 579 SELL. Our target sits in the BUY zone. Click two: first, economics. ASE's new capacity should earn about 18 percent on capital, while today's price implies only 16.4. Click three: second, duration. TSMC's own back-end is short, so it keeps sending work to ASE, and full-process brings customers beyond TSMC. Click four: third, competition. LEAP lets ASE gain about 11 points of global share by 2028, and Amkor is the one rival to watch. Click five: what we watch: mainstream packaging and testing demand, where a repeat of 2023 would take the target to about 484, and a dividend that is still funded with debt. Thank you.
+Our conclusion: BUY, target 657, 13 percent upside. Click one: anything above 637 is BUY, so we are in the BUY zone. Click two: economics. New capacity should earn about 18 percent on capital; today's price implies 16.4. Click three: duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. Click four: competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. Click five: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.
 
 **中文**
 
-回到我們的結論：買進，12 個月目標價 657 元，比 579 元高 13%。（點一下）這條是評等區間：高於 637 元是買進，579 到 637 元是持有，低於 579 元是賣出；我們的目標價落在買進區。（點兩下）第一，經濟效益：日月光新產能的資本報酬率約 18%，但現在股價只反映 16.4%。（點三下）第二，持續性：台積電自己的後段產能不足，會繼續委外給日月光；全製程還帶來台積電以外的客戶。（點四下）第三，競爭：LEAP 讓日月光到 2028 年多拿約 11 個百分點的全球市占，唯一要注意的對手是 Amkor。（點五下）我們會持續觀察兩件事：主流封測的需求，如果 2023 年重演，目標價會掉到約 484 元；以及仍靠借錢支付的股利。謝謝。
+結論：買進，目標價 657 元，上漲空間 13%。（點一下）637 元以上就是買進，我們在買進區。（點兩下）第一，經濟效益：新產能的資本報酬率約 18%，現價只隱含 16.4%。（點三下）第二，持續性：台積電後段產能不足，委外會持續，全製程還帶來台積電以外的客戶。（點四下）第三，競爭：LEAP 讓日月光到 2028 年市占提高約 11 個百分點；要注意的對手是 Amkor。（點五下）我們會盯主流需求，2023 年重演時目標價約 484 元；還有借錢發的股利。謝謝。
 
-<sub>139 字，約 60 秒</sub>
+<sub>94 字，約 40 秒</sub>
