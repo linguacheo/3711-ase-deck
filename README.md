@@ -3,7 +3,8 @@
 **簡報本體：`index.html`**。段落架構與分工見 `OUTLINE.md`（2026/12/08 改版）。目前共 48 頁。
 第 2 段 Company overview：分隔頁＋5 頁；之後放 Investment Thesis 總覽，接著第 3 段 Investment thesis 1 · LEAP growth：分隔頁＋8 頁。正文採用使用者最新指定的 `ASE_Investment_Thesis_Final.pptx`，總覽依使用者要求移到第 3 章前。
 第 4 段 Duration、第 5 段 Competition、第 6 段 Governance、第 7 段 Valuation 保留既有內容。
-01 結論／市場共識仍是預留頁。既有附錄 A-1～A-7 保留，使用者指定的 `ASE_Appendix.pptx` 4 頁接在簡報最後（導覽標籤 A-8～A-11；原稿頁尾 A1～A4 保留）。
+01 Conclusion 已依使用者提供的截圖重建：BUY／股價／目標價／上漲空間、4 張財務展望圖，以及 3 句投資論點。市場共識仍是預留頁。既有附錄 A-1～A-7 保留，使用者指定的 `ASE_Appendix.pptx` 4 頁接在簡報最後（導覽標籤 A-8～A-11；原稿頁尾 A1～A4 保留）。
+Conclusion 由 `_build/conclusion.py` 產生，使用灰藍底、深藍文字、白色區塊；歷史值為灰色、預估值為藍色。財務數字及 4 Dec 2026 股價日期保留截圖口徑，輸入數列與來源圖片雜湊記錄在 `_build/data/conclusion_source.json`，參考圖為 `_build/source/Conclusion_reference.png`。
 
 第 2、3 段由 `_build/company_economics_pptx.py` 讀取原稿匯出頁面；圖表、標題、內文、數字與來源列皆依最新 PPTX 原樣保留。這 14 頁右上角的原稿頁碼依使用者先前要求隱藏，遮罩位置記錄於逐頁來源資料；播放、總覽與講者模式皆適用。追加附錄由 `_build/appendix_pptx.py` 讀取第二份原稿。
 兩份可編輯原始 PPTX 位於 `_build/source/`；逐頁文字、原稿講者備註、遮罩及檔案 SHA-256 記錄在 `_build/data/company_economics_pptx.json` 與 `_build/data/appendix_pptx.json`。顯示用圖為 PowerPoint 匯出的 2560×1440 PNG，向量 SVG 另存於對應素材資料夾。新匯入頁面靜態呈現，方向鍵切頁、總覽與講者模式維持可用；不套用舊 12 頁版本的改寫標題或動畫座標。Investment Thesis 總覽的 01/02/03 列由 HTML 統一字級、灰藍配色與 Investment thesis 1/2/3 標題格式；第 2/3 項與第 4/5 章共用同一份章節名稱和結論；原始 PPTX 保留供追溯。第 3/4/5 章皆使用相同的投資論點分隔頁樣式。
@@ -81,6 +82,8 @@ git merge main                # 把別人已合併的最新內容帶進來
 | `assets/fonts.css`、`fonts/`、`vendor/gsap.min.js` | 離線字型與 GSAP |
 | `_build/build_samples.py` | 產生樣張（圖表數字來自 latest 模型，見檔頭註解） |
 | `_build/build_deck.py` | 產生簡報本體 `index.html`（套用 `script_edit.md` 的講稿），最後順便產生 `script.md` |
+| `_build/conclusion.py` | 第 1 章 Conclusion：評等、目標價、四張原生 SVG 財務圖及三句投資論點 |
+| `_build/data/conclusion_source.json` | Conclusion 截圖數字、期間、單位與來源雜湊 |
 | `_build/make_script.py` | 從 `index.html` 的講者備註產生 `script.md`（逐頁講稿、各段時間、金額對照） |
 | `_build/script_edit.py` | 讀 `script_edit.md`，把講稿放進投影片，並檢查點擊次數 |
 | `script_edit.md` | **可以直接編輯的講稿**（中英對照） |
