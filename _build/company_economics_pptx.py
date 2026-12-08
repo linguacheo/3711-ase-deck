@@ -8,6 +8,8 @@ import html
 import json
 from pathlib import Path
 
+import svg_anim
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = json.loads((ROOT / '_build/data/company_economics_pptx.json').read_text(encoding='utf-8'))
 
@@ -15,8 +17,19 @@ SOURCE = json.loads((ROOT / '_build/data/company_economics_pptx.json').read_text
 def source_slide(item):
     title = html.escape(item['title'])
     label = html.escape(item['label'], quote=True)
-    notes = ''.join('<p>'+html.escape(p)+'</p>' for p in item['notes'])
+    n = item['source_slide']
+    svg_file = ROOT / item['image'].replace('.png', '.svg')
+    cues = svg_anim.CUES.get(n, [])
+    cue_line = '; '.join(f'click {k}: {c}' for k, c in enumerate(cues, 1))
+    notes = (f'<p>[{html.escape(cue_line)}]</p>' if cue_line else '') + ''.join('<p>'+html.escape(p)+'</p>' for p in item['notes'])
     image = html.escape(item['image'], quote=True)
+    if n in svg_anim.RULES and svg_file.exists():   # inline SVG, animated element by element (svg_anim.py)
+        svg, _ = svg_anim.annotate(svg_anim.inline(svg_file.read_text(encoding='utf-8'), n), n)
+        return f'''<section class="slide pptx-page" data-title="{label}" data-source-slide="{n}" aria-label="{title}">
+  <h2 class="h2 pptx-semantic-title" hidden>{title}</h2>
+  {svg}
+  <div class="notes">{notes}</div>
+</section>'''
     return f'''<section class="slide pptx-page" data-title="{label}" data-source-slide="{item['source_slide']}" aria-label="{title}">
   <h2 class="h2 pptx-semantic-title" hidden>{title}</h2>
   <img class="pptx-visual" src="{image}" alt="{title}" width="2560" height="1440" loading="eager" decoding="sync">
