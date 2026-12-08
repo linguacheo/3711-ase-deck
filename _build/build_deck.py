@@ -266,9 +266,9 @@ def threat_chart():
     # step, year, y (px), name, note, style
     pts = [
         (1, 2028.75, y0 + rh + 62, "Xintec enters TSMC oS", "Already in our model: 7% of 2028E, ~19% of 2029E", "c3"),
-        (2, 2028.0, y0 + 64, "Amkor matches ASE's CoWoS-class capacity", "Not in our numbers; competes for full-process", "rival"),
-        (3, 2030.0, y0 + 168, "Shift to SoIC / CoPoS", "TSMC-led 3D; an issue after 2030", "peer"),
-        (4, 2027.25, y0 + rh + 162, "Data-centre demand slows", "Not competition; hits full-process and mainstream ATM, not CoWoS", "hollow"),
+        (4, 2028.0, y0 + 64, "Amkor matches ASE's CoWoS-class capacity", "Not in our numbers; competes for full-process", "rival"),
+        (2, 2030.0, y0 + 168, "Shift to SoIC / CoPoS", "TSMC-led 3D; an issue after 2030", "peer"),
+        (3, 2027.25, y0 + rh + 162, "Data-centre demand slows", "Not competition; hits full-process and mainstream ATM, not CoWoS", "hollow"),
     ]
     for step, t, cyp, name, sub, cls in pts:
         cxp = X(t)
