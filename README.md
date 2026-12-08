@@ -8,6 +8,8 @@
 第 2、3 段由 `_build/company_economics_pptx.py` 讀取原稿匯出頁面；圖表、標題、內文、數字與來源列皆依最新 PPTX 原樣保留。這 14 頁右上角的原稿頁碼依使用者先前要求隱藏，遮罩位置記錄於逐頁來源資料；播放、總覽與講者模式皆適用。追加附錄由 `_build/appendix_pptx.py` 讀取第二份原稿。
 兩份可編輯原始 PPTX 位於 `_build/source/`；逐頁文字、原稿講者備註、遮罩及檔案 SHA-256 記錄在 `_build/data/company_economics_pptx.json` 與 `_build/data/appendix_pptx.json`。顯示用圖為 PowerPoint 匯出的 2560×1440 PNG，向量 SVG 另存於對應素材資料夾。新匯入頁面靜態呈現，方向鍵切頁、總覽與講者模式維持可用；不套用舊 12 頁版本的改寫標題或動畫座標。Investment Thesis 總覽的 01/02/03 列由 HTML 統一字級、灰藍配色與 Investment thesis 1/2/3 標題格式；第 2/3 項與第 4/5 章共用同一份章節名稱和結論；原始 PPTX 保留供追溯。第 3/4/5 章皆使用相同的投資論點分隔頁樣式。
 更新這些頁面時請修改原始 PPTX、重新匯出對應頁面並更新來源記錄。原有 `_build/company_economics.py` 繼續供第 4 段及既有附錄使用；這些章節的模型數列及其他組員內容保留。
+現金流頁左圖依使用者要求改為 NT$bn，原 NT$mn 數值除以 1,000 後四捨五入至整數；曲線位置與右側說明保留。此頁使用 `_build/source/ASE_Investment_Thesis_Final_bn.pptx` 匯出的 `slide-14-bn.png/svg`，逐項修改與修訂檔雜湊記錄在來源資料的 `render_source`，原稿及完整精度數字保留供追溯。
+LEAP 營收成長頁左圖同樣以 NT$bn 呈現，營收標籤與刻度保留一位小數；成長率百分比與右側說明不變。此頁使用同一份修訂 PPTX 的 `slide-12-bn.png/svg`，原始營收精度和繪圖位置保留。
 
 其他章節維持風格 J · Navy Card 與 H 樣式分隔頁，以及原有逐步動畫。第 2、3 段則使用指定 PPTX 的原稿版面。
 
