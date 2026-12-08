@@ -469,13 +469,14 @@ def pct(x):
 def risk_chart():
     r = RATING
     o = svg_open("2028E target price by mainstream ATM growth and full-process utilization")
-    gx, gw, cw, top, hh, rh, gap = 250, 1010, 168, 108, 60, 86, 6
+    gx, gw, cw, top, hh, rh, gap, r0 = 250, 1010, 168, 108, 60, 82, 6, 46
     band = lambda v: "z-buy" if v >= r["buy"] else ("z-hold" if v >= r["price"] else "z-sell")
     # step 1: axes and the grid
     g = ['<g data-step="1" data-fx="fade">',
          f'<text class="rk-ax" x="{gx}" y="{top - 70}">Mainstream ATM revenue, 2028 vs. 2027 →</text>',
          f'<text class="rk-ax" x="20" y="{top - 30}">Full-process</text>',
-         f'<text class="rk-ax" x="20" y="{top - 2}">utilization ↓</text>']
+         f'<text class="rk-ax" x="20" y="{top - 2}">utilization ↓</text>',
+         f'<text class="rk-eq" x="20" y="{top + 34}" text-anchor="start">ATM vs. our 2028E</text>']
     for j, (lab, tag, cut) in enumerate(RISK_COLS):
         x = gx + j * cw
         cls = " hl" if tag == "2023 actual" else ""
@@ -483,22 +484,23 @@ def risk_chart():
                  f'<text class="rk-h" x="{x + (cw - gap) / 2}" y="{top - 22 if tag else top - 10}" text-anchor="middle">{lab}</text>')
         if tag:
             g.append(f'<text class="rk-hs" x="{x + (cw - gap) / 2}" y="{top + 2}" text-anchor="middle">{tag}</text>')
+        g.append(f'<text class="rk-eq" x="{x + (cw - gap) / 2}" y="{top + 34}" text-anchor="middle">{"0%" if not cut else f"−{cut}%"}</text>')
     for i, (lab, tag, cut) in enumerate(RISK_ROWS):
-        y = top + 20 + i * rh
+        y = top + r0 + i * rh
         cls = " hl" if tag == "2023 level" else ""
         g.append(f'<rect class="rk-head{cls}" x="20" y="{y}" width="{gx - 20 - gap}" height="{rh - gap}" rx="6"/>'
-                 f'<text class="rk-h" x="40" y="{y + 38}">{lab}</text>'
-                 f'<text class="rk-hs" x="40" y="{y + 66}" text-anchor="start">{("2023 · " if tag == "2023 level" else tag + " · ") if tag else ""}{"vol. 0%" if not cut else f"vol. −{cut}%"}</text>')
+                 f'<text class="rk-h" x="40" y="{y + 36}">{lab}</text>'
+                 f'<text class="rk-hs" x="40" y="{y + 64}" text-anchor="start">{("2023 · " if tag == "2023 level" else tag + " · ") if tag else ""}{"vol. 0%" if not cut else f"vol. −{cut}%"}</text>')
         for j, v in enumerate(RISK_TP[i]):
             x = gx + j * cw
             g.append(f'<rect class="zone {band(v)}" x="{x}" y="{y}" width="{cw - gap}" height="{rh - gap}" rx="6"/>'
-                     f'<text class="rk-v {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 44}" text-anchor="middle">{v}</text>'
-                     f'<text class="rk-p {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 70}" text-anchor="middle">{pct(v / r["price"] - 1)}</text>')
+                     f'<text class="rk-v {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 42}" text-anchor="middle">{v}</text>'
+                     f'<text class="rk-p {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 66}" text-anchor="middle">{pct(v / r["price"] - 1)}</text>')
     g.append('</g>')
     o.append(''.join(g))
     # step 2: the 2023 repeat
     i, j = 3, 4
-    x, y = gx + j * cw, top + 20 + i * rh
+    x, y = gx + j * cw, top + r0 + i * rh
     v = RISK_TP[i][j]
     o.append(f'<g data-step="2" data-fx="pop"><rect class="rk-anchor" x="{x - 4}" y="{y - 4}" width="{cw - gap + 8}" height="{rh - gap + 8}" rx="9"/></g>')
     cx, cwid = 1300, 280
@@ -510,7 +512,7 @@ def risk_chart():
              f'<text class="cd-s" x="{cx + 24}" y="{top + 152}">Utilization ~60%</text></g>')
     # step 3: what drives the rating
     y3 = top + 200
-    o.append(f'<g data-step="3" data-fx="rise"><rect class="card" x="{cx}" y="{y3}" width="{cwid}" height="{top + 20 + 5 * rh - gap - y3}" rx="12"/>'
+    o.append(f'<g data-step="3" data-fx="rise"><rect class="card" x="{cx}" y="{y3}" width="{cwid}" height="{top + r0 + 5 * rh - gap - y3}" rx="12"/>'
              f'<rect class="card-bar c-hold" x="{cx}" y="{y3}" width="{cwid}" height="10" rx="5"/>'
              f'<text class="rk-ck" x="{cx + 24}" y="{y3 + 46}">WHAT DRIVES IT</text>'
              f'<text class="rk-ct" x="{cx + 24}" y="{y3 + 86}">Mainstream ATM</text>'
