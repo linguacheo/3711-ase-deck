@@ -415,7 +415,7 @@ def placeholder(num, kicker, title, note):
     <div>
       <p class="kicker">{kicker}</p>
       <h1 class="h1">{title}</h1>
-      <p class="lede">{note}</p>
+      {f'<p class="lede">{note}</p>' if note else ''}
       <span class="todo-tag">To be completed by ____</span>
     </div>
   </div>
@@ -433,12 +433,8 @@ def build():
     K1, K2, K3 = "Key point 1 · Economics", "Investment thesis 2 · LEAP sustainability", "Investment thesis 3 · Competitors"
     S = [cover()]
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
-    S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)",
-                         "ASE's new capacity should earn ~18% on capital; at NT$579 the market prices 16.4%, as if full-process misses management's own guidance. "
-                         "Each key point: what the market fears, what we see, and what the price misses."))
-    S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market prices a 16.4% return on capital; we expect 18.1%",
-                         "Market-implied 2028E ROIC (EV/IC ÷ 15.7× median) 16.4% vs. our 18.1%: +1.8 pp ≈ NT$78. The price implies 2028E full-process of ~US$1.5bn, below the 2.0 guided (our 3.9); at guidance ASE is still worth ~NT$595. "
-                         "Earnings in line with the street; brokers also rate it a buy, on P/E (NT$755–820)."))
+    S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)", ""))
+    S.append(placeholder("01", "1-2 · Market consensus", "At NT$579 the market prices a 16.4% return on capital; we expect 18.1%", ""))
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
     company_html, economics_html = company_economics_pptx.build_sections(divider)
     S.extend([company_html, economics_html])
