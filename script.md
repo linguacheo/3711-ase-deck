@@ -17,8 +17,8 @@
 | 05 Key point 3 · Competition | 林冠丞 | 4 | 509 | 3.6 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 6 | 666 | 4.8 分 | 已有講稿 |
-| 08 Back to conclusion | 黃杉彬 | 1 | 133 | 0.9 分 | 已有講稿 |
-| **已收段落合計** | | **17** | **1901** | **13.6 分** | |
+| 08 Back to conclusion | 黃杉彬 | 1 | 139 | 1.0 分 | 已有講稿 |
+| **已收段落合計** | | **17** | **1907** | **13.6 分** | |
 
 ## 數字對照
 
@@ -286,15 +286,15 @@ Before we close, the risks. We stress-test the two parts of our forecast that ar
 
 **第 33 頁 · 08 · Back to conclusion**
 
-> 標題：BUY, NT$657: what would change our view  
-> 中文：買進，目標價 657 元：什麼情況會改變我們的看法
+> 標題：BUY, NT$657 (+13%): ASE's new capacity earns more than the price implies  
+> 中文：買進，目標價 657 元（+13%）：日月光新產能的報酬，高於股價隱含的水準
 
 **English**
 
-Back to our conclusion: BUY, with a 12-month target of 657, 13 percent above 579. Here is what would change our view. Click one: this bar is the share price. Above 637, which is 10 percent upside, we stay BUY; between 579 and 637 we would move to HOLD; below 579, to SELL. Click two: any one of three things would move us to HOLD: full-process revenue in 2028 below about 3.3 billion US dollars, TSMC's 2028 CoWoS about 7 percent below our capacity estimate, or about 200 thousand more back-end wafers kept by TSMC and other OSATs. Click three: we would turn SELL only if full-process just meets company guidance and CoWoS is 10 percent lower. Click four: on the upside, if the ATM margin reaches company guidance, the value is 686.
+Back to our conclusion: BUY, with a 12-month target of 657, 13 percent above 579. Click one: on this bar, above 637 is BUY, between 579 and 637 HOLD, and below 579 SELL. Our target sits in the BUY zone. Click two: first, economics. ASE's new capacity should earn about 18 percent on capital, while today's price implies only 16.4. Click three: second, duration. TSMC's own back-end is short, so it keeps sending work to ASE, and full-process brings customers beyond TSMC. Click four: third, competition. LEAP lets ASE gain about 11 points of global share by 2028, and Amkor is the one rival to watch. Click five: what we watch: mainstream packaging and testing demand, where a repeat of 2023 would take the target to about 484, and a dividend that is still funded with debt. Thank you.
 
 **中文**
 
-回到我們的結論：買進，12 個月目標價 657 元，比 579 元高 13%。接下來說明什麼情況會改變我們的看法。（點一下）這條是股價區間：高於 637 元，也就是上漲空間 10% 以上，我們維持買進；在 579 到 637 元之間會改成持有；低於 579 元則改成賣出。（點兩下）以下三件事只要發生一件，我們就改成持有：2028 年全製程營收低於約 33 億美元；台積電 2028 年 CoWoS 比我們估的產能低約 7%；或台積電和其他封測廠多留下約 20 萬片後段。（點三下）只有在全製程只達到公司指引、而且 CoWoS 再少 10% 的情況下，我們才會改成賣出。（點四下）往上看，如果 ATM 毛利率達到公司指引，價值是 686 元。
+回到我們的結論：買進，12 個月目標價 657 元，比 579 元高 13%。（點一下）這條是評等區間：高於 637 元是買進，579 到 637 元是持有，低於 579 元是賣出；我們的目標價落在買進區。（點兩下）第一，經濟效益：日月光新產能的資本報酬率約 18%，但現在股價只反映 16.4%。（點三下）第二，持續性：台積電自己的後段產能不足，會繼續委外給日月光；全製程還帶來台積電以外的客戶。（點四下）第三，競爭：LEAP 讓日月光到 2028 年多拿約 11 個百分點的全球市占，唯一要注意的對手是 Amkor。（點五下）我們會持續觀察兩件事：主流封測的需求，如果 2023 年重演，目標價會掉到約 484 元；以及仍靠借錢支付的股利。謝謝。
 
-<sub>133 字，約 57 秒</sub>
+<sub>139 字，約 60 秒</sub>

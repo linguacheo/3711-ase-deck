@@ -393,54 +393,48 @@ def methods_chart():
 
 # ------------------------------------------------------------------ slides
 # ------------------------------------------------------------------ 08 back to conclusion: rating bands and triggers
-RATING = dict(price=579.0, buy=637.0, tp=657.0, upside=686.0)   # BUY >= +10% (579 x 1.10 = 637); team sensitivity (build_deck.py notes, 12/08)
+RATING = dict(price=579.0, buy=637.0, tp=657.0)   # BUY >= +10% (579 x 1.10 = 637). 12/08: 08 recaps the key points; triggers and the unverified NT$686 upside dropped
 
 
 def conclusion_chart():
     r = RATING
-    v0, v1, x0, x1, yb, hb = 540, 720, 120, 1480, 120, 64
+    v0, v1, x0, x1, yb, hb = 540, 720, 120, 1480, 96, 60
     px = lambda v: x0 + (v - v0) / (v1 - v0) * (x1 - x0)
-    o = svg_open("Rating bands for ASE and what would change our view")
+    o = svg_open("Rating bands for ASE and the three key points behind the BUY")
     # step 1: the price ladder, today's price and our target
     g = '<g data-step="1" data-fx="fade">'
     for a, b, cls, lab in ((v0, r["price"], "z-sell", "SELL"), (r["price"], r["buy"], "z-hold", "HOLD"), (r["buy"], v1, "z-buy", "BUY")):
         g += (f'<rect class="zone {cls}" x="{px(a):.1f}" y="{yb}" width="{px(b) - px(a):.1f}" height="{hb}"/>'
-              f'<text class="zone-t {cls}" x="{(px(a) + px(min(b, r["tp"]))) / 2:.1f}" y="{yb + 42}" text-anchor="middle">{lab}</text>')
+              f'<text class="zone-t {cls}" x="{(px(a) + px(min(b, r["tp"]))) / 2:.1f}" y="{yb + 40}" text-anchor="middle">{lab}</text>')
     for v, lab in ((r["price"], f"Today NT${r['price']:.0f}"), (r["buy"], f"+10% · NT${r['buy']:.0f}")):
-        g += (f'<line class="lad-tick" x1="{px(v):.1f}" x2="{px(v):.1f}" y1="{yb - 6}" y2="{yb + hb + 14}"/>'
-              f'<text class="lad-lab" x="{px(v):.1f}" y="{yb + hb + 42}" text-anchor="middle">{lab}</text>')
+        g += (f'<line class="lad-tick" x1="{px(v):.1f}" x2="{px(v):.1f}" y1="{yb - 6}" y2="{yb + hb + 12}"/>'
+              f'<text class="lad-lab" x="{px(v):.1f}" y="{yb + hb + 40}" text-anchor="middle">{lab}</text>')
     g += '</g>'
     o.append(g)
     xt = px(r["tp"])
-    o.append(f'<g data-step="1" data-fx="pop" data-delay=".4"><line class="pin" x1="{xt:.1f}" x2="{xt:.1f}" y1="{yb - 50}" y2="{yb + hb}"/>'
+    o.append(f'<g data-step="1" data-fx="pop" data-delay=".4"><line class="pin" x1="{xt:.1f}" x2="{xt:.1f}" y1="{yb - 46}" y2="{yb + hb}"/>'
              f'<circle class="pin-dot" cx="{xt:.1f}" cy="{yb + hb / 2}" r="13"/>'
-             f'<text class="pin-lab" x="{xt + 18:.1f}" y="{yb - 22}">Target NT${r["tp"]:.0f} (+{(r["tp"] / r["price"] - 1) * 100:.0f}%)</text></g>')
-    # cards
-    top, ch = 268, 290
+             f'<text class="pin-lab" x="{xt + 18:.1f}" y="{yb - 20}">Target NT${r["tp"]:.0f} (+{(r["tp"] / r["price"] - 1) * 100:.0f}%)</text></g>')
+    # steps 2-4: the three key points (sections 03-05)
+    top, ch, w = 238, 238, 440
     cards = [
-        (3, 120, 320, "c-sell", "SELL", f"below NT${r['price']:.0f}",
-         ["Full-process only at", "company guidance, and", "TSMC CoWoS 10% lower"], False),
-        (2, 470, 660, "c-hold", "HOLD", f"NT${r['price']:.0f}–{r['buy']:.0f}: upside under 10% · any one of",
-         ["2028E full-process < ~US$3.3bn (ours ~3.9bn)", "TSMC 2028E CoWoS ~7% below our estimate",
-          "~200k more back-end kept by TSMC / OSATs"], True),
-        (4, 1160, 320, "c-up", "UPSIDE", f"NT${r['upside']:.0f} (+{(r['upside'] / r['price'] - 1) * 100:.0f}%)",
-         ["ATM gross margin", "reaches company", "guidance"], False),
+        (2, 120, "1 · ECONOMICS", "18% vs. 16.4%", ["New capacity earns ~18% on", "capital; NT$579 prices 16.4%"]),
+        (3, 580, "2 · DURATION", "Outsourcing stays", ["TSMC's back-end is short;", "full-process adds new customers"]),
+        (4, 1040, "3 · COMPETITION", "+11 pp share by 2028E", ["LEAP widens the gap to peers;", "Amkor is the one to watch"]),
     ]
-    for step, x, w, cls, head, sub, lines, bullets in cards:
+    for step, x, head, big, lines in cards:
         c = (f'<g data-step="{step}" data-fx="rise"><rect class="card" x="{x}" y="{top}" width="{w}" height="{ch}" rx="12"/>'
-             f'<rect class="card-bar {cls}" x="{x}" y="{top}" width="{w}" height="10" rx="5"/>'
-             f'<text class="card-h {cls}" x="{x + 26}" y="{top + 62}">{head}</text>'
-             f'<text class="card-s" x="{x + 26}" y="{top + 100}">{sub}</text>')
+             f'<rect class="card-bar c-key" x="{x}" y="{top}" width="{w}" height="10" rx="5"/>'
+             f'<text class="card-k" x="{x + 28}" y="{top + 56}">{head}</text>'
+             f'<text class="card-big" x="{x + 28}" y="{top + 110}">{big}</text>')
         for k, ln in enumerate(lines):
-            y = top + 150 + k * 44
-            if bullets:
-                c += f'<circle class="card-dot {cls}" cx="{x + 34}" cy="{y - 8}" r="6"/><text class="card-t" x="{x + 52}" y="{y}">{ln}</text>'
-            else:
-                c += f'<text class="card-t" x="{x + 26}" y="{y}">{ln}</text>'
+            c += f'<text class="card-t" x="{x + 28}" y="{top + 162 + k * 38}">{ln}</text>'
         o.append(c + '</g>')
-    xu = px(r["upside"])
-    o.append(f'<g data-step="4" data-fx="pop"><line class="lad-tick up" x1="{xu:.1f}" x2="{xu:.1f}" y1="{yb - 6}" y2="{yb + hb + 14}"/>'
-             f'<text class="lad-lab up" x="{xu:.1f}" y="{yb + hb + 42}" text-anchor="middle">Upside NT${r["upside"]:.0f}</text></g>')
+    # step 5: what we watch (7-5 risk, 6-2 dividend)
+    ys = top + ch + 22
+    o.append(f'<g data-step="5" data-fx="fade"><rect class="watch" x="120" y="{ys}" width="1360" height="64" rx="10"/>'
+             f'<text class="watch-k" x="148" y="{ys + 42}">WHAT WE WATCH</text>'
+             f'<text class="card-t" x="380" y="{ys + 42}">Mainstream ATM demand (a 2023 repeat → ~NT$484) · a 70% dividend still funded with debt</text></g>')
     o.append('</svg>')
     return '\n'.join(o)
 
@@ -547,16 +541,17 @@ def risk_slide(chart_slide):
 def conclusion_slide(chart_slide):
     r = RATING
     up = (r["tp"] / r["price"] - 1) * 100
-    return chart_slide("08 · Back to conclusion", "Back to conclusion", f"BUY, NT${r['tp']:.0f}: what would change our view",
-                       "12-month target price, rating bands and the triggers that would move them (NT$)", conclusion_chart(), "",
-                       "Source: team model sensitivities, Excel recalculation on a model copy (Valuation J94; Sales-buildup CU161, CU167). "
-                       f"Rating bands: BUY at +10% or more (NT${r['buy']:.0f}), HOLD 0–10%, SELL below today's NT${r['price']:.0f} (TWSE close 4 Dec 2026).",
-                       f"Back to our conclusion: BUY, with a 12-month target of {r['tp']:.0f}, {up:.0f} percent above {r['price']:.0f}. Here is what would change our view. "
-                       f"Click one: this bar is the share price. Above {r['buy']:.0f}, which is 10 percent upside, we stay BUY; between {r['price']:.0f} and {r['buy']:.0f} we would move to HOLD; below {r['price']:.0f}, to SELL. "
-                       "Click two: any one of three things would move us to HOLD: full-process revenue in 2028 below about 3.3 billion US dollars, "
-                       "TSMC's 2028 CoWoS about 7 percent below our capacity estimate, or about 200 thousand more back-end wafers kept by TSMC and other OSATs. "
-                       "Click three: we would turn SELL only if full-process just meets company guidance and CoWoS is 10 percent lower. "
-                       f"Click four: on the upside, if the ATM margin reaches company guidance, the value is {r['upside']:.0f}.")
+    return chart_slide("08 · Back to conclusion", "Back to conclusion", f"BUY, NT${r['tp']:.0f} (+{up:.0f}%): ASE's new capacity earns more than the price implies",
+                       "12-month target price and rating bands (NT$), and the three key points behind the call", conclusion_chart(), "",
+                       f"Rating bands: BUY at +10% or more (NT${r['buy']:.0f}), HOLD 0–10%, SELL below today's NT${r['price']:.0f} (TWSE close 4 Dec 2026). "
+                       "Key points from sections 03–05; risk from 7-5; dividend from 6-2.",
+                       f"Back to our conclusion: BUY, with a 12-month target of {r['tp']:.0f}, {up:.0f} percent above {r['price']:.0f}. "
+                       f"Click one: on this bar, above {r['buy']:.0f} is BUY, between {r['price']:.0f} and {r['buy']:.0f} HOLD, and below {r['price']:.0f} SELL. Our target sits in the BUY zone. "
+                       "Click two: first, economics. ASE's new capacity should earn about 18 percent on capital, while today's price implies only 16.4. "
+                       "Click three: second, duration. TSMC's own back-end is short, so it keeps sending work to ASE, and full-process brings customers beyond TSMC. "
+                       "Click four: third, competition. LEAP lets ASE gain about 11 points of global share by 2028, and Amkor is the one rival to watch. "
+                       "Click five: what we watch: mainstream packaging and testing demand, where a repeat of 2023 would take the target to about 484, "
+                       "and a dividend that is still funded with debt. Thank you.")
 
 
 def build_sections(chart_slide, divider):
@@ -638,6 +633,9 @@ def build_sections(chart_slide, divider):
 
 EXTRA_CSS = """
 /* sections 06-08 (gov_val.py) */
+.fig svg .card-bar.c-key{fill:var(--accent)}.fig svg .card-k{font-size:21px;font-weight:800;letter-spacing:.08em;fill:var(--accent)}
+.fig svg .card-big{font-size:36px;font-weight:800;fill:var(--text-1);letter-spacing:-.01em}
+.fig svg .watch{fill:color-mix(in srgb,var(--c3) 14%,#fff)}.fig svg .watch-k{font-size:21px;font-weight:800;letter-spacing:.08em;fill:#b45309}
 .fig svg .rk-head{fill:var(--accent)}.fig svg .rk-head.hl{fill:var(--accent);stroke:var(--c3);stroke-width:6}
 .fig svg .rk-ax{font-size:22px;font-weight:700;fill:var(--text-2)}
 .fig svg .rk-h{font-size:28px;font-weight:800;fill:#fff}.fig svg .rk-hs{font-size:18px;font-weight:600;fill:#dbe3ee}
