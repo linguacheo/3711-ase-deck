@@ -26,16 +26,16 @@
 
 | 數字 | 頁 |
 |---|---|
-| NT$484 | 34 |
-| NT$579 | 33 |
-| NT$656 | 32, 33 |
-| NT$657 | 29, 31, 32, 33, 35 |
+| NT$484 | 35 |
+| NT$579 | 34 |
+| NT$656 | 33, 34 |
+| NT$657 | 30, 32, 33, 34, 36 |
 
 ## 逐頁講稿
 
 ### 04 · Investment thesis 2 · LEAP sustainability（講者：林冠丞）
 
-**第 19 頁 · 04 · Investment thesis 2 · LEAP sustainability**
+**第 20 頁 · 04 · Investment thesis 2 · LEAP sustainability**
 
 > 標題：TSMC likely keeps outsourcing to ASE  
 > 中文：台積電很可能繼續外包給日月光
@@ -50,7 +50,7 @@ Our second investment thesis is that LEAP growth lasts: we expect ASE's new capa
 
 <sub>54 字，約 23 秒</sub>
 
-**第 20 頁 · 4-1 Xintec**
+**第 21 頁 · 4-1 Xintec**
 
 > 標題：In our model ASE's wafers still grow through 2029E, even as Xintec reaches ~19%  
 > 中文：在我們的模型裡，即使精材 2029E 拿下約 19%，日月光片數仍成長到 2029E
@@ -65,7 +65,7 @@ First, TSMC. On its last three earnings calls TSMC said its back-end capacity is
 
 <sub>151 字，約 65 秒</sub>
 
-**第 21 頁 · 4-2 Full-process customers**
+**第 22 頁 · 4-2 Full-process customers**
 
 > 標題：Server CPUs are about two thirds of ASE’s 2027E full-process wafers  
 > 中文：日月光 2027E 全製程片數約三分之二來自伺服器 CPU
@@ -82,7 +82,7 @@ The second concern is whether full-process demand is real. Full-process means AS
 
 ### 05 · Investment thesis 3 · Competitors（講者：林冠丞）
 
-**第 22 頁 · 05 · Investment thesis 3 · Competitors**
+**第 23 頁 · 05 · Investment thesis 3 · Competitors**
 
 > 標題：ASE is pulling away from peers  
 > 中文：日月光正在拉開與同業的距離
@@ -97,7 +97,7 @@ Our third investment thesis is competition: can rivals cut this growth short? We
 
 <sub>32 字，約 14 秒</sub>
 
-**第 23 頁 · 5-1 Market share**
+**第 24 頁 · 5-1 Market share**
 
 > 標題：Flat at ~25% through 2025, ASE gains 11 pp of global OSAT share by 2028E  
 > 中文：到 2025 年持平在約 25%，2028E 日月光的全球 OSAT 市占增加 11 個百分點
@@ -112,7 +112,7 @@ Slide 3-7 showed that ASE earns higher margins than its peers; this slide shows 
 
 <sub>121 字，約 52 秒</sub>
 
-**第 24 頁 · 5-2 Peer screen**
+**第 25 頁 · 5-2 Peer screen**
 
 > 標題：Among the top six OSATs, Amkor looks like the only head-on rival for ASE's AI work  
 > 中文：前六大封測廠中，Amkor 看來是日月光 AI 業務唯一的正面對手
@@ -127,7 +127,7 @@ Which rivals could actually take ASE's AI business? We check the six largest pac
 
 <sub>185 字，約 79 秒</sub>
 
-**第 25 頁 · 5-3 Threats**
+**第 26 頁 · 5-3 Threats**
 
 > 標題：Xintec is already in our numbers; Amkor is the real test of our full-process forecast  
 > 中文：精材已在我們的數字裡；Amkor 才是全製程預估真正的考驗
@@ -144,7 +144,7 @@ So when could these threats show up? Click one: Xintec is already in our numbers
 
 ### 06 · Governance（講者：黃杉彬）
 
-**第 26 頁 · 06 · Governance**
+**第 27 頁 · 06 · Governance**
 
 > 標題：Fair governance, stretched dividend  
 > 中文：治理公平，股利吃緊
@@ -159,7 +159,7 @@ Before valuation, governance. We used the five governance questions from class. 
 
 <sub>43 字，約 18 秒</sub>
 
-**第 27 頁 · 6-1 Governance check**
+**第 28 頁 · 6-1 Governance check**
 
 > 標題：ASE passes four of five governance questions; the flag is a dividend above free cash flow  
 > 中文：日月光五個治理問題過了四個；唯一的紅旗是股利高於自由現金流
@@ -174,7 +174,7 @@ Click one: the board and minority shareholders. The board has nine seats and thr
 
 <sub>131 字，約 56 秒</sub>
 
-**第 28 頁 · 6-2 Dividends vs FCF**
+**第 29 頁 · 6-2 Dividends vs FCF**
 
 > 標題：Since 2024 dividends exceed free cash flow, so ASE borrows to pay them  
 > 中文：2024 年起股利超過自由現金流，日月光借錢發股利
@@ -191,7 +191,7 @@ Does ASE pay more than it can? Click one: the navy bars are cash dividends paid:
 
 ### 07 · Valuation（講者：黃杉彬）
 
-**第 29 頁 · 07 · Valuation**
+**第 30 頁 · 07 · Valuation**
 
 > 標題：NT$657 target,
 +13% upside  
@@ -207,7 +207,7 @@ Now valuation. Our primary method is return-based: EV to invested capital agains
 
 <sub>51 字，約 22 秒</sub>
 
-**第 30 頁 · 7-1 EV/IC vs ROIC**
+**第 31 頁 · 7-1 EV/IC vs ROIC**
 
 > 標題：EV/IC is in line with ROIC; P/B is already ahead of ROE  
 > 中文：EV/IC 和 ROIC 同步；P/B 已經跑在 ROE 前面
@@ -222,7 +222,7 @@ Why EV to invested capital? ASE is capital-heavy, and the market pays for the re
 
 <sub>190 字，約 81 秒</sub>
 
-**第 31 頁 · 7-2 EV/IC target**
+**第 32 頁 · 7-2 EV/IC target**
 
 > 標題：2028E ROIC of 18% × the 15.7× median gives a target EV/IC of 2.85× and NT$657  
 > 中文：2028E ROIC 18% × 15.7 倍中位數，得到目標 EV/IC 2.85 倍和 657 元
@@ -237,7 +237,7 @@ Here is how we get the number. Click one: our model has ROIC of 18.1 percent in 
 
 <sub>86 字，約 37 秒</sub>
 
-**第 32 頁 · 7-3 DCF**
+**第 33 頁 · 7-3 DCF**
 
 > 標題：DCF gives NT$656, in line with NT$657 from EV/IC; 83% of the value is in the terminal year  
 > 中文：DCF 得到 656 元，和 EV/IC 的 657 元一致；83% 的價值來自終值
@@ -252,7 +252,7 @@ DCF 是我們的交叉驗證。主要假設寫在圖說：WACC 8.0%、永續成�
 
 <sub>114 字，約 49 秒</sub>
 
-**第 33 頁 · 7-4 Methods**
+**第 34 頁 · 7-4 Methods**
 
 > 標題：EV/IC (NT$657) and DCF (NT$656) both sit well above the NT$579 share price  
 > 中文：EV/IC（657 元）和 DCF（656 元）都明顯高於 579 元的股價
@@ -267,7 +267,7 @@ Both methods on one line. The dashed line is the share price, 579. Click one: ou
 
 <sub>70 字，約 30 秒</sub>
 
-**第 34 頁 · 7-5 Risk: 2023 stress test**
+**第 35 頁 · 7-5 Risk: 2023 stress test**
 
 > 標題：If 2023 repeats, the target falls to ~NT$484; mainstream ATM, not full-process, drives the risk  
 > 中文：如果 2023 年重演，目標價會掉到約 484 元；主要風險來自主流 ATM，不是全製程
@@ -284,7 +284,7 @@ Before we close, the risks. We stress-test the two parts of our forecast that ar
 
 ### 08 · Back to conclusion（講者：黃杉彬）
 
-**第 35 頁 · 08 · Back to conclusion**
+**第 36 頁 · 08 · Back to conclusion**
 
 > 標題：BUY, NT$657 (+13%): ASE's new capacity earns more than the price implies  
 > 中文：買進，目標價 657 元（+13%）：日月光新產能的報酬，高於股價隱含的水準
