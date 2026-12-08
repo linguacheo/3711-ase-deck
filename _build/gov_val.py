@@ -95,33 +95,35 @@ def gov_scorecard():
 
 
 # ------------------------------------------------------------------ 6-2 dividends vs free cash flow
+# Governance page = facts only: 2019-2026, no forecast dividends (teacher, 9 Dec 2026).
+CASH26, ESOP27, NI26 = 131.7, 4.0, 93.5      # NT$bn: end-2026 cash + ST inv. (r94), 2027E ESOP proceeds (r177), 2026 net income (r35)
+NODEBT_DIV27 = CASH26 + ESOP27 + FCF[8]      # dividend ASE could pay in 2027E with no new debt, ~2.3
+NODEBT_PAYOUT27 = NODEBT_DIV27 / NI26        # ~2.5%
+
+
 def dividend_chart():
-    o = svg_open("Cash dividends paid versus free cash flow, 2019 to 2028E")
-    x0, x1, ymin, ymax, ytop = 110, 1260, -200, 150, 40
+    o = svg_open("Cash dividends paid versus free cash flow, 2019 to 2026")
+    n = 8                                                   # 2019-2026 actual only
+    x0, x1, ymin, ymax, ytop = 110, 1130, -200, 100, 40
     sy = lambda v: ytop + (ymax - v) / (ymax - ymin) * (AXIS_Y1 - ytop)
-    sp = lambda p: sy(ymin * (1 - p))                       # right axis: payout 0% at the bottom, 100% at the zero line (keeps the line clear of the bar labels)
-    n = len(YEARS10)
+    sp = lambda p: sy(ymin * (1 - p))                       # right axis: payout 0% at the bottom, 100% at the zero line
     gap = (x1 - x0) / n
-    bw = 44
+    bw = 46
     cx = [x0 + gap * (k + .5) for k in range(n)]
-    for v in (-200, -150, -100, -50, 0, 50, 100, 150):
+    for v in (-200, -150, -100, -50, 0, 50, 100):
         o.append(f'<line class="gridline" x1="{x0}" x2="{x1}" y1="{sy(v):.1f}" y2="{sy(v):.1f}"/>'
                  f'<text class="axis" x="{x0 - 16}" y="{sy(v) + 7:.1f}" text-anchor="end">{v}</text>')
     for p in (0, .25, .5, .75, 1):
         o.append(f'<text class="axis ax-pay" data-step="2" data-fx="fade" x="{x1 + 14}" y="{sp(p) + 7:.1f}">{p * 100:.0f}%</text>')
     o.append(f'<line class="baseline" x1="{x0}" x2="{x1}" y1="{sy(0):.1f}" y2="{sy(0):.1f}"/>')
-    for k, yname in enumerate(YEARS10):
-        o.append(f'<text class="axis" x="{cx[k]:.1f}" y="{AXIS_Y1 + 38}" text-anchor="middle">{yname}</text>')
-    xf = (cx[7] + cx[8]) / 2
-    o.append(f'<line class="fcline" x1="{xf:.1f}" x2="{xf:.1f}" y1="{ytop - 30}" y2="{AXIS_Y1 + 50}"/>'
-             f'<text class="zone-lab muted" x="{xf - 14:.1f}" y="{ytop - 12}" text-anchor="end">Actual</text>'
-             f'<text class="zone-lab" x="{xf + 14:.1f}" y="{ytop - 12}">Forecast</text>')
+    for k in range(n):
+        o.append(f'<text class="axis" x="{cx[k]:.1f}" y="{AXIS_Y1 + 38}" text-anchor="middle">{YEARS10[k]}</text>')
     # step 1: dividends paid (navy, left bar of each pair)
     for k in range(n):
         v = DIV_PAID[k]
         o.append(f'<rect class="seg navy" data-step="1" data-fx="grow-y" data-delay="{k * .06:.2f}" x="{cx[k] - bw - 2:.1f}" '
                  f'y="{sy(v):.1f}" width="{bw}" height="{sy(0) - sy(v):.1f}"><title>{YEARS10[k]} · dividends paid: NT${v:.1f}bn</title></rect>')
-    for k in (7, 8, 9):
+    for k in (4, 7):
         o.append(f'<text class="val" data-step="1" data-fx="fade" data-delay=".7" x="{cx[k] - bw / 2 - 2:.1f}" y="{sy(DIV_PAID[k]) - 12:.1f}" '
                  f'text-anchor="middle">{DIV_PAID[k]:.0f}</text>')
     # step 3: free cash flow (teal, right bar; negative bars hang below zero)
@@ -136,14 +138,14 @@ def dividend_chart():
             continue
         o.append(f'<rect class="seg c2 fcf" data-step="3" data-fx="fade" data-delay="{k * .06:.2f}" x="{cx[k] + 2:.1f}" '
                  f'y="{y:.1f}" width="{bw}" height="{max(h, 1.5):.1f}"><title>{YEARS10[k]} · free cash flow: NT${v:.1f}bn</title></rect>')
-    o.append(f'<text class="val" data-step="3" data-fx="fade" data-delay=".7" x="{cx[9] + bw / 2 + 2:.1f}" y="{sy(FCF[9]) - 12:.1f}" '
-             f'text-anchor="middle">{FCF[9]:.0f}</text>')
-    for k in (6, 7, 8):
+    o.append(f'<text class="val" data-step="3" data-fx="fade" data-delay=".7" x="{cx[4] + bw / 2 + 2:.1f}" y="{sy(FCF[4]) - 12:.1f}" '
+             f'text-anchor="middle">{FCF[4]:.0f}</text>')
+    for k in (6, 7):
         o.append(f'<text class="val" data-step="3" data-fx="fade" data-delay=".7" x="{cx[k] + bw / 2 + 2:.1f}" y="{sy(FCF[k]) + 32:.1f}" '
                  f'text-anchor="middle">{FCF[k]:.0f}</text>')
-    # step 4: the gap 2024-2028E, and net debt
-    xa, xb = cx[5] - bw - 14, cx[9] + bw + 14
-    o.append(f'<rect class="fczone" data-step="4" data-fx="fade" x="{xa:.1f}" y="{ytop}" width="{xb - xa:.1f}" height="{AXIS_Y1 - ytop}"/>')
+    # step 3: the gap 2024-2026 (dividends above FCF)
+    xa, xb = cx[5] - bw - 14, cx[7] + bw + 14
+    o.append(f'<rect class="fczone" data-step="3" data-fx="fade" data-delay=".9" x="{xa:.1f}" y="{ytop}" width="{xb - xa:.1f}" height="{AXIS_Y1 - ytop}"/>')
     # step 2: payout ratio, % of prior-year net income (right axis)
     ks = [k for k in range(n) if PAYOUT[k] is not None]
     px = lambda k: cx[k] - bw / 2 - 2
@@ -152,13 +154,17 @@ def dividend_chart():
     g = '<g data-step="2" data-fx="fade" data-delay=".8">'
     for k in ks:
         g += f'<circle class="dot-pay" cx="{px(k):.1f}" cy="{sp(PAYOUT[k]):.1f}" r="7"><title>{YEARS10[k]} · payout {PAYOUT[k] * 100:.0f}%</title></circle>'
-    for k, dy in ((1, 38), (3, 38), (6, 38), (9, 38)):
-        g += f'<text class="pay-lab" x="{px(k):.1f}" y="{sp(PAYOUT[k]) + dy:.1f}" text-anchor="middle">{PAYOUT[k] * 100:.0f}%</text>'
+    for k in (1, 3, 7):
+        g += f'<text class="pay-lab" x="{px(k):.1f}" y="{sp(PAYOUT[k]) + 38:.1f}" text-anchor="middle">{PAYOUT[k] * 100:.0f}%</text>'
     o.append(g + '</g>')
-    lx = x1 + 100
-    o.append(f'<g data-step="4" data-fx="rise" data-delay=".3"><text class="axis-title" x="{lx}" y="{sy(95):.1f}">Net debt, NT$bn</text>'
-             f'<text class="nd-big" x="{lx}" y="{sy(50):.1f}">{NET_DEBT[5]:.0f} → {NET_DEBT[9]:.0f}</text>'
-             f'<text class="anno-sub" x="{lx}" y="{sy(25):.1f}">2024 → 2028E</text></g>')
+    # right panel. step 3: net debt so far (fact). step 4: the "if" (2027E, no new debt)
+    lx = x1 + 110
+    o.append(f'<g data-step="3" data-fx="rise" data-delay="1.1"><text class="axis-title" x="{lx}" y="{sy(90):.1f}">Net debt, NT$bn</text>'
+             f'<text class="nd-big" x="{lx}" y="{sy(50):.1f}">{NET_DEBT[4]:.0f} → {NET_DEBT[7]:.0f}</text>'
+             f'<text class="anno-sub" x="{lx}" y="{sy(28):.1f}">2023 → 2026</text></g>')
+    o.append(f'<g data-step="4" data-fx="rise" data-delay=".2"><text class="axis-title" x="{lx}" y="{sy(-55):.1f}">2027E payout with no new debt</text>'
+             f'<text class="nd-big" x="{lx}" y="{sy(-95):.1f}">≈ {NODEBT_PAYOUT27 * 100:.1f}%</text>'
+             f'<text class="anno-sub" x="{lx}" y="{sy(-117):.1f}">vs. 70% today</text></g>')
     o.append('</svg>')
     legend = ('<span><i style="background:var(--accent)"></i>Cash dividends paid</span>'
               '<span><i style="background:var(--c2)"></i>Free cash flow</span>'
@@ -572,13 +578,14 @@ def build_sections(chart_slide, divider):
                          "Click one: three of nine directors are independent and the audit committee is all independent, but four seats are Chang family, so the board is a watch item, not a red flag. "
                          "Click two: no material litigation; the only case, a 2013 wastewater fine, was settled in 2024. "
                          "Click three: the one flag is the dividend."))
-    G.append(chart_slide("6-2 Dividends vs FCF", GOV, "Since 2024 dividends exceed free cash flow, so ASE borrows to pay them",
+    G.append(chart_slide("6-2 Dividends vs FCF", GOV, "Since 2024 dividends exceed free cash flow, so ASE has borrowed to pay them",
                          "Cash dividends paid and free cash flow (NT$bn, left); payout ratio (right)", dv_svg, dv_leg,
-                         "Source: team model (Model (C) rows 35, 138, 173, 176). Payout = dividends paid ÷ prior-year net income. 2026 dividend NT$6.6/share paid in 3Q26 (FY2025 20-F); 2026 FCF = 1–3Q actual −NT$122bn + 4Q estimate. 2027E+ assume a 70% payout. FCF = operating + investing cash flow.",
-                         "Click one: navy bars are dividends paid, rising to 109 billion by 2028. "
-                         "Click two: the orange line is the payout ratio, steady at about 70 percent, so dividends grow only because profits grow. "
+                         "Source: team model (Model (C) rows 35, 94, 138, 173, 176, 177). Payout = dividends paid ÷ prior-year net income. 2026 dividend NT$6.6/share paid in 3Q26 (FY2025 20-F); 2026 FCF and end-2026 net debt include a 4Q estimate. FCF = operating + investing cash flow. 2027E no-new-debt payout = (end-2026 cash and ST investments NT$131.7bn + ESOP proceeds NT$4.0bn + 2027E FCF −NT$133.4bn) ÷ 2026 net income NT$93.5bn.",
+                         "Click one: navy bars are dividends paid, 29 billion this year. "
+                         "Click two: the orange line is the payout ratio, kept at about 70 percent since 2024. "
                          "Click three: teal is free cash flow. Since 2024 it no longer covers the dividend, because AI capex takes the cash: minus 168 billion this year. "
-                         f"Click four: so ASE borrows to pay, and net debt rises to {NET_DEBT[9]:.0f} billion by 2028. Net debt to equity stays below one times, so it is affordable, but it is a risk if the cycle turns."))
+                         f"So ASE has borrowed to pay it, and net debt rose from {NET_DEBT[4]:.0f} to {NET_DEBT[7]:.0f} billion. "
+                         "Click four: if the board keeps a 70 percent payout, it has to keep borrowing. Without new debt, cash left after 2027 capex supports only about a 2.5 percent payout."))
 
     V = []
     V.append(divider("07", VAL, f"NT${TP['evic']:.0f} target,<br>+{up:.0f}% upside",

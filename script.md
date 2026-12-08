@@ -15,10 +15,10 @@
 |---|---|---:|---:|---:|---|
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 315 | 2.2 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 509 | 3.6 分 | 已有講稿 |
-| 06 Governance | 黃杉彬 | 3 | 171 | 1.2 分 | 已有講稿 |
+| 06 Governance | 黃杉彬 | 3 | 173 | 1.2 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 6 | 420 | 3.0 分 | 已有講稿 |
 | 08 Back to conclusion | 黃杉彬 | 1 | 94 | 0.7 分 | 已有講稿 |
-| **已收段落合計** | | **17** | **1509** | **10.8 分** | |
+| **已收段落合計** | | **17** | **1511** | **10.8 分** | |
 
 ## 數字對照
 
@@ -176,18 +176,18 @@ Click one: three of nine directors are independent and the audit committee is al
 
 **第 29 頁 · 6-2 Dividends vs FCF**
 
-> 標題：Since 2024 dividends exceed free cash flow, so ASE borrows to pay them  
+> 標題：Since 2024 dividends exceed free cash flow, so ASE has borrowed to pay them  
 > 中文：2024 年起股利超過自由現金流，日月光借錢發股利
 
 **English**
 
-Click one: navy bars are dividends paid, rising to 109 billion by 2028. Click two: the orange line is the payout ratio, steady at about 70 percent, so dividends grow only because profits grow. Click three: teal is free cash flow. Since 2024 it no longer covers the dividend, because AI capex takes the cash: minus 168 billion this year. Click four: so ASE borrows to pay, and net debt rises to 619 billion by 2028. Net debt to equity stays below one times, so it is affordable, but it is a risk if the cycle turns.
+Click one: navy bars are dividends paid, 29 billion this year. Click two: the orange line is the payout ratio, kept at about 70 percent since 2024. Click three: teal is free cash flow. Since 2024 it no longer covers the dividend, because AI capex takes the cash: minus 168 billion this year. So ASE has borrowed to pay it, and net debt rose from 108 to 334 billion. Click four: if the board keeps a 70 percent payout, it has to keep borrowing. Without new debt, cash left after 2027 capex supports only about a 2.5 percent payout.
 
 **中文**
 
-（點一下）深藍長條是實際發放的股利，2028 年升到 1,090 億元。（點兩下）橘線是配息率，穩定在約 70%，所以股利增加只是因為獲利增加。（點三下）綠色是自由現金流。2024 年起已經不夠支應股利，因為 AI 資本支出吃掉了現金：今年是負 1,680 億元。（點四下）所以日月光借錢發股利，淨負債到 2028 年升到 6,190 億元。淨負債對股東權益仍低於 1 倍，負擔得起，但景氣反轉時就是風險。
+（點一下）深藍長條是實際發放的股利，今年是 290 億元。（點兩下）橘線是配息率，2024 年起維持在約 70%。（點三下）綠色是自由現金流。2024 年起已經不夠支應股利，因為 AI 資本支出吃掉了現金：今年是負 1,680 億元。所以日月光借錢發股利，淨負債從 1,080 億元升到 3,340 億元。（點四下）如果董事會要維持 70% 的配息率，就得繼續借錢。如果不借錢，2027 年帳上現金付完資本支出後，只夠發約 2.5% 的配息率。
 
-<sub>97 字，約 42 秒</sub>
+<sub>99 字，約 42 秒</sub>
 
 ### 07 · Valuation（講者：黃杉彬）
 
