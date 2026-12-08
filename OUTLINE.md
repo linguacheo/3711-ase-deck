@@ -25,15 +25,15 @@
 | 新段落 | 目前的頁面 | 要調整的地方 |
 |---|---|---|
 | 01 Conclusion | 01 Conclusion、1-2 Market consensus | 結論頁要列出三個投資論點，順序和 03–05 一致 |
-| 02 Introduction | 02 的 2-1～2-4；3-1、3-2（商業模式）；3-7、3-8（毛利率、獲利、現金流） | 「公司財務數字」放這段；3-7、3-8 是否搬過來由 02、03 負責人決定 |
-| 03 Thesis 1 | 3-3～3-6（兩種先進封裝模式、CoWoS 外包、全製程機會、LEAP 兩個成長引擎） | 已在 3-3 前加過場頁「Investment thesis 1 · LEAP growth」（Two engines drive LEAP growth）。原本的「03 · Economics」過場頁和 3-1、3-2 要不要併到 02，由 02、03 負責人決定 |
+| 02 Introduction | 依使用者 12/08 最新原稿更新為 2-1～2-5：價值鏈、集團結構、ATM/LEAP mix、商業模式、服務營收驅動 | 第 2 章 Company overview 保留原稿前 5 頁順序 |
+| 03 Thesis 1 | 依同份原稿更新為 3-1～3-9：投資論點總覽、CoWoS 示意與類型、兩種服務模式、外包需求、Full Process、營收成長、毛利率、現金流 | 第 3 章 Economics 保留原稿後 9 頁順序；原稿 Investment Thesis 總覽頁取代舊的額外過場頁 |
 | 04 Thesis 2 | 4-1 Xintec、4-2 Full-process customers | 已改名為「Investment thesis 2 · LEAP sustainability」。維持兩頁；「台積電會繼續外包」在 4-1 講稿口頭說明，不另做一頁 |
 | 05 Thesis 3 | 5-1 Market share、5-2 Peer screen、5-3 Threats | 已改名為「Investment thesis 3 · Competitors」。5-3 只點出威脅（精材、SoIC、需求放緩、Amkor），不寫價格；價格影響交給 08 Risk |
 | 06 Governance | 6-1、6-2 | 不變 |
 | 07 Valuation | 7-1～7-4 | 不變 |
 | 08 Risk | 7-5 Risk: 2023 stress test（從 Valuation 移出）；附錄 A-5、A-6 可視需要提到正文 | 新的一段，需要分隔頁 |
 | 09 Back to conclusion | 08 Back to conclusion | 編號從 08 改為 09；回顧的三個重點改成三個投資論點 |
-| 附錄 | A-1～A-7 | 不變 |
+| 附錄 | 既有 A-1～A-7；新增 A-8～A-11 | 既有頁面不變，將使用者指定的 `ASE_Appendix.pptx` 4 頁依序放在最後：LEAP build-up、WoS 推導、Full Process 客戶組成、LEAP 定義 |
 
 ## 段與段之間的分工（避免重複）
 

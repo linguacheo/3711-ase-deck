@@ -3,7 +3,8 @@
 Style: "J · Navy Card" content slides + H-style section dividers (see build_samples_v3.py, key "J+").
 Sections 02-03 use company_economics_pptx.py; 04-05 use this file and the legacy
 company_economics.py charts; 06-07 are in gov_val.py.
-Sections 01, 08 and the appendix retain their title-only placeholders for teammates.
+Sections 02-03 follow ASE_Investment_Thesis_Final.pptx; ASE_Appendix.pptx is appended
+after the existing A-1 to A-7 backup pages. Other sections retain teammate content.
 
 Numbers come from 3711_Model_Final_latest_line.xlsx (12/06 evening, price NT$579) and Outline.md; sources are cited on each slide.
 Run:  python -I _build/build_deck.py   (from the Slides folder)
@@ -24,6 +25,7 @@ from build_samples_v3 import STYLES as V3  # noqa: E402
 import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
 import company_economics  # noqa: E402  legacy charts used in section 04 and appendix
 import company_economics_pptx  # noqa: E402  exact user-provided chapters 02-03
+import appendix_pptx  # noqa: E402  user-provided Appendix pages, appended after existing backups
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLE_CSS = next(s for s in V3 if s["key"] == "J+")["css"]
@@ -488,6 +490,7 @@ def build():
     S.append(dur["mix"])  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
     S.append(gap_slide)   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
     S += gov_val.appendix_slides(chart_slide)   # A-4 to A-7: multiple history, stress bridge, 2023 downturn, DCF inputs (gov_val_appendix.py, 12/08)
+    S += appendix_pptx.build_slides()   # A-8 to A-11: ASE_Appendix.pptx, original page order
     return '\n'.join(S)
 
 
