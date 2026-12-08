@@ -13,12 +13,12 @@
 
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
-| 04 Key point 2 · Duration | 林冠丞 | 3 | 262 | 1.9 分 | 已有講稿 |
-| 05 Key point 3 · Competition | 林冠丞 | 4 | 509 | 3.6 分 | 已有講稿 |
+| 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 315 | 2.2 分 | 已有講稿 |
+| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 509 | 3.6 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 171 | 1.2 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 6 | 420 | 3.0 分 | 已有講稿 |
 | 08 Back to conclusion | 黃杉彬 | 1 | 94 | 0.7 分 | 已有講稿 |
-| **已收段落合計** | | **17** | **1456** | **10.4 分** | |
+| **已收段落合計** | | **17** | **1509** | **10.8 分** | |
 
 ## 數字對照
 
@@ -26,46 +26,46 @@
 
 | 數字 | 頁 |
 |---|---|
-| NT$484 | 32 |
-| NT$579 | 31 |
-| NT$656 | 30, 31 |
-| NT$657 | 27, 29, 30, 31, 33 |
+| NT$484 | 35 |
+| NT$579 | 34 |
+| NT$656 | 33, 34 |
+| NT$657 | 30, 32, 33, 34, 36 |
 
 ## 逐頁講稿
 
-### 04 · Key point 2 · Duration（講者：林冠丞）
+### 04 · Investment thesis 2 · LEAP sustainability（講者：林冠丞）
 
-**第 17 頁 · 04 · Key point 2 · Duration**
+**第 20 頁 · 04 · Investment thesis 2 · LEAP sustainability**
 
-> 標題：TSMC likely keeps outsourcing; full-process could extend it  
-> 中文：台積電很可能繼續外包；全製程可能讓這段期間更長
+> 標題：TSMC likely keeps outsourcing to ASE  
+> 中文：台積電很可能繼續外包給日月光
 
 **English**
 
-Our second key point is duration: we expect ASE's new capacity to stay full through at least 2028. Bears have two concerns: that TSMC brings this work back in-house or hands it to its affiliate Xintec, and that full-process demand is not backed by real orders. We take each in turn.
+Our second investment thesis is that LEAP growth lasts: we expect ASE's new capacity to stay full through at least 2028. Bears have two concerns: that TSMC brings this work back in-house or hands it to its affiliate Xintec, and that full-process demand is not backed by real orders. We take each in turn.
 
 **中文**
 
-第二個重點是持續性：我們預期日月光的新產能至少到 2028 年都會滿載。看空的人有兩個擔心：一是台積電把這段工作收回自己做，或交給轉投資的精材；二是全製程的需求沒有實際訂單支撐。以下逐一說明。
+第二個投資論點是 LEAP 成長的持續性：我們預期日月光的新產能至少到 2028 年都會滿載。看空的人有兩個擔心：一是台積電把這段工作收回自己做，或交給轉投資的精材；二是全製程的需求沒有實際訂單支撐。以下逐一說明。
 
-<sub>51 字，約 22 秒</sub>
+<sub>54 字，約 23 秒</sub>
 
-**第 18 頁 · 4-1 Xintec**
+**第 21 頁 · 4-1 Xintec**
 
 > 標題：In our model ASE's wafers still grow through 2029E, even as Xintec reaches ~19%  
 > 中文：在我們的模型裡，即使精材 2029E 拿下約 19%，日月光片數仍成長到 2029E
 
 **English**
 
-First, TSMC. Click one: this is the back-end of TSMC's CoWoS, the final packaging step for AI chips, split between ASE and TSMC itself. Click two: the only new player is Xintec, a TSMC affiliate. We assume it takes 7 percent of the work in 2028 and 19 percent in 2029, so ASE's share falls from 79 to 67 percent. Click three: but the total keeps growing with TSMC's capacity, so ASE still ships about 20 percent more wafers in 2028 and 6 percent more in 2029. ASE gives up share, not volume, and volume is what keeps its factories full.
+First, TSMC. On its last three earnings calls TSMC said its back-end capacity is short and that it will work more with outside packaging firms; most of its spending goes to wafer fabs, not packaging. So the question is not whether TSMC takes this work back, but how much goes to Xintec. Click one: this is the back-end of TSMC's CoWoS, the final packaging step for AI chips, split between ASE and TSMC itself. Click two: the only new player is Xintec, a TSMC affiliate. We assume it takes 7 percent of the work in 2028 and 19 percent in 2029, so ASE's share falls from 79 to 67 percent. Click three: but the total keeps growing with TSMC's capacity, so ASE still ships about 20 percent more wafers in 2028 and 6 percent more in 2029. ASE gives up share, not volume, and volume is what keeps its factories full.
 
 **中文**
 
-先看台積電。（點一下）這是台積電 CoWoS 的後段，也就是 AI 晶片最後的封裝步驟，由日月光和台積電自己分著做。（點兩下）唯一的新進者是台積電轉投資的精材。我們假設它 2028 年拿走 7%、2029 年拿走 19%，日月光的占比因此從 79% 降到 67%。（點三下）但總量隨台積電擴產持續變大，日月光的出貨片數 2028 年仍多約 20%、2029 年多約 6%。日月光讓出的是占比，不是片數；讓工廠滿載的是片數。
+先看台積電。台積電最近三次法說會都說後段產能不足，要擴大和封測廠合作；它的資本支出大多投在晶圓廠，不在封裝。所以問題不是台積電會不會收回，而是精材會分走多少。（點一下）這是台積電 CoWoS 的後段，也就是 AI 晶片最後的封裝步驟，由日月光和台積電自己分著做。（點兩下）唯一的新進者是台積電轉投資的精材。我們假設它 2028 年拿走 7%、2029 年拿走 19%，日月光的占比因此從 79% 降到 67%。（點三下）但總量隨台積電擴產持續變大，日月光的出貨片數 2028 年仍多約 20%、2029 年多約 6%。日月光讓出的是占比，不是片數；讓工廠滿載的是片數。
 
-<sub>101 字，約 43 秒</sub>
+<sub>151 字，約 65 秒</sub>
 
-**第 19 頁 · 4-2 Full-process customers**
+**第 22 頁 · 4-2 Full-process customers**
 
 > 標題：Server CPUs are about two thirds of ASE’s 2027E full-process wafers  
 > 中文：日月光 2027E 全製程片數約三分之二來自伺服器 CPU
@@ -80,24 +80,24 @@ The second concern is whether full-process demand is real. Full-process means AS
 
 <sub>110 字，約 47 秒</sub>
 
-### 05 · Key point 3 · Competition（講者：林冠丞）
+### 05 · Investment thesis 3 · Competitors（講者：林冠丞）
 
-**第 20 頁 · 05 · Key point 3 · Competition**
+**第 23 頁 · 05 · Investment thesis 3 · Competitors**
 
 > 標題：ASE is pulling away from peers  
 > 中文：日月光正在拉開與同業的距離
 
 **English**
 
-Our third key point is competition: can rivals cut this growth short? We look at three things: how far ASE is ahead, which rivals could really compete, and when that could happen.
+Our third investment thesis is competition: can rivals cut this growth short? We look at three things: how far ASE is ahead, which rivals could really compete, and when that could happen.
 
 **中文**
 
-第三個重點是競爭：對手能不能讓這段成長提早結束？我們看三件事：日月光領先多少、哪些對手真的能競爭，以及什麼時候可能發生。
+第三個投資論點是競爭：對手能不能讓這段成長提早結束？我們看三件事：日月光領先多少、哪些對手真的能競爭，以及什麼時候可能發生。
 
 <sub>32 字，約 14 秒</sub>
 
-**第 21 頁 · 5-1 Market share**
+**第 24 頁 · 5-1 Market share**
 
 > 標題：Flat at ~25% through 2025, ASE gains 11 pp of global OSAT share by 2028E  
 > 中文：到 2025 年持平在約 25%，2028E 日月光的全球 OSAT 市占增加 11 個百分點
@@ -112,7 +112,7 @@ Slide 3-7 showed that ASE earns higher margins than its peers; this slide shows 
 
 <sub>121 字，約 52 秒</sub>
 
-**第 22 頁 · 5-2 Peer screen**
+**第 25 頁 · 5-2 Peer screen**
 
 > 標題：Among the top six OSATs, Amkor looks like the only head-on rival for ASE's AI work  
 > 中文：前六大封測廠中，Amkor 看來是日月光 AI 業務唯一的正面對手
@@ -127,24 +127,24 @@ Which rivals could actually take ASE's AI business? We check the six largest pac
 
 <sub>185 字，約 79 秒</sub>
 
-**第 23 頁 · 5-3 Threats**
+**第 26 頁 · 5-3 Threats**
 
 > 標題：Xintec is already in our numbers; Amkor is the real test of our full-process forecast  
 > 中文：精材已在我們的數字裡；Amkor 才是全製程預估真正的考驗
 
 **English**
 
-So when could these threats show up? Click one: Xintec is already in our numbers. Click two: longer term, TSMC's newer 3D stacking technology, SoIC, keeps more of the work inside TSMC; but today SoIC is still used together with CoWoS, so we see this as an issue after 2030. Click three: the main risk outside competition is a slowdown in data-centre spending. It would hit full-process and mainstream packaging and testing first; TSMC's CoWoS volume is capacity-constrained, so we hold it. Our base case already trims 2028 full-process by 5 percent, and the sensitivity analysis shows what a deeper cut does to the target price. So we watch the big cloud companies' capital spending closely. Click four: that leaves Amkor, which one broker expects to match ASE's AI packaging capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it competes for full-process, where our forecast is furthest above company guidance. So Amkor is the main competitive risk to watch through 2028.
+So when could these threats show up? Click one: Xintec is already in our numbers. Click two: longer term, TSMC's newer 3D stacking technology, SoIC, keeps more of the work inside TSMC; but today SoIC is still used together with CoWoS, so we see this as an issue after 2030. Click three: the main risk outside competition is a slowdown in data-centre spending. It would hit full-process and mainstream packaging and testing first; TSMC's CoWoS volume is capacity-constrained, so we hold it. Our base case already trims 2028 full-process by 5 percent, and the Risk section shows what a deeper cut does to the target price. So we watch the big cloud companies' capital spending closely. Click four: that leaves Amkor, which one broker expects to match ASE's AI packaging capacity by the end of 2028. This is the bigger risk: it is not in our numbers, and it competes for full-process, where our forecast is furthest above company guidance. So Amkor is the main competitive risk to watch through 2028.
 
 **中文**
 
-那這些威脅什麼時候可能出現？（點一下）精材已經算在我們的數字裡。（點兩下）長期來看，台積電較新的 3D 堆疊技術 SoIC，會把更多工作留在台積電自己手上；但目前 SoIC 仍要和 CoWoS 一起用，所以我們看作 2030 年以後的議題。（點三下）競爭以外，主要的風險是資料中心支出放緩。它會先影響全製程和主流封測；台積電 CoWoS 量受產能限制，我們維持不變。我們的基準情境已經把 2028 年全製程下修 5%，更大幅度的下修對目標價的影響，會在敏感性分析說明。所以我們會密切追蹤雲端大廠的資本支出。（點四下）剩下的是 Amkor：一家券商預期它到 2028 年底的 AI 封裝產能會追上日月光。這是比較大的風險：它不在我們的數字裡，而且搶的是全製程，也就是我們的預估比公司指引高最多的部分。所以 2028 年前最需要注意的競爭風險是 Amkor。
+那這些威脅什麼時候可能出現？（點一下）精材已經算在我們的數字裡。（點兩下）長期來看，台積電較新的 3D 堆疊技術 SoIC，會把更多工作留在台積電自己手上；但目前 SoIC 仍要和 CoWoS 一起用，所以我們看作 2030 年以後的議題。（點三下）競爭以外，主要的風險是資料中心支出放緩。它會先影響全製程和主流封測；台積電 CoWoS 量受產能限制，我們維持不變。我們的基準情境已經把 2028 年全製程下修 5%，更大幅度的下修對目標價的影響，會在風險段說明。所以我們會密切追蹤雲端大廠的資本支出。（點四下）剩下的是 Amkor：一家券商預期它到 2028 年底的 AI 封裝產能會追上日月光。這是比較大的風險：它不在我們的數字裡，而且搶的是全製程，也就是我們的預估比公司指引高最多的部分。所以 2028 年前最需要注意的競爭風險是 Amkor。
 
 <sub>171 字，約 73 秒</sub>
 
 ### 06 · Governance（講者：黃杉彬）
 
-**第 24 頁 · 06 · Governance**
+**第 27 頁 · 06 · Governance**
 
 > 標題：Fair governance, stretched dividend  
 > 中文：治理公平，股利吃緊
@@ -159,7 +159,7 @@ Governance. Four of the five governance questions from class are fine; the one w
 
 <sub>18 字，約 8 秒</sub>
 
-**第 25 頁 · 6-1 Governance check**
+**第 28 頁 · 6-1 Governance check**
 
 > 標題：ASE passes four of five governance questions; the flag is a dividend above free cash flow  
 > 中文：日月光五個治理問題過了四個；唯一的紅旗是股利高於自由現金流
@@ -174,7 +174,7 @@ Click one: three of nine directors are independent and the audit committee is al
 
 <sub>56 字，約 24 秒</sub>
 
-**第 26 頁 · 6-2 Dividends vs FCF**
+**第 29 頁 · 6-2 Dividends vs FCF**
 
 > 標題：Since 2024 dividends exceed free cash flow, so ASE borrows to pay them  
 > 中文：2024 年起股利超過自由現金流，日月光借錢發股利
@@ -191,7 +191,7 @@ Click one: navy bars are dividends paid, rising to 109 billion by 2028. Click tw
 
 ### 07 · Valuation（講者：黃杉彬）
 
-**第 27 頁 · 07 · Valuation**
+**第 30 頁 · 07 · Valuation**
 
 > 標題：NT$657 target,
 +13% upside  
@@ -207,7 +207,7 @@ Valuation. Our primary method, EV to invested capital against ROIC, gives a 12-m
 
 <sub>25 字，約 11 秒</sub>
 
-**第 28 頁 · 7-1 EV/IC vs ROIC**
+**第 31 頁 · 7-1 EV/IC vs ROIC**
 
 > 標題：EV/IC is in line with ROIC; P/B is already ahead of ROE  
 > 中文：EV/IC 和 ROIC 同步；P/B 已經跑在 ROE 前面
@@ -222,7 +222,7 @@ ASE is capital-heavy, so we value it on the return it earns on capital. Click on
 
 <sub>118 字，約 51 秒</sub>
 
-**第 29 頁 · 7-2 EV/IC target**
+**第 32 頁 · 7-2 EV/IC target**
 
 > 標題：2028E ROIC of 18% × the 15.7× median gives a target EV/IC of 2.85× and NT$657  
 > 中文：2028E ROIC 18% × 15.7 倍中位數，得到目標 EV/IC 2.85 倍和 657 元
@@ -237,7 +237,7 @@ Click one: 2028 is the next twelve months at our target date. ROIC of 18.1 perce
 
 <sub>63 字，約 27 秒</sub>
 
-**第 30 頁 · 7-3 DCF**
+**第 33 頁 · 7-3 DCF**
 
 > 標題：DCF gives NT$656, in line with NT$657 from EV/IC; 83% of the value is in the terminal year  
 > 中文：DCF 得到 656 元，和 EV/IC 的 657 元一致；83% 的價值來自終值
@@ -252,7 +252,7 @@ DCF 是交叉驗證：WACC 8%、永續成長率 2%。（點一下）2027 年因�
 
 <sub>66 字，約 28 秒</sub>
 
-**第 31 頁 · 7-4 Methods**
+**第 34 頁 · 7-4 Methods**
 
 > 標題：EV/IC (NT$657) and DCF (NT$656) both sit well above the NT$579 share price  
 > 中文：EV/IC（657 元）和 DCF（656 元）都明顯高於 579 元的股價
@@ -267,7 +267,7 @@ Click one: EV to invested capital gives 657. Click two: the DCF gives 656; movin
 
 <sub>35 字，約 15 秒</sub>
 
-**第 32 頁 · 7-5 Risk: 2023 stress test**
+**第 35 頁 · 7-5 Risk: 2023 stress test**
 
 > 標題：If 2023 repeats, the target falls to ~NT$484; mainstream ATM, not full-process, drives the risk  
 > 中文：如果 2023 年重演，目標價會掉到約 484 元；主要風險來自主流 ATM，不是全製程
@@ -284,7 +284,7 @@ Now the risk. We stress-test the two parts of the forecast that capacity does no
 
 ### 08 · Back to conclusion（講者：黃杉彬）
 
-**第 33 頁 · 08 · Back to conclusion**
+**第 36 頁 · 08 · Back to conclusion**
 
 > 標題：BUY, NT$657 (+13%): ASE's new capacity earns more than the price implies  
 > 中文：買進，目標價 657 元（+13%）：日月光新產能的報酬，高於股價隱含的水準

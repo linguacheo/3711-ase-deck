@@ -1,13 +1,13 @@
 # Slides：期末簡報（html-ppt + GSAP）
 
-**簡報本體：`index.html`**。目前共 38 頁。
-第 2 段 Company overview：分隔頁＋4 頁；第 3 段 Economics：分隔頁＋8 頁，完整採用使用者指定的 `ASE_Company_Overview_Economics.pptx` 內容與版面。
+**簡報本體：`index.html`**。段落架構與分工見 `OUTLINE.md`（2026/12/08 改版）。目前共 48 頁。
+第 2 段 Company overview：分隔頁＋5 頁；第 3 段 Economics：分隔頁＋9 頁，完整採用使用者最新指定的 `ASE_Investment_Thesis_Final.pptx`，依原稿順序分成公司介紹與投資論點相關內容。
 第 4 段 Duration、第 5 段 Competition、第 6 段 Governance、第 7 段 Valuation 保留既有內容。
-01 結論／市場共識、08 回到結論、附錄仍是由組員補充的預留頁。
+01 結論／市場共識仍是預留頁。既有附錄 A-1～A-7 保留，使用者指定的 `ASE_Appendix.pptx` 4 頁接在簡報最後（導覽標籤 A-8～A-11；原稿頁尾 A1～A4 保留）。
 
-第 2、3 段由 `_build/company_economics_pptx.py` 讀取原稿匯出頁面；圖表、標題、內文、數字與來源列皆依指定 PPTX 原樣保留。網頁隱藏這 12 頁右上角的原稿頁碼，播放、總覽與講者模式皆適用。顯示用圖為 PowerPoint 匯出的 2560×1440 PNG，完整原稿向量 SVG 另存於相同資料夾。
-可編輯的原始 PPTX 位於 `_build/source/ASE_Company_Overview_Economics.pptx`；來源 SHA-256、逐頁文字、講者備註與匯出檔案雜湊位於 `_build/data/company_economics_pptx.json`。這兩章的內部圖表依原稿靜態呈現，方向鍵切頁、總覽與講者模式維持可用。
-更新這兩章時請修改原始 PPTX、重新匯出對應頁面並更新來源記錄。原有 `_build/company_economics.py` 繼續供第 4 段及附錄使用；這些章節共用的 `_line.xlsx` 模型數列及其他組員內容保留。
+第 2、3 段由 `_build/company_economics_pptx.py` 讀取原稿匯出頁面；圖表、標題、內文、數字與來源列皆依最新 PPTX 原樣保留。這 14 頁右上角的原稿頁碼依使用者先前要求隱藏，遮罩位置記錄於逐頁來源資料；播放、總覽與講者模式皆適用。追加附錄由 `_build/appendix_pptx.py` 讀取第二份原稿。
+兩份可編輯原始 PPTX 位於 `_build/source/`；逐頁文字、原稿講者備註、遮罩及檔案 SHA-256 記錄在 `_build/data/company_economics_pptx.json` 與 `_build/data/appendix_pptx.json`。顯示用圖為 PowerPoint 匯出的 2560×1440 PNG，向量 SVG 另存於對應素材資料夾。新匯入頁面靜態呈現，方向鍵切頁、總覽與講者模式維持可用；不套用舊 12 頁版本的改寫標題或動畫座標。原稿 Investment Thesis 頁的 02/03「To be added」欄位原樣保留。
+更新這些頁面時請修改原始 PPTX、重新匯出對應頁面並更新來源記錄。原有 `_build/company_economics.py` 繼續供第 4 段及既有附錄使用；這些章節的模型數列及其他組員內容保留。
 
 其他章節維持風格 J · Navy Card 與 H 樣式分隔頁，以及原有逐步動畫。第 2、3 段則使用指定 PPTX 的原稿版面。
 
@@ -19,11 +19,14 @@
 ## 協作規則（請務必遵守）
 
 1. **不要直接在 `main` 上改。** 每個人開自己的分支，改完確認沒問題，再合併回 `main`。
-2. **每次開始做事前，先確認自己是最新版本。** 先拉一次 `main`，再從最新的 `main` 開分支或更新自己的分支。
+2. **每次開始改之前，一定要先做兩件事：**
+   - **確認有沒有還沒合併的 PR。** 到 GitHub 的 Pull requests 頁面看（或執行 `gh pr list`）。如果有人正在改同一段或同一個檔案，先等那個 PR 合併，或先跟對方說好再動手，避免改到一半才發現衝突。
+   - **抓最新的 `main`。** 先拉一次 `main`，再從最新的 `main` 開分支或更新自己的分支。
 
 ### 每次開工
 
 ```bash
+gh pr list                    # 先看有沒有還沒合併的 PR（或到 GitHub 的 Pull requests 頁面看）
 git checkout main
 git pull                      # 先確認版本：把 main 更新到 GitHub 上的最新版
 git checkout -b 你的名字-要改的東西   # 例：git checkout -b amy-valuation
@@ -32,6 +35,7 @@ git checkout -b 你的名字-要改的東西   # 例：git checkout -b amy-valua
 如果分支已經開過、要接著做：
 
 ```bash
+gh pr list                    # 一樣先看有沒有還沒合併的 PR
 git checkout main && git pull
 git checkout 你的分支
 git merge main                # 把別人已合併的最新內容帶進來
@@ -80,12 +84,47 @@ git merge main                # 把別人已合併的最新內容帶進來
 | `script_edit.md` | **可以直接編輯的講稿**（中英對照） |
 | `script.md` | 自動產生的講稿，**不要手動修改** |
 | `_build/company_economics_pptx.py` | 依指定 PPTX 匯出頁面組成第 2、3 段，含原稿講者備註 |
-| `assets/company-economics-pptx/` | 原稿顯示用高解析度 PNG 與向量 SVG |
-| `_build/source/ASE_Company_Overview_Economics.pptx` | 使用者指定、可編輯的原始 PPTX |
+| `_build/appendix_pptx.py` | 將第二份 PPTX 4 頁追加於既有附錄最後 |
+| `assets/investment-thesis-pptx/` | 新版第 2、3 段的高解析度 PNG 與向量 SVG |
+| `assets/appendix_kevin/` | 使用者追加附錄的 PNG、SVG 與附錄需求說明 |
+| `_build/source/ASE_Investment_Thesis_Final.pptx` | 新版第 2、3 段的可編輯原稿 |
+| `_build/source/ASE_Appendix.pptx` | 追加附錄的可編輯原稿 |
 | `_build/data/company_economics_pptx.json` | 逐頁來源文字、講者備註與來源／匯出檔案 SHA-256 |
+| `_build/data/appendix_pptx.json` | 追加附錄的逐頁來源文字、講者備註與 SHA-256 |
 | `_build/company_economics.py` | 保留第 4 段與附錄使用的既有模型圖表 |
 | `_build/data/company_economics_source.json` | 既有模型圖表的歷史資料與來源，供追溯使用 |
 | `_build/data/model_line_snapshot.json` | 指定 `_line.xlsx` 模型的數字快照、來源儲存格與檔案 SHA-256 |
 | `_build/shoot.sh`、`shoot_deck.sh` | 用 headless Chrome 截圖檢查（樣張／本體） |
+| `assets/appendix_<名字>/` | 每位組員放**附錄（Appendix）**素材的資料夾：照片、資料和頁面需求（見下方「附錄素材資料夾」） |
 
 `data-fx` 可用：`rise`（預設）、`fade`、`grow-y`（長條長高）、`grow-x`、`draw`（線條畫出）、`count`（數字跳動，配 `data-to`）、`pop`。
+
+## 附錄素材資料夾（`assets/appendix_<名字>/`）
+
+每位組員在 `assets/` 下有一個自己的資料夾，名字用英文小寫，**只放簡報最後附錄（Appendix）要用的東西**。正文各段（00–09）的內容不要放這裡，照原本的方式寫在 `_build/build_deck.py` 或各段的 build 程式裡。
+
+附錄要用的照片、圖表和資料都放進去，再請 AI 依照這些檔案轉成附錄頁。這個資料夾裡的檔案就是那幾頁附錄的參照來源。
+
+| 資料夾 | 組員 |
+|---|---|
+| `assets/appendix_lin/` | 林冠丞 |
+| `assets/appendix_ben/` | Ben |
+| `assets/appendix_kevin/` | 黃振維 |
+
+還沒有資料夾的組員，照 `appendix_<英文名字小寫>` 自己建一個，複製別人的 `notes.md` 過去，並在上表加一列。
+
+### 放什麼
+
+- **照片、圖片**：PNG、JPG、SVG，例如截圖、產品照、別人報告裡的圖。
+- **資料**：Excel、CSV。請在 `notes.md` 寫明用哪張工作表、哪個範圍。
+- **`notes.md`**：寫清楚每一頁要什麼，格式見檔案裡的範本：放在哪一段、標題（一句結論）、用哪些檔案、要呈現什麼、動畫順序、來源、講稿。
+
+檔名用英文或數字，不要有空格，例如 `risk_2023_chart.png`。來源寫在 `notes.md`，標記方式和全組一樣，分【官方】【報導】【推論】。
+
+### 請 AI 轉成投影片
+
+照「協作規則」開自己的分支，再對 AI 說：「依照 `assets/appendix_<名字>/notes.md` 做附錄頁」。AI 會把內容寫進 `_build/build_deck.py`，加在附錄（A-1 之後）裡，再重建 `index.html`。
+
+- 圖片在投影片裡用相對路徑引用，例如 `assets/appendix_ben/xxx.png`，所以**放進來以後不要改檔名、不要搬位置**。
+- 投影片已經用到的檔案不要刪掉。要換圖就用同一個檔名覆蓋。
+- 只改自己的資料夾，不要動別人的。

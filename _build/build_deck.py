@@ -3,7 +3,8 @@
 Style: "J · Navy Card" content slides + H-style section dividers (see build_samples_v3.py, key "J+").
 Sections 02-03 use company_economics_pptx.py; 04-05 use this file and the legacy
 company_economics.py charts; 06-07 are in gov_val.py.
-Sections 01, 08 and the appendix retain their title-only placeholders for teammates.
+Sections 02-03 follow ASE_Investment_Thesis_Final.pptx; ASE_Appendix.pptx is appended
+after the existing A-1 to A-7 backup pages. Other sections retain teammate content.
 
 Numbers come from 3711_Model_Final_latest_line.xlsx (12/06 evening, price NT$579) and Outline.md; sources are cited on each slide.
 Run:  python -I _build/build_deck.py   (from the Slides folder)
@@ -24,6 +25,7 @@ from build_samples_v3 import STYLES as V3  # noqa: E402
 import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
 import company_economics  # noqa: E402  legacy charts used in section 04 and appendix
 import company_economics_pptx  # noqa: E402  exact user-provided chapters 02-03
+import appendix_pptx  # noqa: E402  user-provided Appendix pages, appended after existing backups
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLE_CSS = next(s for s in V3 if s["key"] == "J+")["css"]
@@ -374,14 +376,36 @@ def divider(num, kicker, title, lede, stat_html, notes, art=True):
   <div class="dv">
     <div class="dv-num" data-step="0" data-fx="rise">{num}</div>
     <div>
-      <p class="kicker" data-step="0" data-fx="fade">{kicker}</p>
+      <p class="kicker{' dv-thesis' if kicker.startswith('Investment thesis') else ''}" data-step="0" data-fx="fade">{kicker}</p>
       <h1 class="h1" data-step="0" data-fx="rise" data-delay=".15">{title}</h1>
-      <p class="lede" data-step="0" data-fx="rise" data-delay=".3">{lede}</p>
+      {f'<p class="lede" data-step="0" data-fx="rise" data-delay=".3">{lede}</p>' if lede else ''}
       {stat_html}
     </div>
   </div>
   {wafer_svg() if art else ''}
   <div class="notes">{notes}</div>
+</section>'''
+
+
+def cover():
+    # 12/08 cover: the call is the first thing on screen; team names left for the group to fill in
+    return f'''
+<section class="slide s-divider s-cover" data-title="00 · Cover">
+  <div class="cv">
+    <h1 class="cv-name" data-step="0" data-fx="rise">ASE Technology</h1>
+    <p class="cv-tick" data-step="0" data-fx="fade" data-delay=".1">3711 TT · Taiwan · Semiconductor packaging &amp; test</p>
+    <div class="cv-call" data-step="0" data-fx="rise" data-delay=".25">
+      <span class="cv-buy">BUY</span>
+      <span class="cv-tp"><b>NT$657</b><small>12-month target</small></span>
+      <span class="cv-up"><b>+13%</b><small>vs NT${PRICE} share price</small></span>
+    </div>
+  </div>
+  <div class="cv-foot">
+    <span>Equity research analyst training · NCU · December 2026</span>
+    <span class="todo-tag">Team: ____</span>
+  </div>
+  {wafer_svg()}
+  <div class="notes"><p>Good afternoon. Our company is ASE Technology, ticker 3711. Our call is BUY, with a 12-month target of 657 Taiwan dollars, 13% above today's 579.</p></div>
 </section>'''
 
 
@@ -393,10 +417,11 @@ def placeholder(num, kicker, title, note):
     <div>
       <p class="kicker">{kicker}</p>
       <h1 class="h1">{title}</h1>
-      <p class="lede">{note}</p>
+      {f'<p class="lede">{note}</p>' if note else ''}
       <span class="todo-tag">To be completed by ____</span>
     </div>
   </div>
+  {wafer_svg()}
   <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
 </section>'''
 
@@ -407,20 +432,16 @@ def build():
     xin_svg, xin_leg = xintec_chart()
     thr_svg, _ = threat_chart()
     peer_svg, _ = peer_chart()
-    K1, K2, K3 = "Key point 1 · Economics", "Key point 2 · Duration", "Key point 3 · Competition"
-    S = []
+    K1, K2, K3 = "Key point 1 · Economics", "Investment thesis 2 · LEAP sustainability", "Investment thesis 3 · Competitors"
+    S = [cover()]
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
-    S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)",
-                         "ASE's new capacity should earn ~18% on capital; at NT$579 the market prices 16.4%, as if full-process misses management's own guidance. "
-                         "Each key point: what the market fears, what we see, and what the price misses."))
-    S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market prices a 16.4% return on capital; we expect 18.1%",
-                         "Market-implied 2028E ROIC (EV/IC ÷ 15.7× median) 16.4% vs. our 18.1%: +1.8 pp ≈ NT$78. The price implies 2028E full-process of ~US$1.5bn, below the 2.0 guided (our 3.9); at guidance ASE is still worth ~NT$595. "
-                         "Earnings in line with the street; brokers also rate it a buy, on P/E (NT$755–820)."))
+    S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)", ""))
+    S.append(placeholder("01", "1-2 · Market consensus", "At NT$579 the market prices a 16.4% return on capital; we expect 18.1%", ""))
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
     company_html, economics_html = company_economics_pptx.build_sections(divider)
     S.extend([company_html, economics_html])
-    S.append(divider("04", K2, "TSMC likely keeps outsourcing; full-process could extend it",
-                     "TSMC's back-end is short, so it is likely to keep sending work to ASE; full-process adds customers outside TSMC.",
+    S.append(divider("04", K2, "TSMC likely keeps outsourcing to ASE",
+                     "",   # 12/08: no lede on thesis dividers, the title carries it
                      '',
                      ""))  # notes: script_edit.md
     gap_slide = chart_slide("A-3 Full-process sensitivity", "Appendix", f"NT${PRICE} assumes full-process misses guidance; at our US$3.9bn it is worth NT$657",
@@ -436,7 +457,7 @@ def build():
                          ""))  # notes: script_edit.md
     S.append(dur["full"])   # 4-2 Full-process customers (company_economics.py)
     S.append(divider("05", K3, "ASE is pulling away from peers",
-                     "The gap is widening because of LEAP; Amkor is the competitor to watch.",
+                     "",
                      '',
                      ""))  # notes: script_edit.md
     S.append(chart_slide("5-1 Market share", K3, "Flat at ~25% through 2025, ASE gains 11 pp of global OSAT share by 2028E",
@@ -449,7 +470,7 @@ def build():
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Threats by timing and impact on ASE: competition, plus data-centre demand (team view)", thr_svg, "",
-                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model (TSMC CoWoS held, capacity-constrained; base already includes 2028E full-process −5%); price impact in the sensitivity analysis. Placement is the team's judgement.",
+                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model (TSMC CoWoS held, capacity-constrained; base already includes 2028E full-process −5%); price impact in the Risk section. Placement is the team's judgement.",
                          ""))  # notes: script_edit.md
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
     S.append(gov_html)
@@ -469,6 +490,7 @@ def build():
     S.append(dur["mix"])  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
     S.append(gap_slide)   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
     S += gov_val.appendix_slides(chart_slide)   # A-4 to A-7: multiple history, stress bridge, 2023 downturn, DCF inputs (gov_val_appendix.py, 12/08)
+    S += appendix_pptx.build_slides()   # A-8 to A-11: ASE_Appendix.pptx, original page order
     return '\n'.join(S)
 
 
@@ -500,7 +522,7 @@ EXTRA_CSS = """
 .fig svg .pt-name{font-size:24px;font-weight:700;fill:var(--text-1)}
 .fig svg .pt-name.lab-ase{fill:var(--c1)}.fig svg .veil{fill:#fff;fill-opacity:.72}
 .fig svg .pt-sub{font-size:19px;fill:var(--text-2)}
-.s-todo .dv-num{color:var(--text-3)!important}
+.s-todo .dv-num{color:#1d4ed8!important}
 .fig svg .node.cust{fill:#fff;stroke:var(--text-3);stroke-width:2}
 .fig svg .node.peer{fill:var(--muted)}.fig svg .node.c1{fill:var(--c1)}.fig svg .node.c2{fill:var(--c2)}
 .fig svg .node-t{font-size:28px;font-weight:800;fill:var(--text-1)}
@@ -541,7 +563,24 @@ EXTRA_CSS = """
 .s-divider .dv{grid-template-columns:380px 1fr!important;gap:56px!important}
 .s-divider .h1,.slide .action{text-wrap:balance}
 .s-divider .lede{text-wrap:pretty}
+/* investment-thesis dividers: the thesis label is read from the back of the room, not a small kicker */
+.s-divider .kicker.dv-thesis{font-size:46px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--c1);margin:0 0 8px;line-height:1.15}
 .s-todo .todo-tag{color:var(--text-2);border-color:var(--text-3)}
+/* cover: name, the call, one line of why; wafer art carries over from the dividers */
+.s-cover{justify-content:center;padding-left:120px!important}
+.s-cover .dv-art{display:block;right:-60px;bottom:auto;top:50%;transform:translateY(-50%);width:860px;height:860px}
+.s-cover .cv{position:relative;z-index:2;max-width:1060px}
+.s-cover .cv-name{font-size:150px;font-weight:800;line-height:.95;letter-spacing:-.04em;color:var(--text-1);margin:0}
+.s-cover .cv-tick{font-size:30px;color:var(--text-2);margin:22px 0 0}
+.s-cover .cv-call{display:flex;align-items:stretch;gap:0;margin-top:64px;background:var(--surface);border:1px solid var(--border);width:max-content}
+.s-cover .cv-call>span{display:flex;flex-direction:column;justify-content:center;padding:22px 40px}
+.s-cover .cv-buy{background:var(--c1);color:#fff;font-size:64px;font-weight:800;letter-spacing:.02em}
+.s-cover .cv-call b{font-size:64px;font-weight:800;line-height:1;color:var(--text-1);letter-spacing:-.02em}
+.s-cover .cv-up b{color:var(--good)}
+.s-cover .cv-call small{font-size:20px;color:var(--text-2);margin-top:8px}
+.s-cover .cv-tp{border-right:1px solid var(--border)}
+.s-cover .cv-foot{position:absolute;left:120px;bottom:64px;display:flex;align-items:center;gap:32px;font-size:22px;color:var(--text-2);z-index:2}
+.s-cover .cv-foot .todo-tag{margin:0;padding:6px 14px;border:2px dashed var(--text-3);color:var(--text-2)}
 .s-todo .h1{font-size:64px!important;max-width:22ch}
 """
 
