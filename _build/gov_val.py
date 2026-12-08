@@ -247,8 +247,8 @@ def valuation_history_chart():
         if yr > 2019:
             o.append(f'<line class="tick" x1="{sx(f"{yr}-01-01"):.1f}" x2="{sx(f"{yr}-01-01"):.1f}" y1="532" y2="542"/>')
     o.append('</svg>')
-    legend = ('<span><i class="ln" style="background:var(--c1)"></i>Multiple (left)</span>'
-              '<span><i class="ln" style="background:var(--c2)"></i>Return (right)</span>'
+    legend = ('<span><i class="ln" style="background:var(--c1)"></i>EV/IC · P/B</span>'
+              '<span><i class="ln" style="background:var(--c2)"></i>ROIC · ROE</span>'
               '<span><i class="ln dash"></i>Median</span>'
               '<span><i class="ln dash" style="border-color:var(--c1)"></i>Forecast</span>')
     return '\n'.join(o), legend, q_ev, q_pb, pb_t
