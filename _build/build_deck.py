@@ -195,13 +195,13 @@ PEERS = [  # name, 1-3Q26 revenue US$bn, verdict, description (two lines of (tex
 
 
 def peer_chart():
-    """12/08 redesign v3. One click per peer, in three beats: what the company does (key fact in bold),
-    then the strike-through, then the verdict in its own column. Amkor, last, turns navy instead."""
+    """12/08 redesign v3. Two clicks per peer: first what the company does (key fact in bold),
+    then the strike-through followed by the verdict in its own column. Amkor, last, turns navy instead."""
     o = svg_open("TrendForce top six OSATs by 1-3Q26 revenue, screened one by one against ASE's AI packaging")
     xn, xb, xd, xv = 24, 190, 700, 1250   # name, bar start, description, verdict
     scale = 400 / PEERS[0][1]
     y0, rh, bh = 62, 80, 40
-    t_strike, t_verdict = 1.2, 2.0       # seconds after the click
+    t_verdict = .8                       # verdict appears this long after the strike starts
     o.append(f'<text class="colhead" x="{xb}" y="44">1–3Q26 revenue, US$bn</text>'
              f'<text class="colhead" x="{xd}" y="44">What it does</text>'
              f'<text class="colhead" x="{xv}" y="44">Verdict</text>')
@@ -210,22 +210,23 @@ def peer_chart():
         yc = yt + rh / 2
         w = rev * scale
         ase, rival = step == 0, step == 5
+        s1, s2 = 2 * step - 1, 2 * step   # click 1: what it does; click 2: strike (or navy) + verdict
         out = not ase and not rival
         if k:
             o.append(f'<line class="divider-line" x1="0" x2="1600" y1="{yt:.0f}" y2="{yt:.0f}"/>')
         if rival:
-            o.append(f'<rect class="zone" data-step="5" data-fx="fade" data-delay="{t_strike}" x="0" y="{yt + 1:.0f}" width="1600" height="{rh - 2}"/>')
+            o.append(f'<rect class="zone" data-step="{s2}" data-fx="fade" x="0" y="{yt + 1:.0f}" width="1600" height="{rh - 2}"/>')
         o.append(f'<text class="pt-name{" lab-ase" if ase else ""}" x="{xn}" y="{yc + 9:.0f}">{name}</text>')
         o.append(f'<rect class="seg {"c1" if ase else "p1"}" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"><title>{name}: US${rev:.1f}bn</title></rect>')
         o.append(f'<text class="mval" x="{xb + w + 14:.1f}" y="{yc + 9:.0f}">{rev:.1f}</text>')
         if rival:
-            o.append(f'<rect class="seg ps-rival" data-step="5" data-fx="fade" data-delay="{t_strike}" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>')
+            o.append(f'<rect class="seg ps-rival" data-step="{s2}" data-fx="fade" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>')
         if out:   # beat 2: fade name, bar and value, grey the bar, draw a line through them
             xe = xb + w + 80
-            o.append(f'<g data-step="{step}" data-fx="fade" data-delay="{t_strike}">'
+            o.append(f'<g data-step="{s2}" data-fx="fade">'
                      f'<rect class="seg p4" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>'
                      f'<rect class="ps-veil" x="0" y="{yt + 1:.0f}" width="{xe + 10:.0f}" height="{rh - 2}"/></g>')
-            o.append(f'<line class="ps-strike" data-step="{step}" data-fx="draw" data-delay="{t_strike}" x1="{xn - 8}" x2="{xe:.0f}" y1="{yc:.0f}" y2="{yc:.0f}"/>')
+            o.append(f'<line class="ps-strike" data-step="{s2}" data-fx="draw" x1="{xn - 8}" x2="{xe:.0f}" y1="{yc:.0f}" y2="{yc:.0f}"/>')
         # beat 1: what it does
         lines = ''.join(f'<text class="ps-reason" x="{xd}" y="{yc + dy:.0f}">'
                         + ''.join(f'<tspan class="ps-key">{t}</tspan>' if b else t for t, b in parts) + '</text>'
@@ -237,8 +238,8 @@ def peer_chart():
         if ase:
             o.append(lines + verd)
         else:
-            o.append(f'<g data-step="{step}" data-fx="rise">{lines}</g>')
-            o.append(f'<g data-step="{step}" data-fx="{"pop" if rival else "rise"}" data-delay="{t_strike + .4 if rival else t_verdict}">{verd}</g>')
+            o.append(f'<g data-step="{s1}" data-fx="rise">{lines}</g>')
+            o.append(f'<g data-step="{s2}" data-fx="{"pop" if rival else "rise"}" data-delay="{.3 if rival else t_verdict}">{verd}</g>')
     o.append('</svg>')
     return '\n'.join(o), ''
 

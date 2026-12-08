@@ -26,8 +26,9 @@ PATH = Path(__file__).resolve().parent.parent / "script_edit.md"
 SECTION_RE = re.compile(r'(<section class="slide[^"]*" data-title="([^"]*)"[^>]*>)(.*?)(</section>)', re.S)
 NOTES_RE = re.compile(r'<div class="notes">.*?</div>', re.S)
 STEP_RE = re.compile(r'data-step="(\d+)"')
-EN_CLICK = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
-ZH_CLICK = {"一": 1, "兩": 2, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6}
+EN_CLICK = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+            "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+ZH_CLICK = {"一": 1, "兩": 2, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 
 
 def load(path=PATH):

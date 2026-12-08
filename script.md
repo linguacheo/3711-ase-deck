@@ -14,10 +14,10 @@
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
 | 04 Key point 2 · Duration | 林冠丞 | 3 | 262 | 1.9 分 | 已有講稿 |
-| 05 Key point 3 · Competition | 林冠丞 | 4 | 467 | 3.3 分 | 已有講稿 |
+| 05 Key point 3 · Competition | 林冠丞 | 4 | 497 | 3.5 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 447 | 3.2 分 | 已有講稿 |
-| **已收段落合計** | | **15** | **1507** | **10.8 分** | |
+| **已收段落合計** | | **15** | **1537** | **11.0 分** | |
 
 ## 數字對照
 
@@ -118,13 +118,13 @@ Slide 3-7 showed that ASE earns higher margins than its peers; this slide shows 
 
 **English**
 
-Which rivals could actually take ASE's AI business? We check the six largest packaging companies one by one. Click one: Huatian makes about two thirds of its sales in China, so it mainly serves the domestic market. Click two: JCET already produces 2.5D packages, the type used for AI chips, but its growth comes from Chinese AI customers and it reports no work with TSMC, so it serves different customers. Click three: TFME is AMD's main packager, but mostly for CPUs, not 2.5D; at AMD it works alongside ASE rather than against it. Click four: Powertech overlaps somewhat, but memory chips are still about half its sales, and its AI bet is a different packaging technology that only aims for volume from 2027. Click five: that leaves Amkor: a TSMC packaging partner, with 2.5D work for eleven customers and a US plant opening in 2028. Amkor is the one we watch on the next slide.
+Which rivals could actually take ASE's AI business? We check the six largest packaging companies one by one. Click one: Huatian makes about two thirds of its sales in China and serves mostly local customers. Click two: so it mainly serves the domestic market, and we take it out. Click three: JCET already produces 2.5D packages, the type used for AI chips, but it reports no work with TSMC and its growth comes from Chinese AI customers. Click four: it serves different customers. Click five: TFME is AMD's main packager, but mostly for large CPUs, with no 2.5D disclosed. Click six: a different product; at AMD it works alongside ASE rather than against it. Click seven: Powertech still makes about half its sales from memory, and its AI bet, panel-level fan-out, only aims for volume from 2027. Click eight: a different track, so it is out too. Click nine: that leaves Amkor: a TSMC packaging partner, with 2.5D work for eleven customers and a US plant opening in 2028. Click ten: Amkor is the main rival, and the one we watch on the next slide.
 
 **中文**
 
-哪些對手真的能拿走日月光的 AI 業務？我們把前六大封測廠逐一檢查。（點一下）華天約三分之二的營收在中國，主要做內需市場。（點兩下）長電已經量產 2.5D，也就是 AI 晶片用的封裝，但成長來自中國本土 AI 客戶，也沒有揭露和台積電合作，客戶群不同。（點三下）通富是 AMD 最主要的封測廠，但以 CPU 為主，不是 2.5D；在 AMD，它和日月光是分工，不是互搶。（點四下）力成有部分重疊，但記憶體仍約占一半營收，AI 押的是另一種封裝技術，2027 年才打算量產。（點五下）剩下的是 Amkor：台積電的封裝合作夥伴，2.5D 有 11 家客戶，美國廠 2028 年投產。下一頁要看的就是 Amkor。
+哪些對手真的能拿走日月光的 AI 業務？我們把前六大封測廠逐一檢查。（點一下）華天約三分之二的營收在中國，客戶多是本土廠商。（點兩下）所以它主要做內需市場，先排除。（點三下）長電已經量產 2.5D，也就是 AI 晶片用的封裝，但沒有揭露和台積電合作，成長來自中國本土 AI 客戶。（點四下）客戶群不同，排除。（點五下）通富是 AMD 最主要的封測廠，但以大型 CPU 為主，沒有揭露 2.5D。（點六下）產品不同；在 AMD，它和日月光是分工，不是互搶。（點七下）力成仍約一半營收來自記憶體，AI 押的是面板級扇出型封裝，2027 年才打算量產。（點八下）路線不同，也排除。（點九下）剩下的是 Amkor：台積電的封裝合作夥伴，2.5D 有 11 家客戶，美國廠 2028 年投產。（點十下）Amkor 是主要對手，也是下一頁要看的對象。
 
-<sub>155 字，約 66 秒</sub>
+<sub>185 字，約 79 秒</sub>
 
 **第 23 頁 · 5-3 Threats**
 
