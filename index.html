@@ -205,9 +205,11 @@
 .slide[data-source-deck]>.pptx-visual{width:100%;height:100%;max-width:none;flex:none;object-fit:contain}
 .slide[data-source-deck]>.pptx-semantic-title{display:none}
 .slide[data-source-deck]>.pptx-number-mask{position:absolute;background:#fff;pointer-events:none}
-.slide[data-source-deck]>.pptx-overview-edit{position:absolute;left:15.15%;width:77.25%;background:#f5f8fa;color:#536675;font-family:Aptos,Arial,sans-serif;letter-spacing:normal;line-height:1;display:flex;align-items:center;white-space:nowrap}
-.slide[data-source-deck]>.pptx-overview-title{font-size:38px;font-weight:700}
-.slide[data-source-deck]>.pptx-overview-detail{font-size:24px;font-weight:400}
+.slide[data-source-deck]>.pptx-overview-row{position:absolute;left:4.796875%;width:90.38125%;height:17.611111%;display:grid;grid-template-columns:170px 1fr;align-items:center;background:#f5f8fa;border:1.5px solid #d5e1e7;border-left:10px solid #d5e1e7;color:#536675;font-family:Aptos,Arial,sans-serif;letter-spacing:normal;line-height:1.15}
+.pptx-overview-number{display:flex;align-items:center;justify-content:center;height:65%;border-right:1.5px solid #d5e1e7;font-size:56px;font-weight:700}
+.pptx-overview-copy{padding:0 34px}
+.pptx-overview-title{font-size:38px;font-weight:700;white-space:nowrap}
+.pptx-overview-detail{font-size:24px;font-weight:400;margin-top:20px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -906,10 +908,9 @@
   <h2 class="h2 pptx-semantic-title" hidden>Investment Thesis</h2>
   <img class="pptx-visual" src="assets/investment-thesis-pptx/slide-06.png" alt="Investment Thesis" width="2560" height="1440" loading="eager" decoding="sync">
   <span class="pptx-number-mask" aria-hidden="true" style="left:86.468750%;top:3.055556%;width:8.787500%;height:4.288889%"></span>
-  <div class="pptx-overview-edit pptx-overview-title" style="top:52.266667%;height:5.600000%">Investment thesis 2 · LEAP sustainability</div>
-  <div class="pptx-overview-edit pptx-overview-detail" style="top:58.800000%;height:3.066667%">TSMC likely keeps outsourcing to ASE</div>
-  <div class="pptx-overview-edit pptx-overview-title" style="top:72.266667%;height:5.600000%">Investment thesis 3 · Competitors</div>
-  <div class="pptx-overview-edit pptx-overview-detail" style="top:78.800000%;height:3.066667%">ASE is pulling away from peers</div>
+  <div class="pptx-overview-row" data-thesis="1" style="top:28.127778%"><span class="pptx-overview-number">01</span><div class="pptx-overview-copy"><div class="pptx-overview-title">Investment thesis 1 · LEAP-driven earnings growth</div><div class="pptx-overview-detail">WoS outsourcing • Full Process • ATM margin expansion</div></div></div>
+  <div class="pptx-overview-row" data-thesis="2" style="top:48.127778%"><span class="pptx-overview-number">02</span><div class="pptx-overview-copy"><div class="pptx-overview-title">Investment thesis 2 · LEAP sustainability</div><div class="pptx-overview-detail">TSMC likely keeps outsourcing to ASE</div></div></div>
+  <div class="pptx-overview-row" data-thesis="3" style="top:68.127778%"><span class="pptx-overview-number">03</span><div class="pptx-overview-copy"><div class="pptx-overview-title">Investment thesis 3 · Competitors</div><div class="pptx-overview-detail">ASE is pulling away from peers</div></div></div>
   <div class="notes"><p>Our three investment theses are LEAP-driven earnings growth, LEAP sustainability, and competitors. TSMC likely keeps outsourcing to ASE. ASE is pulling away from peers.</p></div>
 </section>
 
