@@ -25,7 +25,7 @@
 |---|---|---|
 | 01 Conclusion | 01 Conclusion、1-2 Market consensus | 結論頁要列出三個投資論點，順序和 03–05 一致 |
 | 02 Introduction | 02 的 2-1～2-4；3-1、3-2（商業模式）；3-7、3-8（毛利率、獲利、現金流） | 「公司財務數字」放這段；3-7、3-8 是否搬過來由 02、03 負責人決定 |
-| 03 Thesis 1 | 3-3～3-6（兩種先進封裝模式、CoWoS 外包、全製程機會、LEAP 兩個成長引擎） | 分隔頁從「Economics」改成「Investment thesis 1 · LEAP growth」 |
+| 03 Thesis 1 | 3-3～3-6（兩種先進封裝模式、CoWoS 外包、全製程機會、LEAP 兩個成長引擎） | 已在 3-3 前加過場頁「Investment thesis 1 · LEAP growth」（Two engines drive LEAP growth）。原本的「03 · Economics」過場頁和 3-1、3-2 要不要併到 02，由 02、03 負責人決定 |
 | 04 Thesis 2 | 4-1 Xintec、4-2 Full-process customers | 已改名為「Investment thesis 2 · LEAP sustainability」。維持兩頁；「台積電會繼續外包」在 4-1 講稿口頭說明，不另做一頁 |
 | 05 Thesis 3 | 5-1 Market share、5-2 Peer screen、5-3 Threats | 已改名為「Investment thesis 3 · Competitors」。5-3 只點出威脅（精材、SoIC、需求放緩、Amkor），不寫價格；價格影響交給 08 Risk |
 | 06 Governance | 6-1、6-2 | 不變 |
