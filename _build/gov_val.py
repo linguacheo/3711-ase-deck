@@ -209,8 +209,7 @@ def valuation_history_chart():
         # multiple: history, median, today
         g.append(f'<path class="ts-main" data-step="{a}" data-fx="draw" d="{p_m}"><title>Fwd {name_m}</title></path>')
         g.append(f'<g data-step="{a}" data-fx="fade" data-delay=".8"><line class="mdn c1" x1="{x0}" x2="{xe:.1f}" y1="{sl(mdn_m):.1f}" y2="{sl(mdn_m):.1f}"/>'
-                 f'<text class="mdn-lab c1" x="{sx("2019-03-01"):.1f}" y="{sl(mdn_m) + 44:.1f}">Median {mdn_m:.1f}×</text>'
-                 f'<circle class="dot-now c1" cx="{xe:.1f}" cy="{sl(m_now):.1f}" r="8"><title>At NT$579: {m_now:.2f}×</title></circle></g>')
+                 f'<text class="mdn-lab c1" x="{sx("2019-03-01"):.1f}" y="{sl(mdn_m) + 44:.1f}">Median {mdn_m:.1f}×</text></g>')   # today's dot removed 12/08 (the card on the right gives today's ratio)
         # return: history + model forecast
         g.append(f'<path class="ts-roic" data-step="{b}" data-fx="draw" d="{p_r}"><title>Fwd {name_r}</title></path>')
         g.append(f'<path class="ts-roic fc" data-step="{b}" data-fx="draw" data-delay=".6" d="{f_r}"><title>{name_r}, team model</title></path>')
