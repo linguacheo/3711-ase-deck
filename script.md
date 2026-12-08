@@ -16,9 +16,9 @@
 | 04 Key point 2 · Duration | 林冠丞 | 3 | 262 | 1.9 分 | 已有講稿 |
 | 05 Key point 3 · Competition | 林冠丞 | 4 | 509 | 3.6 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
-| 07 Valuation | 黃杉彬 | 5 | 511 | 3.6 分 | 已有講稿 |
+| 07 Valuation | 黃杉彬 | 6 | 666 | 4.8 分 | 已有講稿 |
 | 08 Back to conclusion | 黃杉彬 | 1 | 133 | 0.9 分 | 已有講稿 |
-| **已收段落合計** | | **16** | **1746** | **12.5 分** | |
+| **已收段落合計** | | **17** | **1901** | **13.6 分** | |
 
 ## 數字對照
 
@@ -26,9 +26,10 @@
 
 | 數字 | 頁 |
 |---|---|
+| NT$484 | 32 |
 | NT$579 | 31 |
 | NT$656 | 30, 31 |
-| NT$657 | 27, 29, 30, 31, 32 |
+| NT$657 | 27, 29, 30, 31, 33 |
 
 ## 逐頁講稿
 
@@ -266,9 +267,24 @@ Both methods on one line. The dashed line is the share price, 579. Click one: ou
 
 <sub>70 字，約 30 秒</sub>
 
+**第 32 頁 · 7-5 Risk: 2023 stress test**
+
+> 標題：If 2023 repeats, the target falls to ~NT$484; mainstream ATM, not full-process, drives the risk  
+> 中文：如果 2023 年重演，目標價會掉到約 484 元；主要風險來自主流 ATM，不是全製程
+
+**English**
+
+Before we close, the risks. We stress-test the two parts of our forecast that are not capacity-constrained, and we use the last real downturn, 2023, as the guide. Click one: across the top is mainstream packaging and testing growth in 2028, from our plus 15 percent down to minus 20. Down the side is how full the new full-process lines run, from our 91 percent down to 50. Green is BUY, amber HOLD, red SELL. Click two: in 2023, ASE's ATM revenue fell 15 percent and its key equipment ran at about 60 percent. If both happen again in 2028, the target falls to about 484, 16 percent below today's price. Click three: the colours show what drives the rating. If mainstream ATM merely stops growing, we are at HOLD, 590. Full-process alone, even at 50 percent utilization, still gives 605, above today's price. So the thing to watch is mainstream demand, not only AI.
+
+**中文**
+
+結論之前，先看風險。我們對預估裡「不受產能限制」的兩塊做壓力測試，並以上一次真實的衰退，也就是 2023 年，作為參考。（點一下）橫軸是 2028 年主流封測營收的成長率，從我們預估的 +15% 一路到 −20%；縱軸是新的全製程產線稼動率，從我們預估的 91% 到 50%。綠色是買進、黃色持有、紅色賣出。（點兩下）2023 年日月光 ATM 營收衰退 15%，關鍵設備稼動率約 60%。如果 2028 年兩者同時重演，目標價會掉到約 484 元，比現價低 16%。（點三下）顏色告訴我們真正決定評等的是主流 ATM：只要它不再成長，我們就變成持有，590 元；全製程單獨發生，即使稼動率只有 50%，仍有 605 元，高於現價。所以要盯的是主流需求，不只是 AI。
+
+<sub>155 字，約 66 秒</sub>
+
 ### 08 · Back to conclusion（講者：黃杉彬）
 
-**第 32 頁 · 08 · Back to conclusion**
+**第 33 頁 · 08 · Back to conclusion**
 
 > 標題：BUY, NT$657: what would change our view  
 > 中文：買進，目標價 657 元：什麼情況會改變我們的看法
