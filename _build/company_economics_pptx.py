@@ -35,20 +35,24 @@ def source_slide(item):
 
 
 def overview_slide(item, thesis2, thesis3):
-    """Keep the supplied overview artwork; replace its four placeholder text fields.
+    """Keep the supplied overview header and give all three theses the same treatment.
 
     The copy comes from the same labels/headlines as chapter 04/05 dividers.
-    Positions match the original PPTX text boxes on its 1280 x 720 canvas.
+    Cards cover the original rows on the PPTX's 1280 x 720 canvas.
     """
     item = dict(item, label='Investment thesis overview', notes=[
         'Our three investment theses are LEAP-driven earnings growth, LEAP sustainability, '
         'and competitors. ' + thesis2[1] + '. ' + thesis3[1] + '.'
     ])
+    rows = [('Investment thesis 1 · LEAP-driven earnings growth',
+             'WoS outsourcing • Full Process • ATM margin expansion'), thesis2, thesis3]
     edits = []
-    for (label, headline), title_y, detail_y in [(thesis2, 376.32, 423.36), (thesis3, 520.32, 567.36)]:
-        for role, text, top, height in [('title', label, title_y, 40.32), ('detail', headline, detail_y, 22.08)]:
-            edits.append(f'<div class="pptx-overview-edit pptx-overview-{role}" '
-                         f'style="top:{top/720*100:.6f}%;height:{height/720*100:.6f}%">{html.escape(text)}</div>')
+    for n, (label, headline) in enumerate(rows, 1):
+        top = 202.52 + (n-1)*144
+        edits.append(f'<div class="pptx-overview-row" data-thesis="{n}" style="top:{top/720*100:.6f}%">'
+                     f'<span class="pptx-overview-number">{n:02d}</span><div class="pptx-overview-copy">'
+                     f'<div class="pptx-overview-title">{html.escape(label)}</div>'
+                     f'<div class="pptx-overview-detail">{html.escape(headline)}</div></div></div>')
     return source_slide(item).replace('<div class="notes">', '\n  '.join(edits)+'\n  <div class="notes">', 1)
 
 
@@ -74,7 +78,9 @@ EXTRA_CSS = '''
 .slide[data-source-deck]>.pptx-visual{width:100%;height:100%;max-width:none;flex:none;object-fit:contain}
 .slide[data-source-deck]>.pptx-semantic-title{display:none}
 .slide[data-source-deck]>.pptx-number-mask{position:absolute;background:#fff;pointer-events:none}
-.slide[data-source-deck]>.pptx-overview-edit{position:absolute;left:15.15%;width:77.25%;background:#f5f8fa;color:#536675;font-family:Aptos,Arial,sans-serif;letter-spacing:normal;line-height:1;display:flex;align-items:center;white-space:nowrap}
-.slide[data-source-deck]>.pptx-overview-title{font-size:38px;font-weight:700}
-.slide[data-source-deck]>.pptx-overview-detail{font-size:24px;font-weight:400}
+.slide[data-source-deck]>.pptx-overview-row{position:absolute;left:4.796875%;width:90.38125%;height:17.611111%;display:grid;grid-template-columns:170px 1fr;align-items:center;background:#f5f8fa;border:1.5px solid #d5e1e7;border-left:10px solid #d5e1e7;color:#536675;font-family:Aptos,Arial,sans-serif;letter-spacing:normal;line-height:1.15}
+.pptx-overview-number{display:flex;align-items:center;justify-content:center;height:65%;border-right:1.5px solid #d5e1e7;font-size:56px;font-weight:700}
+.pptx-overview-copy{padding:0 34px}
+.pptx-overview-title{font-size:38px;font-weight:700;white-space:nowrap}
+.pptx-overview-detail{font-size:24px;font-weight:400;margin-top:20px;white-space:nowrap}
 '''
