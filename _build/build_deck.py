@@ -420,6 +420,7 @@ def placeholder(num, kicker, title, note):
       <span class="todo-tag">To be completed by ____</span>
     </div>
   </div>
+  {wafer_svg()}
   <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
 </section>'''
 
@@ -523,7 +524,7 @@ EXTRA_CSS = """
 .fig svg .pt-name{font-size:24px;font-weight:700;fill:var(--text-1)}
 .fig svg .pt-name.lab-ase{fill:var(--c1)}.fig svg .veil{fill:#fff;fill-opacity:.72}
 .fig svg .pt-sub{font-size:19px;fill:var(--text-2)}
-.s-todo .dv-num{color:var(--text-3)!important}
+.s-todo .dv-num{color:#1d4ed8!important}
 .fig svg .node.cust{fill:#fff;stroke:var(--text-3);stroke-width:2}
 .fig svg .node.peer{fill:var(--muted)}.fig svg .node.c1{fill:var(--c1)}.fig svg .node.c2{fill:var(--c2)}
 .fig svg .node-t{font-size:28px;font-weight:800;fill:var(--text-1)}
