@@ -385,6 +385,29 @@ def divider(num, kicker, title, lede, stat_html, notes, art=True):
 </section>'''
 
 
+def cover():
+    # 12/08 cover: the call is the first thing on screen; team names left for the group to fill in
+    return f'''
+<section class="slide s-divider s-cover" data-title="00 · Cover">
+  <div class="cv">
+    <h1 class="cv-name" data-step="0" data-fx="rise">ASE Technology</h1>
+    <p class="cv-tick" data-step="0" data-fx="fade" data-delay=".1">3711 TT · Taiwan · Semiconductor packaging &amp; test</p>
+    <div class="cv-call" data-step="0" data-fx="rise" data-delay=".25">
+      <span class="cv-buy">BUY</span>
+      <span class="cv-tp"><b>NT$657</b><small>12-month target</small></span>
+      <span class="cv-up"><b>+13%</b><small>vs NT${PRICE} share price</small></span>
+    </div>
+    <p class="cv-line" data-step="0" data-fx="fade" data-delay=".4">New capacity earns ~18% on capital; the share price assumes 16.4%.</p>
+  </div>
+  <div class="cv-foot">
+    <span>Equity research analyst training · NCU · December 2026</span>
+    <span class="todo-tag">Team: ____</span>
+  </div>
+  {wafer_svg()}
+  <div class="notes"><p>Good afternoon. Our company is ASE Technology, ticker 3711. Our call is BUY, with a 12-month target of 657 Taiwan dollars, 13% above today's 579. In one line: ASE's new capacity earns about 18% on capital, while the share price assumes 16.4%.</p></div>
+</section>'''
+
+
 def placeholder(num, kicker, title, note):
     return f'''
 <section class="slide s-divider s-todo" data-title="{num} · {kicker}">
@@ -408,7 +431,7 @@ def build():
     thr_svg, _ = threat_chart()
     peer_svg, _ = peer_chart()
     K1, K2, K3 = "Key point 1 · Economics", "Investment thesis 2 · LEAP sustainability", "Investment thesis 3 · Competitors"
-    S = []
+    S = [cover()]
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
     S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)",
                          "ASE's new capacity should earn ~18% on capital; at NT$579 the market prices 16.4%, as if full-process misses management's own guidance. "
@@ -544,6 +567,22 @@ EXTRA_CSS = """
 /* investment-thesis dividers: the thesis label is read from the back of the room, not a small kicker */
 .s-divider .kicker.dv-thesis{font-size:46px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--c1);margin:0 0 8px;line-height:1.15}
 .s-todo .todo-tag{color:var(--text-2);border-color:var(--text-3)}
+/* cover: name, the call, one line of why; wafer art carries over from the dividers */
+.s-cover{justify-content:center;padding-left:120px!important}
+.s-cover .dv-art{display:block;right:-60px;bottom:auto;top:50%;transform:translateY(-50%);width:860px;height:860px}
+.s-cover .cv{position:relative;z-index:2;max-width:1060px}
+.s-cover .cv-name{font-size:150px;font-weight:800;line-height:.95;letter-spacing:-.04em;color:var(--text-1);margin:0}
+.s-cover .cv-tick{font-size:30px;color:var(--text-2);margin:22px 0 0}
+.s-cover .cv-call{display:flex;align-items:stretch;gap:0;margin-top:64px;background:var(--surface);border:1px solid var(--border);width:max-content}
+.s-cover .cv-call>span{display:flex;flex-direction:column;justify-content:center;padding:22px 40px}
+.s-cover .cv-buy{background:var(--c1);color:#fff;font-size:64px;font-weight:800;letter-spacing:.02em}
+.s-cover .cv-call b{font-size:64px;font-weight:800;line-height:1;color:var(--text-1);letter-spacing:-.02em}
+.s-cover .cv-up b{color:var(--c1)}
+.s-cover .cv-call small{font-size:20px;color:var(--text-2);margin-top:8px}
+.s-cover .cv-tp{border-right:1px solid var(--border)}
+.s-cover .cv-line{font-size:30px;color:var(--text-1);margin:40px 0 0;max-width:34ch;line-height:1.35}
+.s-cover .cv-foot{position:absolute;left:120px;bottom:64px;display:flex;align-items:center;gap:32px;font-size:22px;color:var(--text-2);z-index:2}
+.s-cover .cv-foot .todo-tag{margin:0;padding:6px 14px;border:2px dashed var(--text-3);color:var(--text-2)}
 .s-todo .h1{font-size:64px!important;max-width:22ch}
 """
 
