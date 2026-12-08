@@ -37,8 +37,8 @@
 
 **第 17 頁 · 04 · Investment thesis 2 · LEAP sustainability**
 
-> 標題：TSMC likely keeps outsourcing; full-process could extend it  
-> 中文：台積電很可能繼續外包；全製程可能讓這段期間更長
+> 標題：TSMC likely keeps outsourcing to ASE  
+> 中文：台積電很可能繼續外包給日月光
 
 **English**
 

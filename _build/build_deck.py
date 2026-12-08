@@ -419,7 +419,7 @@ def build():
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
     company_html, economics_html = company_economics_pptx.build_sections(divider)
     S.extend([company_html, economics_html])
-    S.append(divider("04", K2, "TSMC likely keeps outsourcing; full-process could extend it",
+    S.append(divider("04", K2, "TSMC likely keeps outsourcing to ASE",
                      "TSMC's back-end is short, so it is likely to keep sending work to ASE; full-process adds customers outside TSMC.",
                      '',
                      ""))  # notes: script_edit.md
