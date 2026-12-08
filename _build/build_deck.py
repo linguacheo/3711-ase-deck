@@ -397,14 +397,13 @@ def cover():
       <span class="cv-tp"><b>NT$657</b><small>12-month target</small></span>
       <span class="cv-up"><b>+13%</b><small>vs NT${PRICE} share price</small></span>
     </div>
-    <p class="cv-line" data-step="0" data-fx="fade" data-delay=".4">New capacity earns ~18% on capital; the share price assumes 16.4%.</p>
   </div>
   <div class="cv-foot">
     <span>Equity research analyst training · NCU · December 2026</span>
     <span class="todo-tag">Team: ____</span>
   </div>
   {wafer_svg()}
-  <div class="notes"><p>Good afternoon. Our company is ASE Technology, ticker 3711. Our call is BUY, with a 12-month target of 657 Taiwan dollars, 13% above today's 579. In one line: ASE's new capacity earns about 18% on capital, while the share price assumes 16.4%.</p></div>
+  <div class="notes"><p>Good afternoon. Our company is ASE Technology, ticker 3711. Our call is BUY, with a 12-month target of 657 Taiwan dollars, 13% above today's 579.</p></div>
 </section>'''
 
 
@@ -416,7 +415,7 @@ def placeholder(num, kicker, title, note):
     <div>
       <p class="kicker">{kicker}</p>
       <h1 class="h1">{title}</h1>
-      <p class="lede">{note}</p>
+      {f'<p class="lede">{note}</p>' if note else ''}
       <span class="todo-tag">To be completed by ____</span>
     </div>
   </div>
@@ -434,12 +433,8 @@ def build():
     K1, K2, K3 = "Key point 1 · Economics", "Investment thesis 2 · LEAP sustainability", "Investment thesis 3 · Competitors"
     S = [cover()]
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
-    S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)",
-                         "ASE's new capacity should earn ~18% on capital; at NT$579 the market prices 16.4%, as if full-process misses management's own guidance. "
-                         "Each key point: what the market fears, what we see, and what the price misses."))
-    S.append(placeholder("01", "1-2 · Market consensus","At NT$579 the market prices a 16.4% return on capital; we expect 18.1%",
-                         "Market-implied 2028E ROIC (EV/IC ÷ 15.7× median) 16.4% vs. our 18.1%: +1.8 pp ≈ NT$78. The price implies 2028E full-process of ~US$1.5bn, below the 2.0 guided (our 3.9); at guidance ASE is still worth ~NT$595. "
-                         "Earnings in line with the street; brokers also rate it a buy, on P/E (NT$755–820)."))
+    S.append(placeholder("01", "Conclusion", "ASE Technology (3711 TT): BUY, target price NT$657 (+13%)", ""))
+    S.append(placeholder("01", "1-2 · Market consensus", "At NT$579 the market prices a 16.4% return on capital; we expect 18.1%", ""))
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
     company_html, economics_html = company_economics_pptx.build_sections(divider)
     S.extend([company_html, economics_html])
@@ -578,10 +573,9 @@ EXTRA_CSS = """
 .s-cover .cv-call>span{display:flex;flex-direction:column;justify-content:center;padding:22px 40px}
 .s-cover .cv-buy{background:var(--c1);color:#fff;font-size:64px;font-weight:800;letter-spacing:.02em}
 .s-cover .cv-call b{font-size:64px;font-weight:800;line-height:1;color:var(--text-1);letter-spacing:-.02em}
-.s-cover .cv-up b{color:var(--c1)}
+.s-cover .cv-up b{color:var(--good)}
 .s-cover .cv-call small{font-size:20px;color:var(--text-2);margin-top:8px}
 .s-cover .cv-tp{border-right:1px solid var(--border)}
-.s-cover .cv-line{font-size:30px;color:var(--text-1);margin:40px 0 0;max-width:34ch;line-height:1.35}
 .s-cover .cv-foot{position:absolute;left:120px;bottom:64px;display:flex;align-items:center;gap:32px;font-size:22px;color:var(--text-2);z-index:2}
 .s-cover .cv-foot .todo-tag{margin:0;padding:6px 14px;border:2px dashed var(--text-3);color:var(--text-2)}
 .s-todo .h1{font-size:64px!important;max-width:22ch}
