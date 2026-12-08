@@ -374,9 +374,9 @@ def divider(num, kicker, title, lede, stat_html, notes, art=True):
   <div class="dv">
     <div class="dv-num" data-step="0" data-fx="rise">{num}</div>
     <div>
-      <p class="kicker" data-step="0" data-fx="fade">{kicker}</p>
+      <p class="kicker{' dv-thesis' if kicker.startswith('Investment thesis') else ''}" data-step="0" data-fx="fade">{kicker}</p>
       <h1 class="h1" data-step="0" data-fx="rise" data-delay=".15">{title}</h1>
-      <p class="lede" data-step="0" data-fx="rise" data-delay=".3">{lede}</p>
+      {f'<p class="lede" data-step="0" data-fx="rise" data-delay=".3">{lede}</p>' if lede else ''}
       {stat_html}
     </div>
   </div>
@@ -420,7 +420,7 @@ def build():
     company_html, economics_html = company_economics_pptx.build_sections(divider)
     S.extend([company_html, economics_html])
     S.append(divider("04", K2, "TSMC likely keeps outsourcing to ASE",
-                     "TSMC's back-end is short, so it is likely to keep sending work to ASE; full-process adds customers outside TSMC.",
+                     "",   # 12/08: no lede on thesis dividers, the title carries it
                      '',
                      ""))  # notes: script_edit.md
     gap_slide = chart_slide("A-3 Full-process sensitivity", "Appendix", f"NT${PRICE} assumes full-process misses guidance; at our US$3.9bn it is worth NT$657",
@@ -436,7 +436,7 @@ def build():
                          ""))  # notes: script_edit.md
     S.append(dur["full"])   # 4-2 Full-process customers (company_economics.py)
     S.append(divider("05", K3, "ASE is pulling away from peers",
-                     "The gap is widening because of LEAP; Amkor is the competitor to watch.",
+                     "",
                      '',
                      ""))  # notes: script_edit.md
     S.append(chart_slide("5-1 Market share", K3, "Flat at ~25% through 2025, ASE gains 11 pp of global OSAT share by 2028E",
@@ -541,6 +541,8 @@ EXTRA_CSS = """
 .s-divider .dv{grid-template-columns:380px 1fr!important;gap:56px!important}
 .s-divider .h1,.slide .action{text-wrap:balance}
 .s-divider .lede{text-wrap:pretty}
+/* investment-thesis dividers: the thesis label is read from the back of the room, not a small kicker */
+.s-divider .kicker.dv-thesis{font-size:46px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--c1);margin:0 0 8px;line-height:1.15}
 .s-todo .todo-tag{color:var(--text-2);border-color:var(--text-3)}
 .s-todo .h1{font-size:64px!important;max-width:22ch}
 """

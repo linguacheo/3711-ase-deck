@@ -43,6 +43,11 @@ def build_sections(divider):
     economics = [divider('03', 'Economics', 'Economics',
                          '', '', '', art=False)]
     for item in SOURCE['slides']:
+        if item['label'].startswith('3-3 '):   # 12/08 new outline: investment thesis 1 starts at 3-3 (see OUTLINE.md)
+            economics.append(divider('03', 'Investment thesis 1 · LEAP growth',
+                                     'Two engines drive LEAP growth', '', '',
+                                     "<p>Our first investment thesis is LEAP growth: how fast ASE's advanced packaging revenue grows, "
+                                     "and where the growth comes from: TSMC's CoWoS outsourcing and full-process orders outside TSMC.</p>"))
         (company if item['section']=='02' else economics).append(source_slide(item))
     clean = lambda ss: '\n'.join(line.rstrip() for line in '\n'.join(ss).splitlines())
     return clean(company), clean(economics)
