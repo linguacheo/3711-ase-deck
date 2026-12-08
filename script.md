@@ -2,7 +2,7 @@
 
 這份檔案由 `_build/make_script.py` 從 `index.html` 的講者備註產生，每次執行 `python -I _build/build_deck.py` 都會一起更新。
 要改講稿，直接改 `script_edit.md`（格式見檔頭說明），重建後再提交。還沒搬進 `script_edit.md` 的頁面，講稿仍在 build 程式的 notes 裡（`build_deck.py`、`company_economics.py`、`gov_val.py`）。
-目前收錄的段落：04、05、06、07。要把自己的段落放進來，在 `_build/make_script.py` 的 `INCLUDE` 加上段落編號，講者名字填在 `SPEAKERS`。
+目前收錄的段落：04、05、06、07、08。要把自己的段落放進來，在 `_build/make_script.py` 的 `INCLUDE` 加上段落編號，講者名字填在 `SPEAKERS`。
 頁碼是整份簡報的頁碼。
 
 中文對照：`script_edit.md` 裡的頁面，中英文寫在同一段。其他頁面的中文寫在 `_build/data/講稿_zh.json`，以投影片的 data-title 對應（就是每頁粗體「第 N 頁 · 」後面那串）；那些頁的英文改了，會標「中文需更新」，改好中文後，把那一頁的 `en` 欄位刪掉，重建時會重新記錄。
@@ -16,8 +16,9 @@
 | 04 Key point 2 · Duration | 林冠丞 | 3 | 262 | 1.9 分 | 已有講稿 |
 | 05 Key point 3 · Competition | 林冠丞 | 4 | 509 | 3.6 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 331 | 2.4 分 | 已有講稿 |
-| 07 Valuation | 黃杉彬 | 5 | 447 | 3.2 分 | 已有講稿 |
-| **已收段落合計** | | **15** | **1549** | **11.1 分** | |
+| 07 Valuation | 黃杉彬 | 6 | 666 | 4.8 分 | 已有講稿 |
+| 08 Back to conclusion | 黃杉彬 | 1 | 139 | 1.0 分 | 已有講稿 |
+| **已收段落合計** | | **17** | **1907** | **13.6 分** | |
 
 ## 數字對照
 
@@ -25,9 +26,10 @@
 
 | 數字 | 頁 |
 |---|---|
-| NT$579 | 28, 31 |
+| NT$484 | 32 |
+| NT$579 | 31 |
 | NT$656 | 30, 31 |
-| NT$657 | 27, 29, 30, 31 |
+| NT$657 | 27, 29, 30, 31, 33 |
 
 ## 逐頁講稿
 
@@ -207,18 +209,18 @@ Now valuation. Our primary method is return-based: EV to invested capital agains
 
 **第 28 頁 · 7-1 EV/IC vs ROIC**
 
-> 標題：EV/IC moves with ROIC; at NT$579 the market pays 16.3× ROIC, just above the 15.7× median  
-> 中文：EV/IC 跟著 ROIC 走；股價 579 元時，市場付的是 ROIC 的 16.3 倍，略高於 15.7 倍的中位數
+> 標題：EV/IC is in line with ROIC; P/B is already ahead of ROE  
+> 中文：EV/IC 和 ROIC 同步；P/B 已經跑在 ROE 前面
 
 **English**
 
-Why EV to invested capital? ASE is a capital-heavy company, and the market pays for the return it earns on that capital. Click one: the blue line is forward EV over invested capital. The median since 2019 is 1.3 times; today it is 2.9 times. Click two: the teal line is forward ROIC. It moved from about 10 percent to 17 percent, so the higher multiple is backed by higher returns. Click three: that is why we value the ratio between the two. Over seven years the market paid a median 15.7 times ROIC; at 579 it pays 16.3 times, a little above history, so the stock is no longer cheap on this measure; the upside comes from ROIC rising to about 18 percent in 2028.
+Why EV to invested capital? ASE is capital-heavy, and the market pays for the return it earns on that capital. The top chart is EV to invested capital against ROIC; the bottom one is price to book against ROE. Click one: the blue line is forward EV over invested capital. The median since 2019 is 1.3 times; today it is 2.9 times. Click two: the teal line is forward ROIC. It moved from about 10 percent to 17 percent, and the dashed part is our model, 18 percent by 2028. So the higher multiple is backed by higher returns. Click three: the market has paid a median 15.7 times ROIC; at 579 it pays 16.3 times, close to history. Applied to our 2028 ROIC, the median gives 2.85 times at the end of 2027, our 12-month target. Click four: price to book against ROE tells the same story, but on book value the stock is already full: 15.9 times ROE against a 12.3 times median. ROE is lifted by the debt we saw in 6-2, and ROIC is not, so we use EV to invested capital as the primary method.
 
 **中文**
 
-為什麼用 EV/IC？日月光是資本密集的公司，市場買單的是它投入資本能賺到的報酬。（點一下）藍線是未來 12 個月的 EV/IC，2019 年以來的中位數是 1.3 倍，現在是 2.9 倍。（點兩下）綠線是未來 12 個月的 ROIC，從約 10% 升到 17%，所以倍數變高是有報酬率支撐的。（點三下）因此我們看兩者的比值。過去七年市場付的中位數是 ROIC 的 15.7 倍；以 579 元計算是 16.3 倍，略高於歷史水準，所以從這個指標看股價已經不便宜；上漲空間來自 2028 年 ROIC 升到約 18%。
+為什麼用 EV/IC？日月光是資本密集的公司，市場買單的是它投入資本能賺到的報酬。上面是 EV/IC 對 ROIC，下面是股價淨值比 P/B 對 ROE。（點一下）藍線是未來 12 個月的 EV/IC，2019 年以來的中位數是 1.3 倍，現在是 2.9 倍。（點兩下）綠線是未來 12 個月的 ROIC，從約 10% 升到 17%；虛線是我們模型的預估，2028 年到 18%。所以倍數變高是有報酬率支撐的。（點三下）市場過去給的中位數是 ROIC 的 15.7 倍；以 579 元計算是 16.3 倍，和歷史差不多。把中位數套到 2028 年的 ROIC，2027 年底的 EV/IC 是 2.85 倍，也就是我們 12 個月的目標。（點四下）P/B 對 ROE 也是同樣的關係，但以淨值來看股價已經不便宜：現在是 ROE 的 15.9 倍，中位數只有 12.3 倍。ROE 被 6-2 看到的負債墊高了，ROIC 不會，所以我們用 EV/IC 當主要方法。
 
-<sub>126 字，約 54 秒</sub>
+<sub>190 字，約 81 秒</sub>
 
 **第 29 頁 · 7-2 EV/IC target**
 
@@ -264,3 +266,35 @@ Both methods on one line. The dashed line is the share price, 579. Click one: ou
 兩種方法放在同一條線上。虛線是股價 579 元。（點一下）主要方法 EV/IC 得到 657 元。（點兩下）DCF 得到 656 元。WACC 上下調 0.5 個百分點，區間是 587 到 737 元，連最低點都高於目前股價。兩種獨立的方法相差不到 1 元，所以我們的 12 個月目標價是 657 元，上漲空間 13%。
 
 <sub>70 字，約 30 秒</sub>
+
+**第 32 頁 · 7-5 Risk: 2023 stress test**
+
+> 標題：If 2023 repeats, the target falls to ~NT$484; mainstream ATM, not full-process, drives the risk  
+> 中文：如果 2023 年重演，目標價會掉到約 484 元；主要風險來自主流 ATM，不是全製程
+
+**English**
+
+Before we close, the risks. We stress-test the two parts of our forecast that are not capacity-constrained, and we use the last real downturn, 2023, as the guide. Click one: across the top is mainstream packaging and testing growth in 2028, from our plus 15 percent down to minus 20. Down the side is how full the new full-process lines run, from our 91 percent down to 50. Green is BUY, amber HOLD, red SELL. Click two: in 2023, ASE's ATM revenue fell 15 percent and its key equipment ran at about 60 percent. If both happen again in 2028, the target falls to about 484, 16 percent below today's price. Click three: the colours show what drives the rating. If mainstream ATM merely stops growing, we are at HOLD, 590. Full-process alone, even at 50 percent utilization, still gives 605, above today's price. So the thing to watch is mainstream demand, not only AI.
+
+**中文**
+
+結論之前，先看風險。我們對預估裡「不受產能限制」的兩塊做壓力測試，並以上一次真實的衰退，也就是 2023 年，作為參考。（點一下）橫軸是 2028 年主流封測營收的成長率，從我們預估的 +15% 一路到 −20%；縱軸是新的全製程產線稼動率，從我們預估的 91% 到 50%。綠色是買進、黃色持有、紅色賣出。（點兩下）2023 年日月光 ATM 營收衰退 15%，關鍵設備稼動率約 60%。如果 2028 年兩者同時重演，目標價會掉到約 484 元，比現價低 16%。（點三下）顏色告訴我們真正決定評等的是主流 ATM：只要它不再成長，我們就變成持有，590 元；全製程單獨發生，即使稼動率只有 50%，仍有 605 元，高於現價。所以要盯的是主流需求，不只是 AI。
+
+<sub>155 字，約 66 秒</sub>
+
+### 08 · Back to conclusion（講者：黃杉彬）
+
+**第 33 頁 · 08 · Back to conclusion**
+
+> 標題：BUY, NT$657 (+13%): ASE's new capacity earns more than the price implies  
+> 中文：買進，目標價 657 元（+13%）：日月光新產能的報酬，高於股價隱含的水準
+
+**English**
+
+Back to our conclusion: BUY, with a 12-month target of 657, 13 percent above 579. Click one: on this bar, above 637 is BUY, between 579 and 637 HOLD, and below 579 SELL. Our target sits in the BUY zone. Click two: first, economics. ASE's new capacity should earn about 18 percent on capital, while today's price implies only 16.4. Click three: second, duration. TSMC's own back-end is short, so it keeps sending work to ASE, and full-process brings customers beyond TSMC. Click four: third, competition. LEAP lets ASE gain about 11 points of global share by 2028, and Amkor is the one rival to watch. Click five: what we watch: mainstream packaging and testing demand, where a repeat of 2023 would take the target to about 484, and a dividend that is still funded with debt. Thank you.
+
+**中文**
+
+回到我們的結論：買進，12 個月目標價 657 元，比 579 元高 13%。（點一下）這條是評等區間：高於 637 元是買進，579 到 637 元是持有，低於 579 元是賣出；我們的目標價落在買進區。（點兩下）第一，經濟效益：日月光新產能的資本報酬率約 18%，但現在股價只反映 16.4%。（點三下）第二，持續性：台積電自己的後段產能不足，會繼續委外給日月光；全製程還帶來台積電以外的客戶。（點四下）第三，競爭：LEAP 讓日月光到 2028 年多拿約 11 個百分點的全球市占，唯一要注意的對手是 Amkor。（點五下）我們會持續觀察兩件事：主流封測的需求，如果 2023 年重演，目標價會掉到約 484 元；以及仍靠借錢支付的股利。謝謝。
+
+<sub>139 字，約 60 秒</sub>

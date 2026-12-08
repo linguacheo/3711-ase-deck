@@ -461,14 +461,14 @@ def build():
     #   12/08: sensitivity now holds TSMC CoWoS / ASE oS (capacity-constrained) and flexes full-process x mainstream ATM
     #     (sheet 'sensative analyst'): mainstream ATM -5% alone -> 631.6 (+9.1%, hold); each -5% ATM ~ -NT$25, each -5% FP ~ -NT$6.
     #     oS and full-process both x0.9 624.9 (+7.9%) | 2028E full-process ~US$3.3bn (CU167 0.80) 635.6 (+9.8%, hold)
-    S.append(placeholder("08", "Back to conclusion", "BUY, NT$657: what would change our view",
-                         "To hold (< ~NT$637): 2028E full-process below ~US$3.3bn, TSMC 2028E CoWoS ~7% below our capacity estimate, or ~200k more back-end kept by TSMC and other OSATs. "
-                         "To sell (< NT$579): full-process only at guidance and CoWoS −10%. Upside: ATM margin at guidance, NT$686."))
+    S.append(gov_val.risk_slide(chart_slide))   # 7-5 risk: 2023 stress test (gov_val.py, 12/08)
+    S.append(gov_val.conclusion_slide(chart_slide))   # 08 back to conclusion (gov_val.py; triggers and prices kept from the former placeholder, 12/08)
     S.append(placeholder("A", "Appendix", "Financial statements, sales build-up, mainstream ATM, sensitivity",
                          "Three statements must go in the appendix."))
     S.append(dur["os"])   # A-1 oS growth (company_economics.py)
     S.append(dur["mix"])  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
     S.append(gap_slide)   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
+    S += gov_val.appendix_slides(chart_slide)   # A-4 to A-7: multiple history, stress bridge, 2023 downturn, DCF inputs (gov_val_appendix.py, 12/08)
     return '\n'.join(S)
 
 

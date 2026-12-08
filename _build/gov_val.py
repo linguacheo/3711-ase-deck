@@ -8,7 +8,7 @@ Numbers: 3711_Model_Final_latest_line.xlsx (12/06 evening, price NT$579; EV/IC p
   Valuation  rows 78-97 (EV/IC), 103-111 (summary), 14-31 (P/B-ROE), 38-71 (EV/GCI)
   DCF        rows 6-69, sensitivity rows 71-76
   Model (C)  rows 138 (net debt), 173 (FCF), 176 (cash dividends paid), 43 (payout)
-  Input_Data cols B, R, Y, BO (weekly EV/IC, ROIC, ratio) -> data/evic_roic_weekly.csv
+  Input_Data cols B, E, Q, R, W, Y, BM, BO (weekly price, ROE, ROIC, P/B, EV/IC, ratios; forward ROE/ROIC to 2028E) -> data/valuation_weekly.csv
 Governance facts: ASE FY2025 Form 20-F (filed 2026-04-01): Item 6 directors, Item 7 major
   shareholders, Item 8 legal proceedings and dividend policy.
 """
@@ -33,6 +33,7 @@ PRICE = 579.0                      # TWSE close 4 Dec 2026 (model Valuation C5 =
 EVIC = dict(roic=0.18144, ratio=15.6841, evic=2.8457, ic=1300.56, ev=3701.07, nd=619.06,
             eq=3082.01, shares=4692.375, tp=656.813)                       # Valuation J86:J94, C97
 EVIC_MDN, ROIC_MDN = 1.3369, 0.0989                                         # Input_Data AZ5, BA5
+PB_MDN, ROE_MDN, PB_RATIO_MDN = 1.4962, 0.1462, 12.2873                     # Input_Data AV5, AW5; Valuation C31
 TP = dict(pb=556.52, evgci=383.74, evic=656.81, dcf=655.83)                 # Valuation C103:C109
 DCF_YEARS = ["2027E", "2028E", "2029E", "2030E", "2031E", "2032E", "2033E"]
 FCFF = [-112.7, 39.7, 82.1, 125.1, 171.9, 218.9, 262.1]                     # DCF C44:I44, NT$bn
@@ -166,52 +167,91 @@ def dividend_chart():
     return '\n'.join(o), legend
 
 
-# ------------------------------------------------------------------ 7-1 EV/IC vs ROIC history (course chart)
-def evic_history_chart():
-    rows = list(csv.DictReader(open(DATA / "evic_roic_weekly.csv", encoding="utf-8")))
-    d0, d1 = date(2019, 1, 1), date(2026, 12, 31)
-    x0, x1, ytop = 100, 1300, 40
+# ------------------------------------------------------------------ 7-1 multiples vs returns: EV/IC-ROIC (top), P/B-ROE (bottom)
+def valuation_history_chart():
+    """Two stacked panels on one x axis, 2019 to end-2028E. Solid = weekly history (Input_Data);
+    dashed = forecast: the model's forward ROIC / ROE (Input_Data R, Q after 4 Dec 2026) and the multiple
+    implied at its own median ratio (EV/IC = 15.7 x ROIC, P/B = 12.3 x ROE)."""
+    rows = list(csv.DictReader(open(DATA / "valuation_weekly.csv", encoding="utf-8")))
+    hist = [r for r in rows if r["forecast"] == "0"]
+    fut = [hist[-1]] + [r for r in rows if r["forecast"] == "1"]
+    d0, d1 = date(2019, 1, 1), date(2029, 1, 1)
+    x0, x1 = 100, 1150
     sx = lambda d: x0 + (date.fromisoformat(d) - d0).days / (d1 - d0).days * (x1 - x0)
-    syl = lambda v: AXIS_Y1 - (AXIS_Y1 - ytop) * v / 4.0          # EV/IC 0-4x
-    syr = lambda v: AXIS_Y1 - (AXIS_Y1 - ytop) * v / 0.20         # ROIC 0-20%
-    o = svg_open("ASE 12-month forward EV/IC and ROIC, weekly, 2019 to 2026")
-    for v in (0, 1, 2, 3, 4):
-        o.append(f'<line class="gridline" x1="{x0}" x2="{x1}" y1="{syl(v):.1f}" y2="{syl(v):.1f}"/>'
-                 f'<text class="axis ax-l" x="{x0 - 16}" y="{syl(v) + 7:.1f}" text-anchor="end">{v:.1f}×</text>'
-                 f'<text class="axis ax-r" x="{x1 + 16}" y="{syl(v) + 7:.1f}">{v * 5:.0f}%</text>')
-    o.append(f'<line class="baseline" x1="{x0}" x2="{x1}" y1="{AXIS_Y1}" y2="{AXIS_Y1}"/>')
-    for yr in range(2019, 2027):
-        xm = sx(f"{yr}-07-01")
-        o.append(f'<text class="axis" x="{xm:.1f}" y="{AXIS_Y1 + 38}" text-anchor="middle">{yr}</text>')
-        if yr > 2019:
-            o.append(f'<line class="tick" x1="{sx(f"{yr}-01-01"):.1f}" x2="{sx(f"{yr}-01-01"):.1f}" y1="{AXIS_Y1}" y2="{AXIS_Y1 + 10}"/>')
-    p_e = 'M' + ' L'.join(f'{sx(r["date"]):.1f},{syl(float(r["ev_ic"])):.1f}' for r in rows)
-    p_r = 'M' + ' L'.join(f'{sx(r["date"]):.1f},{syr(float(r["roic"])):.1f}' for r in rows)
-    last = rows[-1]
+    last = hist[-1]
     xe = sx(last["date"])
-    ev_now, roic_now, ratio_now = float(last["ev_ic"]), float(last["roic"]), float(last["ev_ic_over_roic"])
-    # step 1: EV/IC and its median
-    o.append(f'<path class="ts-main" data-step="1" data-fx="draw" d="{p_e}"><title>Fwd EV/IC</title></path>')
-    o.append(f'<g data-step="1" data-fx="fade" data-delay=".8"><line class="mdn c1" x1="{x0}" x2="{x1}" y1="{syl(EVIC_MDN):.1f}" y2="{syl(EVIC_MDN):.1f}"/>'
-             f'<text class="mdn-lab c1" x="{xe + 18:.1f}" y="{syl(EVIC_MDN) + 8:.1f}">Median {EVIC_MDN:.1f}×</text>'
-             f'<circle class="dot-now c1" cx="{xe:.1f}" cy="{syl(ev_now):.1f}" r="9"/>'
-             f'<text class="now-lab c1" x="{xe + 18:.1f}" y="{syl(ev_now) + 46:.1f}">Current {ev_now:.1f}×</text></g>')
-    # step 2: ROIC and its median
-    o.append(f'<path class="ts-roic" data-step="2" data-fx="draw" d="{p_r}"><title>Fwd ROIC</title></path>')
-    o.append(f'<g data-step="2" data-fx="fade" data-delay=".8"><line class="mdn c2" x1="{x0}" x2="{x1}" y1="{syr(ROIC_MDN):.1f}" y2="{syr(ROIC_MDN):.1f}"/>'
-             f'<text class="mdn-lab c2" x="{x0 + 16}" y="{syr(ROIC_MDN) - 14:.1f}">Median {ROIC_MDN * 100:.1f}%</text>'
-             f'<circle class="dot-now c2" cx="{xe:.1f}" cy="{syr(roic_now):.1f}" r="9"/>'
-             f'<text class="now-lab c2" x="{xe + 18:.1f}" y="{syr(roic_now) - 18:.1f}">{roic_now * 100:.1f}%</text></g>')
-    # step 3: the ratio the valuation uses
-    bx, by = 560, 392
-    o.append(f'<g data-step="3" data-fx="pop"><rect class="callout-bg" x="{bx}" y="{by}" width="520" height="96" rx="10"/>'
-             f'<text class="callout-tx" x="{bx + 260}" y="{by + 40}" text-anchor="middle">EV/IC ÷ ROIC: median {EVIC["ratio"]:.1f}×</text>'
-             f'<text class="callout-tx sub" x="{bx + 260}" y="{by + 76}" text-anchor="middle">today {ratio_now:.1f}× = {"above" if ratio_now > EVIC["ratio"] else "below"} its own history</text></g>')
+    xt = sx("2027-12-31")                      # 12-month target date: forward year = 2028E
+    o = svg_open("ASE forward EV/IC vs ROIC and P/B vs ROE, weekly, 2019 to 2028E")
+    # forecast zone across both panels
+    o.append(f'<rect class="fczone" x="{xe:.1f}" y="8" width="{x1 - xe:.1f}" height="{H - 12}"/>'
+             f'<line class="fcline" x1="{xe:.1f}" x2="{xe:.1f}" y1="8" y2="{H - 4}"/>'
+             f'<text class="zone-lab muted" x="{xe - 12:.1f}" y="298" text-anchor="end">Actual</text>'
+             f'<text class="zone-lab" x="{xe + 12:.1f}" y="298">Forecast</text>')
+
+    def panel(top, bot, mmax, mticks, rmax, rfmt, mkey, rkey, ratio_key, mdn_m, mdn_r, mdn_ratio, name_m, name_r, step0):
+        sl = lambda v: bot - (bot - top) * v / mmax
+        sr = lambda v: bot - (bot - top) * v / rmax
+        g = []
+        for k, v in enumerate(mticks):
+            g.append(f'<line class="gridline" x1="{x0}" x2="{x1}" y1="{sl(v):.1f}" y2="{sl(v):.1f}"/>'
+                     f'<text class="axis ax-l" x="{x0 - 14}" y="{sl(v) + 7:.1f}" text-anchor="end">{v:.0f}×</text>'
+                     f'<text class="axis ax-r" x="{x1 + 14}" y="{sl(v) + 7:.1f}">{rfmt(v / mmax * rmax)}</text>')
+        g.append(f'<line class="baseline" x1="{x0}" x2="{x1}" y1="{bot}" y2="{bot}"/>')
+        g.append(f'<text class="pn-lab" x="{x0 + 14}" y="{top + 30}">{name_m} vs. {name_r}</text>')
+        m_now, r_now, q_now = float(last[mkey]), float(last[rkey]), float(last[ratio_key])
+        r_t = float([r for r in fut if r["date"] <= "2027-12-31"][-1][rkey])
+        m_t = mdn_ratio * r_t
+        p_m = 'M' + ' L'.join(f'{sx(r["date"]):.1f},{sl(float(r[mkey])):.1f}' for r in hist)
+        p_r = 'M' + ' L'.join(f'{sx(r["date"]):.1f},{sr(float(r[rkey])):.1f}' for r in hist)
+        f_r = 'M' + ' L'.join(f'{sx(r["date"]):.1f},{sr(float(r[rkey])):.1f}' for r in fut)
+        f_m = 'M' + ' L'.join(f'{sx(r["date"]):.1f},{sl(mdn_ratio * float(r[rkey])):.1f}' for r in fut)
+        a, b, c = step0, step0 + (0 if step0 == 4 else 1), step0 + (0 if step0 == 4 else 2)
+        # multiple: history, median, today
+        g.append(f'<path class="ts-main" data-step="{a}" data-fx="draw" d="{p_m}"><title>Fwd {name_m}</title></path>')
+        g.append(f'<g data-step="{a}" data-fx="fade" data-delay=".8"><line class="mdn c1" x1="{x0}" x2="{xe:.1f}" y1="{sl(mdn_m):.1f}" y2="{sl(mdn_m):.1f}"/>'
+                 f'<text class="mdn-lab c1" x="{sx("2019-03-01"):.1f}" y="{sl(mdn_m) + 44:.1f}">Median {mdn_m:.1f}×</text></g>')   # today's dot removed 12/08 (the card on the right gives today's ratio)
+        # return: history + model forecast
+        g.append(f'<path class="ts-roic" data-step="{b}" data-fx="draw" d="{p_r}"><title>Fwd {name_r}</title></path>')
+        g.append(f'<path class="ts-roic fc" data-step="{b}" data-fx="draw" data-delay=".6" d="{f_r}"><title>{name_r}, team model</title></path>')
+        g.append(f'<g data-step="{b}" data-fx="fade" data-delay="1"><circle class="dot-now c2" cx="{xt:.1f}" cy="{sr(r_t):.1f}" r="8"/>'
+                 f'<text class="end-lab c2" x="{xt:.1f}" y="{sr(r_t) - 18:.1f}" text-anchor="middle">{r_t * 100:.1f}%</text></g>')
+        # multiple implied at the median ratio, and the ratio callout
+        g.append(f'<path class="ts-main fc" data-step="{c}" data-fx="draw" d="{f_m}"><title>{name_m} at the median {mdn_ratio:.1f}× {name_r}</title></path>')
+        g.append(f'<g data-step="{c}" data-fx="fade" data-delay=".7"><circle class="dot-now c1" cx="{xt:.1f}" cy="{sl(m_t):.1f}" r="8"/>'
+                 f'<text class="end-lab c1" x="{xt:.1f}" y="{sl(m_t) + 34:.1f}" text-anchor="middle">{m_t:.2f}×</text></g>')
+        # ratio card (right column)
+        cx_, cw, cy, ch = x1 + 96, W - x1 - 104, top, bot - top
+        g.append(f'<g data-step="{c}" data-fx="pop" data-delay=".3"><rect class="callout-bg" x="{cx_}" y="{cy}" width="{cw}" height="{ch}" rx="12"/>'
+                 f'<text class="cd-k" x="{cx_ + 22}" y="{cy + 36}">{name_m} ÷ {name_r}</text>'
+                 f'<text class="cd-big" x="{cx_ + 22}" y="{cy + 96}">{q_now:.1f}×</text>'
+                 f'<text class="cd-s" x="{cx_ + 190}" y="{cy + 94}">at NT$579</text>'
+                 f'<text class="cd-m" x="{cx_ + 22}" y="{cy + 136}">median {mdn_ratio:.1f}× · {(q_now / mdn_ratio - 1) * 100:+.0f}%</text>'
+                 f'<text class="cd-s" x="{cx_ + 22}" y="{cy + 170}">end-2027 at the median:</text>'
+                 f'<text class="cd-s b" x="{cx_ + 22}" y="{cy + 198}">{m_t:.2f}× {name_m}</text></g>')
+        return g, q_now, m_t
+
+    top_g, q_ev, _ = panel(48, 262, 4.0, (0, 1, 2, 3, 4), 0.20, lambda v: f"{v * 100:.0f}%", "ev_ic", "roic", "ev_ic_over_roic",
+                           EVIC_MDN, ROIC_MDN, EVIC["ratio"], "EV/IC", "ROIC", 1)
+    bot_g, q_pb, pb_t = panel(318, 532, 6.0, (0, 2, 4, 6), 0.36, lambda v: f"{v * 100:.0f}%", "pb", "roe", "pb_over_roe",
+                              PB_MDN, ROE_MDN, PB_RATIO_MDN, "P/B", "ROE", 4)
+    o += top_g
+    # the lower panel's frame appears with click 4, its lines draw in with it
+    frame = [x for x in bot_g if 'data-step' not in x]
+    lines = [x for x in bot_g if 'data-step' in x]
+    o.append('<g data-step="4" data-fx="fade">' + ''.join(frame) + '</g>')
+    o += lines
+    for yr in range(2019, 2029):
+        xm = sx(f"{yr}-07-01")
+        lab = f"{yr}E" if yr >= 2027 else str(yr)
+        o.append(f'<text class="axis" x="{xm:.1f}" y="{H + 2}" text-anchor="middle">{lab}</text>')
+        if yr > 2019:
+            o.append(f'<line class="tick" x1="{sx(f"{yr}-01-01"):.1f}" x2="{sx(f"{yr}-01-01"):.1f}" y1="532" y2="542"/>')
     o.append('</svg>')
-    legend = ('<span><i class="ln" style="background:var(--c1)"></i>EV/IC</span>'
-              '<span><i class="ln" style="background:var(--c2)"></i>ROIC</span>'
-              '<span><i class="ln dash"></i>Median</span>')
-    return '\n'.join(o), legend, ratio_now
+    legend = ('<span><i class="ln" style="background:var(--c1)"></i>Multiple (left)</span>'
+              '<span><i class="ln" style="background:var(--c2)"></i>Return (right)</span>'
+              '<span><i class="ln dash"></i>Median</span>'
+              '<span><i class="ln dash" style="border-color:var(--c1)"></i>Forecast</span>')
+    return '\n'.join(o), legend, q_ev, q_pb, pb_t
 
 
 # ------------------------------------------------------------------ 7-2 target price build
@@ -352,13 +392,175 @@ def methods_chart():
 
 
 # ------------------------------------------------------------------ slides
+# ------------------------------------------------------------------ 08 back to conclusion: rating bands and triggers
+RATING = dict(price=579.0, buy=637.0, tp=657.0)   # BUY >= +10% (579 x 1.10 = 637). 12/08: 08 recaps the key points; triggers and the unverified NT$686 upside dropped
+
+
+def conclusion_chart():
+    r = RATING
+    v0, v1, x0, x1, yb, hb = 540, 720, 120, 1480, 96, 60
+    px = lambda v: x0 + (v - v0) / (v1 - v0) * (x1 - x0)
+    o = svg_open("Rating bands for ASE and the three key points behind the BUY")
+    # step 1: the price ladder, today's price and our target
+    g = '<g data-step="1" data-fx="fade">'
+    for a, b, cls, lab in ((v0, r["price"], "z-sell", "SELL"), (r["price"], r["buy"], "z-hold", "HOLD"), (r["buy"], v1, "z-buy", "BUY")):
+        g += (f'<rect class="zone {cls}" x="{px(a):.1f}" y="{yb}" width="{px(b) - px(a):.1f}" height="{hb}"/>'
+              f'<text class="zone-t {cls}" x="{(px(a) + px(min(b, r["tp"]))) / 2:.1f}" y="{yb + 40}" text-anchor="middle">{lab}</text>')
+    for v, lab in ((r["price"], f"Today NT${r['price']:.0f}"), (r["buy"], f"+10% · NT${r['buy']:.0f}")):
+        g += (f'<line class="lad-tick" x1="{px(v):.1f}" x2="{px(v):.1f}" y1="{yb - 6}" y2="{yb + hb + 12}"/>'
+              f'<text class="lad-lab" x="{px(v):.1f}" y="{yb + hb + 40}" text-anchor="middle">{lab}</text>')
+    g += '</g>'
+    o.append(g)
+    xt = px(r["tp"])
+    o.append(f'<g data-step="1" data-fx="pop" data-delay=".4"><line class="pin" x1="{xt:.1f}" x2="{xt:.1f}" y1="{yb - 46}" y2="{yb + hb}"/>'
+             f'<circle class="pin-dot" cx="{xt:.1f}" cy="{yb + hb / 2}" r="13"/>'
+             f'<text class="pin-lab" x="{xt + 18:.1f}" y="{yb - 20}">Target NT${r["tp"]:.0f} (+{(r["tp"] / r["price"] - 1) * 100:.0f}%)</text></g>')
+    # steps 2-4: the three key points (sections 03-05)
+    top, ch, w = 238, 238, 440
+    cards = [
+        (2, 120, "1 · ECONOMICS", "18% vs. 16.4%", ["New capacity earns ~18% on", "capital; NT$579 prices 16.4%"]),
+        (3, 580, "2 · DURATION", "Outsourcing stays", ["TSMC's back-end is short;", "full-process adds new customers"]),
+        (4, 1040, "3 · COMPETITION", "+11 pp share by 2028E", ["LEAP widens the gap to peers;", "Amkor is the one to watch"]),
+    ]
+    for step, x, head, big, lines in cards:
+        c = (f'<g data-step="{step}" data-fx="rise"><rect class="card" x="{x}" y="{top}" width="{w}" height="{ch}" rx="12"/>'
+             f'<rect class="card-bar c-key" x="{x}" y="{top}" width="{w}" height="10" rx="5"/>'
+             f'<text class="card-k" x="{x + 28}" y="{top + 56}">{head}</text>'
+             f'<text class="card-big" x="{x + 28}" y="{top + 110}">{big}</text>')
+        for k, ln in enumerate(lines):
+            c += f'<text class="card-t" x="{x + 28}" y="{top + 162 + k * 38}">{ln}</text>'
+        o.append(c + '</g>')
+    # step 5: what we watch (7-5 risk, 6-2 dividend)
+    ys = top + ch + 22
+    o.append(f'<g data-step="5" data-fx="fade"><rect class="watch" x="120" y="{ys}" width="1360" height="64" rx="10"/>'
+             f'<text class="watch-k" x="148" y="{ys + 42}">WHAT WE WATCH</text>'
+             f'<text class="card-t" x="380" y="{ys + 42}">Mainstream ATM demand (a 2023 repeat → ~NT$484) · a 70% dividend still funded with debt</text></g>')
+    o.append('</svg>')
+    return '\n'.join(o)
+
+
+# ------------------------------------------------------------------ 7-5 risk: 2023-type stress test (before 08)
+# Same engine as the team's 'sensative analyst' sheet (rows 185-209): only 2028E revenue changes; lost revenue loses gross
+# profit at the model ATM GM (32.6%), SG&A / R&D move with the model's elasticity; IC, net debt, shares and the 15.7x median
+# multiple held (Valuation J89, J91, J93, C97). TSMC CoWoS / ASE oS held (capacity-constrained).
+# Columns: mainstream (non-LEAP) ATM 2028 YoY vs 2027E NT$521.9bn (ours +15.2% -> NT$601.2bn); -15.3% = ASE ATM 2023 actual.
+# Rows: full-process utilization = model shipment-to-capacity ratio (2028E 95.5% x CU167 0.95 = 90.7%), capacity and US$7,000
+# per wafer held, so volume moves with utilization; ~60% = ASE ATM key-equipment utilization through 2023 (1Q23-4Q23 calls).
+# Recomputed 12/08 in Python from the sheet's inputs; base cell = AS185 (656.8) exactly. Check file: 簡報_估值治理_查核/敏感度分析_2023壓力測試.png
+RISK_COLS = [("+15%", "Ours", 0), ("0%", "", 13), ("−5%", "", 18), ("−10%", "", 22), ("−15%", "2023 actual", 26), ("−20%", "", 31)]
+RISK_ROWS = [("91%", "Ours", 0), ("80%", "", 12), ("70%", "", 23), ("60%", "2023 level", 34), ("50%", "", 45)]
+RISK_TP = [[657, 590, 568, 546, 523, 503],
+           [643, 577, 555, 533, 509, 489],
+           [630, 564, 542, 520, 497, 476],
+           [618, 551, 529, 507, 484, 463],
+           [605, 538, 516, 494, 471, 451]]
+
+
+def pct(x):
+    return (f"{x * 100:+.0f}%" if abs(x) >= .005 else f"{x * 100:+.1f}%").replace("-", "−")
+
+
+def risk_chart():
+    r = RATING
+    o = svg_open("2028E target price by mainstream ATM growth and full-process utilization")
+    gx, gw, cw, top, hh, rh, gap, r0 = 250, 1010, 168, 108, 60, 82, 6, 46
+    band = lambda v: "z-buy" if v >= r["buy"] else ("z-hold" if v >= r["price"] else "z-sell")
+    # step 1: axes and the grid
+    g = ['<g data-step="1" data-fx="fade">',
+         f'<text class="rk-ax" x="{gx}" y="{top - 70}">Mainstream ATM revenue, 2028 vs. 2027 →</text>',
+         f'<text class="rk-ax" x="20" y="{top - 30}">Full-process</text>',
+         f'<text class="rk-ax" x="20" y="{top - 2}">utilization ↓</text>',
+         f'<text class="rk-eq" x="20" y="{top + 34}" text-anchor="start">ATM vs. our 2028E</text>']
+    for j, (lab, tag, cut) in enumerate(RISK_COLS):
+        x = gx + j * cw
+        cls = " hl" if tag == "2023 actual" else ""
+        g.append(f'<rect class="rk-head{cls}" x="{x}" y="{top - 52}" width="{cw - gap}" height="{hh}" rx="6"/>'
+                 f'<text class="rk-h" x="{x + (cw - gap) / 2}" y="{top - 22 if tag else top - 10}" text-anchor="middle">{lab}</text>')
+        if tag:
+            g.append(f'<text class="rk-hs" x="{x + (cw - gap) / 2}" y="{top + 2}" text-anchor="middle">{tag}</text>')
+        g.append(f'<text class="rk-eq" x="{x + (cw - gap) / 2}" y="{top + 34}" text-anchor="middle">{"0%" if not cut else f"−{cut}%"}</text>')
+    for i, (lab, tag, cut) in enumerate(RISK_ROWS):
+        y = top + r0 + i * rh
+        cls = " hl" if tag == "2023 level" else ""
+        g.append(f'<rect class="rk-head{cls}" x="20" y="{y}" width="{gx - 20 - gap}" height="{rh - gap}" rx="6"/>'
+                 f'<text class="rk-h" x="40" y="{y + 36}">{lab}</text>'
+                 f'<text class="rk-hs" x="40" y="{y + 64}" text-anchor="start">{("2023 · " if tag == "2023 level" else tag + " · ") if tag else ""}{"vol. 0%" if not cut else f"vol. −{cut}%"}</text>')
+        for j, v in enumerate(RISK_TP[i]):
+            x = gx + j * cw
+            g.append(f'<rect class="zone {band(v)}" x="{x}" y="{y}" width="{cw - gap}" height="{rh - gap}" rx="6"/>'
+                     f'<text class="rk-v {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 42}" text-anchor="middle">{v}</text>'
+                     f'<text class="rk-p {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 66}" text-anchor="middle">{pct(v / r["price"] - 1)}</text>')
+    g.append('</g>')
+    o.append(''.join(g))
+    # step 2: the 2023 repeat
+    i, j = 3, 4
+    x, y = gx + j * cw, top + r0 + i * rh
+    v = RISK_TP[i][j]
+    o.append(f'<g data-step="2" data-fx="pop"><rect class="rk-anchor" x="{x - 4}" y="{y - 4}" width="{cw - gap + 8}" height="{rh - gap + 8}" rx="9"/></g>')
+    cx, cwid = 1300, 280
+    o.append(f'<g data-step="2" data-fx="rise"><rect class="node navy" x="{cx}" y="{top - 52}" width="{cwid}" height="232" rx="12"/>'
+             f'<text class="cd-k" x="{cx + 24}" y="{top - 14}">IF 2023 REPEATS</text>'
+             f'<text class="cd-big" x="{cx + 24}" y="{top + 50}">NT${v}</text>'
+             f'<text class="cd-m" x="{cx + 24}" y="{top + 90}">{pct(v / r["price"] - 1)} vs. NT${r["price"]:.0f}</text>'
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 124}">Mainstream ATM −15%</text>'
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 152}">Utilization ~60%</text></g>')
+    # step 3: what drives the rating
+    y3 = top + 200
+    o.append(f'<g data-step="3" data-fx="rise"><rect class="card" x="{cx}" y="{y3}" width="{cwid}" height="{top + r0 + 5 * rh - gap - y3}" rx="12"/>'
+             f'<rect class="card-bar c-hold" x="{cx}" y="{y3}" width="{cwid}" height="10" rx="5"/>'
+             f'<text class="rk-ck" x="{cx + 24}" y="{y3 + 46}">WHAT DRIVES IT</text>'
+             f'<text class="rk-ct" x="{cx + 24}" y="{y3 + 86}">Mainstream ATM</text>'
+             f'<text class="rk-cs" x="{cx + 24}" y="{y3 + 124}">Flat in 2028:</text>'
+             f'<text class="rk-cs b" x="{cx + 24}" y="{y3 + 154}">HOLD, NT${RISK_TP[0][1]}</text>'
+             f'<text class="rk-cs" x="{cx + 24}" y="{y3 + 196}">Full-process 50% alone:</text>'
+             f'<text class="rk-cs b" x="{cx + 24}" y="{y3 + 226}">NT${RISK_TP[4][0]}, above price</text></g>')
+    o.append('</svg>')
+    legend = (f'<span><i style="background:color-mix(in srgb,var(--c1) 30%,#fff)"></i>BUY ≥ {r["buy"]:.0f}</span>'
+              f'<span><i style="background:color-mix(in srgb,var(--c3) 40%,#fff)"></i>HOLD {r["price"]:.0f}–{r["buy"]:.0f}</span>'
+              f'<span><i style="background:color-mix(in srgb,#b91c1c 30%,#fff)"></i>SELL &lt; {r["price"]:.0f}</span>')
+    return '\n'.join(o), legend
+
+
+def risk_slide(chart_slide):
+    r = RATING
+    svg, legend = risk_chart()
+    v23 = RISK_TP[3][4]
+    return chart_slide("7-5 Risk: 2023 stress test", "Risk", f"If 2023 repeats, the target falls to ~NT${v23}; mainstream ATM, not full-process, drives the risk",
+                       "2028E target price (NT$): mainstream ATM growth × full-process utilization", svg, legend,
+                       "",   # source line removed at the presenter's request (12/08); method and anchors in the comment above RISK_COLS
+                       "Before we close, the risks. We stress-test the two parts of our forecast that are not capacity-constrained, and we use the last real downturn, 2023, as the guide. "
+                       "Click one: across the top is mainstream packaging and testing growth in 2028, from our plus 15 percent down to minus 20. "
+                       "Down the side is how full the new full-process lines run, from our 91 percent down to 50. Green is BUY, amber HOLD, red SELL. "
+                       f"Click two: in 2023, ASE's ATM revenue fell 15 percent and its key equipment ran at about 60 percent. If both happen again in 2028, the target falls to about {v23}, "
+                       f"{abs(v23 / r['price'] - 1) * 100:.0f} percent below today's price. "
+                       f"Click three: the colours show what drives the rating. If mainstream ATM merely stops growing, we are at HOLD, {RISK_TP[0][1]}. "
+                       f"Full-process alone, even at 50 percent utilization, still gives {RISK_TP[4][0]}, above today's price. "
+                       "So the thing to watch is mainstream demand, not only AI.")
+
+
+def conclusion_slide(chart_slide):
+    r = RATING
+    up = (r["tp"] / r["price"] - 1) * 100
+    return chart_slide("08 · Back to conclusion", "Back to conclusion", f"BUY, NT${r['tp']:.0f} (+{up:.0f}%): ASE's new capacity earns more than the price implies",
+                       "12-month target price and rating bands (NT$), and the three key points behind the call", conclusion_chart(), "",
+                       f"Rating bands: BUY at +10% or more (NT${r['buy']:.0f}), HOLD 0–10%, SELL below today's NT${r['price']:.0f} (TWSE close 4 Dec 2026). "
+                       "Key points from sections 03–05; risk from 7-5; dividend from 6-2.",
+                       f"Back to our conclusion: BUY, with a 12-month target of {r['tp']:.0f}, {up:.0f} percent above {r['price']:.0f}. "
+                       f"Click one: on this bar, above {r['buy']:.0f} is BUY, between {r['price']:.0f} and {r['buy']:.0f} HOLD, and below {r['price']:.0f} SELL. Our target sits in the BUY zone. "
+                       "Click two: first, economics. ASE's new capacity should earn about 18 percent on capital, while today's price implies only 16.4. "
+                       "Click three: second, duration. TSMC's own back-end is short, so it keeps sending work to ASE, and full-process brings customers beyond TSMC. "
+                       "Click four: third, competition. LEAP lets ASE gain about 11 points of global share by 2028, and Amkor is the one rival to watch. "
+                       "Click five: what we watch: mainstream packaging and testing demand, where a repeat of 2023 would take the target to about 484, "
+                       "and a dividend that is still funded with debt. Thank you.")
+
+
 def build_sections(chart_slide, divider):
     """Return (governance_slides, valuation_slides) as HTML strings, in deck order."""
     sc_svg, sc_leg = gov_scorecard()
     dv_svg, dv_leg = dividend_chart()
-    ev_svg, ev_leg, ratio_now = evic_history_chart()
-    import csv as _csv
-    ev_now_txt = f"{float(list(_csv.DictReader(open(DATA / 'evic_roic_weekly.csv', encoding='utf-8')))[-1]['ev_ic']):.1f}"
+    ev_svg, ev_leg, ratio_now, ratio_pb, pb_t = valuation_history_chart()
+    _last = [r for r in csv.DictReader(open(DATA / 'valuation_weekly.csv', encoding='utf-8')) if r['forecast'] == '0'][-1]
+    ev_now_txt, pb_now_txt = f"{float(_last['ev_ic']):.1f}", f"{float(_last['pb']):.1f}"
     tb_svg, tb_leg = target_build_chart()
     dcf_svg, dcf_leg = dcf_chart()
     mt_svg, mt_leg = methods_chart()
@@ -395,13 +597,15 @@ def build_sections(chart_slide, divider):
                      '',
                      f"Now valuation. Our primary method is return-based: EV to invested capital against ROIC. It gives a 12-month target of {TP['evic']:.0f} dollars, {up:.0f} percent above today's price of 579. "
                      f"The DCF, our cross-check, gives {TP['dcf']:.0f}. Four slides: why this multiple, how we get {TP['evic']:.0f}, the DCF, and all methods side by side."))
-    V.append(chart_slide("7-1 EV/IC vs ROIC", VAL, f"EV/IC moves with ROIC; at NT$579 the market pays {ratio_now:.1f}× ROIC, {'just above' if ratio_now > EVIC['ratio'] else 'below'} the {EVIC['ratio']:.1f}× median",
-                         "Forward EV/IC (left axis) vs. forward ROIC (right axis), weekly, 2019 – 4 Dec 2026", ev_svg, ev_leg,
-                         "Source: team model (Input_Data R, Y, BO; Valuation C96–C97); TWSE weekly closes to 4 Dec 2026. IC = equity + debt − cash; ROIC = EBIAT incl. inv. income ÷ avg IC; forward = blend of current and next FY. 411 weeks.",
-                         "Why EV to invested capital? ASE is a capital-heavy company, and the market pays for the return it earns on that capital. "
+    V.append(chart_slide("7-1 EV/IC vs ROIC", VAL, "EV/IC is in line with ROIC; P/B is already ahead of ROE",
+                         "Forward multiple (left) vs. forward return (right), weekly, 2019 – 2028E", ev_svg, ev_leg,
+                         "Source: team model (Input_Data Q, R, W, Y, BM, BO; Valuation C31, C96–C97); TWSE weekly closes to 4 Dec 2026. Forecast: model ROIC / ROE (2028 has no 2029E, so it stays at 2028E); multiple = median ratio × return. IC = equity + debt − cash; ROIC = EBIAT incl. inv. income ÷ avg IC. 411 weeks.",
+                         "Why EV to invested capital? ASE is capital-heavy, and the market pays for the return it earns on that capital. The top chart is EV to invested capital against ROIC; the bottom one is price to book against ROE. "
                          f"Click one: the blue line is forward EV over invested capital. The median since 2019 is 1.3 times; today it is {ev_now_txt} times. "
-                         "Click two: the teal line is forward ROIC. It moved from about 10 percent to 17 percent, so the higher multiple is backed by higher returns. "
-                         f"Click three: that is why we value the ratio between the two. Over seven years the market paid a median {EVIC['ratio']:.1f} times ROIC; at 579 it pays {ratio_now:.1f} times, a little above history, so the stock is no longer cheap on this measure; the upside comes from ROIC rising to about 18 percent in 2028."))
+                         "Click two: the teal line is forward ROIC. It moved from about 10 percent to 17 percent, and the dashed part is our model, 18 percent by 2028. So the higher multiple is backed by higher returns. "
+                         f"Click three: the market has paid a median {EVIC['ratio']:.1f} times ROIC; at 579 it pays {ratio_now:.1f} times, close to history. Applied to our 2028 ROIC, the median gives {EVIC['evic']:.2f} times at the end of 2027, our 12-month target. "
+                         f"Click four: price to book against ROE tells the same story, but on book value the stock is already full: {ratio_pb:.1f} times ROE against a {PB_RATIO_MDN:.1f} times median. "
+                         "ROE is lifted by the debt we saw in 6-2, and ROIC is not, so we use EV to invested capital as the primary method."))
     V.append(chart_slide("7-2 EV/IC target", VAL, f"2028E ROIC of {EVIC['roic'] * 100:.0f}% × the {EVIC['ratio']:.1f}× median gives a target EV/IC of {EVIC['evic']:.2f}× and NT${EVIC['tp']:.0f}",
                          "EV/IC vs. ROIC target price, 12 months out (end-2027, on 2028E)", tb_svg, tb_leg,
                          "Source: team model (Valuation rows 78–97, column J = 2028E, the NTM year at the target date; Model (C) rows 50, 138, 142, 265). Price NT$579 = TWSE close on 4 Dec 2026.",
@@ -428,7 +632,31 @@ def build_sections(chart_slide, divider):
 
 
 EXTRA_CSS = """
-/* sections 06-07 (gov_val.py) */
+/* sections 06-08 (gov_val.py) */
+.fig svg .card-bar.c-key{fill:var(--accent)}.fig svg .card-k{font-size:21px;font-weight:800;letter-spacing:.08em;fill:var(--accent)}
+.fig svg .card-big{font-size:36px;font-weight:800;fill:var(--text-1);letter-spacing:-.01em}
+.fig svg .watch{fill:color-mix(in srgb,var(--c3) 14%,#fff)}.fig svg .watch-k{font-size:21px;font-weight:800;letter-spacing:.08em;fill:#b45309}
+.fig svg .rk-head{fill:var(--accent)}.fig svg .rk-head.hl{fill:var(--accent);stroke:var(--c3);stroke-width:6}
+.fig svg .rk-ax{font-size:22px;font-weight:700;fill:var(--text-2)}
+.fig svg .rk-h{font-size:28px;font-weight:800;fill:#fff}.fig svg .rk-hs{font-size:18px;font-weight:600;fill:#dbe3ee}
+.fig svg .rk-eq{font-size:18px;fill:var(--text-3)}
+.fig svg .rk-v{font-size:34px;font-weight:800}.fig svg .rk-p{font-size:18px;font-weight:600}
+.fig svg .rk-v.z-buy,.fig svg .rk-p.z-buy{fill:var(--accent)}.fig svg .rk-v.z-hold,.fig svg .rk-p.z-hold{fill:#b45309}.fig svg .rk-v.z-sell,.fig svg .rk-p.z-sell{fill:#b91c1c}
+.fig svg .rk-anchor{fill:none;stroke:var(--text-1);stroke-width:5}
+.fig svg .rk-ck{font-size:21px;font-weight:800;letter-spacing:.06em;fill:#b45309}
+.fig svg .rk-ct{font-size:30px;font-weight:800;fill:var(--text-1)}
+.fig svg .rk-cs{font-size:22px;font-weight:600;fill:var(--text-2)}.fig svg .rk-cs.b,.fig svg .rk-cs .b{font-weight:800;fill:var(--text-1)}
+
+.fig svg .zone.z-sell{fill:color-mix(in srgb,#b91c1c 18%,#fff)}.fig svg .zone.z-hold{fill:color-mix(in srgb,var(--c3) 22%,#fff)}.fig svg .zone.z-buy{fill:color-mix(in srgb,var(--c1) 18%,#fff)}
+.fig svg .zone-t{font-size:24px;font-weight:800;letter-spacing:.12em}.fig svg .zone-t.z-sell{fill:#b91c1c}.fig svg .zone-t.z-hold{fill:#b45309}.fig svg .zone-t.z-buy{fill:var(--accent)}
+.fig svg .lad-tick{stroke:var(--text-1);stroke-width:3}.fig svg .lad-tick.up{stroke:var(--c2);stroke-dasharray:6 5}
+.fig svg .lad-lab{font-size:23px;font-weight:700;fill:var(--text-1)}.fig svg .lad-lab.up{fill:var(--c2)}
+.fig svg .pin{stroke:var(--accent);stroke-width:4}.fig svg .pin-dot{fill:var(--accent);stroke:#fff;stroke-width:4}
+.fig svg .pin-lab{font-size:34px;font-weight:800;fill:var(--accent);letter-spacing:-.01em}
+.fig svg .card{fill:color-mix(in srgb,var(--bg) 55%,#fff)}
+.fig svg .card-bar.c-sell,.fig svg .card-dot.c-sell{fill:#b91c1c}.fig svg .card-bar.c-hold,.fig svg .card-dot.c-hold{fill:var(--c3)}.fig svg .card-bar.c-up,.fig svg .card-dot.c-up{fill:var(--c2)}
+.fig svg .card-h{font-size:34px;font-weight:800;letter-spacing:.06em}.fig svg .card-h.c-sell{fill:#b91c1c}.fig svg .card-h.c-hold{fill:#b45309}.fig svg .card-h.c-up{fill:var(--c2)}
+.fig svg .card-s{font-size:21px;font-weight:600;fill:var(--text-2)}.fig svg .card-t{font-size:24px;font-weight:600;fill:var(--text-1)}
 .fig svg .sc-row{fill:color-mix(in srgb,var(--bg) 60%,#fff)}.fig svg .sc-row.sc-hl{fill:color-mix(in srgb,var(--c3) 12%,#fff)}
 .fig svg .sc-q{font-size:27px;font-weight:700;fill:var(--text-1)}
 .fig svg .sc-f{font-size:25px;font-weight:600;fill:var(--text-1)}.fig svg .sc-f2{font-size:22px;fill:var(--text-2)}
@@ -446,6 +674,12 @@ EXTRA_CSS = """
 .fig svg .callout-tx.sub{font-weight:500;font-size:22px;fill:#dbe3ee}
 .fig svg .ts-main{fill:none;stroke:var(--c1);stroke-width:4;stroke-linejoin:round}
 .fig svg .ts-roic{fill:none;stroke:var(--c2);stroke-width:4;stroke-linejoin:round}
+.fig svg .ts-main.fc,.fig svg .ts-roic.fc{stroke-dasharray:12 8}
+.fig svg .pn-lab{font-size:22px;font-weight:800;fill:var(--text-1)}
+.fig svg .end-lab{font-size:24px;font-weight:800}.fig svg .end-lab.c1{fill:var(--c1)}.fig svg .end-lab.c2{fill:var(--c2)}
+.fig svg .cd-k{font-size:21px;font-weight:700;fill:#dbe3ee;letter-spacing:.02em}
+.fig svg .cd-big{font-size:56px;font-weight:800;fill:#fff;letter-spacing:-.02em}
+.fig svg .cd-m{font-size:23px;font-weight:700;fill:#fff}.fig svg .cd-s{font-size:20px;fill:#dbe3ee}.fig svg .cd-s.b{font-weight:800;fill:#fff;font-size:22px}
 .fig svg .mdn{stroke-width:2.5;stroke-dasharray:10 7}.fig svg .mdn.c1{stroke:var(--c1);fill:none}.fig svg .mdn.c2{stroke:var(--c2);fill:none}
 .fig svg .mdn-lab{font-size:22px;font-weight:700}.fig svg .mdn-lab.c1,.fig svg .now-lab.c1{fill:var(--c1)}.fig svg .mdn-lab.c2,.fig svg .now-lab.c2{fill:var(--c2)}
 .fig svg .now-lab{font-size:26px;font-weight:800}
@@ -460,3 +694,7 @@ EXTRA_CSS = """
 .fig svg .rng-lab{font-size:22px;fill:var(--text-2)}
 .fig svg .tp-val{font-size:26px;font-weight:700;fill:var(--text-2)}.fig svg .tp-val.main{font-size:30px;font-weight:800;fill:var(--text-1)}
 """
+
+# ------------------------------------------------------------------ appendix A-4 to A-7 (12/08, Q&A back-up for 07 / 7-5)
+from gov_val_appendix import appendix_slides, APPENDIX_CSS  # noqa: E402,F401  (imported last: it reads the constants above)
+EXTRA_CSS += APPENDIX_CSS

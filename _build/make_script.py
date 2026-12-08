@@ -24,7 +24,7 @@ TOTAL_MIN = 15     # presentation length
 
 # Sections included in script.md. Each presenter adds their own section number
 # here when their notes are ready to read out (e.g. "06").
-INCLUDE = ["04", "05", "06", "07"]
+INCLUDE = ["04", "05", "06", "07", "08"]
 
 # Who presents each section (section number -> name).
 SPEAKERS = {
