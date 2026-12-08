@@ -717,10 +717,10 @@
       "section": "03",
       "label": "3-9 Strong Cash Generation Supports Capacity Expansion",
       "title": "Strong Cash Generation Supports Capacity Expansion",
-      "image": "assets/investment-thesis-pptx/slide-14.png",
-      "image_sha256": "91121755c0c8a470c205da14cf1e5bcb59fbffcc0d8f1c451bcce61222fbf37a",
-      "svg": "assets/investment-thesis-pptx/slide-14.svg",
-      "svg_sha256": "e4876abfbe8eff679d80ca775d3cdb06a926f7ed9040e3e69d2b6f8d111066df",
+      "image": "assets/investment-thesis-pptx/slide-14-bn.png",
+      "image_sha256": "729f47f7355d9c7fcb6af67a5b16ae8289e3d7fd7793dbad2c684d681f504a66",
+      "svg": "assets/investment-thesis-pptx/slide-14-bn.svg",
+      "svg_sha256": "d83a7e550b0e19be6411641dd5ec04f2c1c7f7039e6b2fc9672ebf4603aa85ac",
       "text": [
         "ASE TECHNOLOGY HOLDING  /  LEAP-DRIVEN EARNINGS GROWTH",
         "14 / 14",
@@ -778,6 +778,176 @@
           "width": 107.68,
           "height": 27.04
         }
+      ],
+      "render_source": {
+        "path": "_build/source/ASE_Investment_Thesis_Final_bn.pptx",
+        "sha256": "6acea68d7b0fecb949ae9dfa4c86078245fc1c7adaf515202f1a132ef3a5692d",
+        "edit": "Left chart: convert NT$mn to NT$bn; divide by 1000 and round half up to whole billions. Plot geometry and right-side commentary unchanged.",
+        "changes": [
+          {
+            "shape_id": 8,
+            "old": "NT$ mn",
+            "new": "NT$ bn"
+          },
+          {
+            "shape_id": 19,
+            "old": "-200,000",
+            "new": "-200"
+          },
+          {
+            "shape_id": 21,
+            "old": "-100,000",
+            "new": "-100"
+          },
+          {
+            "shape_id": 23,
+            "old": "0",
+            "new": "0"
+          },
+          {
+            "shape_id": 25,
+            "old": "100,000",
+            "new": "100"
+          },
+          {
+            "shape_id": 27,
+            "old": "200,000",
+            "new": "200"
+          },
+          {
+            "shape_id": 29,
+            "old": "300,000",
+            "new": "300"
+          },
+          {
+            "shape_id": 31,
+            "old": "400,000",
+            "new": "400"
+          },
+          {
+            "shape_id": 47,
+            "old": "32,482",
+            "new": "32"
+          },
+          {
+            "shape_id": 48,
+            "old": "40,658",
+            "new": "41"
+          },
+          {
+            "shape_id": 49,
+            "old": "93,521",
+            "new": "94"
+          },
+          {
+            "shape_id": 50,
+            "old": "155,193",
+            "new": "155"
+          },
+          {
+            "shape_id": 51,
+            "old": "197,502",
+            "new": "198"
+          },
+          {
+            "shape_id": 61,
+            "old": "90,788",
+            "new": "91"
+          },
+          {
+            "shape_id": 62,
+            "old": "142,249",
+            "new": "142"
+          },
+          {
+            "shape_id": 63,
+            "old": "203,927",
+            "new": "204"
+          },
+          {
+            "shape_id": 64,
+            "old": "274,295",
+            "new": "274"
+          },
+          {
+            "shape_id": 65,
+            "old": "358,402",
+            "new": "358"
+          },
+          {
+            "shape_id": 75,
+            "old": "6,879",
+            "new": "7"
+          },
+          {
+            "shape_id": 76,
+            "old": "-23,395",
+            "new": "-23"
+          },
+          {
+            "shape_id": 77,
+            "old": "-167,573",
+            "new": "-168"
+          },
+          {
+            "shape_id": 78,
+            "old": "-133,405",
+            "new": "-133"
+          },
+          {
+            "shape_id": 79,
+            "old": "14,702",
+            "new": "15"
+          }
+        ]
+      },
+      "rendered_text": [
+        "ASE TECHNOLOGY HOLDING  /  LEAP-DRIVEN EARNINGS GROWTH",
+        "14 / 14",
+        "Strong Cash Generation Supports Capacity Expansion",
+        "Net Income, OCF & FCF",
+        "NT$ bn",
+        "Net Income",
+        "OCF",
+        "FCF",
+        "-200",
+        "-100",
+        "0",
+        "100",
+        "200",
+        "300",
+        "400",
+        "2024",
+        "2025",
+        "2026E",
+        "2027E",
+        "2028E",
+        "32",
+        "41",
+        "94",
+        "155",
+        "198",
+        "91",
+        "142",
+        "204",
+        "274",
+        "358",
+        "7",
+        "-23",
+        "-168",
+        "-133",
+        "15",
+        "2024–25 actuals  |  2026–28E model estimates (dashed lines)",
+        "Source: 3711_Model_Alltime.xlsx, Model (C), rows 35, 163, 166, 171, 173. FCF = OCF + investing cash flow.",
+        "Strong Operating Cash Flow",
+        "NT$358bn",
+        "2028E  |  2.5× vs. 2025A",
+        "Investment-driven Cash Outflow",
+        "NT$400bn",
+        "Peak CapEx in 2027E",
+        "Free Cash Flow Recovery",
+        "+NT$14.7bn",
+        "FCF Turns Positive in 2028E"
       ]
     }
   ],
