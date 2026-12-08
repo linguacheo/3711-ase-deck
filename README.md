@@ -87,5 +87,36 @@ git merge main                # 把別人已合併的最新內容帶進來
 | `_build/data/company_economics_source.json` | 既有模型圖表的歷史資料與來源，供追溯使用 |
 | `_build/data/model_line_snapshot.json` | 指定 `_line.xlsx` 模型的數字快照、來源儲存格與檔案 SHA-256 |
 | `_build/shoot.sh`、`shoot_deck.sh` | 用 headless Chrome 截圖檢查（樣張／本體） |
+| `assets/appendix_<名字>/` | 每位組員放**附錄（Appendix）**素材的資料夾：照片、資料和頁面需求（見下方「附錄素材資料夾」） |
 
 `data-fx` 可用：`rise`（預設）、`fade`、`grow-y`（長條長高）、`grow-x`、`draw`（線條畫出）、`count`（數字跳動，配 `data-to`）、`pop`。
+
+## 附錄素材資料夾（`assets/appendix_<名字>/`）
+
+每位組員在 `assets/` 下有一個自己的資料夾，名字用英文小寫，**只放簡報最後附錄（Appendix）要用的東西**。正文各段（00–09）的內容不要放這裡，照原本的方式寫在 `_build/build_deck.py` 或各段的 build 程式裡。
+
+附錄要用的照片、圖表和資料都放進去，再請 AI 依照這些檔案轉成附錄頁。這個資料夾裡的檔案就是那幾頁附錄的參照來源。
+
+| 資料夾 | 組員 |
+|---|---|
+| `assets/appendix_lin/` | 林冠丞 |
+| `assets/appendix_ben/` | Ben |
+| `assets/appendix_kevin/` | 黃振維 |
+
+還沒有資料夾的組員，照 `appendix_<英文名字小寫>` 自己建一個，複製別人的 `notes.md` 過去，並在上表加一列。
+
+### 放什麼
+
+- **照片、圖片**：PNG、JPG、SVG，例如截圖、產品照、別人報告裡的圖。
+- **資料**：Excel、CSV。請在 `notes.md` 寫明用哪張工作表、哪個範圍。
+- **`notes.md`**：寫清楚每一頁要什麼，格式見檔案裡的範本：放在哪一段、標題（一句結論）、用哪些檔案、要呈現什麼、動畫順序、來源、講稿。
+
+檔名用英文或數字，不要有空格，例如 `risk_2023_chart.png`。來源寫在 `notes.md`，標記方式和全組一樣，分【官方】【報導】【推論】。
+
+### 請 AI 轉成投影片
+
+照「協作規則」開自己的分支，再對 AI 說：「依照 `assets/appendix_<名字>/notes.md` 做附錄頁」。AI 會把內容寫進 `_build/build_deck.py`，加在附錄（A-1 之後）裡，再重建 `index.html`。
+
+- 圖片在投影片裡用相對路徑引用，例如 `assets/appendix_ben/xxx.png`，所以**放進來以後不要改檔名、不要搬位置**。
+- 投影片已經用到的檔案不要刪掉。要換圖就用同一個檔名覆蓋。
+- 只改自己的資料夾，不要動別人的。
