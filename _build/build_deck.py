@@ -135,7 +135,7 @@ def xintec_chart():
     inh = COWOS_INHOUSE[2:] + [COWOS_29["inhouse"]]
     xin = COWOS_XINTEC[2:] + [COWOS_29["xintec"]]
     n = len(yrs)
-    x0, x1, y0, ymax = 90, 1250, 40, 3500
+    x0, x1, y0, ymax = 90, 1480, 40, 3500   # 12/08: widened from 1250 to fill the card
     sy = lambda v: AXIS_Y1 - (AXIS_Y1 - y0) * v / ymax
     bw, gap = 170, (x1 - x0) / n
     cx = [x0 + gap * (k + .5) for k in range(n)]
@@ -280,10 +280,10 @@ SHARE_STACK = [
 
 def share_chart():
     o = svg_open("Share of global OSAT market by company, 2023 to 2028E")
-    x0, x1, y0, ymax = 70, 1210, 40, 100
+    x0, x1, y0, ymax = 70, 1450, 40, 100   # 12/08: widened from 1210 (bw 124) to fill the card
     n = len(SHARE_YEARS)
     gap = (x1 - x0) / n
-    bw = 124
+    bw = 140
     cx = [x0 + gap * (k + .5) for k in range(n)]
     sy = lambda v: AXIS_Y1 - (AXIS_Y1 - y0) * v / ymax
     y_axis(o, x0, x1, sy, (0, 25, 50, 75, 100), lambda v: f"{v}%")
