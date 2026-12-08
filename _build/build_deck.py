@@ -184,43 +184,52 @@ def xintec_chart():
 # ------------------------------------------------------------------ 5-2 peer screen (TrendForce top six; revenue = 1-3Q26 actuals)
 # ASE ATM: model Sales-buildup BP19:BR19 / quarterly FX BP102:BR102; LEAP: BP8:BR8 / same FX.
 # Peers: 3711_同業營收預測.xlsx 輸入 D5:D8 (RMB / 7.129, NT$ / 31.167, the FX the model uses for 2026E peers); Amkor C13:C15.
-PEERS = [  # name, 1-3Q26 revenue US$bn, what it mainly does, where it meets ASE's AI work, verdict, step
-    ("ASE (ATM)", 12.2, "#1; LEAP US$2.8bn in 1–3Q26", "TSMC CoWoS oS + full-process", "", 0),
-    ("Amkor", 5.6, "Mobile 46% of sales; Apple 30%", "In TSMC 3DFabric; 2.5D, 11 customers", "Main rival", 5),
-    ("JCET", 4.3, "2.5D ramping; no TSMC link disclosed", "Domestic sales +22%, overseas +5%", "Different customers", 2),
-    ("TFME", 3.5, "AMD's main OSAT (80%+ of its work)", "Large CPU FCBGA; no 2.5D disclosed", "Different product", 3),
-    ("Huatian", 2.4, "63.5% of sales in China", "Mostly local customers", "Domestic market", 1),
-    ("Powertech", 2.2, "Memory ~48% of sales (3Q26)", "Panel-level fan-out, volume from 2027", "Different track", 4),
+PEERS = [  # name, 1-3Q26 revenue US$bn, verdict, reason (before, key difference, after), step (0 = always shown)
+    ("ASE (ATM)", 12.2, "Benchmark", ("", "TSMC CoWoS oS + full-process", "; LEAP US$2.8bn in 1–3Q26"), 0),
+    ("Amkor", 5.6, "Main rival", ("", "In TSMC 3DFabric", "; 2.5D for 11 customers; US plant from 2028"), 5),
+    ("JCET", 4.3, "Different customers", ("2.5D ramping, but ", "no TSMC link disclosed", "; growth is domestic"), 2),
+    ("TFME", 3.5, "Different product", ("AMD's main OSAT, but ", "large CPUs, no 2.5D disclosed", ""), 3),
+    ("Huatian", 2.4, "Domestic market", ("", "63.5% of sales in China", "; mostly local customers"), 1),
+    ("Powertech", 2.2, "Different track", ("", "Memory ~48% of sales", "; panel-level fan-out only from 2027"), 4),
 ]
 
 
 def peer_chart():
-    o = svg_open("TrendForce top six OSATs: what each does and where it meets ASE's AI work")
-    cols = [(24, "Company"), (360, "1–3Q26"), (400, "Main business"), (860, "Where it meets ASE's AI work"), (1590, "Verdict")]
-    y0, rh = 44, 80
-    for x, h in cols:
-        anc = "end" if h in ("1–3Q26", "Verdict") else "start"
-        o.append(f'<text class="colhead" x="{x}" y="{y0}" text-anchor="{anc}">{h}</text>')
-    o.append(f'<text class="colhead" x="360" y="{y0 + 26}" text-anchor="end">rev. US$bn</text>')
-    for k, (name, rev, what, meet, verdict, step) in enumerate(PEERS):
-        yt = y0 + 40 + k * rh
+    """12/08 redesign v2: all six start in contention. Each click strikes one peer out (row fades, red line
+    through it, bar turns grey) and shows the verdict with its key difference highlighted; the last click
+    marks Amkor as the one left standing."""
+    o = svg_open("TrendForce top six OSATs by 1-3Q26 revenue, screened one by one against ASE's AI packaging")
+    xn, xb, xr = 24, 200, 880          # name, bar start, verdict column
+    scale = 560 / PEERS[0][1]
+    y0, rh, bh = 62, 80, 40
+    o.append(f'<text class="colhead" x="{xb}" y="44">1–3Q26 revenue, US$bn</text>'
+             f'<text class="colhead" x="{xr}" y="44">Why it is, or is not, a head-on rival</text>')
+    for k, (name, rev, verdict, (pre, key, post), step) in enumerate(PEERS):
+        yt = y0 + k * rh
         yc = yt + rh / 2
-        main = name.startswith("ASE")
-        o.append(f'<line class="divider-line" x1="0" x2="1600" y1="{yt:.0f}" y2="{yt:.0f}"/>')
-        if step == 5:
-            o.append(f'<rect class="zone" data-step="5" data-fx="fade" x="0" y="{yt:.0f}" width="1600" height="{rh}"/>')
-        o.append(f'<text class="pt-name{" lab-ase" if main else ""}" x="24" y="{yc + 9:.0f}">{name}</text>'
-                 f'<text class="mval" x="360" y="{yc + 9:.0f}" text-anchor="end">{rev:.1f}</text>'
-                 f'<text class="pt-sub" x="400" y="{yc + 8:.0f}">{what}</text>'
-                 f'<text class="pt-sub" x="860" y="{yc + 8:.0f}">{meet}</text>')
-        if verdict:
-            w = 15 + 12.2 * len(verdict)
-            chip = "chip chip-main" if step == 5 else "chip"
-            o.append(f'<g class="{chip}" data-step="{step}" data-fx="pop" data-delay=".2">'
-                     f'<rect x="{1590 - w:.0f}" y="{yc - 22:.0f}" width="{w:.0f}" height="44" rx="22"/>'
-                     f'<text x="{1590 - w / 2:.0f}" y="{yc + 8:.0f}" text-anchor="middle">{verdict}</text></g>')
-            if step < 5:   # screened out: grey the row
-                o.append(f'<rect class="veil" data-step="{step}" data-fx="fade" x="0" y="{yt + 1:.0f}" width="{1590 - w - 16:.0f}" height="{rh - 2}"/>')
+        w = rev * scale
+        ase, rival = step == 0, step == 5
+        out = not ase and not rival
+        if k:
+            o.append(f'<line class="divider-line" x1="0" x2="1600" y1="{yt:.0f}" y2="{yt:.0f}"/>')
+        if rival:
+            o.append(f'<rect class="zone" data-step="5" data-fx="fade" x="0" y="{yt + 1:.0f}" width="1600" height="{rh - 2}"/>')
+        o.append(f'<text class="pt-name{" lab-ase" if ase else ""}" x="{xn}" y="{yc + 9:.0f}">{name}</text>')
+        o.append(f'<rect class="seg {"c1" if ase else "p1"}" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"><title>{name}: US${rev:.1f}bn</title></rect>')
+        o.append(f'<text class="mval" x="{xb + w + 14:.1f}" y="{yc + 9:.0f}">{rev:.1f}</text>')
+        if rival:
+            o.append(f'<rect class="seg ps-rival" data-step="5" data-fx="fade" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>')
+        if out:   # struck out: fade the left half, grey the bar, draw a line through name, bar and value
+            xe = xb + w + 80
+            o.append(f'<g data-step="{step}" data-fx="fade">'
+                     f'<rect class="seg p4" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>'
+                     f'<rect class="ps-veil" x="0" y="{yt + 1:.0f}" width="{xe + 10:.0f}" height="{rh - 2}"/></g>')
+            o.append(f'<line class="ps-strike" data-step="{step}" data-fx="draw" data-delay=".15" x1="{xn - 8}" x2="{xe:.0f}" y1="{yc:.0f}" y2="{yc:.0f}"/>')
+        attrs = "" if ase else f' data-step="{step}" data-fx="{"pop" if rival else "rise"}" data-delay=".35"'
+        vcls = "ps-verdict " + ("ps-ase" if ase else "ps-main" if rival else "ps-out")
+        tag = "" if not out else '<tspan class="ps-tag">OUT · </tspan>'
+        o.append(f'<g{attrs}><text class="{vcls}" x="{xr}" y="{yc - 6:.0f}">{tag}{verdict}</text>'
+                 f'<text class="ps-reason" x="{xr}" y="{yc + 26:.0f}">{pre}<tspan class="ps-key{" ps-key-out" if out else ""}">{key}</tspan>{post}</text></g>')
     o.append('</svg>')
     return '\n'.join(o), ''
 
@@ -422,7 +431,7 @@ def build():
                          "Source: team model (Market share rows 59–68); Gartner (outsourced OSAT, 2023–24); 2025 extrapolated; 2026E+ = ASE ATM + 9 listed top-10 peers + others (team estimates). Rest of top 10 = PTI, Huatian, Hana Micron, KYEC, ChipMOS.",
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-2 Peer screen", K3, "Among the top six OSATs, Amkor looks like the only head-on rival for ASE's AI work",
-                         "TrendForce top six OSATs: what each mainly does and where it meets ASE's AI packaging (team view)", peer_svg, "",
+                         "TrendForce top six OSATs: revenue, and whether each meets ASE in AI packaging (team view)", peer_svg, "",
                          "Source: 1–3Q26 revenue: ASE ATM from team model (Sales-buildup rows 19 and 8 at quarterly FX); peers from company 3Q26 reports (RMB 7.129, NT$ 31.167 per US$, as in the team model); Amkor 10-K and investor day; JCET 2025 annual report p.11–16; TFME 2025 annual report p.14–22; Huatian 2025 annual report; Powertech 3Q26 call (product mix; panel-level fan-out volume target 2027); TSMC 3DFabric Alliance list. Verdicts are the team's judgement.",
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
@@ -502,6 +511,11 @@ EXTRA_CSS = """
 .fig svg .chip text{font-size:22px}.fig svg .callout-tx{font-size:22px}
 .fig svg .zone-lab{font-size:21px}.fig svg .axis-title{font-size:22px}
 .fig svg .pt-sub{font-size:22px}.fig svg .anno-sub{font-size:23px;fill:var(--text-2)}
+.fig svg .ps-verdict{font-size:24px;font-weight:700;fill:var(--text-1)}.fig svg .ps-verdict.ps-ase{fill:var(--c1)}.fig svg .ps-verdict.ps-main{fill:var(--accent);font-size:26px}
+.fig svg .ps-verdict.ps-out{fill:#b42318}.fig svg .ps-tag{font-weight:800;letter-spacing:.04em}
+.fig svg .ps-reason{font-size:22px;fill:var(--text-2)}.fig svg .ps-key{font-weight:700;fill:var(--text-1)}.fig svg .ps-key-out{fill:#b42318}
+.fig svg .seg.ps-rival{fill:var(--accent)}.fig svg .ps-veil{fill:#fff;fill-opacity:.6}
+.fig svg .ps-strike{stroke:#b42318;stroke-width:4;stroke-linecap:round}
 .s-full .fig svg .guide-lab{font-size:22px}
 .s-divider .dv-stat .cap{font-size:28px}
 /* one text column for every divider and placeholder, whatever the number's width */
