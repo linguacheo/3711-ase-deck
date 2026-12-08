@@ -181,25 +181,27 @@ def xintec_chart():
     return '\n'.join(o), legend
 
 
-# ------------------------------------------------------------------ 5-2 peer screen (TrendForce top six; revenue = model Market share G9, G49-G53)
-PEERS = [  # name, 2025 revenue US$bn, what it mainly does, where it meets ASE's AI work, verdict, step
-    ("ASE (ATM)", 12.4, "#1; LEAP US$1.6bn in 2025", "TSMC CoWoS oS + full-process", "", 0),
-    ("Amkor", 6.7, "Mobile 46% of sales; Apple 30%", "In TSMC 3DFabric; 2.5D, 11 customers", "Main rival", 5),
-    ("JCET", 5.5, "2.5D ramping; no TSMC link disclosed", "Domestic sales +22%, overseas +5%", "Different customers", 2),
-    ("TFME", 3.9, "AMD's main OSAT (80%+ of its work)", "Large CPU FCBGA; no 2.5D disclosed", "Different product", 3),
-    ("Powertech", 2.4, "Memory ~48% of sales (3Q26)", "Panel-level fan-out, volume from 2027", "Different track", 4),
+# ------------------------------------------------------------------ 5-2 peer screen (TrendForce top six; revenue = 1-3Q26 actuals)
+# ASE ATM: model Sales-buildup BP19:BR19 / quarterly FX BP102:BR102; LEAP: BP8:BR8 / same FX.
+# Peers: 3711_同業營收預測.xlsx 輸入 D5:D8 (RMB / 7.129, NT$ / 31.167, the FX the model uses for 2026E peers); Amkor C13:C15.
+PEERS = [  # name, 1-3Q26 revenue US$bn, what it mainly does, where it meets ASE's AI work, verdict, step
+    ("ASE (ATM)", 12.2, "#1; LEAP US$2.8bn in 1–3Q26", "TSMC CoWoS oS + full-process", "", 0),
+    ("Amkor", 5.6, "Mobile 46% of sales; Apple 30%", "In TSMC 3DFabric; 2.5D, 11 customers", "Main rival", 5),
+    ("JCET", 4.3, "2.5D ramping; no TSMC link disclosed", "Domestic sales +22%, overseas +5%", "Different customers", 2),
+    ("TFME", 3.5, "AMD's main OSAT (80%+ of its work)", "Large CPU FCBGA; no 2.5D disclosed", "Different product", 3),
     ("Huatian", 2.4, "63.5% of sales in China", "Mostly local customers", "Domestic market", 1),
+    ("Powertech", 2.2, "Memory ~48% of sales (3Q26)", "Panel-level fan-out, volume from 2027", "Different track", 4),
 ]
 
 
 def peer_chart():
     o = svg_open("TrendForce top six OSATs: what each does and where it meets ASE's AI work")
-    cols = [(24, "Company"), (360, "2025 rev."), (400, "Main business"), (860, "Where it meets ASE's AI work"), (1590, "Verdict")]
-    y0, rh = 44, 86
+    cols = [(24, "Company"), (360, "1–3Q26"), (400, "Main business"), (860, "Where it meets ASE's AI work"), (1590, "Verdict")]
+    y0, rh = 44, 80
     for x, h in cols:
-        anc = "end" if h in ("2025 rev.", "Verdict") else "start"
+        anc = "end" if h in ("1–3Q26", "Verdict") else "start"
         o.append(f'<text class="colhead" x="{x}" y="{y0}" text-anchor="{anc}">{h}</text>')
-    o.append(f'<text class="colhead" x="360" y="{y0 + 26}" text-anchor="end">US$bn</text>')
+    o.append(f'<text class="colhead" x="360" y="{y0 + 26}" text-anchor="end">rev. US$bn</text>')
     for k, (name, rev, what, meet, verdict, step) in enumerate(PEERS):
         yt = y0 + 40 + k * rh
         yc = yt + rh / 2
@@ -421,7 +423,7 @@ def build():
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-2 Peer screen", K3, "Among the top six OSATs, Amkor looks like the only head-on rival for ASE's AI work",
                          "TrendForce top six OSATs: what each mainly does and where it meets ASE's AI packaging (team view)", peer_svg, "",
-                         "Source: revenue from team model (Market share G9, G49–G53); Amkor 10-K and investor day; JCET 2025 annual report p.11–16; TFME 2025 annual report p.14–22; Huatian 2025 annual report; Powertech 3Q26 call (product mix; panel-level fan-out volume target 2027); TSMC 3DFabric Alliance list. Verdicts are the team's judgement.",
+                         "Source: 1–3Q26 revenue: ASE ATM from team model (Sales-buildup rows 19 and 8 at quarterly FX); peers from company 3Q26 reports (RMB 7.129, NT$ 31.167 per US$, as in the team model); Amkor 10-K and investor day; JCET 2025 annual report p.11–16; TFME 2025 annual report p.14–22; Huatian 2025 annual report; Powertech 3Q26 call (product mix; panel-level fan-out volume target 2027); TSMC 3DFabric Alliance list. Verdicts are the team's judgement.",
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Threats by timing and impact on ASE: competition, plus data-centre demand (team view)", thr_svg, "",

@@ -45,7 +45,7 @@ First, TSMC. Click one: this is the back-end of TSMC's CoWoS, the final packagin
 
 ### 中文標題
 
-2027E 全製程片數約三分之二來自伺服器 CPU
+日月光 2027E 全製程片數約三分之二來自伺服器 CPU
 
 ### English
 

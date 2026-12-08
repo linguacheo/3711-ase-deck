@@ -66,8 +66,8 @@ First, TSMC. Click one: this is the back-end of TSMC's CoWoS, the final packagin
 
 **第 19 頁 · 4-2 Full-process customers**
 
-> 標題：Server CPUs are about two thirds of 2027E full-process wafers  
-> 中文：2027E 全製程片數約三分之二來自伺服器 CPU
+> 標題：Server CPUs are about two thirds of ASE’s 2027E full-process wafers  
+> 中文：日月光 2027E 全製程片數約三分之二來自伺服器 CPU
 
 **English**
 
