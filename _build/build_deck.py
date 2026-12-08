@@ -213,23 +213,30 @@ def peer_chart():
         if k:
             o.append(f'<line class="divider-line" x1="0" x2="1600" y1="{yt:.0f}" y2="{yt:.0f}"/>')
         if rival:
-            o.append(f'<rect class="zone" data-step="5" data-fx="fade" x="0" y="{yt + 1:.0f}" width="1600" height="{rh - 2}"/>')
+            o.append(f'<rect class="zone" data-step="5" data-fx="fade" data-delay="1.2" x="0" y="{yt + 1:.0f}" width="1600" height="{rh - 2}"/>')
         o.append(f'<text class="pt-name{" lab-ase" if ase else ""}" x="{xn}" y="{yc + 9:.0f}">{name}</text>')
         o.append(f'<rect class="seg {"c1" if ase else "p1"}" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"><title>{name}: US${rev:.1f}bn</title></rect>')
         o.append(f'<text class="mval" x="{xb + w + 14:.1f}" y="{yc + 9:.0f}">{rev:.1f}</text>')
         if rival:
-            o.append(f'<rect class="seg ps-rival" data-step="5" data-fx="fade" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>')
-        if out:   # struck out: fade the left half, grey the bar, draw a line through name, bar and value
+            o.append(f'<rect class="seg ps-rival" data-step="5" data-fx="fade" data-delay="1.2" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>')
+        # one click per peer: first what the company does (key fact in bold), then ~1.2 s later the verdict
+        # and, for screened-out peers, the strike-through; Amkor instead turns navy
+        late = 1.2
+        if out:
             xe = xb + w + 80
-            o.append(f'<g data-step="{step}" data-fx="fade">'
+            o.append(f'<g data-step="{step}" data-fx="fade" data-delay="{late}">'
                      f'<rect class="seg p4" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>'
                      f'<rect class="ps-veil" x="0" y="{yt + 1:.0f}" width="{xe + 10:.0f}" height="{rh - 2}"/></g>')
-            o.append(f'<line class="ps-strike" data-step="{step}" data-fx="draw" data-delay=".15" x1="{xn - 8}" x2="{xe:.0f}" y1="{yc:.0f}" y2="{yc:.0f}"/>')
-        attrs = "" if ase else f' data-step="{step}" data-fx="{"pop" if rival else "rise"}" data-delay=".35"'
+            o.append(f'<line class="ps-strike" data-step="{step}" data-fx="draw" data-delay="{late}" x1="{xn - 8}" x2="{xe:.0f}" y1="{yc:.0f}" y2="{yc:.0f}"/>')
+        desc = f'<text class="ps-reason" x="{xr}" y="{yc - 8:.0f}">{pre}<tspan class="ps-key">{key}</tspan>{post}</text>'
         vcls = "ps-verdict " + ("ps-ase" if ase else "ps-main" if rival else "ps-out")
-        tag = "" if not out else '<tspan class="ps-tag">OUT · </tspan>'
-        o.append(f'<g{attrs}><text class="{vcls}" x="{xr}" y="{yc - 6:.0f}">{tag}{verdict}</text>'
-                 f'<text class="ps-reason" x="{xr}" y="{yc + 26:.0f}">{pre}<tspan class="ps-key{" ps-key-out" if out else ""}">{key}</tspan>{post}</text></g>')
+        tag = '<tspan class="ps-tag">OUT  </tspan>' if out else ""
+        verd = f'<text class="{vcls}" x="{xr}" y="{yc + 26:.0f}">{tag}{verdict}</text>'
+        if ase:
+            o.append(desc + verd)
+        else:
+            o.append(f'<g data-step="{step}" data-fx="rise">{desc}</g>')
+            o.append(f'<g data-step="{step}" data-fx="{"pop" if rival else "rise"}" data-delay="{late + .2:.1f}">{verd}</g>')
     o.append('</svg>')
     return '\n'.join(o), ''
 
@@ -512,8 +519,8 @@ EXTRA_CSS = """
 .fig svg .zone-lab{font-size:21px}.fig svg .axis-title{font-size:22px}
 .fig svg .pt-sub{font-size:22px}.fig svg .anno-sub{font-size:23px;fill:var(--text-2)}
 .fig svg .ps-verdict{font-size:24px;font-weight:700;fill:var(--text-1)}.fig svg .ps-verdict.ps-ase{fill:var(--c1)}.fig svg .ps-verdict.ps-main{fill:var(--accent);font-size:26px}
-.fig svg .ps-verdict.ps-out{fill:#b42318}.fig svg .ps-tag{font-weight:800;letter-spacing:.04em}
-.fig svg .ps-reason{font-size:22px;fill:var(--text-2)}.fig svg .ps-key{font-weight:700;fill:var(--text-1)}.fig svg .ps-key-out{fill:#b42318}
+.fig svg .ps-verdict.ps-out{fill:var(--text-1)}.fig svg .ps-tag{font-size:19px;font-weight:800;letter-spacing:.1em;fill:#b42318}
+.fig svg .ps-reason{font-size:22px;fill:var(--text-2)}.fig svg .ps-key{font-weight:700;fill:var(--text-1)}
 .fig svg .seg.ps-rival{fill:var(--accent)}.fig svg .ps-veil{fill:#fff;fill-opacity:.6}
 .fig svg .ps-strike{stroke:#b42318;stroke-width:4;stroke-linecap:round}
 .s-full .fig svg .guide-lab{font-size:22px}
