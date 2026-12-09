@@ -74,9 +74,12 @@ def gov_scorecard():
     for k, (step, q, f1, f2, verdict, vcls, seats) in enumerate(rows):
         y = top + k * rh
         hl = ' sc-hl' if vcls == "v-flag" else ''
+        # 12/10: the five questions are there on entry; each click brings the answers
+        row = f'<rect class="sc-row%s" x="20" y="{y}" width="1560" height="{rh - 10}" rx="10"/><text class="sc-q" x="{xq}" y="{y + 52}">{q}</text>'
+        o.append(row % '')
+        if hl:
+            o.append(f'<g data-step="{step}" data-fx="fade" data-delay="0">{row % hl}</g>')
         o.append(f'<g data-step="{step}" data-fx="rise" data-delay="{(k % 2) * .15:.2f}">'
-                 f'<rect class="sc-row{hl}" x="20" y="{y}" width="1560" height="{rh - 10}" rx="10"/>'
-                 f'<text class="sc-q" x="{xq}" y="{y + 52}">{q}</text>'
                  f'<text class="sc-f" x="{xf}" y="{y + 36}">{f1}</text>'
                  f'<text class="sc-f2" x="{xf}" y="{y + 68}">{f2}</text>'
                  f'<rect class="vchip {vcls}" x="{xv}" y="{y + 20}" width="170" height="44" rx="22"/>'
@@ -90,7 +93,7 @@ def gov_scorecard():
     o.append('</svg>')
     legend = ('<span><i style="background:var(--accent)"></i>Chang family seat</span>'
               '<span><i style="background:var(--muted)"></i>Other executive</span>'
-              '<span><i style="background:var(--c2)"></i>Independent</span>')
+              '<span><i style="background:var(--c1)"></i>Independent</span>')
     return '\n'.join(o), legend
 
 
@@ -106,15 +109,18 @@ def dividend_chart():
     n = 8                                                   # 2019-2026 actual only
     x0, x1, ymin, ymax, ytop = 110, 1130, -200, 100, 40
     sy = lambda v: ytop + (ymax - v) / (ymax - ymin) * (AXIS_Y1 - ytop)
-    sp = lambda p: sy(ymin * (1 - p))                       # right axis: payout 0% at the bottom, 100% at the zero line
+    sp = lambda p: sy(ymin + (-40 - ymin) * p)              # right axis: payout 0% at the bottom, 100% just below the zero line (12/09: not on it)
     gap = (x1 - x0) / n
     bw = 46
     cx = [x0 + gap * (k + .5) for k in range(n)]
     for v in (-200, -150, -100, -50, 0, 50, 100):
         o.append(f'<line class="gridline" x1="{x0}" x2="{x1}" y1="{sy(v):.1f}" y2="{sy(v):.1f}"/>'
                  f'<text class="axis" x="{x0 - 16}" y="{sy(v) + 7:.1f}" text-anchor="end">{v}</text>')
+    # 12/09 polish: an orange axis rule shows the payout scale covers only the lower part of the plot
+    o.append(f'<line class="ax-pay-rule" data-step="2" data-fx="fade" data-delay="0" x1="{x1 + 4}" x2="{x1 + 4}" y1="{sp(0):.1f}" y2="{sp(1):.1f}"/>')
     for p in (0, .25, .5, .75, 1):
-        o.append(f'<text class="axis ax-pay" data-step="2" data-fx="fade" x="{x1 + 14}" y="{sp(p) + 7:.1f}">{p * 100:.0f}%</text>')
+        o.append(f'<line class="ax-pay-rule" data-step="2" data-fx="fade" data-delay="0" x1="{x1 + 4}" x2="{x1 + 10}" y1="{sp(p):.1f}" y2="{sp(p):.1f}"/>'
+                 f'<text class="axis ax-pay" data-step="2" data-fx="fade" data-delay="0" x="{x1 + 16}" y="{sp(p) + 7:.1f}">{p * 100:.0f}%</text>')
     o.append(f'<line class="baseline" x1="{x0}" x2="{x1}" y1="{sy(0):.1f}" y2="{sy(0):.1f}"/>')
     for k in range(n):
         o.append(f'<text class="axis" x="{cx[k]:.1f}" y="{AXIS_Y1 + 38}" text-anchor="middle">{YEARS10[k]}</text>')
@@ -133,10 +139,10 @@ def dividend_chart():
         if k == 7:   # 2026: 1Q-3Q actual (solid) + 4Q estimate (light)
             ya = sy(FCF26_ACT)
             o.append(f'<g data-step="3" data-fx="fade" data-delay="{k * .06:.2f}">'
-                     f'<rect class="seg c2 fcf" x="{cx[k] + 2:.1f}" y="{sy(0):.1f}" width="{bw}" height="{ya - sy(0):.1f}"><title>2026 · FCF 1Q-3Q actual: NT${FCF26_ACT:.1f}bn</title></rect>'
-                     f'<rect class="seg c2 fcf est" x="{cx[k] + 2:.1f}" y="{ya:.1f}" width="{bw}" height="{sy(v) - ya:.1f}"><title>2026 · FCF 4Q estimate: NT${v - FCF26_ACT:.1f}bn</title></rect></g>')
+                     f'<rect class="seg c1 fcf" x="{cx[k] + 2:.1f}" y="{sy(0):.1f}" width="{bw}" height="{ya - sy(0):.1f}"><title>2026 · FCF 1Q-3Q actual: NT${FCF26_ACT:.1f}bn</title></rect>'
+                     f'<rect class="seg c1 fcf est" x="{cx[k] + 2:.1f}" y="{ya:.1f}" width="{bw}" height="{sy(v) - ya:.1f}"><title>2026 · FCF 4Q estimate: NT${v - FCF26_ACT:.1f}bn</title></rect></g>')
             continue
-        o.append(f'<rect class="seg c2 fcf" data-step="3" data-fx="fade" data-delay="{k * .06:.2f}" x="{cx[k] + 2:.1f}" '
+        o.append(f'<rect class="seg c1 fcf" data-step="3" data-fx="fade" data-delay="{k * .06:.2f}" x="{cx[k] + 2:.1f}" '
                  f'y="{y:.1f}" width="{bw}" height="{max(h, 1.5):.1f}"><title>{YEARS10[k]} · free cash flow: NT${v:.1f}bn</title></rect>')
     o.append(f'<text class="val" data-step="3" data-fx="fade" data-delay=".7" x="{cx[4] + bw / 2 + 2:.1f}" y="{sy(FCF[4]) - 12:.1f}" '
              f'text-anchor="middle">{FCF[4]:.0f}</text>')
@@ -145,13 +151,13 @@ def dividend_chart():
                  f'text-anchor="middle">{FCF[k]:.0f}</text>')
     # step 3: the gap 2024-2026 (dividends above FCF)
     xa, xb = cx[5] - bw - 14, cx[7] + bw + 14
-    o.append(f'<rect class="fczone" data-step="3" data-fx="fade" data-delay=".9" x="{xa:.1f}" y="{ytop}" width="{xb - xa:.1f}" height="{AXIS_Y1 - ytop}"/>')
+    o.append(f'<rect class="fczone" data-step="3" data-fx="fade" data-delay=".4" x="{xa:.1f}" y="{ytop}" width="{xb - xa:.1f}" height="{AXIS_Y1 - ytop}"/>')
     # step 2: payout ratio, % of prior-year net income (right axis)
     ks = [k for k in range(n) if PAYOUT[k] is not None]
     px = lambda k: cx[k] - bw / 2 - 2
     pts = ' '.join(f'{px(k):.1f},{sp(PAYOUT[k]):.1f}' for k in ks)
-    o.append(f'<polyline class="ln-pay" data-step="2" data-fx="draw" points="{pts}"/>')
-    g = '<g data-step="2" data-fx="fade" data-delay=".8">'
+    o.append(f'<polyline class="ln-pay" data-step="2" data-fx="draw" data-delay=".1" points="{pts}"/>')
+    g = '<g data-step="2" data-fx="fade" data-delay=".75">'
     for k in ks:
         g += f'<circle class="dot-pay" cx="{px(k):.1f}" cy="{sp(PAYOUT[k]):.1f}" r="7"><title>{YEARS10[k]} · payout {PAYOUT[k] * 100:.0f}%</title></circle>'
     for k in (1, 3, 7):
@@ -159,7 +165,7 @@ def dividend_chart():
     o.append(g + '</g>')
     # right panel. step 3: net debt so far (fact). step 4: the "if" (2027E, no new debt)
     lx = x1 + 110
-    o.append(f'<g data-step="3" data-fx="rise" data-delay="1.1"><text class="axis-title" x="{lx}" y="{sy(90):.1f}">Net debt, NT$bn</text>'
+    o.append(f'<g data-step="3" data-fx="rise" data-delay=".7"><text class="axis-title" x="{lx}" y="{sy(90):.1f}">Net debt, NT$bn</text>'
              f'<text class="nd-big" x="{lx}" y="{sy(50):.1f}">{NET_DEBT[4]:.0f} → {NET_DEBT[7]:.0f}</text>'
              f'<text class="anno-sub" x="{lx}" y="{sy(28):.1f}">2023 → 2026</text></g>')
     o.append(f'<g data-step="4" data-fx="rise" data-delay=".2"><text class="axis-title" x="{lx}" y="{sy(-55):.1f}">2027E payout with no new debt</text>'
@@ -167,8 +173,8 @@ def dividend_chart():
              f'<text class="anno-sub" x="{lx}" y="{sy(-117):.1f}">vs. 70% today</text></g>')
     o.append('</svg>')
     legend = ('<span><i style="background:var(--accent)"></i>Cash dividends paid</span>'
-              '<span><i style="background:var(--c2)"></i>Free cash flow</span>'
-              '<span><i style="background:var(--c2);opacity:.4"></i>4Q26 estimate</span>'
+              '<span><i style="background:var(--c1)"></i>Free cash flow</span>'
+              '<span><i style="background:var(--c1);opacity:.4"></i>4Q26 estimate</span>'
               '<span><i class="ln" style="background:var(--c3)"></i>Payout (right)</span>')
     return '\n'.join(o), legend
 
@@ -218,16 +224,16 @@ def valuation_history_chart():
                  f'<text class="mdn-lab c1" x="{sx("2019-03-01"):.1f}" y="{sl(mdn_m) + 44:.1f}">Median {mdn_m:.1f}×</text></g>')   # today's dot removed 12/08 (the card on the right gives today's ratio)
         # return: history + model forecast
         g.append(f'<path class="ts-roic" data-step="{b}" data-fx="draw" d="{p_r}"><title>Fwd {name_r}</title></path>')
-        g.append(f'<path class="ts-roic fc" data-step="{b}" data-fx="draw" data-delay=".6" d="{f_r}"><title>{name_r}, team model</title></path>')
-        g.append(f'<g data-step="{b}" data-fx="fade" data-delay="1"><circle class="dot-now c2" cx="{xt:.1f}" cy="{sr(r_t):.1f}" r="8"/>'
+        g.append(f'<path class="ts-roic fc" data-step="{b}" data-fx="fade" data-delay=".6" d="{f_r}"><title>{name_r}, team model</title></path>')
+        g.append(f'<g data-step="{b}" data-fx="fade" data-delay=".7"><circle class="dot-now c2" cx="{xt:.1f}" cy="{sr(r_t):.1f}" r="8"/>'
                  f'<text class="end-lab c2" x="{xt:.1f}" y="{sr(r_t) - 18:.1f}" text-anchor="middle">{r_t * 100:.1f}%</text></g>')
         # multiple implied at the median ratio, and the ratio callout
-        g.append(f'<path class="ts-main fc" data-step="{c}" data-fx="draw" d="{f_m}"><title>{name_m} at the median {mdn_ratio:.1f}× {name_r}</title></path>')
-        g.append(f'<g data-step="{c}" data-fx="fade" data-delay=".7"><circle class="dot-now c1" cx="{xt:.1f}" cy="{sl(m_t):.1f}" r="8"/>'
+        g.append(f'<path class="ts-main fc" data-step="{c}" data-fx="fade" data-delay=".1" d="{f_m}"><title>{name_m} at the median {mdn_ratio:.1f}× {name_r}</title></path>')
+        g.append(f'<g data-step="{c}" data-fx="fade" data-delay=".3"><circle class="dot-now c1" cx="{xt:.1f}" cy="{sl(m_t):.1f}" r="8"/>'
                  f'<text class="end-lab c1" x="{xt:.1f}" y="{sl(m_t) + 34:.1f}" text-anchor="middle">{m_t:.2f}×</text></g>')
         # ratio card (right column)
         cx_, cw, cy, ch = x1 + 96, W - x1 - 104, top, bot - top
-        g.append(f'<g data-step="{c}" data-fx="pop" data-delay=".3"><rect class="callout-bg" x="{cx_}" y="{cy}" width="{cw}" height="{ch}" rx="12"/>'
+        g.append(f'<g data-step="{c}" data-fx="pop" data-delay=".6"><rect class="callout-bg" x="{cx_}" y="{cy}" width="{cw}" height="{ch}" rx="12"/>'
                  f'<text class="cd-k" x="{cx_ + 22}" y="{cy + 36}">{name_m} ÷ {name_r}</text>'
                  f'<text class="cd-big" x="{cx_ + 22}" y="{cy + 96}">{q_now:.1f}×</text>'
                  f'<text class="cd-s" x="{cx_ + 190}" y="{cy + 94}">at NT$579</text>'
@@ -254,7 +260,7 @@ def valuation_history_chart():
             o.append(f'<line class="tick" x1="{sx(f"{yr}-01-01"):.1f}" x2="{sx(f"{yr}-01-01"):.1f}" y1="532" y2="542"/>')
     o.append('</svg>')
     legend = ('<span><i class="ln" style="background:var(--c1)"></i>EV/IC · P/B</span>'
-              '<span><i class="ln" style="background:var(--c2)"></i>ROIC · ROE</span>'
+              '<span><i class="ln" style="background:var(--text-1)"></i>ROIC · ROE</span>'
               '<span><i class="ln dash"></i>Median</span>'
               '<span><i class="ln dash" style="border-color:var(--c1)"></i>Forecast</span>')
     return '\n'.join(o), legend, q_ev, q_pb, pb_t
@@ -298,7 +304,7 @@ def target_build_chart():
              f'<text class="lane-sub" x="{bx0}" y="{by + bh + 44}">÷ {e["shares"]:,.0f}mn diluted shares (4Q28E)</text></g>')
     tx = 1260
     o.append(f'<g data-step="3" data-fx="pop" data-delay=".8"><text class="colhead" x="{tx}" y="{by - 26}">Target price</text>'
-             f'<text class="tp-big" x="{tx}" y="{by + 80}">{nt(e["tp"])}</text>'
+             f'<text class="tp-big" data-step="3" data-fx="count" data-delay=".8" data-from="{PRICE:.0f}" data-to="{e["tp"]:.0f}" data-prefix="NT$" x="{tx}" y="{by + 80}">{nt(e["tp"])}</text>'
              f'<text class="lane-sub" x="{tx}" y="{by + bh + 44}">+{(e["tp"] / PRICE - 1) * 100:.0f}% vs {nt(PRICE)}</text></g>')
     o.append('</svg>')
     return '\n'.join(o), ''
@@ -324,7 +330,7 @@ def dcf_chart():
     o.append(f'<line class="baseline" x1="{x0}" x2="{x1}" y1="{sy(0):.1f}" y2="{sy(0):.1f}"/>')
     for k, (yname, v) in enumerate(zip(DCF_YEARS, FCFF)):
         y, h = (sy(v), sy(0) - sy(v)) if v >= 0 else (sy(0), sy(v) - sy(0))
-        cls = "c1" if k < 2 else "c2"
+        cls = "c1" if k < 2 else "navy"
         o.append(f'<text class="axis" x="{cx[k]:.1f}" y="{AXIS_Y1 + 38}" text-anchor="middle">{yname}</text>')
         o.append(f'<rect class="seg {cls}" data-step="1" data-fx="fade" data-delay="{k * .08:.2f}" x="{cx[k] - bw / 2:.1f}" y="{y:.1f}" '
                  f'width="{bw}" height="{h:.1f}"><title>{yname} · FCFF NT${v:.1f}bn</title></rect>')
@@ -336,7 +342,7 @@ def dcf_chart():
     o.append(f'<text class="colhead" x="{rx}" y="20">Enterprise value, NT$bn</text>')
     y_pv = AXIS_Y1 - d["pv_fcff"] * rs
     y_tv = y_pv - d["pv_tv"] * rs
-    o.append(f'<g data-step="2" data-fx="grow-y"><rect class="seg c2" x="{rx}" y="{y_pv:.1f}" width="{rw}" height="{d["pv_fcff"] * rs:.1f}"/>'
+    o.append(f'<g data-step="2" data-fx="grow-y"><rect class="seg navy" x="{rx}" y="{y_pv:.1f}" width="{rw}" height="{d["pv_fcff"] * rs:.1f}"/>'
              f'<rect class="seg c1" x="{rx}" y="{y_tv:.1f}" width="{rw}" height="{d["pv_tv"] * rs:.1f}"/></g>'
              f'<line class="baseline" x1="{rx - 20}" x2="{rx + rw + 20}" y1="{AXIS_Y1}" y2="{AXIS_Y1}"/>')
     o.append(f'<g data-step="2" data-fx="fade" data-delay=".6">'
@@ -355,7 +361,7 @@ def dcf_chart():
              f'<text class="callout-tx sub" x="720" y="{sy(-25) + 76:.1f}" text-anchor="middle">EV/IC target {nt(TP["evic"])}: gap {(d["tp"] / TP["evic"] - 1) * 100:.1f}%</text></g>')
     o.append('</svg>')
     legend = ('<span><i style="background:var(--c1)"></i>Stage I · team model, 2027–28E</span>'
-              '<span><i style="background:var(--c2)"></i>Stage II · fade to long run, 2029–33E</span>')
+              '<span><i style="background:var(--text-1)"></i>Stage II · fade to long run, 2029–33E</span>')
     return '\n'.join(o), legend
 
 
@@ -403,45 +409,51 @@ RATING = dict(price=579.0, buy=637.0, tp=657.0)   # BUY >= +10% (579 x 1.10 = 63
 
 
 def conclusion_chart():
+    """12/10: BUY is the only solid block; a card fills when its point is spoken; the risks sit under one orange rule."""
     r = RATING
-    v0, v1, x0, x1, yb, hb = 540, 720, 120, 1480, 96, 60
-    px = lambda v: x0 + (v - v0) / (v1 - v0) * (x1 - x0)
+    v0, v1, W1, yb, hb = 560, 700, 1600, 66, 58
+    px = lambda v: (v - v0) / (v1 - v0) * W1
     o = svg_open("Rating bands for ASE and the three key points behind the BUY")
     # step 1: the price ladder, today's price and our target
     g = '<g data-step="1" data-fx="fade">'
-    for a, b, cls, lab in ((v0, r["price"], "z-sell", "SELL"), (r["price"], r["buy"], "z-hold", "HOLD"), (r["buy"], v1, "z-buy", "BUY")):
-        g += (f'<rect class="zone {cls}" x="{px(a):.1f}" y="{yb}" width="{px(b) - px(a):.1f}" height="{hb}"/>'
-              f'<text class="zone-t {cls}" x="{(px(a) + px(min(b, r["tp"]))) / 2:.1f}" y="{yb + 40}" text-anchor="middle">{lab}</text>')
-    for v, lab in ((r["price"], f"Today NT${r['price']:.0f}"), (r["buy"], f"+10% · NT${r['buy']:.0f}")):
-        g += (f'<line class="lad-tick" x1="{px(v):.1f}" x2="{px(v):.1f}" y1="{yb - 6}" y2="{yb + hb + 12}"/>'
-              f'<text class="lad-lab" x="{px(v):.1f}" y="{yb + hb + 40}" text-anchor="middle">{lab}</text>')
-    g += '</g>'
-    o.append(g)
+    for a, b, fill, col, size, lab in (
+            (v0, r["price"], "color-mix(in srgb,#b91c1c 10%,#fff)", "#b91c1c", 24, "SELL"),
+            (r["price"], r["buy"], "color-mix(in srgb,var(--c3) 12%,#fff)", "var(--c3)", 24, "HOLD"),
+            (r["buy"], v1, "var(--c1)", "#fff", 30, "BUY")):
+        g += (f'<rect x="{px(a):.1f}" y="{yb}" width="{px(b) - px(a):.1f}" height="{hb}" style="fill:{fill}"/>'
+              f'<text class="zone-t" x="{px(a) + 24:.1f}" y="{yb + hb / 2 + size * .36:.1f}" style="fill:{col};font-size:{size}px">{lab}</text>')
+    for v, lab, st in ((r["price"], f"Today NT${r['price']:.0f}", ""), (r["buy"], f"+10% · NT${r['buy']:.0f}", "fill:var(--text-2);font-weight:600")):
+        g += (f'<line class="lad-tick" x1="{px(v):.1f}" x2="{px(v):.1f}" y1="{yb - 6}" y2="{yb + hb + 12}" style="stroke-width:2"/>'
+              f'<text class="lad-lab" x="{px(v):.1f}" y="{yb + hb + 42}" text-anchor="middle" style="{st}">{lab}</text>')
+    o.append(g + '</g>')
     xt = px(r["tp"])
-    o.append(f'<g data-step="1" data-fx="pop" data-delay=".4"><line class="pin" x1="{xt:.1f}" x2="{xt:.1f}" y1="{yb - 46}" y2="{yb + hb}"/>'
-             f'<circle class="pin-dot" cx="{xt:.1f}" cy="{yb + hb / 2}" r="13"/>'
-             f'<text class="pin-lab" x="{xt + 18:.1f}" y="{yb - 20}">Target NT${r["tp"]:.0f} (+{(r["tp"] / r["price"] - 1) * 100:.0f}%)</text></g>')
-    # steps 2-4: the three key points (sections 03-05)
-    top, ch, w = 238, 238, 440
+    o.append(f'<g data-step="1" data-fx="pop" data-delay=".4"><line x1="{xt:.1f}" x2="{xt:.1f}" y1="50" y2="{yb}" style="stroke:var(--c1);stroke-width:4"/>'
+             f'<line x1="{xt:.1f}" x2="{xt:.1f}" y1="{yb}" y2="{yb + hb}" style="stroke:#fff;stroke-width:4"/>'
+             f'<circle cx="{xt:.1f}" cy="{yb + hb / 2}" r="12" style="fill:#fff;stroke:var(--c1);stroke-width:4"/>'
+             f'<text class="pin-lab" x="{xt:.1f}" y="40" text-anchor="middle">Target NT${r["tp"]:.0f} (+{(r["tp"] / r["price"] - 1) * 100:.0f}%)</text></g>')
+    # steps 2-4: outlined cards on entry; each click fills one
+    top, ch, w, gap = 208, 260, 517, 24.5
     cards = [
-        (0.0, 120, "1 · LEAP GROWTH", "18% vs. 16.4%", ["LEAP growth lifts earnings", "and ATM margins"]),
-        (0.15, 580, "2 · LEAP SUSTAINABILITY", "Outsourcing stays", ["TSMC outsourcing sustains", "LEAP demand"]),
-        (0.30, 1040, "3 · COMPETITORS", "+11 pp share by 2028E", ["ASE's scale and technology", "widen its lead over peers"]),
+        ("1 · LEAP GROWTH", 'ROIC 18%<tspan class="card-sub"> vs. 16.4% priced in</tspan>', ["LEAP growth lifts earnings", "and ATM margins"]),
+        ("2 · LEAP SUSTAINABILITY", "Outsourcing stays", ["TSMC outsourcing sustains", "LEAP demand"]),
+        ("3 · COMPETITORS", "+11 pp share by 2028E", ["ASE's scale and technology", "widen its lead over peers"]),
     ]
-    for delay, x, head, big, lines in cards:   # 12/09: the three cards come in together on click 2
-        c = (f'<g data-step="2" data-fx="rise" data-delay="{delay:.2f}"><rect x="{x}" y="{top}" width="{w}" height="2" style="fill:var(--text-1)"/>'
-             f'<text class="card-k" x="{x + 28}" y="{top + 56}">{head}</text>'
-             f'<text class="card-big" x="{x + 28}" y="{top + 110}">{big}</text>')
-        for k, ln in enumerate(lines):
-            c += f'<text class="card-t" x="{x + 28}" y="{top + 162 + k * 38}">{ln}</text>'
+    for n, (head, big, lines) in enumerate(cards):
+        x = n * (w + gap)
+        box = f'<rect x="{x}" y="{top}" width="{w}" height="{ch}" rx="10" style="fill:%s;stroke:#c9d3e0;stroke-width:1.5"/><text class="card-k" x="{x + 32}" y="{top + 54}" style="fill:%s">{head}</text>'
+        o.append(f'<g data-step="1" data-fx="fade" data-delay="{.2 + n * .08:.2f}">{box % ("#fff", "var(--text-2)")}</g>')
+        o.append(f'<g data-step="{n + 2}" data-fx="fade" data-delay="0">{box % ("#e9eef5", "var(--c1)")}</g>')
+        c = f'<g data-step="{n + 2}" data-fx="rise" data-delay=".1"><text class="card-big cc" x="{x + 32}" y="{top + 120}">{big}</text>'
+        for q, ln in enumerate(lines):
+            c += f'<text class="card-t cc" x="{x + 32}" y="{top + 182 + q * 40}">{ln}</text>'
         o.append(c + '</g>')
-    # step 3: what we watch (7-5 risk, 6-2 dividend)
-    ys = top + ch + 22
-    o.append(f'<g data-step="3" data-fx="fade"><rect class="watch" x="120" y="{ys}" width="1360" height="64" rx="10"/>'
-             f'<text class="watch-k" x="148" y="{ys + 42}">WHAT WE WATCH</text>'
-             f'<text class="card-t" x="380" y="{ys + 42}">Mainstream ATM demand (a 2023 repeat → ~NT$484) · a 70% dividend still funded with debt</text></g>')
+    # last step: what we watch (8-1 risk, 6-2 dividend)
+    ys = top + ch + 46
+    o.append(f'<g data-step="5" data-fx="fade"><rect x="0" y="{ys}" width="{W1}" height="3" style="fill:var(--c3)"/>'
+             f'<text class="watch-k" x="32" y="{ys + 58}">WHAT WE WATCH</text>'
+             f'<text class="card-t cc" x="290" y="{ys + 58}">Mainstream ATM demand (a 2023 repeat → ~NT$484) · a 70% dividend still funded with debt</text></g>')
     o.append('</svg>')
-    return '\n'.join(o)
+    return chr(10).join(o)
 
 
 # ------------------------------------------------------------------ 7-5 risk: 2023-type stress test (before 08)
@@ -470,32 +482,32 @@ def risk_chart():
     o = svg_open("2028E target price by mainstream ATM growth and full-process utilization")
     gx, gw, cw, top, hh, rh, gap, r0 = 250, 1010, 168, 108, 60, 82, 6, 46
     band = lambda v: "z-buy" if v >= r["buy"] else ("z-hold" if v >= r["price"] else "z-sell")
-    # step 1: axes and the grid
-    g = ['<g data-step="1" data-fx="fade">',
+    # step 1: axes, then the grid fills from our case (top left) to the worst case (bottom right), one diagonal at a time (12/10)
+    wave = lambda d: f'<g data-step="1" data-fx="fade" data-delay="{d * .1:.2f}">'
+    g = ['<g data-step="1" data-fx="fade" data-delay="0">',
          f'<text class="rk-ax" x="{gx}" y="{top - 70}">Mainstream ATM revenue, 2028 vs. 2027 →</text>',
          f'<text class="rk-ax" x="20" y="{top - 30}">Full-process</text>',
          f'<text class="rk-ax" x="20" y="{top - 2}">utilization ↓</text>',
-         f'<text class="rk-eq" x="20" y="{top + 34}" text-anchor="start">ATM vs. our 2028E</text>']
+         f'<text class="rk-eq" x="20" y="{top + 34}" text-anchor="start">ATM vs. our 2028E</text></g>']
     for j, (lab, tag, cut) in enumerate(RISK_COLS):
         x = gx + j * cw
         cls = " hl" if tag == "2023 actual" else ""
-        g.append(f'<rect class="rk-head{cls}" x="{x}" y="{top - 52}" width="{cw - gap}" height="{hh}" rx="6"/>'
+        g.append(wave(j) + f'<rect class="rk-head{cls}" x="{x}" y="{top - 52}" width="{cw - gap}" height="{hh}" rx="6"/>'
                  f'<text class="rk-h" x="{x + (cw - gap) / 2}" y="{top - 22 if tag else top - 10}" text-anchor="middle">{lab}</text>')
         if tag:
             g.append(f'<text class="rk-hs" x="{x + (cw - gap) / 2}" y="{top + 2}" text-anchor="middle">{tag}</text>')
-        g.append(f'<text class="rk-eq" x="{x + (cw - gap) / 2}" y="{top + 34}" text-anchor="middle">{"0%" if not cut else f"−{cut}%"}</text>')
+        g.append(f'<text class="rk-eq" x="{x + (cw - gap) / 2}" y="{top + 34}" text-anchor="middle">{"0%" if not cut else f"−{cut}%"}</text></g>')
     for i, (lab, tag, cut) in enumerate(RISK_ROWS):
         y = top + r0 + i * rh
         cls = " hl" if tag == "2023 level" else ""
-        g.append(f'<rect class="rk-head{cls}" x="20" y="{y}" width="{gx - 20 - gap}" height="{rh - gap}" rx="6"/>'
+        g.append(wave(i) + f'<rect class="rk-head{cls}" x="20" y="{y}" width="{gx - 20 - gap}" height="{rh - gap}" rx="6"/>'
                  f'<text class="rk-h" x="40" y="{y + 36}">{lab}</text>'
-                 f'<text class="rk-hs" x="40" y="{y + 64}" text-anchor="start">{("2023 · " if tag == "2023 level" else tag + " · ") if tag else ""}{"vol. 0%" if not cut else f"vol. −{cut}%"}</text>')
+                 f'<text class="rk-hs" x="40" y="{y + 64}" text-anchor="start">{("2023 · " if tag == "2023 level" else tag + " · ") if tag else ""}{"vol. 0%" if not cut else f"vol. −{cut}%"}</text></g>')
         for j, v in enumerate(RISK_TP[i]):
             x = gx + j * cw
-            g.append(f'<rect class="zone {band(v)}" x="{x}" y="{y}" width="{cw - gap}" height="{rh - gap}" rx="6"/>'
+            g.append(wave(i + j + 1) + f'<rect class="zone {band(v)}" x="{x}" y="{y}" width="{cw - gap}" height="{rh - gap}" rx="6"/>'
                      f'<text class="rk-v {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 42}" text-anchor="middle">{v}</text>'
-                     f'<text class="rk-p {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 66}" text-anchor="middle">{pct(v / r["price"] - 1)}</text>')
-    g.append('</g>')
+                     f'<text class="rk-p {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 66}" text-anchor="middle">{pct(v / r["price"] - 1)}</text></g>')
     o.append(''.join(g))
     # step 2: the 2023 repeat
     i, j = 3, 4
@@ -548,9 +560,9 @@ def conclusion_slide(chart_slide):
                        "Key points from sections 03–05; risk from 8-1; dividend from 6-2.",
                        f"Our conclusion: BUY, target {r['tp']:.0f}, {up:.0f} percent upside. Click one: anything above {r['buy']:.0f} is BUY, so we are in the BUY zone. "
                        "Click two: economics. New capacity should earn about 18 percent on capital; today's price implies 16.4. "
-                       "Duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. "
-                       "Competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. "
-                       "Click three: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.")
+                       "Click three: duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. "
+                       "Click four: competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. "
+                       "Click five: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.")
 
 
 def build_sections(chart_slide, divider):
@@ -625,7 +637,9 @@ EXTRA_CSS = """
 /* sections 06-08 (gov_val.py) */
 .fig svg .card-bar.c-key{fill:var(--accent)}.fig svg .card-k{font-size:21px;font-weight:800;letter-spacing:.08em;fill:var(--accent)}
 .fig svg .card-big{font-size:36px;font-weight:800;fill:var(--text-1);letter-spacing:-.01em}
-.fig svg .watch{fill:color-mix(in srgb,var(--c3) 14%,#fff)}.fig svg .watch-k{font-size:21px;font-weight:800;letter-spacing:.08em;fill:#b45309}
+.fig svg .card-big.cc{font-size:42px}.fig svg .card-big.cc .card-sub{font-size:26px}.fig svg .card-t.cc{font-size:28px}
+.fig svg .card-big .card-sub{font-size:25px;font-weight:700;fill:var(--text-2)}
+.fig svg .watch{fill:color-mix(in srgb,var(--c3) 18%,#fff);stroke:color-mix(in srgb,var(--c3) 45%,#fff);stroke-width:1.5}.fig svg .watch-k{font-size:21px;font-weight:800;letter-spacing:.08em;fill:#b45309}
 .fig svg .rk-head{fill:var(--accent)}.fig svg .rk-head.hl{fill:var(--accent);stroke:var(--c3);stroke-width:6}
 .fig svg .rk-ax{font-size:22px;font-weight:700;fill:var(--text-2)}
 .fig svg .rk-h{font-size:28px;font-weight:800;fill:#fff}.fig svg .rk-hs{font-size:18px;font-weight:600;fill:#dbe3ee}
@@ -641,46 +655,46 @@ EXTRA_CSS = """
 .fig svg .zone-t{font-size:24px;font-weight:800;letter-spacing:.12em}.fig svg .zone-t.z-sell{fill:#b91c1c}.fig svg .zone-t.z-hold{fill:#b45309}.fig svg .zone-t.z-buy{fill:var(--accent)}
 .fig svg .lad-tick{stroke:var(--text-1);stroke-width:3}.fig svg .lad-tick.up{stroke:var(--c2);stroke-dasharray:6 5}
 .fig svg .lad-lab{font-size:23px;font-weight:700;fill:var(--text-1)}.fig svg .lad-lab.up{fill:var(--c2)}
-.fig svg .pin{stroke:var(--accent);stroke-width:4}.fig svg .pin-dot{fill:var(--accent);stroke:#fff;stroke-width:4}
-.fig svg .pin-lab{font-size:34px;font-weight:800;fill:var(--accent);letter-spacing:-.01em}
+.fig svg .pin{stroke:var(--c1);stroke-width:4}.fig svg .pin-dot{fill:var(--c1);stroke:#fff;stroke-width:4}
+.fig svg .pin-lab{font-size:40px;font-weight:800;fill:var(--c1);letter-spacing:-.01em}
 .fig svg .card{fill:color-mix(in srgb,var(--bg) 55%,#fff)}
 .fig svg .card-bar.c-sell,.fig svg .card-dot.c-sell{fill:#b91c1c}.fig svg .card-bar.c-hold,.fig svg .card-dot.c-hold{fill:var(--c3)}.fig svg .card-bar.c-up,.fig svg .card-dot.c-up{fill:var(--c2)}
 .fig svg .card-h{font-size:34px;font-weight:800;letter-spacing:.06em}.fig svg .card-h.c-sell{fill:#b91c1c}.fig svg .card-h.c-hold{fill:#b45309}.fig svg .card-h.c-up{fill:var(--c2)}
 .fig svg .card-s{font-size:21px;font-weight:600;fill:var(--text-2)}.fig svg .card-t{font-size:24px;font-weight:600;fill:var(--text-1)}
-.fig svg .sc-row{fill:color-mix(in srgb,var(--bg) 60%,#fff)}.fig svg .sc-row.sc-hl{fill:color-mix(in srgb,var(--c3) 12%,#fff)}
+.fig svg .sc-row{fill:#e9eef5;stroke:#c9d3e0;stroke-width:1.5}.fig svg .sc-row.sc-hl{fill:color-mix(in srgb,var(--c3) 18%,#fff);stroke:color-mix(in srgb,var(--c3) 45%,#fff)}
 .fig svg .sc-q{font-size:27px;font-weight:700;fill:var(--text-1)}
 .fig svg .sc-f{font-size:25px;font-weight:600;fill:var(--text-1)}.fig svg .sc-f2{font-size:22px;fill:var(--text-2)}
-.fig svg .vchip.v-ok{fill:var(--c2)}.fig svg .vchip.v-watch{fill:#fff;stroke:var(--c3);stroke-width:2.5}
+.fig svg .vchip.v-ok{fill:var(--c1)}.fig svg .vchip.v-watch{fill:#fff;stroke:var(--c3);stroke-width:2.5}
 .fig svg .vchip.v-neutral{fill:#fff;stroke:var(--text-3);stroke-width:2}.fig svg .vchip.v-flag{fill:var(--c3)}
 .fig svg .vchip-t{font-size:23px;font-weight:800}.fig svg .vchip-t.v-ok,.fig svg .vchip-t.v-flag{fill:#fff}
 .fig svg .vchip-t.v-watch{fill:#b45309}.fig svg .vchip-t.v-neutral{fill:var(--text-2)}
-.fig svg .seat-fam{fill:var(--accent)}.fig svg .seat-mgt{fill:var(--muted)}.fig svg .seat-ind{fill:var(--c2)}
+.fig svg .seat-fam{fill:var(--accent)}.fig svg .seat-mgt{fill:var(--muted)}.fig svg .seat-ind{fill:var(--c1)}
 .fig svg .seg.navy{fill:var(--accent)}
 .fig svg .seg.fcf.est{opacity:.4}
 .fig svg .ln-pay{fill:none;stroke:var(--c3);stroke-width:5;stroke-linejoin:round}
 .fig svg .dot-pay{fill:var(--c3);stroke:var(--bg);stroke-width:3}
-.fig svg .pay-lab{font-size:24px;font-weight:800;fill:var(--c3)}.fig svg .ax-pay{fill:var(--c3)}
+.fig svg .pay-lab{font-size:24px;font-weight:800;fill:var(--c3)}.fig svg .ax-pay{fill:var(--c3)}.fig svg .ax-pay-rule{stroke:var(--c3);stroke-width:2}
 .fig svg .nd-big{font-size:44px;font-weight:800;fill:var(--text-1);letter-spacing:-.02em}
 .fig svg .callout-tx.sub{font-weight:500;font-size:22px;fill:#dbe3ee}
 .fig svg .ts-main{fill:none;stroke:var(--c1);stroke-width:4;stroke-linejoin:round}
-.fig svg .ts-roic{fill:none;stroke:var(--c2);stroke-width:4;stroke-linejoin:round}
+.fig svg .ts-roic{fill:none;stroke:var(--text-1);stroke-width:4;stroke-linejoin:round}
 .fig svg .ts-main.fc,.fig svg .ts-roic.fc{stroke-dasharray:12 8}
 .fig svg .pn-lab{font-size:22px;font-weight:800;fill:var(--text-1)}
-.fig svg .end-lab{font-size:24px;font-weight:800}.fig svg .end-lab.c1{fill:var(--c1)}.fig svg .end-lab.c2{fill:var(--c2)}
+.fig svg .end-lab{font-size:24px;font-weight:800}.fig svg .end-lab.c1{fill:var(--c1)}.fig svg .end-lab.c2{fill:var(--text-1)}
 .fig svg .cd-k{font-size:21px;font-weight:700;fill:#dbe3ee;letter-spacing:.02em}
 .fig svg .cd-big{font-size:56px;font-weight:800;fill:#fff;letter-spacing:-.02em}
 .fig svg .cd-m{font-size:23px;font-weight:700;fill:#fff}.fig svg .cd-s{font-size:20px;fill:#dbe3ee}.fig svg .cd-s.b{font-weight:800;fill:#fff;font-size:22px}
-.fig svg .mdn{stroke-width:2.5;stroke-dasharray:10 7}.fig svg .mdn.c1{stroke:var(--c1);fill:none}.fig svg .mdn.c2{stroke:var(--c2);fill:none}
-.fig svg .mdn-lab{font-size:22px;font-weight:700}.fig svg .mdn-lab.c1,.fig svg .now-lab.c1{fill:var(--c1)}.fig svg .mdn-lab.c2,.fig svg .now-lab.c2{fill:var(--c2)}
+.fig svg .mdn{stroke-width:2.5;stroke-dasharray:10 7}.fig svg .mdn.c1{stroke:var(--c1);fill:none}.fig svg .mdn.c2{stroke:var(--text-1);fill:none}
+.fig svg .mdn-lab{font-size:22px;font-weight:700}.fig svg .mdn-lab.c1,.fig svg .now-lab.c1{fill:var(--c1)}.fig svg .mdn-lab.c2,.fig svg .now-lab.c2{fill:var(--text-1)}
 .fig svg .now-lab{font-size:26px;font-weight:800}
-.fig svg .dot-now{stroke:#fff;stroke-width:3}.fig svg .dot-now.c1{fill:var(--c1)}.fig svg .dot-now.c2{fill:var(--c2)}
-.fig svg .ax-l{fill:var(--c1)}.fig svg .ax-r{fill:var(--c2)}
+.fig svg .dot-now{stroke:#fff;stroke-width:3}.fig svg .dot-now.c1{fill:var(--c1)}.fig svg .dot-now.c2{fill:var(--text-1)}
+.fig svg .ax-l{fill:var(--c1)}.fig svg .ax-r{fill:var(--text-1)}
 .fig svg .tick{stroke:var(--text-3);stroke-width:1.5}
 .fig svg .node.navy{fill:var(--accent)}
 .fig svg .node-big{font-size:38px;font-weight:800;fill:var(--text-1);letter-spacing:-.02em}.fig svg .node-big.on-dark{fill:#fff}
 .fig svg .op{font-size:48px;font-weight:300;fill:var(--text-3)}
 .fig svg .tp-big{font-size:72px;font-weight:800;fill:var(--c1);letter-spacing:-.03em}
-.fig svg .rng{fill:color-mix(in srgb,var(--c1) 16%,transparent)}
+.fig svg .rng{fill:color-mix(in srgb,var(--c1) 26%,transparent)}
 .fig svg .rng-lab{font-size:22px;fill:var(--text-2)}
 .fig svg .tp-val{font-size:26px;font-weight:700;fill:var(--text-2)}.fig svg .tp-val.main{font-size:30px;font-weight:800;fill:var(--text-1)}
 """

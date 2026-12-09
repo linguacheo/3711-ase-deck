@@ -1,9 +1,9 @@
 # Slides：期末簡報（html-ppt + GSAP）
 
-**簡報本體：`index.html`**。段落架構與分工見 `OUTLINE.md`（2026/12/08 改版）。目前共 48 頁。
+**簡報本體：`index.html`**。段落架構與分工見 `OUTLINE.md`（2026/12/08 改版）。目前共 49 頁。
 第 2 段 Company overview：分隔頁＋5 頁；之後放 Investment Thesis 總覽，接著第 3 段 Investment thesis 1 · LEAP growth：分隔頁＋8 頁。正文採用使用者最新指定的 `ASE_Investment_Thesis_Final.pptx`，總覽依使用者要求移到第 3 章前。
 第 4 段 Duration、第 5 段 Competition、第 6 段 Governance、第 7 段 Valuation 保留既有內容。
-01 Conclusion 已依使用者提供的截圖重建：BUY／股價／目標價／上漲空間、4 張財務展望圖，以及 3 句投資論點。市場共識仍是預留頁。既有附錄 A-1～A-7 保留，使用者指定的 `ASE_Appendix.pptx` 4 頁接在簡報最後（導覽標籤 A-8～A-11；原稿頁尾 A1～A4 保留）。
+01 Conclusion 已依使用者提供的截圖重建：BUY／股價／目標價／上漲空間、4 張財務展望圖，以及 3 句投資論點。市場共識仍是預留頁。既有附錄 A-1～A-7 保留，使用者指定的 `ASE_Appendix.pptx` 4 頁接在簡報最後（導覽標籤 A-8～A-12，原稿第 4 頁 12/09 拆成 A-11、A-12；原稿頁尾 A1～A4 保留）。
 Conclusion 由 `_build/conclusion.py` 產生，使用灰藍底、深藍文字、白色區塊；歷史值為灰色、預估值為藍色。財務數字及 4 Dec 2026 股價日期保留截圖口徑，輸入數列與來源圖片雜湊記錄在 `_build/data/conclusion_source.json`，參考圖為 `_build/source/Conclusion_reference.png`。
 
 第 2、3 段由 `_build/company_economics_pptx.py` 讀取原稿匯出頁面；圖表、標題、內文、數字與來源列皆依最新 PPTX 原樣保留。這 14 頁右上角的原稿頁碼依使用者先前要求隱藏，遮罩位置記錄於逐頁來源資料；播放、總覽與講者模式皆適用。追加附錄由 `_build/appendix_pptx.py` 讀取第二份原稿。
@@ -13,6 +13,8 @@ Conclusion 由 `_build/conclusion.py` 產生，使用灰藍底、深藍文字、
 LEAP 營收成長頁左圖同樣以 NT$bn 呈現，營收標籤與刻度保留一位小數；成長率百分比與右側說明不變。此頁使用同一份修訂 PPTX 的 `slide-12-bn.png/svg`，原始營收精度和繪圖位置保留。
 
 其他章節維持風格 J · Navy Card 與 H 樣式分隔頁，以及原有逐步動畫。第 2、3 段則使用指定 PPTX 的原稿版面。
+
+**3-1 3D CoWoS 頁（12/09）**：用 three.js 畫的寫實立體封裝（鏡頭固定不旋轉），第一下拆層加標籤，第二下鏡頭拉近，用藍框框出日月光負責的 WoS（C4 凸塊、基板、BGA 錫球）。程式原始碼在 `_build/cowos3d/cowos3d.src.js`，打包成 `assets/cowos3d.js`（已提交，平常重建簡報不需要 Node）。要改 3D 才需要：在 `_build/cowos3d/` 執行 `npm install` 再 `npm run build`。講者模式預覽、列印與沒有 WebGL 的電腦會自動改顯示原本的平面示意圖。
 
 改內容請改 `_build/build_deck.py` 再執行 `python -I _build/build_deck.py`，不要直接改 `index.html`（會被覆蓋）。
 組員自己的頁面也可以直接寫在 `build_deck.py` 的 `build()` 裡，照 `chart_slide()` 或 `placeholder()` 的格式。

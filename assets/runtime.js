@@ -4,9 +4,8 @@
  * Features:
  *   ← → / space / PgUp PgDn / Home End  navigation
  *   F  fullscreen
- *   S  presenter mode (opens a NEW WINDOW with current/next slide preview + notes + timer)
- *       The original window stays as audience view, synced via BroadcastChannel.
- *       Slide previews use CSS transform:scale() at design resolution for pixel-perfect layout.
+ *   S  show / hide the timer (bottom right; starts at 00:00 the first time)
+ *   R  reset the timer
  *   N  quick notes overlay (bottom drawer)
  *   O  slide overview grid
  *   T  cycle themes (reads data-themes on <html> or <body>)
@@ -198,14 +197,6 @@
     let idx = 0;
     const total = slides.length;
 
-    /* ===== BroadcastChannel for presenter sync ===== */
-    const CHANNEL_NAME = 'html-ppt-presenter-' + location.pathname;
-    let bc;
-    try { bc = new BroadcastChannel(CHANNEL_NAME); } catch(e) { bc = null; }
-
-    // Are we running inside the presenter popup? (legacy flag, now unused)
-    const isPresenterWindow = false;
-
     /* ===== progress bar ===== */
     let bar = document.querySelector('.progress-bar');
     if (!bar) {
@@ -308,7 +299,7 @@
     }
 
     /* ===== navigation ===== */
-    function go(n, fromRemote){
+    function go(n){
       n = Math.max(0, Math.min(total-1, n));
       slides.forEach((s,i) => {
         s.classList.toggle('is-active', i===n);
@@ -326,7 +317,7 @@
 
       // hash
       const hashTarget = '#/'+(n+1);
-      if (location.hash !== hashTarget && !isPresenterWindow) {
+      if (location.hash !== hashTarget) {
         history.replaceState(null,'', hashTarget);
       }
 
@@ -352,26 +343,6 @@
         }
         requestAnimationFrame(tick);
       });
-
-      // Broadcast to other window (audience ↔ presenter)
-      if (!fromRemote && bc) {
-        bc.postMessage({ type: 'go', idx: n });
-      }
-    }
-
-    /* ===== listen for remote navigation / theme changes ===== */
-    if (bc) {
-      bc.onmessage = function(e) {
-        if (!e.data) return;
-        if (e.data.type === 'go' && typeof e.data.idx === 'number') {
-          go(e.data.idx, true);
-        } else if (e.data.type === 'theme' && e.data.name) {
-          /* Sync theme across windows */
-          const i = themes.indexOf(e.data.name);
-          if (i >= 0) themeIdx = i;
-          applyTheme(e.data.name);
-        }
-      };
     }
 
     function toggleNotes(force){ notes.classList.toggle('open', force!==undefined?force:!notes.classList.contains('open')); }
@@ -391,629 +362,28 @@
       }
     }
 
-    /* ========== PRESENTER MODE — Magnetic-card popup window ========== */
-    /* Opens a new window with 4 draggable, resizable cards:
-     *   CURRENT  — iframe(?preview=N)   pixel-perfect preview of current slide
-     *   NEXT     — iframe(?preview=N+1) pixel-perfect preview of next slide
-     *   SCRIPT   — large speaker notes (逐字稿)
-     *   TIMER    — elapsed timer + page counter + controls
-     * Cards remember position/size in localStorage.
-     * Two windows sync via BroadcastChannel.
-     */
-    let presenterWin = null;
-
-    function openPresenterWindow() {
-      if (presenterWin && !presenterWin.closed) {
-        presenterWin.focus();
+    /* ===== timer (S show / hide, R reset) ===== */
+    let timer = null, timerStart = 0;
+    function drawTimer() {
+      const sec = Math.floor((Date.now() - timerStart) / 1000);
+      timer.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+    }
+    function toggleTimer() {
+      if (!timer) {
+        timer = document.createElement('div');
+        timer.className = 'deck-timer';
+        document.body.appendChild(timer);
+        timerStart = Date.now();
+        setInterval(drawTimer, 250);
+        drawTimer();
         return;
       }
-
-      // Build absolute URL of THIS deck file (without hash/query)
-      const deckUrl = location.protocol + '//' + location.host + location.pathname;
-
-      // Collect slide titles + notes (HTML strings)
-      const slideMeta = slides.map((s, i) => {
-        const note = s.querySelector(NOTE_SEL);
-        return {
-          title: s.getAttribute('data-title') ||
-            (s.querySelector('h1,h2,h3')||{}).textContent || ('Slide '+(i+1)),
-          notes: note ? note.innerHTML : ''
-        };
-      });
-
-      /* Capture current theme so presenter previews match the audience */
-      const currentTheme = root.getAttribute('data-theme') || (themes[themeIdx] || '');
-      const presenterHTML = buildPresenterHTML(deckUrl, slideMeta, total, idx, CHANNEL_NAME, currentTheme);
-
-      presenterWin = window.open('', 'html-ppt-presenter', 'width=1280,height=820,menubar=no,toolbar=no');
-      if (!presenterWin) {
-        alert('请允许弹出窗口以使用演讲者视图');
-        return;
-      }
-      presenterWin.document.open();
-      presenterWin.document.write(presenterHTML);
-      presenterWin.document.close();
+      timer.hidden = !timer.hidden;   // it keeps counting while hidden
     }
-
-    function buildPresenterHTML(deckUrl, slideMeta, total, startIdx, channelName, currentTheme) {
-      /* Notes are authored HTML. Escaping "<" keeps a literal </script> in a
-         slide's notes from closing the inline script that carries this JSON —
-         which would kill the whole presenter init. */
-      const embed = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
-      const metaJSON = embed(slideMeta);
-      const deckUrlJSON = embed(deckUrl);
-      const channelJSON = embed(channelName);
-      const themeJSON = embed(currentTheme || '');
-      const storageKey = 'html-ppt-presenter:' + location.pathname;
-
-      // Build the document as a single template string for clarity
-      return `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>Presenter View</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body {
-    width: 100%; height: 100%; overflow: hidden;
-    background: #1a1d24;
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(88,166,255,.04), transparent 50%),
-      radial-gradient(circle at 80% 70%, rgba(188,140,255,.04), transparent 50%);
-    color: #e6edf3;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
-  }
-  /* Stage: positioned area where cards live */
-  #stage { position: absolute; inset: 0; overflow: hidden; }
-
-  /* Magnetic card */
-  .pcard {
-    position: absolute;
-    background: #0d1117;
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 12px;
-    box-shadow: 0 8px 32px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.02);
-    display: flex; flex-direction: column;
-    overflow: hidden;
-    min-width: 180px; min-height: 100px;
-    transition: box-shadow .2s, border-color .2s;
-  }
-
-  /* Default geometry. The cards used to get position and size ONLY from
-     applyLayout(), which runs at the very end of the init — so anything that
-     stopped that script (a blocked inline script under CSP, a stale layout in
-     localStorage, any throw in the wiring above it) left four cards collapsed
-     on top of each other and just the hint bar visible (#14). These rules make
-     the presenter usable with zero JS; applyLayout() overrides them with px. */
-  #card-cur   { left: 16px; top: 16px;
-                width: calc(55% - 24px);  height: calc((100% - 36px) * 0.62 - 16px); }
-  #card-nxt   { left: calc(55% + 8px); top: 16px;
-                width: calc(45% - 24px);  height: calc((100% - 36px) * 0.42 - 16px); }
-  #card-notes { left: calc(55% + 8px); top: calc((100% - 36px) * 0.42 + 8px);
-                width: calc(45% - 24px);  height: calc((100% - 36px) * 0.58 - 16px); }
-  #card-timer { left: 16px; top: calc((100% - 36px) * 0.62 + 8px);
-                width: calc(55% - 24px);  height: calc((100% - 36px) * 0.38 - 16px); }
-
-  .pcard.dragging { box-shadow: 0 16px 48px rgba(0,0,0,.6), 0 0 0 2px rgba(88,166,255,.5); border-color: #58a6ff; transition: none; z-index: 9999; }
-  .pcard.resizing { box-shadow: 0 16px 48px rgba(0,0,0,.6), 0 0 0 2px rgba(63,185,80,.5); border-color: #3fb950; transition: none; z-index: 9999; }
-  .pcard:hover { border-color: rgba(88,166,255,.3); }
-
-  /* Card header (drag handle) */
-  .pcard-head {
-    display: flex; align-items: center; gap: 10px;
-    padding: 8px 12px;
-    background: rgba(255,255,255,.04);
-    border-bottom: 1px solid rgba(255,255,255,.06);
-    cursor: move;
-    user-select: none;
-    flex-shrink: 0;
-  }
-  .pcard-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot-color, #58a6ff); flex-shrink: 0; }
-  .pcard-title {
-    font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
-    font-weight: 700; color: #8b949e; flex: 1;
-  }
-  .pcard-meta { font-size: 11px; color: #6e7681; }
-
-  /* Card body */
-  .pcard-body { flex: 1; position: relative; overflow: hidden; min-height: 0; }
-
-  /* Preview cards (CURRENT/NEXT) — iframe-based pixel-perfect render */
-  .pcard-preview .pcard-body { background: #000; }
-  .pcard-preview iframe {
-    position: absolute; top: 0; left: 0;
-    width: 1920px; height: 1080px;
-    border: none;
-    transform-origin: top left;
-    pointer-events: none;
-    background: transparent;
-  }
-  .pcard-preview .preview-end {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    color: #484f58; font-size: 14px; letter-spacing: .12em;
-  }
-
-  /* Notes card */
-  .pcard-notes .pcard-body {
-    padding: 14px 18px;
-    overflow-y: auto;
-    font-size: 18px; line-height: 1.75;
-    color: #d0d7de;
-    font-family: "Noto Sans SC", -apple-system, sans-serif;
-  }
-  .pcard-notes .pcard-body p { margin: 0 0 .7em 0; }
-  .pcard-notes .pcard-body strong { color: #f0883e; }
-  .pcard-notes .pcard-body em { color: #58a6ff; font-style: normal; }
-  .pcard-notes .pcard-body code {
-    font-family: "SF Mono", monospace; font-size: .9em;
-    background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 4px;
-  }
-  .pcard-notes .empty { color: #484f58; font-style: italic; }
-
-  /* Timer card */
-  .pcard-timer .pcard-body {
-    display: flex; flex-direction: column; gap: 14px;
-    padding: 18px 20px; justify-content: center;
-  }
-  .timer-display {
-    font-family: "SF Mono", "JetBrains Mono", monospace;
-    font-size: 42px; font-weight: 700;
-    color: #3fb950;
-    letter-spacing: .04em;
-    line-height: 1;
-  }
-  .timer-row {
-    display: flex; align-items: center; gap: 12px;
-    font-size: 14px; color: #8b949e;
-  }
-  .timer-row .label { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: #6e7681; }
-  .timer-row .val { color: #e6edf3; font-weight: 600; font-family: "SF Mono", monospace; }
-  .timer-controls { display: flex; gap: 8px; flex-wrap: wrap; }
-  .timer-btn {
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,255,255,.1);
-    color: #e6edf3;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .timer-btn:hover { background: rgba(88,166,255,.15); border-color: #58a6ff; }
-  .timer-btn:active { transform: translateY(1px); }
-
-  /* Resize handle */
-  .pcard-resize {
-    position: absolute; right: 0; bottom: 0;
-    width: 18px; height: 18px;
-    cursor: nwse-resize;
-    background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,.25) 50%, rgba(255,255,255,.25) 60%, transparent 60%, transparent 70%, rgba(255,255,255,.25) 70%, rgba(255,255,255,.25) 80%, transparent 80%);
-    z-index: 5;
-  }
-  .pcard-resize:hover { background: linear-gradient(135deg, transparent 50%, #58a6ff 50%, #58a6ff 60%, transparent 60%, transparent 70%, #58a6ff 70%, #58a6ff 80%, transparent 80%); }
-
-  /* Bottom hint bar */
-  .hint-bar {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: rgba(0,0,0,.6);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(255,255,255,.08);
-    padding: 6px 16px;
-    font-size: 11px; color: #8b949e;
-    display: flex; gap: 18px; align-items: center;
-    z-index: 1000;
-  }
-  .hint-bar kbd {
-    background: rgba(255,255,255,.08);
-    padding: 1px 6px; border-radius: 3px;
-    font-family: "SF Mono", monospace;
-    font-size: 10px;
-    border: 1px solid rgba(255,255,255,.1);
-    color: #e6edf3;
-  }
-  .hint-bar .reset-layout {
-    margin-left: auto;
-    background: transparent; border: 1px solid rgba(255,255,255,.15);
-    color: #8b949e; padding: 3px 10px; border-radius: 4px;
-    font-size: 11px; cursor: pointer; font-family: inherit;
-  }
-  .hint-bar .reset-layout:hover { background: rgba(248,81,73,.15); border-color: #f85149; color: #f85149; }
-
-  body.is-dragging-card * { user-select: none !important; }
-  body.is-dragging-card iframe { pointer-events: none !important; }
-</style>
-</head>
-<body>
-
-<div id="stage">
-  <div class="pcard pcard-preview" id="card-cur" style="--dot-color:#58a6ff">
-    <div class="pcard-head" data-drag>
-      <span class="pcard-dot"></span>
-      <span class="pcard-title">CURRENT</span>
-      <span class="pcard-meta" id="cur-meta">—</span>
-    </div>
-    <div class="pcard-body"><iframe id="iframe-cur"></iframe></div>
-    <div class="pcard-resize" data-resize></div>
-  </div>
-
-  <div class="pcard pcard-preview" id="card-nxt" style="--dot-color:#bc8cff">
-    <div class="pcard-head" data-drag>
-      <span class="pcard-dot"></span>
-      <span class="pcard-title">NEXT</span>
-      <span class="pcard-meta" id="nxt-meta">—</span>
-    </div>
-    <div class="pcard-body"><iframe id="iframe-nxt"></iframe></div>
-    <div class="pcard-resize" data-resize></div>
-  </div>
-
-  <div class="pcard pcard-notes" id="card-notes" style="--dot-color:#f0883e">
-    <div class="pcard-head" data-drag>
-      <span class="pcard-dot"></span>
-      <span class="pcard-title">SPEAKER SCRIPT · 逐字稿</span>
-    </div>
-    <div class="pcard-body" id="notes-body"></div>
-    <div class="pcard-resize" data-resize></div>
-  </div>
-
-  <div class="pcard pcard-timer" id="card-timer" style="--dot-color:#3fb950">
-    <div class="pcard-head" data-drag>
-      <span class="pcard-dot"></span>
-      <span class="pcard-title">TIMER</span>
-    </div>
-    <div class="pcard-body">
-      <div class="timer-display" id="timer-display">00:00</div>
-      <div class="timer-row">
-        <span class="label">Slide</span>
-        <span class="val" id="timer-count">1 / ${total}</span>
-      </div>
-      <div class="timer-controls">
-        <button class="timer-btn" id="btn-prev">← Prev</button>
-        <button class="timer-btn" id="btn-next">Next →</button>
-        <button class="timer-btn" id="btn-reset">⏱ Reset</button>
-      </div>
-    </div>
-    <div class="pcard-resize" data-resize></div>
-  </div>
-</div>
-
-<div class="hint-bar">
-  <span><kbd>← →</kbd> 翻页</span>
-  <span><kbd>R</kbd> 重置计时</span>
-  <span><kbd>Esc</kbd> 关闭</span>
-  <span style="color:#6e7681">拖动卡片头部移动 · 拖动右下角调整大小</span>
-  <button class="reset-layout" id="reset-layout">重置布局</button>
-</div>
-
-<script>
-(function(){
-  var slideMeta = ${metaJSON};
-  var total = ${total};
-  var idx = ${startIdx};
-  var deckUrl = ${deckUrlJSON};
-  var STORAGE_KEY = ${embed(storageKey)};
-  var bc;
-  try { bc = new BroadcastChannel(${channelJSON}); } catch(e) {}
-
-  var iframeCur = document.getElementById('iframe-cur');
-  var iframeNxt = document.getElementById('iframe-nxt');
-  var notesBody = document.getElementById('notes-body');
-  var curMeta = document.getElementById('cur-meta');
-  var nxtMeta = document.getElementById('nxt-meta');
-  var timerDisplay = document.getElementById('timer-display');
-  var timerCount = document.getElementById('timer-count');
-
-  /* Lay the cards out before anything else. This used to be the LAST statement
-     of the init, so every line below it was a single point of failure for the
-     whole presenter's visibility (#14). Function declarations hoist, so this is
-     safe here. */
-  applyLayout(readLayout());
-
-  /* ===== Default card layout ===== */
-  var CARD_IDS = ['card-cur','card-nxt','card-notes','card-timer'];
-  var MIN_W = 180, MIN_H = 100;
-
-  function defaultLayout() {
-    /* A popup that opened minimised or in a background tab can report 0 here;
-       the old code turned that into negative widths, which CSS discards. */
-    var w = Math.max(640, window.innerWidth || 0);
-    var h = Math.max(400, (window.innerHeight || 0) - 36); /* room for hint bar */
-    return {
-      'card-cur':   { x: 16,        y: 16,            w: Math.round(w*0.55) - 24, h: Math.round(h*0.62) - 16 },
-      'card-nxt':   { x: Math.round(w*0.55) + 8, y: 16, w: w - Math.round(w*0.55) - 24, h: Math.round(h*0.42) - 16 },
-      'card-notes': { x: Math.round(w*0.55) + 8, y: Math.round(h*0.42) + 8, w: w - Math.round(w*0.55) - 24, h: h - Math.round(h*0.42) - 16 },
-      'card-timer': { x: 16,        y: Math.round(h*0.62) + 8, w: Math.round(w*0.55) - 24, h: h - Math.round(h*0.62) - 16 }
-    };
-  }
-
-  /* ===== Apply / save / restore layout ===== */
-  function applyLayout(layout) {
-    Object.keys(layout).forEach(function(id){
-      var el = document.getElementById(id);
-      var l = layout[id];
-      if (el && l) {
-        el.style.left = l.x + 'px';
-        el.style.top = l.y + 'px';
-        el.style.width = l.w + 'px';
-        el.style.height = l.h + 'px';
-      }
-    });
-    rescaleAll();
-  }
-  /* A layout restored from localStorage was written against whatever window
-     size the deck was last presented at. Replayed in a smaller window it puts
-     every card off-screen, and there is no way back because the layout is
-     sticky — so clamp it into view and reject anything malformed. */
-  function sanitizeLayout(layout) {
-    if (!layout || typeof layout !== 'object') return null;
-    var vw = Math.max(MIN_W, window.innerWidth || 0);
-    var vh = Math.max(MIN_H, window.innerHeight || 0);
-    var out = {};
-    for (var i = 0; i < CARD_IDS.length; i++) {
-      var l = layout[CARD_IDS[i]];
-      if (!l) return null;
-      var cw = Math.min(Math.max(+l.w || 0, MIN_W), vw);
-      var ch = Math.min(Math.max(+l.h || 0, MIN_H), vh);
-      var cx = Math.min(Math.max(+l.x || 0, 0), Math.max(0, vw - MIN_W));
-      var cy = Math.min(Math.max(+l.y || 0, 0), Math.max(0, vh - 40));
-      if (!isFinite(cw) || !isFinite(ch) || !isFinite(cx) || !isFinite(cy)) return null;
-      out[CARD_IDS[i]] = { x: cx, y: cy, w: cw, h: ch };
-    }
-    return out;
-  }
-  function readLayout() {
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
-    return sanitizeLayout(saved) || defaultLayout();
-  }
-  function saveLayout() {
-    var layout = {};
-    CARD_IDS.forEach(function(id){
-      var el = document.getElementById(id);
-      if (el) {
-        layout[id] = {
-          x: parseInt(el.style.left,10) || 0,
-          y: parseInt(el.style.top,10) || 0,
-          w: parseInt(el.style.width,10) || 300,
-          h: parseInt(el.style.height,10) || 200
-        };
-      }
-    });
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(layout)); } catch(e) {}
-  }
-
-  /* ===== iframe rescale to fit card body ===== */
-  function rescaleIframe(iframe) {
-    if (!iframe || iframe.style.display === 'none') return;
-    var body = iframe.parentElement;
-    var cw = body.clientWidth, ch = body.clientHeight;
-    if (!cw || !ch) return;
-    var s = Math.min(cw / 1920, ch / 1080);
-    iframe.style.transform = 'scale(' + s + ')';
-    /* Center the scaled iframe in the body */
-    var sw = 1920 * s, sh = 1080 * s;
-    iframe.style.left = Math.max(0, (cw - sw) / 2) + 'px';
-    iframe.style.top = Math.max(0, (ch - sh) / 2) + 'px';
-  }
-  function rescaleAll() {
-    rescaleIframe(iframeCur);
-    rescaleIframe(iframeNxt);
-  }
-  window.addEventListener('resize', rescaleAll);
-
-  /* ===== Drag (move card by header) ===== */
-  document.querySelectorAll('[data-drag]').forEach(function(handle){
-    handle.addEventListener('mousedown', function(e){
-      if (e.button !== 0) return;
-      var card = handle.closest('.pcard');
-      if (!card) return;
-      e.preventDefault();
-      card.classList.add('dragging');
-      document.body.classList.add('is-dragging-card');
-      var startX = e.clientX, startY = e.clientY;
-      var startL = parseInt(card.style.left,10) || 0;
-      var startT = parseInt(card.style.top,10)  || 0;
-      function onMove(ev){
-        var nx = Math.max(0, Math.min(window.innerWidth - 100, startL + ev.clientX - startX));
-        var ny = Math.max(0, Math.min(window.innerHeight - 50, startT + ev.clientY - startY));
-        card.style.left = nx + 'px';
-        card.style.top = ny + 'px';
-      }
-      function onUp(){
-        card.classList.remove('dragging');
-        document.body.classList.remove('is-dragging-card');
-        document.removeEventListener('mousemove', onMove);
-        document.removeEventListener('mouseup', onUp);
-        saveLayout();
-      }
-      document.addEventListener('mousemove', onMove);
-      document.addEventListener('mouseup', onUp);
-    });
-  });
-
-  /* ===== Resize (drag bottom-right corner) ===== */
-  document.querySelectorAll('[data-resize]').forEach(function(handle){
-    handle.addEventListener('mousedown', function(e){
-      if (e.button !== 0) return;
-      var card = handle.closest('.pcard');
-      if (!card) return;
-      e.preventDefault(); e.stopPropagation();
-      card.classList.add('resizing');
-      document.body.classList.add('is-dragging-card');
-      var startX = e.clientX, startY = e.clientY;
-      var startW = parseInt(card.style.width,10)  || card.offsetWidth;
-      var startH = parseInt(card.style.height,10) || card.offsetHeight;
-      function onMove(ev){
-        var nw = Math.max(180, startW + ev.clientX - startX);
-        var nh = Math.max(100, startH + ev.clientY - startY);
-        card.style.width = nw + 'px';
-        card.style.height = nh + 'px';
-        if (card.querySelector('iframe')) rescaleIframe(card.querySelector('iframe'));
-      }
-      function onUp(){
-        card.classList.remove('resizing');
-        document.body.classList.remove('is-dragging-card');
-        document.removeEventListener('mousemove', onMove);
-        document.removeEventListener('mouseup', onUp);
-        rescaleAll();
-        saveLayout();
-      }
-      document.addEventListener('mousemove', onMove);
-      document.addEventListener('mouseup', onUp);
-    });
-  });
-
-  /* ===== Preview iframe ready tracking =====
-   * Each iframe loads the deck ONCE with ?preview=1 on init. Subsequent
-   * slide changes are sent via postMessage('preview-goto') so the iframe
-   * just toggles visibility of a different .slide — no reload, no flicker.
-   */
-  var iframeReady = { cur: false, nxt: false };
-  var currentTheme = ${themeJSON};
-  window.addEventListener('message', function(e) {
-    if (!e.data || e.data.type !== 'preview-ready') return;
-    var iframe = null;
-    if (e.source === iframeCur.contentWindow) {
-      iframeReady.cur = true;
-      iframe = iframeCur;
-      postPreviewGoto(iframeCur, idx);
-    } else if (e.source === iframeNxt.contentWindow) {
-      iframeReady.nxt = true;
-      iframe = iframeNxt;
-      postPreviewGoto(iframeNxt, idx + 1 < total ? idx + 1 : idx);
-    }
-    /* Sync current theme to the iframe */
-    if (iframe && currentTheme) {
-      try { iframe.contentWindow.postMessage({ type: 'preview-theme', name: currentTheme }, '*'); } catch(err) {}
-    }
-    if (iframe) rescaleIframe(iframe);
-  });
-
-  function postPreviewGoto(iframe, n) {
-    try {
-      iframe.contentWindow.postMessage({ type: 'preview-goto', idx: n }, '*');
-    } catch(e) {}
-  }
-
-  /* ===== Update content =====
-   * Smooth (no-reload) navigation: send postMessage to iframes instead of
-   * resetting src. Iframes stay loaded, just switch visible .slide.
-   */
-  function update(n) {
-    n = Math.max(0, Math.min(total - 1, n));
-    idx = n;
-
-    /* Current preview — postMessage (smooth) */
-    if (iframeReady.cur) postPreviewGoto(iframeCur, n);
-    curMeta.textContent = (n + 1) + '/' + total;
-
-    /* Next preview */
-    if (n + 1 < total) {
-      iframeNxt.style.display = '';
-      var endEl = document.querySelector('#card-nxt .preview-end');
-      if (endEl) endEl.remove();
-      if (iframeReady.nxt) postPreviewGoto(iframeNxt, n + 1);
-      nxtMeta.textContent = (n + 2) + '/' + total;
-    } else {
-      iframeNxt.style.display = 'none';
-      var body = document.querySelector('#card-nxt .pcard-body');
-      if (body && !body.querySelector('.preview-end')) {
-        var end = document.createElement('div');
-        end.className = 'preview-end';
-        end.textContent = '— END OF DECK —';
-        body.appendChild(end);
-      }
-      nxtMeta.textContent = 'END';
-    }
-
-    /* Notes */
-    var note = slideMeta[n].notes;
-    notesBody.innerHTML = note || '<span class="empty">（这一页还没有逐字稿）</span>';
-
-    /* Timer count */
-    timerCount.textContent = (n + 1) + ' / ' + total;
-  }
-
-  /* ===== Timer ===== */
-  var tStart = Date.now();
-  setInterval(function(){
-    var s = Math.floor((Date.now() - tStart) / 1000);
-    var mm = String(Math.floor(s/60)).padStart(2,'0');
-    var ss = String(s%60).padStart(2,'0');
-    timerDisplay.textContent = mm + ':' + ss;
-  }, 1000);
-  function resetTimer(){ tStart = Date.now(); timerDisplay.textContent = '00:00'; }
-
-  /* ===== BroadcastChannel sync ===== */
-  if (bc) {
-    bc.onmessage = function(e){
-      if (!e.data) return;
-      if (e.data.type === 'go') update(e.data.idx);
-      else if (e.data.type === 'theme' && e.data.name) {
-        currentTheme = e.data.name;
-        /* Forward theme change to preview iframes */
-        [iframeCur, iframeNxt].forEach(function(iframe){
-          try {
-            iframe.contentWindow.postMessage({ type: 'preview-theme', name: e.data.name }, '*');
-          } catch(err) {}
-        });
-      }
-    };
-  }
-  function go(n) {
-    update(n);
-    if (bc) bc.postMessage({ type: 'go', idx: idx });
-  }
-
-  /* ===== Buttons ===== */
-  document.getElementById('btn-prev').addEventListener('click', function(){ go(idx - 1); });
-  document.getElementById('btn-next').addEventListener('click', function(){ go(idx + 1); });
-  document.getElementById('btn-reset').addEventListener('click', resetTimer);
-  document.getElementById('reset-layout').addEventListener('click', function(){
-    if (confirm('恢复默认卡片布局？')) {
-      try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
-      applyLayout(defaultLayout());
-    }
-  });
-
-  /* ===== Keyboard ===== */
-  document.addEventListener('keydown', function(e){
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    switch(e.key) {
-      case 'ArrowRight': case ' ': case 'PageDown': go(idx + 1); e.preventDefault(); break;
-      case 'ArrowLeft':  case 'PageUp':   go(idx - 1); e.preventDefault(); break;
-      case 'Home': go(0); break;
-      case 'End':  go(total - 1); break;
-      case 'r': case 'R': resetTimer(); break;
-      case 'Escape': window.close(); break;
-    }
-  });
-
-  /* ===== Iframe load → rescale (catches initial size) ===== */
-  iframeCur.addEventListener('load', function(){ rescaleIframe(iframeCur); });
-  iframeNxt.addEventListener('load', function(){ rescaleIframe(iframeNxt); });
-
-  /* ===== Init =====
-   * Load each iframe ONCE with the deck file. After they post
-   * 'preview-ready', all subsequent navigation is via postMessage
-   * (smooth, no reload, no flicker).
-   */
-  try {
-    iframeCur.src = deckUrl + '?preview=' + (idx + 1);
-    if (idx + 1 < total) iframeNxt.src = deckUrl + '?preview=' + (idx + 2);
-    /* Initialize notes/timer/count without touching iframes */
-    var m = slideMeta[idx] || {};
-    notesBody.innerHTML = m.notes || '<span class="empty">（这一页还没有逐字稿）</span>';
-    curMeta.textContent = (idx + 1) + '/' + total;
-    nxtMeta.textContent = (idx + 2) + '/' + total;
-    timerCount.textContent = (idx + 1) + ' / ' + total;
-  } catch (e) {
-    /* Report it, but never let it blank the cards. */
-    if (window.console && console.error) console.error('[html-ppt] presenter init:', e);
-  }
-})();
-</` + `script>
-</body></html>`;
+    function resetTimer() {
+      if (!timer || timer.hidden) return;
+      timerStart = Date.now();
+      drawTimer();
     }
 
     function fullscreen(){ const el=document.documentElement;
@@ -1054,13 +424,11 @@
       const ind = document.querySelector('.theme-indicator');
       if (ind) ind.textContent = name;
     }
-    function cycleTheme(fromRemote){
+    function cycleTheme(){
       if (!themes.length) return;
       themeIdx = (themeIdx+1) % themes.length;
       const name = themes[themeIdx];
       applyTheme(name);
-      /* Broadcast to other window (audience ↔ presenter) */
-      if (!fromRemote && bc) bc.postMessage({ type: 'theme', name: name });
     }
 
     // animation cycling on current slide
@@ -1085,7 +453,8 @@
         case 'Home': go(0); break;
         case 'End': go(total-1); break;
         case 'f': case 'F': fullscreen(); break;
-        case 's': case 'S': openPresenterWindow(); break;
+        case 's': case 'S': toggleTimer(); break;
+        case 'r': case 'R': resetTimer(); break;
         case 'n': case 'N': toggleNotes(); break;
         case 'o': case 'O': toggleOverview(); break;
         case 't': case 'T': cycleTheme(); break;

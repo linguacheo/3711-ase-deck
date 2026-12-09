@@ -1,6 +1,6 @@
 /* deck.css — shared slide anatomy for the 3711 deck (layout only; colours come from the theme + style block) */
 :root{
-  --c1:#1d4ed8;--c2:#0d9488;--c3:#d97706;--c4:#be5a8a;   /* chart series, validated per style */
+  --c1:#1d4ed8;--c2:#0d9488;--c3:#b45309;--c4:#be5a8a;   /* chart series, validated per style */
   --muted:#a3acb9;                                         /* peers / context lines */
   --grid:color-mix(in srgb,var(--text-3) 35%,transparent);
   --title-size:46px;
@@ -10,7 +10,7 @@
   padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--border)}
 .slide .top .kicker{font-size:16px}
 .slide .top .ticker{font-size:15px;color:var(--text-3);letter-spacing:.06em}
-.slide .action{font-size:var(--title-size);line-height:1.15;max-width:34ch;margin:0 0 28px}
+.slide .action{font-size:var(--title-size);line-height:1.15;max-width:1744px;margin:0 0 28px}
 .slide.s-chart{justify-content:flex-start}
 
 .body{display:grid;grid-template-columns:1.75fr 1fr;gap:56px;flex:1;min-height:0;align-items:start}

@@ -1,0 +1,9 @@
+{
+  "name": "cowos3d",
+  "private": true,
+  "description": "3-1 CoWoS 3D model; bundled into ../../assets/cowos3d.js",
+  "scripts": {
+    "build": "esbuild cowos3d.src.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=../../assets/cowos3d.js"
+  },
+  "devDependencies": { "three": "0.187.0", "esbuild": "^0.28.0" }
+}
