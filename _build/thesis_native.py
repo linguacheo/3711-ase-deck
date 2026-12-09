@@ -61,29 +61,67 @@ def y_grid(x0, x1, sy, ticks, fmt=lambda v: f'{v:,}', right=False):
     return out
 
 
+# ------------------------------------------------------------------ icons (redrawn from the PPTX originals, 48-unit box)
+_ICON = {
+    'chip': '<rect x="11" y="11" width="26" height="26" rx="2" style="fill:{c}"/><rect x="17" y="17" width="14" height="14" style="fill:{bg}"/>'
+            + ''.join(f'<rect x="{v}" y="4" width="3" height="7" style="fill:{{c}}"/><rect x="{v}" y="37" width="3" height="7" style="fill:{{c}}"/>'
+                      f'<rect x="4" y="{v}" width="7" height="3" style="fill:{{c}}"/><rect x="37" y="{v}" width="7" height="3" style="fill:{{c}}"/>'
+                      for v in (15, 22.5, 30)),
+    'wafer': '<circle cx="24" cy="24" r="20" style="fill:none;stroke:{c};stroke-width:3"/>'
+             + ''.join(f'<line x1="{v}" y1="10" x2="{v}" y2="38" style="stroke:{{c}};stroke-width:1.5"/><line x1="10" y1="{v}" x2="38" y2="{v}" style="stroke:{{c}};stroke-width:1.5"/>' for v in (17, 24, 31)),
+    'package': '<rect x="15" y="8" width="18" height="8" style="fill:{c2}"/><rect x="10" y="16" width="28" height="9" style="fill:#9fb3c8"/>'
+               '<rect x="5" y="25" width="38" height="8" style="fill:{c}"/>' + ''.join(f'<circle cx="{v}" cy="38" r="2.6" style="fill:{{c2}}"/>' for v in (10, 17, 24, 31, 38)),
+    'server': ''.join(f'<rect x="5" y="{y}" width="38" height="10" rx="1.5" style="fill:{{c}}"/><circle cx="37" cy="{y + 5}" r="2" style="fill:{{bg}}"/>' for y in (7, 19, 31)),
+    'building': '<rect x="12" y="5" width="24" height="38" rx="1.5" style="fill:{c}"/>'
+                + ''.join(f'<rect x="{x}" y="{y}" width="5" height="5" style="fill:{{bg}}"/>' for x in (17, 26) for y in (11, 20, 29)),
+    'dollar': '<text x="24" y="37" text-anchor="middle" style="font:800 36px Inter,sans-serif;fill:{c}">$</text>',
+    'trend': '<path d="M6,6 V42 H42" style="fill:none;stroke:{c};stroke-width:3"/><path d="M11,34 L20,24 L27,29 L40,14" style="fill:none;stroke:{c};stroke-width:3.5;stroke-linejoin:round"/>'
+             '<path d="M32,13 H41 V22" style="fill:none;stroke:{c};stroke-width:3.5"/>',
+    'factory': '<path d="M5,43 V14 H13 V24 L22,18 V24 L31,18 V24 L43,17 V43 Z" style="fill:{c}"/>'
+               + ''.join(f'<rect x="{x}" y="31" width="5" height="5" style="fill:{{bg}}"/>' for x in (11, 21, 31)),
+    'clock': '<circle cx="24" cy="24" r="18" style="fill:none;stroke:{c};stroke-width:4"/><path d="M24,13 V24 L31,30" style="fill:none;stroke:{c};stroke-width:4;stroke-linecap:round"/>',
+    'layers': ''.join(f'<rect x="7" y="{y}" width="34" height="5" rx="1" style="fill:{{c}}"/>' for y in (13, 21.5, 30)),
+    'scale': '<path d="M24,7 V40 M14,41 H34 M9,13 H39" style="fill:none;stroke:{c};stroke-width:3"/>'
+             '<path d="M9,13 L4,27 H14 Z M39,13 L34,27 H44 Z" style="fill:none;stroke:{c};stroke-width:2.5;stroke-linejoin:round"/>',
+    'swap': '<path d="M8,17 H38 M31,10 L38,17 L31,24 M40,31 H10 M17,24 L10,31 L17,38" style="fill:none;stroke:{c};stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/>',
+    'link': '<path d="M5,14 H20 L28,30 H43" style="fill:none;stroke:{c};stroke-width:7;stroke-linejoin:round"/>',
+}
+
+
+def icon(name, cx, cy, size=64, c=BLUE, bg=None, c2=TEAL):
+    """Icon centred on (cx, cy); with bg, sits in a filled circle like the PPTX originals."""
+    k = size / 48
+    inner = _ICON[name].format(c=c, c2=c2, bg=bg or '#fff')
+    disc = f'<circle cx="{cx}" cy="{cy}" r="{size * .82:.1f}" style="fill:{bg}"/>' if bg else ''
+    return disc + f'<g transform="translate({cx - 24 * k:.1f},{cy - 24 * k:.1f}) scale({k:.3f})">{inner}</g>'
+
+
 # ------------------------------------------------------------------ 2-1 value chain
 def value_chain():
-    stages = [('01', 'IC design', 'NVIDIA / AMD / Broadcom'), ('02', 'Wafer fabrication', 'TSMC / Samsung / Intel'),
-              ('03', 'Packaging & testing', 'ASE / Amkor / JCET / PTI'), ('04', 'System integration', 'USI / Foxconn / Quanta')]
+    stages = [('01', 'IC design', '', 'chip'), ('02', 'Wafer fabrication', '', 'wafer'),
+              ('03', 'Packaging & testing', 'ASE / Amkor / JCET / PTI', 'package'), ('04', 'System integration', '', 'server')]
     w, gap = 330, 80
     body = ''
-    for k, (n, name, firms) in enumerate(stages):
+    for k, (n, name, firms, ic) in enumerate(stages):
         x = 20 + k * (w + gap)
         ase = k == 2
-        part = rect(x, 30, w, 190, SOFT if ase else PALE, 10, BLUE if ase else 'none')
-        part += text(x + 24, 72, n, 22, BLUE if ase else 'var(--text-3)', 700)
-        part += text(x + w / 2, 132, name, 31, BLUE if ase else NAVY, 700, 'middle')
-        part += text(x + w / 2, 178, firms, 21, BLUE if ase else INK2, 600 if ase else 400, 'middle')
+        part = rect(x, 10, w, 220, SOFT if ase else PALE, 10, BLUE if ase else 'none')
+        part += text(x + 24, 50, n, 22, BLUE if ase else 'var(--text-3)', 700)
+        part += icon(ic, x + w / 2, 76, 76, BLUE if ase else NAVY, c2=TEAL)
+        part += text(x + w / 2, 162, name, 31, BLUE if ase else NAVY, 700, 'middle')
+        if firms:
+            part += text(x + w / 2, 206, firms, 21, BLUE, 600, 'middle')
         if k < 3:
-            part += arrow(x + w + 12, 125, x + w + gap - 12)
+            part += arrow(x + w + 12, 120, x + w + gap - 12)
         body += part
     body = group(body, 1)
     cx = 20 + 2 * (w + gap) + w / 2
-    split = line(cx, 220, cx, 262, BLUE, 2.5) + line(400, 262, 1200, 262, BLUE, 2.5)
+    split = line(cx, 230, cx, 262, BLUE, 2.5) + line(400, 262, 1200, 262, BLUE, 2.5)
     split += down_arrow(400, 262, 300, BLUE, 2.5) + down_arrow(1200, 262, 300, BLUE, 2.5)
-    for x, name, desc in ((20, 'Packaging', ['Die integration, interconnection,', 'protection and thermal management']),
-                          (820, 'Testing', ['Wafer probing, final testing', 'and reliability verification'])):
-        split += rect(x, 300, 760, 200, PALE, 10) + text(x + 40, 362, name, 34, NAVY, 700) + lines(x + 40, 412, desc, 27, INK2, gap=38)
+    for x, name, desc, ic in ((20, 'Packaging', ['Die integration, interconnection,', 'protection and thermal management'], 'package'),
+                              (820, 'Testing', ['Wafer probing, final testing', 'and reliability verification'], 'chip')):
+        split += rect(x, 300, 760, 200, PALE, 10) + icon(ic, x + 90, 400, 84, NAVY, c2=TEAL)
+        split += text(x + 180, 362, name, 34, NAVY, 700) + lines(x + 180, 412, desc, 27, INK2, gap=38)
     body += group(split, 2, 'rise')
     return svg(body, 'The semiconductor value chain and where ASE works')
 
@@ -165,26 +203,30 @@ def leap_mix():
 # ------------------------------------------------------------------ 2-4 business model
 def business_model():
     body = ''
-    for k, (name, sub) in enumerate((('Customers', 'Fabless / foundry / IDM'), ('ASE', 'Packaging & testing'),
-                                     ('Service revenue', 'Packaging & testing fees'))):
+    for k, (name, sub, ic) in enumerate((('Customers', 'Fabless / foundry / IDM', 'building'), ('ASE', 'Packaging & testing', 'chip'),
+                                         ('Service revenue', 'Packaging & testing fees', 'dollar'))):
         x = 20 + k * 540
         ase = k == 1
-        body += rect(x, 30, 480, 170, SOFT if ase else PALE, 10, BLUE if ase else 'none')
-        body += text(x + 240, 108, name, 36, BLUE if ase else NAVY, 700, 'middle') + text(x + 240, 152, sub, 23, INK2, 400, 'middle')
+        body += rect(x, 10, 480, 210, SOFT if ase else PALE, 10, BLUE if ase else 'none')
+        body += icon(ic, x + 240, 66, 50, BLUE if ase else TEAL, '#fff' if ase else '#e3f1ef')
+        body += text(x + 240, 154, name, 36, BLUE if ase else NAVY, 700, 'middle') + text(x + 240, 196, sub, 23, INK2, 400, 'middle')
         if k < 2:
             body += arrow(x + 492, 115, x + 528)
     body = group(body, 1)
-    why = text(20, 278, 'Why customers outsource', 27, NAVY, 700) + line(20, 298, 1580, 298, 'var(--grid)', 1.5)
-    for k, (name, desc) in enumerate((('Technology expertise', ['Fabless firms keep to chip design;', 'ASE brings the packaging know-how']),
-                                      ('Capital efficiency', ['Utilization and fixed-cost risk', 'move to the OSAT']),
-                                      ('Capacity flexibility', ['Foundries and IDMs add qualified', 'capacity when demand moves']))):
+    why = text(20, 288, 'Why customers outsource', 27, NAVY, 700) + line(20, 308, 1580, 308, 'var(--grid)', 1.5)
+    for k, (name, desc, ic) in enumerate((('Technology expertise', ['Fabless firms keep to chip design;', 'ASE brings the packaging know-how'], 'chip'),
+                                          ('Capital efficiency', ['Utilization and fixed-cost risk', 'move to the OSAT'], 'trend'),
+                                          ('Capacity flexibility', ['Foundries and IDMs add qualified', 'capacity when demand moves'], 'factory'))):
         x = 20 + k * 540
-        why += text(x, 350, f'0{k + 1}', 22, BLUE, 700) + text(x + 44, 350, name, 29, NAVY, 700) + lines(x + 44, 396, desc, 23, INK2, gap=34)
+        why += icon(ic, x + 44, 392, 46, TEAL, '#e3f1ef') + text(x + 110, 380, name, 29, NAVY, 700) + lines(x + 110, 426, desc, 23, INK2, gap=34)
     body += group(why, 2, 'rise')
     return svg(body, 'ASE business model and why customers outsource')
 
 
 # ------------------------------------------------------------------ 2-5 revenue drivers
+ICONS25 = ((('trend', 'factory'), ('chip', 'clock')), (('layers', 'scale'), ('chip', 'scale')))   # as in the PPTX
+
+
 def revenue_drivers():
     x0, cw = 300, 640
     body = ''
@@ -198,7 +240,9 @@ def revenue_drivers():
         part = rect(20, y, 1560, 180, PALE, 6) + text(50, y + 102, name, 32, col, 700)
         for k, (a, b) in enumerate(cells):
             x = x0 + k * (cw + 20) + 36
-            part += text(x, y + 76, a, 27, NAVY, 600) + text(x, y + 128, b, 27, NAVY, 600)
+            for j, t in enumerate((a, b)):
+                yy = y + 66 + j * 52
+                part += icon(ICONS25[r][k][j], x + 18, yy, 30, col, '#fff') + text(x + 58, yy + 10, t, 27, NAVY, 600)
         body += group(part, r + 1, 'rise')
     body += text(20, 560, 'Revenue = volume × effective price. Testing can be billed by time, unit or service.', 22, 'var(--text-3)')
     return svg(body, 'What determines packaging and testing revenue')
@@ -228,7 +272,7 @@ def cowos():
                                       ('High memory bandwidth', 'Short, wide links to the HBM stacks'),
                                       ('High-density interconnect', 'Fine-pitch wiring in the interposer'))):
         y = 90 + k * 160
-        right += text(1090, y, f'0{k + 1}', 22, BLUE, 700) + text(1140, y, name, 29, NAVY, 700) + text(1140, y + 42, desc, 22, INK2)
+        right += icon(('chip', 'swap', 'link')[k], 1130, y + 4, 50, TEAL, '#e3f1ef') + text(1200, y, name, 29, NAVY, 700) + text(1200, y + 42, desc, 22, INK2)
         if k < 2:
             right += line(1090, y + 90, 1580, y + 90, 'var(--grid)', 1.5)
     body += group(right, 2, 'rise')
