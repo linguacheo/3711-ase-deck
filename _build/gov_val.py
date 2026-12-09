@@ -424,20 +424,20 @@ def conclusion_chart():
     # steps 2-4: the three key points (sections 03-05)
     top, ch, w = 238, 238, 440
     cards = [
-        (2, 120, "1 · LEAP GROWTH", "18% vs. 16.4%", ["LEAP growth lifts earnings", "and ATM margins"]),
-        (3, 580, "2 · LEAP SUSTAINABILITY", "Outsourcing stays", ["TSMC outsourcing sustains", "LEAP demand"]),
-        (4, 1040, "3 · COMPETITORS", "+11 pp share by 2028E", ["ASE's scale and technology", "widen its lead over peers"]),
+        (0.0, 120, "1 · LEAP GROWTH", "18% vs. 16.4%", ["LEAP growth lifts earnings", "and ATM margins"]),
+        (0.15, 580, "2 · LEAP SUSTAINABILITY", "Outsourcing stays", ["TSMC outsourcing sustains", "LEAP demand"]),
+        (0.30, 1040, "3 · COMPETITORS", "+11 pp share by 2028E", ["ASE's scale and technology", "widen its lead over peers"]),
     ]
-    for step, x, head, big, lines in cards:
-        c = (f'<g data-step="{step}" data-fx="rise"><rect x="{x}" y="{top}" width="{w}" height="2" style="fill:var(--text-1)"/>'
+    for delay, x, head, big, lines in cards:   # 12/09: the three cards come in together on click 2
+        c = (f'<g data-step="2" data-fx="rise" data-delay="{delay:.2f}"><rect x="{x}" y="{top}" width="{w}" height="2" style="fill:var(--text-1)"/>'
              f'<text class="card-k" x="{x + 28}" y="{top + 56}">{head}</text>'
              f'<text class="card-big" x="{x + 28}" y="{top + 110}">{big}</text>')
         for k, ln in enumerate(lines):
             c += f'<text class="card-t" x="{x + 28}" y="{top + 162 + k * 38}">{ln}</text>'
         o.append(c + '</g>')
-    # step 5: what we watch (7-5 risk, 6-2 dividend)
+    # step 3: what we watch (7-5 risk, 6-2 dividend)
     ys = top + ch + 22
-    o.append(f'<g data-step="5" data-fx="fade"><rect class="watch" x="120" y="{ys}" width="1360" height="64" rx="10"/>'
+    o.append(f'<g data-step="3" data-fx="fade"><rect class="watch" x="120" y="{ys}" width="1360" height="64" rx="10"/>'
              f'<text class="watch-k" x="148" y="{ys + 42}">WHAT WE WATCH</text>'
              f'<text class="card-t" x="380" y="{ys + 42}">Mainstream ATM demand (a 2023 repeat → ~NT$484) · a 70% dividend still funded with debt</text></g>')
     o.append('</svg>')

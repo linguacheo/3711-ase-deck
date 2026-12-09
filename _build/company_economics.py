@@ -237,9 +237,11 @@ def full_chart():
     body=''
     for i,(name,val) in enumerate(firms):
         y=y0+i*rh; w=val*scale; color=TEAL if i<2 else '#739bc4'
-        part=text(x0-26,y+bh/2+11,name,30,NAVY,700 if i<2 else 400,'end')+rect(x0,y,w,bh,color,4)
-        part+=text(x0+w+18,y+bh/2+10,f'{val/total*100:.1f}%  ({val}k)',28,NAVY,600)
-        body+=group(part,1 if i<2 else 2)
+        # 12/09: bars grow from the left (as on 2-2 / 7-2); names fade in, values follow the bar
+        st=1 if i<2 else 2; d=(i if i<2 else i-2)*.1
+        body+=group(text(x0-26,y+bh/2+11,name,30,NAVY,700 if i<2 else 400,'end'),st)
+        body+=f'<g data-step="{st}" data-fx="grow-x" data-delay="{d:.2f}">{rect(x0,y,w,bh,color,4)}</g>'
+        body+=f'<g data-step="{st}" data-fx="fade" data-delay="{d+.7:.2f}">{text(x0+w+18,y+bh/2+10,f"{val/total*100:.1f}%  ({val}k)",28,NAVY,600)}</g>'
     # brace over the two CPU rows, right of the longest label
     bx=x0+firms[0][1]*scale+250; yt,yb=y0+4,y0+rh+bh-4; ym=(yt+yb)/2; bw=20
     d=(f"M{bx:.1f},{yt:.1f} C{bx+bw:.1f},{yt:.1f} {bx:.1f},{ym:.1f} {bx+bw:.1f},{ym:.1f} "
@@ -247,7 +249,7 @@ def full_chart():
     brace=(f'<path d="{d}" style="fill:none;stroke:{TEAL};stroke-width:3.5;stroke-linecap:round"/>'
            +text(bx+bw+16,ym+6,f'{cpu/total*100:.0f}%',60,TEAL,800)
            +text(bx+bw+18,ym+44,'server CPUs',26,TEAL,600))
-    body+=group(brace,1)
+    body+=f'<g data-step="1" data-fx="fade" data-delay=".9">{brace}</g>'
     return svg(body,'ASE full-process customer shipment assumptions, 2027E')
 
 
