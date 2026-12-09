@@ -548,9 +548,9 @@ def conclusion_slide(chart_slide):
                        "Key points from sections 03–05; risk from 8-1; dividend from 6-2.",
                        f"Our conclusion: BUY, target {r['tp']:.0f}, {up:.0f} percent upside. Click one: anything above {r['buy']:.0f} is BUY, so we are in the BUY zone. "
                        "Click two: economics. New capacity should earn about 18 percent on capital; today's price implies 16.4. "
-                       "Click three: duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. "
-                       "Click four: competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. "
-                       "Click five: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.")
+                       "Duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. "
+                       "Competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. "
+                       "Click three: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.")
 
 
 def build_sections(chart_slide, divider):

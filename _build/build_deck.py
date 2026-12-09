@@ -484,7 +484,10 @@ def build():
     S.append(divider("A", "Appendix", "Backup for Q&A: build-up, sensitivity, valuation history", "", "",
                      "<p>Still missing: the three financial statements (to be added).</p>"))
     # 12/09 (user): appendix pages are for Q&A look-up, so every element shows on entry, no clicks
-    flat = lambda h: re.sub(r'data-step="\d+"', 'data-step="0"', h)
+    def flat(h):
+        h = re.sub(r'data-step="\d+"', 'data-step="0"', h)
+        # no clicks any more, so drop the "Click one: / Click two: ..." cues from the notes (user OK, 12/09)
+        return re.sub(r'Click (?:one|two|three|four|five|six): (\w)', lambda m: m.group(1).upper(), h)
     S.append(flat(dur["os"]))   # A-1 oS growth (company_economics.py)
     S.append(flat(dur["mix"]))  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
     S.append(flat(gap_slide))   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
