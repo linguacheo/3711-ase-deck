@@ -93,6 +93,8 @@
 .s-divider .dv-stat .cap{font-size:28px}
 /* one text column for every divider and placeholder, whatever the number's width */
 .s-divider .dv{grid-template-columns:380px 1fr!important;gap:56px!important}
+/* wafer art sits 100px lower so two-line titles (e.g. 04 '...to ASE', 02 'Overview') clear the rim */
+.s-divider:not(.s-cover) .dv-art{bottom:-260px}
 .s-divider .h1,.slide .action{text-wrap:balance}
 .s-divider .lede{text-wrap:pretty}
 /* investment-thesis dividers: the thesis label is read from the back of the room, not a small kicker */
