@@ -70,7 +70,7 @@ def build_slide():
 EXTRA_CSS = '''
 .slide[data-conclusion]{justify-content:flex-start;background:#eef2f6;color:#0a2540}
 .slide[data-conclusion] .cn-title{font-size:46px;line-height:1.15;margin:0 0 26px;color:#0a2540}
-.slide[data-conclusion] .cn-scorecard{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1.5px solid rgba(10,37,64,.12);padding:22px 0;margin-bottom:26px;flex:none}
+.slide[data-conclusion] .cn-scorecard{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1.5px solid rgba(10,37,64,.22);padding:22px 0;margin-bottom:26px;flex:none}
 .slide[data-conclusion] .cn-metric{display:flex;flex-direction:column;align-items:center;gap:7px;border-right:1.5px solid rgba(10,37,64,.12)}
 .slide[data-conclusion] .cn-metric:last-child{border-right:0}
 .slide[data-conclusion] .cn-metric>span{font-size:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#60758a}
@@ -80,7 +80,7 @@ EXTRA_CSS = '''
 .slide[data-conclusion] .cn-main h2{font-size:28px;line-height:1.2;margin:0 0 18px;color:#0a2540}
 .slide[data-conclusion] .cn-outlook,.slide[data-conclusion] .cn-theses{display:flex;flex-direction:column;min-height:0}
 .slide[data-conclusion] .cn-charts{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:18px;flex:1;min-height:0}
-.slide[data-conclusion] .cn-chart{background:#fff;border:1.5px solid rgba(10,37,64,.12);padding:17px 20px 10px;display:flex;flex-direction:column;min-height:0}
+.slide[data-conclusion] .cn-chart{background:#fff;border:1.5px solid rgba(10,37,64,.22);padding:17px 20px 10px;display:flex;flex-direction:column;min-height:0}
 .slide[data-conclusion] .cn-chart h3{font-size:23px;font-weight:700;line-height:1.2;margin:0 0 3px;color:#0a2540}
 .slide[data-conclusion] .cn-chart svg{width:100%;flex:1;min-height:0;overflow:visible}
 .slide[data-conclusion] svg text{font-family:var(--font-sans);text-anchor:middle;letter-spacing:normal}
@@ -96,7 +96,7 @@ EXTRA_CSS = '''
 .slide[data-conclusion] .cn-value.cn-last{font-weight:800}
 .slide[data-conclusion] .cn-year{font-size:18px;fill:#60758a}
 .slide[data-conclusion] .cn-thesis-list{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:18px;flex:1;min-height:0}
-.slide[data-conclusion] .cn-thesis{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:20px;background:#fff;border:1px solid rgba(10,37,64,.12);padding:24px}
+.slide[data-conclusion] .cn-thesis{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:20px;background:#fff;border:1.5px solid rgba(10,37,64,.22);padding:24px}
 .slide[data-conclusion] .cn-thesis>span{align-self:start;padding-top:4px;font-size:20px;font-weight:700;color:#1d4ed8}
 .slide[data-conclusion] .cn-thesis p{margin:0;font-size:32px;font-weight:600;line-height:1.3;color:#0a2540}
 .slide[data-conclusion] .cn-footer{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:16px;font-size:14px;color:#60758a;flex:none}

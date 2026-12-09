@@ -147,26 +147,26 @@ def xintec_chart():
     for k in range(n):
         o.append(f'<text class="axis" x="{cx[k]:.1f}" y="{AXIS_Y1 + 38}" text-anchor="middle">{yrs[k]}</text>')
         base = 0
-        o.append(f'<g data-step="1" data-fx="grow-y" data-delay="{k * .15:.2f}">')
+        o.append(f'<g data-step="1" data-fx="grow-y" data-delay="{k * .05:.2f}">')
         for name, v, cls in (("TSMC in-house", inh[k], "peer"), ("ASE oS", ase[k], "c1")):
             o.append(f'<rect class="seg {cls}" x="{cx[k] - bw / 2:.1f}" y="{sy(base + v):.1f}" width="{bw}" height="{sy(base) - sy(base + v):.1f}">'
                      f'<title>{yrs[k]} · {name}: {v:,.0f}k</title></rect>')
             base += v
         o.append('</g>')
-        o.append(f'<text class="seg-val on-dark" data-step="1" data-fx="fade" data-delay="{.6 + k * .15:.2f}" x="{cx[k]:.1f}" '
+        o.append(f'<text class="seg-val on-dark" data-step="1" data-fx="fade" data-delay="{.6 + k * .05:.2f}" x="{cx[k]:.1f}" '
                  f'y="{sy(inh[k] + ase[k] / 2) + 10:.1f}" text-anchor="middle">{int(ase[k] + .5):,}k</text>')
         xv = xin[k]
         if xv >= 100:   # 2027E (15k) is too thin to draw
-            o.append(f'<rect class="seg c3" data-step="2" data-fx="grow-y" x="{cx[k] - bw / 2:.1f}" y="{sy(base + xv):.1f}" width="{bw}" '
+            o.append(f'<rect class="seg c3" data-step="2" data-fx="grow-y" data-delay="{(k - 2) * .1:.2f}" data-dur=".6" x="{cx[k] - bw / 2:.1f}" y="{sy(base + xv):.1f}" width="{bw}" '
                      f'height="{sy(base) - sy(base + xv):.1f}"><title>{yrs[k]} · Xintec: {xv:,.0f}k</title></rect>')
-            o.append(f'<text class="seg-val in-xin" data-step="2" data-fx="fade" data-delay=".5" x="{cx[k]:.1f}" '
+            o.append(f'<text class="seg-val in-xin" data-step="2" data-fx="fade" data-delay=".6" x="{cx[k]:.1f}" '
                      f'y="{sy(base + xv / 2) + 7:.1f}" text-anchor="middle">{xv:.0f}k</text>')
-            o.append(brace_share(cx[k] + bw / 2 + 10, sy(base + xv), sy(base), xv / total[k], 2, .5, cls="xin"))
+            o.append(brace_share(cx[k] + bw / 2 + 10, sy(base + xv), sy(base), xv / total[k], 2, .7, cls="xin"))
         else:
             xv = 0
         tot = base + xv
-        o.append(f'<text class="val" data-step="2" data-fx="fade" data-delay=".6" x="{cx[k]:.1f}" y="{sy(tot) - 16:.1f}" text-anchor="middle">{total[k]:,.0f}</text>')
-        o.append(brace_share(cx[k] + bw / 2 + 10, sy(inh[k] + ase[k]), sy(inh[k]), ase[k] / total[k], 2, .3 + k * .15))
+        o.append(f'<text class="val" data-step="{2 if xv else 1}" data-fx="fade" data-delay=".7" x="{cx[k]:.1f}" y="{sy(tot) - 16:.1f}" text-anchor="middle">{total[k]:,.0f}</text>')
+        o.append(brace_share(cx[k] + bw / 2 + 10, sy(inh[k] + ase[k]), sy(inh[k]), ase[k] / total[k], 2, .2 + k * .05))
     # step 3: ASE wafers keep growing, 2027E -> 2028E -> 2029E
     ya = sy(150)   # low, beside the in-house segments, clear of the share braces
     for k in (1, 2):
@@ -175,8 +175,8 @@ def xintec_chart():
         o.append(f'<line class="anno-line" data-step="3" data-fx="draw" marker-end="url(#arw)" x1="{cx[k] + bw / 2 + 12:.1f}" x2="{cx[k + 1] - bw / 2 - 12:.1f}" y1="{ya:.1f}" y2="{ya:.1f}"/>')
         o.append(f'<text class="anno-big" data-step="3" data-fx="pop" data-delay=".4" x="{xm:.1f}" y="{ya - 18:.1f}" text-anchor="middle">+{g * 100:.0f}%</text>')
     xg = (cx[0] + cx[1]) / 2   # in the empty gap before the first arrow
-    o.append(f'<text class="anno-sub" data-step="3" data-fx="fade" data-delay=".6" x="{xg:.1f}" y="{ya - 30:.1f}" text-anchor="middle">ASE</text>'
-             f'<text class="anno-sub" data-step="3" data-fx="fade" data-delay=".6" x="{xg:.1f}" y="{ya:.1f}" text-anchor="middle">wafers</text>')
+    o.append(f'<text class="anno-sub" data-step="3" data-fx="fade" data-delay="0" x="{xg:.1f}" y="{ya - 30:.1f}" text-anchor="middle">ASE</text>'
+             f'<text class="anno-sub" data-step="3" data-fx="fade" data-delay="0" x="{xg:.1f}" y="{ya:.1f}" text-anchor="middle">wafers</text>')
     o.append('</svg>')
     legend = ('<span><i style="background:var(--c1)"></i>ASE oS</span>'
               '<span><i style="background:var(--c3)"></i>Xintec (TSMC group)</span>'
@@ -191,20 +191,20 @@ PEERS = [  # name, 1-3Q26 revenue US$bn, verdict, description (two lines of (tex
     ("ASE (ATM)", 12.2, "Benchmark", ([("TSMC CoWoS oS + full-process", 1)], [("LEAP US$2.8bn in 1–3Q26", 0)]), 0),
     ("Amkor", 5.6, "Main rival", ([("In TSMC 3DFabric", 1), ("; 2.5D for 11 customers", 0)], [("US plant from 2028", 0)]), 5),
     ("JCET", 4.3, "Different customers", ([("2.5D ramping, but ", 0), ("no TSMC link disclosed", 1)], [("growth is domestic", 0)]), 2),
-    ("TFME", 3.5, "Different product", ([("AMD's main OSAT, but ", 0), ("large CPUs", 1)], [("no 2.5D disclosed", 1)]), 3),
+    ("TFME", 3.5, "Different product", ([("Packages for AMD, but", 0)], [("no 2.5D disclosed", 1)]), 3),
     ("Huatian", 2.4, "Domestic market", ([("63.5% of sales in China", 1)], [("mostly local customers", 0)]), 1),
     ("Powertech", 2.2, "Different track", ([("Memory ~48% of sales", 1)], [("panel-level fan-out only from 2027", 0)]), 4),
 ]
 
 
 def peer_chart():
-    """12/08 redesign v3. Two clicks per peer: first what the company does (key fact in bold),
-    then the strike-through followed by the verdict in its own column. Amkor, last, turns navy instead."""
+    """12/10: back to two clicks per peer, one peer at a time (user presents them one by one).
+    First click: what the company does; second: strike (or navy for Amkor) and verdict."""
     o = svg_open("TrendForce top six OSATs by 1-3Q26 revenue, screened one by one against ASE's AI packaging")
     xn, xb, xd, xv = 24, 190, 700, 1250   # name, bar start, description, verdict
     scale = 400 / PEERS[0][1]
     y0, rh, bh = 62, 80, 40
-    t_verdict = .8                       # verdict appears this long after the strike starts
+    t_verdict = .45                      # verdict appears this long after the strike starts
     o.append(f'<text class="colhead" x="{xb}" y="44">1–3Q26 revenue, US$bn</text>'
              f'<text class="colhead" x="{xd}" y="44">What it does</text>'
              f'<text class="colhead" x="{xv}" y="44">Verdict</text>')
@@ -229,7 +229,8 @@ def peer_chart():
             o.append(f'<g data-step="{s2}" data-fx="fade">'
                      f'<rect class="seg p4" x="{xb}" y="{yc - bh / 2:.0f}" width="{w:.1f}" height="{bh}"/>'
                      f'<rect class="ps-veil" x="0" y="{yt + 1:.0f}" width="{xe + 10:.0f}" height="{rh - 2}"/></g>')
-            o.append(f'<line class="ps-strike" data-step="{s2}" data-fx="draw" x1="{xn - 8}" x2="{xe:.0f}" y1="{yc:.0f}" y2="{yc:.0f}"/>')
+            # 12/09 polish: the strike runs through the name only, thinner, so name and value stay readable
+            o.append(f'<line class="ps-strike" data-step="{s2}" data-fx="draw" data-delay="0" data-dur=".5" x1="{xn - 4}" x2="{xn + len(name) * 14 + 2:.0f}" y1="{yc + 1:.0f}" y2="{yc + 1:.0f}"/>')
         # beat 1: what it does
         lines = ''.join(f'<text class="ps-reason" x="{xd}" y="{yc + dy:.0f}">'
                         + ''.join(f'<tspan class="ps-key">{t}</tspan>' if b else t for t, b in parts) + '</text>'
@@ -248,44 +249,41 @@ def peer_chart():
 
 # ------------------------------------------------------------------ 5-3 threat map
 def threat_chart():
-    """12/08 polish: Low row dropped (empty); watch zone replaced by a navy outline on Amkor, the slide's
-    subject and 5-2's colour for it; demand slowdown drawn hollow because it is not competition."""
-    o = svg_open("Competitive threats to ASE by timing and impact")
-    x0, x1, y0, y1 = 220, 1560, 30, 480
-    cols = ["2027", "2028", "2029", "2030+"]
-    rows = ["High", "Medium"]
-    cw, rh = (x1 - x0) / 4, (y1 - y0) / 2
+    """12/10 (user): one row per threat, in speaking order; the dot marks when it starts and the line runs on from there.
+    Amkor comes last and is framed as on 5-2; orange = Xintec as on 4-1; the hollow dot is not competition."""
+    o = svg_open("Threats to ASE by timing and impact")
+    o.append('<defs><linearGradient id="th-fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#425466"/>'
+             '<stop offset=".3" stop-color="#425466"/><stop offset="1" stop-color="#425466" stop-opacity="0"/></linearGradient></defs>')
+    xt, xa, x1, y0, rh = 180, 800, 1580, 64, 128
+    cw = (x1 - xa) / 4
+    X = lambda t: xa + (t - 2027) * cw   # calendar time: 2028.0 = start of 2028
+    o.append(f'<text class="axis-title" x="20" y="44">Impact on ASE</text>'
+             f'<text class="axis-title" x="{x1}" y="8" text-anchor="end">When it could bite →</text>')
+    for k, c in enumerate(("2027", "2028", "2029", "2030+")):
+        o.append(f'<text class="axis th-yr" x="{xa + (k + .5) * cw:.1f}" y="44" text-anchor="middle">{c}</text>')
     for k in range(5):
-        o.append(f'<line class="gridline" x1="{x0 + k * cw:.1f}" x2="{x0 + k * cw:.1f}" y1="{y0}" y2="{y1}"/>')
-    for k in range(3):
-        o.append(f'<line class="gridline" x1="{x0}" x2="{x1}" y1="{y0 + k * rh:.1f}" y2="{y0 + k * rh:.1f}"/>')
-    for k, c in enumerate(cols):
-        o.append(f'<text class="axis" x="{x0 + (k + .5) * cw:.1f}" y="{y1 + 38}" text-anchor="middle">{c}</text>')
-    for k, r in enumerate(rows):
-        o.append(f'<text class="axis" x="{x0 - 20}" y="{y0 + (k + .5) * rh + 7:.1f}" text-anchor="end">{r}</text>')
-    o.append(f'<text class="axis-title" x="{x0 - 20}" y="{y0 - 2}" text-anchor="end">Impact on ASE</text>'
-             f'<text class="axis-title" x="{x1}" y="{y1 + 80}" text-anchor="end">When it could bite →</text>')
-    X = lambda t: x0 + (t - 2027 + .5) * cw
-    # step, year, y (px), name, note, style
-    pts = [
-        (1, 2028.75, y0 + rh + 62, "Xintec enters TSMC oS", "Already in our model: 7% of 2028E, ~19% of 2029E", "c3"),
-        (4, 2028.0, y0 + 64, "Amkor matches ASE's CoWoS-class capacity", "Not in our numbers; competes for full-process", "rival"),
-        (2, 2030.0, y0 + 168, "Shift to SoIC / CoPoS", "TSMC-led 3D; an issue after 2030", "peer"),
-        (3, 2027.25, y0 + rh + 162, "Data-centre demand slows", "Not competition; hits full-process and mainstream ATM, not CoWoS", "hollow"),
+        o.append(f'<line class="gridline" x1="{xa + k * cw:.1f}" x2="{xa + k * cw:.1f}" y1="{y0}" y2="{y0 + 4 * rh}"/>'
+                 f'<line class="gridline th-row" x1="0" x2="1600" y1="{y0 + k * rh}" y2="{y0 + k * rh}"/>')
+    rows = [
+        ("Medium", 2028.0, "Xintec enters TSMC oS", ["Already in our model: 7% of 2028E, ~19% of 2029E"], "var(--c3)"),
+        ("High", 2030.0, "Shift to SoIC / CoPoS", ["TSMC-led 3D; an issue after 2030"], "#64748b"),
+        ("High", 2028.0, "Data-centre demand slows", ["Not competition; hits full-process", "and mainstream ATM, not CoWoS"], "hollow"),
+        ("High", 2028.9, "Amkor matches ASE's CoWoS-class capacity", ["Catch-up not in our numbers; competes for full-process"], "var(--text-1)"),
     ]
-    for step, t, cyp, name, sub, cls in pts:
-        cxp = X(t)
-        right = t < 2029.5
-        tx = cxp + 34 if right else cxp - 34
-        anc = "start" if right else "end"
-        rival = cls == "rival"
-        g = f'<g data-step="{step}" data-fx="pop" data-delay="0">'
-        if rival:   # navy outline around dot and label, as Amkor's row on 5-2
-            g += f'<rect class="th-box" x="{cxp - 40:.0f}" y="{cyp - 42:.0f}" width="{x1 - cxp + 20:.0f}" height="96" rx="12"/>'
-        g += (f'<circle class="pt {cls}" cx="{cxp:.1f}" cy="{cyp:.1f}" r="{22 if rival else 16}"/>'
-              f'<text class="pt-name th-lab{" th-main" if rival else ""}" x="{tx:.1f}" y="{cyp - 2:.1f}" text-anchor="{anc}">{name}</text>'
-              f'<text class="pt-sub th-lab" x="{tx:.1f}" y="{cyp + 30:.1f}" text-anchor="{anc}">{sub}</text></g>')
-        o.append(g)
+    for k, (impact, t, name, sub, col) in enumerate(rows):
+        y, st, rival, hollow = y0 + k * rh, k + 1, k == 3, col == "hollow"
+        yc, xs = y + rh / 2, X(t) + (16 if t == int(t) else 0)   # a threat that starts with the year sits just inside its column
+        if rival:
+            o.append(f'<g data-step="{st}" data-fx="fade" data-delay="0"><rect class="th-box" x="3" y="{y + 5}" width="1594" height="{rh - 10}" rx="12"/></g>')
+        y1 = yc - 6 - (len(sub) - 1) * 16
+        g = (f'<text class="th-imp{" hi" if impact == "High" else ""}" x="20" y="{yc + 9:.0f}">{impact}</text>'
+             f'<text class="th-name{" main" if rival else ""}" x="{xt}" y="{y1:.0f}">{name}</text>')
+        for q, ln in enumerate(sub):
+            g += f'<text class="th-sub" x="{xt}" y="{y1 + 36 + q * 31:.0f}">{ln}</text>'
+        o.append(f'<g data-step="{st}" data-fx="fade" data-delay="0">{g}</g>')
+        o.append(f'<rect data-step="{st}" data-fx="grow-x" data-delay=".3" x="{xs:.1f}" y="{yc - 4:.1f}" width="{x1 - xs:.1f}" height="8" rx="4" style="fill:{"url(#th-fade)" if hollow else col}"/>')
+        dot = "fill:#fff;stroke:#425466;stroke-width:4" if hollow else f"fill:{col}"
+        o.append(f'<circle data-step="{st}" data-fx="fade" data-delay=".15" cx="{xs:.1f}" cy="{yc:.1f}" r="16" style="{dot}"/>')
     o.append('</svg>')
     return chr(10).join(o), ''
 
@@ -320,7 +318,7 @@ def share_chart():
              f'<text class="zone-lab muted" x="{xf - 14:.1f}" y="{y0 - 12}" text-anchor="end">Actual</text>'
              f'<text class="zone-lab" x="{xf + 14:.1f}" y="{y0 - 12}">Forecast</text>')
     for k in range(n):
-        o.append(f'<g data-step="1" data-fx="grow-y" data-delay="{k * .12:.2f}">')
+        o.append(f'<g data-step="1" data-fx="grow-y" data-dur=".45" data-delay="{k * .05:.2f}">')
         base = 0
         for name, vals, cls in SHARE_STACK:
             v = vals[k]
@@ -332,21 +330,28 @@ def share_chart():
     base = 0
     for name, vals, cls in SHARE_STACK:
         v = vals[-1]
-        o.append(f'<text class="lab{" lab-main" if cls == "c1" else ""}" data-step="1" data-fx="fade" data-delay=".9" '
-                 f'x="{cx[-1] + bw / 2 + 18:.1f}" y="{sy(base + v / 2) + 7:.1f}">{name}</text>')
+        o.append(f'<text class="lab{" lab-main" if cls == "c1" else ""}" data-step="1" data-fx="fade" data-delay=".5" '
+                 f'x="{cx[-1] + bw / 2 + 38:.1f}" y="{sy(base + v / 2) + 7:.1f}">{name}</text>')
+        if v < vals[2]:   # 12/10: last click, red down arrow beside every name that loses share 2025 to 2028E (user)
+            ax, ay = cx[-1] + bw / 2 + 21, sy(base + v / 2)
+            o.append(f'<g data-step="4" data-fx="fade"><path d="M{ax:.1f} {ay - 11:.1f}V{ay + 10:.1f}M{ax - 8:.1f} {ay + 2:.1f}L{ax:.1f} {ay + 11:.1f}L{ax + 8:.1f} {ay + 2:.1f}" '
+                     f'fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>')
         base += v
     # step 2: ASE share in every bar
     ase = SHARE_STACK[0][1]
     for k, v in enumerate(ase):
-        o.append(f'<text class="seg-val on-dark" data-step="2" data-fx="pop" data-delay="{k * .1:.2f}" x="{cx[k]:.1f}" '
+        o.append(f'<text class="seg-val on-dark" data-step="2" data-fx="pop" data-delay="{k * .05:.2f}" x="{cx[k]:.1f}" '
                  f'y="{sy(v / 2) + 9:.1f}" text-anchor="middle">{v:.1f}%</text>')
-    # step 3: every peer segment's share
+    # step 3: Amkor's share only (12/10: the talk is about ASE and Amkor; the other peers get the down arrows)
     for k in range(n):
         base = ase[k]
         for name, vals, cls in SHARE_STACK[1:]:
             v = vals[k]
+            if name != "Amkor":
+                base += v
+                continue
             dark = cls in ("p1", "p2")
-            o.append(f'<text class="seg-pct{" on-dark" if dark else ""}" data-step="3" data-fx="fade" data-delay="{k * .08:.2f}" '
+            o.append(f'<text class="seg-pct{" on-dark" if dark else ""}" data-step="3" data-fx="fade" data-delay="{k * .05:.2f}" '
                      f'x="{cx[k]:.1f}" y="{sy(base + v / 2) + 7:.1f}" text-anchor="middle">{v:.1f}%</text>')
             base += v
     o.append('</svg>')
@@ -371,41 +376,46 @@ def chart_slide(title_attr, kicker, title, cap, svg, legend, src, notes):
 </section>'''
 
 
+
+# ---------------------------------------------------------------- 12/10: company logo (cover + dividers, user)
+# assets/ase-sun.svg: ASE Holdings sun symbol, official paths and colours (aseglobal.com), vector
+def ase_logo(animate=False):
+    fx = ' data-step="0" data-fx="fade" data-delay=".2"' if animate else ''
+    src = 'ase-sun' if animate else 'ase-sun-white'   # cover: colour; dividers: official white version as a watermark on navy
+    return f'<img class="ase-logo"{fx} src="assets/{src}.svg" alt="ASE Holdings">'
+
+
 def divider(num, kicker, title, lede, stat_html, notes, art=True):
+    # 12/09: no section number on dividers (user); num stays in data-title for the outline
+    # 12/09 polish: when the kicker only repeats the title (02 Company overview), show the title alone
     return f'''
 <section class="slide s-divider" data-title="{num} · {kicker}">
-  <div class="dv">
-    <div class="dv-num" data-step="0" data-fx="rise">{num}</div>
+  <div class="dv no-num">
     <div>
-      <p class="kicker dv-thesis" data-step="0" data-fx="fade">{kicker}</p>
+      {'' if kicker.lower() == re.sub(r'<[^>]+>', ' ', title).strip().lower() else f'<p class="kicker dv-thesis" data-step="0" data-fx="fade">{kicker}</p>'}
       <h1 class="h1" data-step="0" data-fx="rise" data-delay=".15">{title}</h1>
       {stat_html}
     </div>
   </div>
-  {wafer_svg() if art else ''}
+  {ase_logo() if art else ''}
   <div class="notes">{notes or (f'<p>{lede}</p>' if lede else '')}</div>
 </section>'''
 
 
 def cover():
-    # 12/08 cover: the call is the first thing on screen; team names left for the group to fill in
+    # 12/09 cover: company only; the rating and target are revealed on 01 Conclusion (no repeat). Team names left for the group
     return f'''
 <section class="slide s-divider s-cover" data-title="00 · Cover">
   <div class="cv">
     <h1 class="cv-name" data-step="0" data-fx="rise">ASE Technology</h1>
     <p class="cv-tick" data-step="0" data-fx="fade" data-delay=".1">3711 TT · Taiwan · Semiconductor packaging &amp; test</p>
-    <div class="cv-call" data-step="0" data-fx="rise" data-delay=".25">
-      <span class="cv-buy">BUY</span>
-      <span class="cv-tp"><b>NT$657</b><small>12-month target</small></span>
-      <span class="cv-up"><b>+13%</b><small>vs NT${PRICE} share price</small></span>
-    </div>
   </div>
   <div class="cv-foot">
     <span>Equity research analyst training · NCU · December 2026</span>
     <span class="todo-tag">Team: ____</span>
   </div>
-  {wafer_svg()}
-  <div class="notes"><p>Good afternoon. Our company is ASE Technology, ticker 3711. Our call is BUY, with a 12-month target of 657 Taiwan dollars, 13% above today's 579.</p></div>
+  {ase_logo(animate=True)}
+  <div class="notes"><p>Good afternoon. Our company is ASE Technology, ticker 3711, the world's largest outsourced semiconductor packaging and test company. Let us start with our conclusion.</p></div>
 </section>'''
 
 
@@ -494,7 +504,24 @@ def build():
     S.append(flat(gap_slide))   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
     S += [flat(x) for x in gov_val.appendix_slides(chart_slide)]   # A-4 to A-7 (gov_val_appendix.py, 12/08)
     S += appendix_native   # A-8 to A-11: ASE_Appendix.pptx content, rebuilt natively (thesis_native.py)
-    return '\n'.join(S)
+    return play_first_on_entry('\n'.join(S))
+
+
+# ---------------------------------------------------------------- 12/10: slides that opened as an empty card play their first click on entry (user)
+PLAY_FIRST = ('2-1 ', '3-2 ', '3-4 ', '3-5 ', '3-6 ', '3-7 ', '3-8 ',
+              '4-2 ', '7-2 ', '7-4 ', '8-1 ', '09 ')
+CLICKS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+
+
+def play_first_on_entry(html):
+    def one(sl):
+        t = re.search(r'data-title="([^"]*)"', sl)
+        if not t or not t.group(1).startswith(PLAY_FIRST):
+            return sl
+        sl = re.sub(r'data-step="(\d+)"', lambda m: f'data-step="{max(0, int(m.group(1)) - 1)}"', sl)
+        sl = re.sub(r'Click one: (\w)', lambda m: m.group(1).upper(), sl)   # the cue goes, later cues count from one
+        return re.sub(r'Click (' + '|'.join(CLICKS[1:]) + r')\b', lambda m: 'Click ' + CLICKS[CLICKS.index(m.group(1)) - 1], sl)
+    return ''.join(one(sl) for sl in re.split(r'(?=<section class="slide)', html))
 
 
 # ------------------------------------------------------------------ 9-2 market consensus (12/09, user request)
@@ -533,6 +560,11 @@ def consensus_slide():
     th = ''.join(f'<th class="{"" if k in (0, 1, 2, 10) else "num"}">{h}</th>' for k, h in enumerate(head))
     tbl = (f'<div class="nt-wrap cs-wrap"><table class="nt-table cs-table"><colgroup>{cols}</colgroup><thead><tr>{th}</tr></thead>'
            f'<tbody>{ours}<tr class="gap"><td colspan="11"></td></tr>{brk}{medr}</tbody></table></div>')
+    # 12/09: say why we sit below the street, under the table (same click as the median)
+    pes = [b[3] / b[7] for b in BROKERS]
+    tbl += (f'<p class="cs-take" data-step="2" data-fx="rise" data-delay=".4">Our 2027E EPS (NT${f(ch["eps"][3])}) is in line with the '
+            f'broker median (NT${f(med(7))}); the gap is the method: brokers put {min(pes):.0f}–{max(pes):.0f}× on 2027E EPS, '
+            f'we value invested capital against its return (EV/IC vs. ROIC).</p>')
     return chart_slide(
         "9-2 · Market consensus", "Back to conclusion",
         f"Our NT${D['target_price_ntd']} target sits below every broker (NT${min(b[3] for b in BROKERS)}–{max(b[3] for b in BROKERS)})",
@@ -543,10 +575,15 @@ def consensus_slide():
         f"Here is where we sit against the street. Our target is {D['target_price_ntd']}, 13 percent upside. "
         f"Click one: the three brokers that updated after the third-quarter results all rate ASE a buy, with targets from {min(b[3] for b in BROKERS)} to {max(b[3] for b in BROKERS)}. "
         f"Click two: the median target is about {tpm:.0f}. Our earnings are close to theirs, about {f(ch['eps'][3])} dollars of 2027 EPS against a median of {f(med(7))}; "
-        "the gap is the method. They put 21 to 35 times on 2027 earnings; we value the capital ASE invests against the return it earns.")
+        f"the gap is the method. They put about {min(pes):.0f} to {max(pes):.0f} times on 2027 earnings; we value the capital ASE invests against the return it earns.")
 
 EXTRA_CSS = """
-.cs-table{font-size:21px}.cs-table td,.cs-table th{padding:13px 10px}
+:root{--text-3:#5f7086;--grid:color-mix(in srgb,#8898aa 35%,transparent)}   /* 12/10: grey labels were 2.9:1 on white, now 5:1; gridlines stay light */
+.s-full .fig > svg{margin-top:auto;margin-bottom:auto}
+:root{--c3:#b45309}   /* 12/09: one orange for the whole deck (overrides the J+ sample palette) */
+.nt-table.cs-table{font-size:24px}.nt-table.cs-table td,.nt-table.cs-table th{padding:17px 10px}
+.fig:has(> .cs-wrap){justify-content:center}
+.cs-take{margin:30px 0 0;padding:18px 24px;background:#e3ebf8;border:1.5px solid #b7c9ea;border-radius:8px;font-size:26px;font-weight:600;color:var(--text-1);line-height:1.4}
 .cs-table tr.ours td{font-weight:700;color:var(--c1);background:rgba(37,99,235,.07)}
 .cs-table tr.gap td{padding:4px;border:0;background:none}
 .cs-table tr.med td{font-weight:700;border-top:2px solid var(--text-1)}
@@ -592,7 +629,7 @@ EXTRA_CSS = """
 .fig svg .fczone{fill:color-mix(in srgb,var(--c1) 5%,transparent)}.fig svg .zone-lab.muted{fill:var(--text-3)}
 .fig svg .share-br{font-size:30px;font-weight:800;fill:var(--c1)}
 .fig svg .brace{fill:none;stroke:var(--c1);stroke-width:2.5}.fig svg .brace.xin{stroke:var(--c3)}.fig svg .brace.grey{stroke:var(--text-3)}
-.fig svg .share-br tspan.anno-sub{font-weight:400;fill:var(--text-2);letter-spacing:0}.fig svg .share-br.xin{fill:#b45309}.fig svg .seg-val.in-xin{font-size:20px;fill:var(--text-1)}.fig svg .share-br.grey{fill:var(--text-2)}
+.fig svg .share-br tspan.anno-sub{font-weight:400;fill:var(--text-2);letter-spacing:0}.fig svg .share-br.xin{fill:#b45309}.fig svg .seg-val.in-xin{font-size:20px;fill:#fff}.fig svg .share-br.grey{fill:var(--text-2)}
 .fig svg .rpw{font-size:40px;font-weight:800;fill:var(--text-1);letter-spacing:-.02em}
 :root{--c5:#8b5cf6}
 .fig svg .c5{fill:var(--c5)}.fig svg .mbar.navy{fill:var(--accent)}
@@ -604,18 +641,20 @@ EXTRA_CSS = """
 .fig svg .zone-lab{font-size:21px}.fig svg .axis-title{font-size:22px}
 .fig svg .pt-sub{font-size:22px}.fig svg .anno-sub{font-size:23px;fill:var(--text-2)}
 .fig svg .pt.rival{fill:var(--accent)}.fig svg .pt.hollow{fill:#fff;stroke:var(--text-2);stroke-width:4}
+.fig svg .th-imp{font-size:24px;fill:var(--text-2)}.fig svg .th-imp.hi{font-weight:800;fill:var(--text-1)}.fig svg .th-name{font-size:27px;font-weight:700;fill:var(--text-1)}.fig svg .th-name.main{font-size:28px;font-weight:800}.fig svg .th-sub{font-size:24px;fill:var(--text-2)}.s-full .fig svg .th-yr{font-size:24px;font-weight:600;fill:var(--text-2)}
 .fig svg .th-box{fill:#fff;stroke:var(--accent);stroke-width:2.5}.fig svg .pt-name.th-main{fill:var(--accent);font-size:27px;font-weight:800}
 .fig svg .th-lab{paint-order:stroke;stroke:#fff;stroke-width:10px;stroke-linejoin:round}
 .fig svg .ps-verdict{font-size:24px;font-weight:700;fill:var(--text-1)}.fig svg .ps-verdict.ps-ase{fill:var(--c1)}.fig svg .ps-verdict.ps-main{fill:var(--accent);font-size:30px;font-weight:800}
 .fig svg .ps-zone-rival{fill:color-mix(in srgb,var(--accent) 9%,transparent);stroke:var(--accent);stroke-width:2.5}
 .fig svg .ps-verdict.ps-out{fill:#b42318}.fig svg .ps-tag{font-size:19px;font-weight:800;letter-spacing:.1em;fill:#b42318}
 .fig svg .ps-reason{font-size:22px;fill:var(--text-2)}.fig svg .ps-key{font-weight:700;fill:var(--text-1)}
-.fig svg .seg.ps-rival{fill:var(--accent)}.fig svg .ps-veil{fill:#fff;fill-opacity:.6}
-.fig svg .ps-strike{stroke:#b42318;stroke-width:4;stroke-linecap:round}
+.fig svg .seg.ps-rival{fill:var(--accent)}.fig svg .ps-veil{fill:#fff;fill-opacity:.35}
+.fig svg .ps-strike{stroke:#b42318;stroke-width:2.5;stroke-linecap:round}
 .s-full .fig svg .guide-lab{font-size:22px}
 .s-divider .dv-stat .cap{font-size:28px}
 /* one text column for every divider and placeholder, whatever the number's width */
 .s-divider .dv{grid-template-columns:380px 1fr!important;gap:56px!important}
+.s-divider .dv.no-num{grid-template-columns:1fr!important}.s-divider .dv.no-num .h1{max-width:1120px;text-wrap:balance}   /* 12/09: section numbers dropped from dividers (user) */
 /* wafer art sits 100px lower so two-line titles (e.g. 04 '...to ASE', 02 'Overview') clear the rim */
 .s-divider:not(.s-cover) .dv-art{bottom:-260px}
 .s-divider .h1,.slide .action{text-wrap:balance}
@@ -628,16 +667,34 @@ EXTRA_CSS = """
 .s-todo-page .todo-card .todo-tag{font-size:24px;padding:10px 22px;border:2px dashed var(--text-3);border-radius:8px}
 /* cover: name, the call, one line of why; wafer art carries over from the dividers */
 .s-cover{justify-content:center;padding-left:120px!important}
+/* 12/10: slide change = quick fade, no sideways slide (user). The old slide stays opaque underneath until the new one
+   has faded in, so the navigation bar does not flicker. */
+.deck .slide,.deck .slide.is-prev,.deck .slide.is-active{transform:none}
+.deck .slide{transition:opacity 0s linear .25s;background-color:var(--bg);isolation:isolate}
+.deck .slide.is-active{transition:opacity .25s ease-out}
+/* 12/10: timer (S) */
+.deck-timer{position:fixed;right:1.1vw;bottom:1vw;z-index:30;padding:.25em .7em;border-radius:.4em;background:rgba(255,255,255,.92);box-shadow:0 1px 5px rgba(10,37,64,.25);
+  color:#0a2540;font:700 1.05vw/1.3 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.deck-timer[hidden]{display:none}
+@media print{.deck-timer{display:none}}
+/* 12/10: section navigation */
+.secnav{display:flex;gap:34px;font-size:20px;font-weight:600;line-height:1.2}
+.secnav a{position:relative;color:var(--text-2);text-decoration:none;white-space:nowrap}
+.secnav a:hover{color:var(--c1)}
+.secnav a.on{color:var(--c1);font-weight:800}
+.secnav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:8px;background:var(--c1)}
+.s-divider .top{position:absolute;left:88px;right:88px;top:64px;z-index:3;margin:0;border-bottom-color:rgba(255,255,255,.25)!important}
+.s-divider .secnav a{color:#9fb0c6}.s-divider .secnav a:hover{color:#fff}.s-divider .secnav a.on{color:#fff}.s-divider .secnav a.on::after{background:#9db9ff}
+/* 12/10: dividers are full-bleed navy, white title, the ASE sun as a large faint watermark bleeding off the right */
+.s-divider:not(.s-cover){background:var(--accent)!important;overflow:hidden}
+.s-divider:not(.s-cover) .h1{color:#fff!important}.s-divider:not(.s-cover) .dv-thesis{color:#9db9ff!important;margin-bottom:18px}
+.s-divider:not(.s-cover) .dv{position:relative;z-index:2}
+.s-divider .ase-logo{position:absolute;right:-330px;top:20px;width:1040px;height:1040px;opacity:.1;z-index:1}
+.s-cover .ase-logo{opacity:1;right:180px;top:calc(50% - 270px);width:540px;height:540px}
 .s-cover .dv-art{display:block;right:-60px;bottom:auto;top:50%;transform:translateY(-50%);width:860px;height:860px}
 .s-cover .cv{position:relative;z-index:2;max-width:1060px}
 .s-cover .cv-name{font-size:150px;font-weight:800;line-height:.95;letter-spacing:-.04em;color:var(--text-1);margin:0}
 .s-cover .cv-tick{font-size:30px;color:var(--text-2);margin:22px 0 0}
-.s-cover .cv-call{display:flex;align-items:stretch;gap:0;margin-top:64px;background:var(--surface);border:1px solid var(--border);width:max-content}
-.s-cover .cv-call>span{display:flex;flex-direction:column;justify-content:center;padding:22px 40px}
-.s-cover .cv-buy{background:var(--c1);color:#fff;font-size:64px;font-weight:800;letter-spacing:.02em}
-.s-cover .cv-call b{font-size:64px;font-weight:800;line-height:1;color:var(--text-1);letter-spacing:-.02em}
-.s-cover .cv-up b{color:var(--c1)}
-.s-cover .cv-call small{font-size:20px;color:var(--text-2);margin-top:8px}
 .s-cover .cv-tp{border-right:1px solid var(--border)}
 .s-cover .cv-foot{position:absolute;left:120px;bottom:64px;display:flex;align-items:center;gap:32px;font-size:22px;color:var(--text-2);z-index:2}
 .s-cover .cv-foot .todo-tag{margin:0;padding:6px 14px;border:2px dashed var(--text-3);color:var(--text-2)}
@@ -645,7 +702,38 @@ EXTRA_CSS = """
 """
 
 
+# ---------------------------------------------------------------- 12/10: section navigation on top of every slide (user)
+NAV = ('Conclusion', 'Company overview', 'LEAP growth', 'LEAP sustainability', 'Competitors', 'Governance', 'Valuation', 'Risk', 'Appendix')
+
+
+def add_nav(html):
+    """Swap the top-left section label for a section bar with the current section lit; dividers get the same bar.
+    Each entry links to the first slide of its section (#/n)."""
+    parts = re.split(r'(?=<section class="slide)', html)
+    slides = parts[1:]
+    sec = []
+    for sl in slides:
+        kick = re.search(r'<div class="top"><span class="kicker">(.*?)</span>', sl)
+        name = kick.group(1) if kick else re.search(r'data-title="([^"]*)"', sl).group(1)
+        sec.append(next((n for n in NAV if n.lower() in name.lower()), None))
+    missing = [k + 1 for k, n in enumerate(sec) if n is None and k]
+    assert not missing, f'slides without a nav section: {missing}'
+    first = {n: sec.index(n) + 1 for n in NAV}
+    for k, (sl, cur) in enumerate(zip(slides, sec)):
+        if cur is None:   # cover
+            continue
+        bar = '<nav class="secnav">' + ''.join(
+            f'<a href="#/{first[n]}" tabindex="-1"{" class=on" if n == cur else ""}>{n}</a>' for n in NAV) + '</nav>'
+        if '<div class="top">' in sl:
+            sl = re.sub(r'(<div class="top">)<span class="kicker">.*?</span>', lambda m: m.group(1) + bar, sl, count=1)
+        else:
+            sl = re.sub(r'(<section [^>]*>)', lambda m: m.group(1) + '<div class="top">' + bar + '</div>', sl, count=1)
+        parts[k + 1] = sl
+    return ''.join(parts)
+
+
 def page(body):
+    body = add_nav(body)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -664,6 +752,7 @@ def page(body):
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/steps.js"></script>
 <script src="assets/runtime.js"></script>
+<script src="assets/cowos3d.js"></script>
 </body>
 </html>
 '''

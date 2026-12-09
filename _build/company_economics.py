@@ -16,7 +16,7 @@ MODEL = model.MODEL
 
 SOURCE = json.loads((Path(__file__).parent / 'data/company_economics_source.json').read_text(encoding='utf-8'))
 W, H = 1600, 600
-BLUE, TEAL, NAVY, GRAY, ORANGE = 'var(--c1)', 'var(--c2)', 'var(--text-1)', '#a8b6c5', '#b96832'
+BLUE, TEAL, NAVY, GRAY, ORANGE = 'var(--c1)', 'var(--c2)', 'var(--text-1)', '#a8b6c5', 'var(--c3)'
 
 
 def esc(text):
@@ -33,6 +33,10 @@ def lines(x, y, values, size=25, fill='var(--text-2)', weight=400, gap=33, ancho
 
 
 def rect(x, y, w, h, fill, radius=0, stroke='none'):
+    # 12/09 polish: the near-white boxes (#edf3fa, #f4f6f9) vanished on a projector; firmer fill plus a thin edge
+    if fill in ('#edf3fa', '#f4f6f9') and stroke == 'none':
+        return (f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{radius}" '
+                f'style="fill:{"#e3ebf8" if fill == "#edf3fa" else "#e9eef5"};stroke:{"#b7c9ea" if fill == "#edf3fa" else "#c9d3e0"};stroke-width:1.5"/>')
     return f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{radius}" style="fill:{fill};stroke:{stroke}"/>'
 
 
@@ -60,7 +64,7 @@ def note(slide, extra=''):
         7: ['The volume assumption rises from 750 thousand wafers in 2026E to 1.655 million in 2027E. Qualified capacity and TSMC order allocation determine how much demand ASE captures. The 2025 figure is a modeled allocation, not separately disclosed company revenue.',
             f"Sources: {MODEL['source_file']}, Sales-buildup rows 10, 66 and 97. Annual revenue is the saved row-10 value and growth is calculated from that series. ASP is the model's direct US$/wafer assumption in row 97, not annual NT$ revenue divided by an annual average FX. Quarterly timing and FX can cause those measures to differ. Revenue uses the same series as 3-6. This research thesis does not represent confirmed orders."],
         8: ["", ''],  # 4-2 notes: script_edit.md
-        10: ["Slide 3-8 showed ATM gross margin passing 30 percent this quarter. Does it hold? "
+        10: ["Slide 3-7 showed ATM gross margin passing 30 percent this quarter. Does it hold? "
              f"Click one: LEAP's share of ATM revenue rises from {MODEL['leap_mix'][1]*100:.1f} percent in 2025 to {MODEL['leap_mix'][4]*100:.1f} percent in 2028. "
              f"Click two: on the same annual model basis, ATM gross margin rises from {MODEL['atm_gross_margin'][1]*100:.1f} to {MODEL['atm_gross_margin'][4]*100:.1f} percent. "
              "Click three: three reasons they move together: a richer product mix, a wider service scope as full-process grows, and fixed costs spread over more volume. "
@@ -236,7 +240,7 @@ def full_chart():
     y0,rh,bh=20,128,58
     body=''
     for i,(name,val) in enumerate(firms):
-        y=y0+i*rh; w=val*scale; color=TEAL if i<2 else '#739bc4'
+        y=y0+i*rh; w=val*scale; color=TEAL if i<2 else 'var(--muted)'
         # 12/09: bars grow from the left (as on 2-2 / 7-2); names fade in, values follow the bar
         st=1 if i<2 else 2; d=(i if i<2 else i-2)*.1
         body+=group(text(x0-26,y+bh/2+11,name,30,NAVY,700 if i<2 else 400,'end'),st)
@@ -359,8 +363,8 @@ def build_sections(chart_slide, divider, wafers):
       ('2-4 End markets','Company overview','Computing reaches 34% of ATM revenue in 3Q26','Company-reported ATM application mix, 1Q25–3Q26',applications_chart(),swatches([('Communications',GRAY),('Computing',TEAL),('Auto, consumer & others','#739bc4')]),'Source: ASEH 3Q26 earnings presentation, ATM Revenue by Application; source chart supplied in the PPTX.',4,''),
       ('3-1 Business model','Key point 1 · Economics','Customers outsource expertise and capacity to ASE','Business model and customer value',business_chart(),'','Source: ASE Technology Holding FY2025 Form 20-F, Item 4.',5,''),
       ('3-2 Revenue drivers','Key point 1 · Economics','Volume, pricing and service mix determine revenue','Packaging and testing have different billable units',drivers_chart(),'','Source: supplied economics framework; company business model disclosures.',6,''),
-      ('A-1 oS growth','Appendix','oS volume more than doubles in 2027E','Shared team model, 2025 modeled allocation and 2026–28E estimates',os_chart(wafers),swatches([('oS revenue',BLUE),('YoY growth',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup rows 10, 66 and 97; same revenue series as 3-7.',7,''),
-      ('4-2 Full-process customers','Investment thesis 2 · LEAP sustainability','Server CPUs are about two thirds of ASE’s 2027E full-process wafers','ASE’s 2027E full-process wafers by customer (258k) · research assumption, not confirmed orders',full_chart(),swatches([('Server CPU',TEAL),('Other customers','#739bc4')]),'Source: supplied broker-based customer assumptions for ASE (258k wafers, matching the team model’s ASE 2027E full-process volume), not confirmed orders.',8,''),
+      ('A-1 oS growth','Appendix','oS volume more than doubles in 2027E','Shared team model, 2025 modeled allocation and 2026–28E estimates',os_chart(wafers),swatches([('oS revenue',BLUE),('YoY growth',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup rows 10, 66 and 97; same revenue series as 3-6.',7,''),
+      ('4-2 Full-process customers','Investment thesis 2 · LEAP sustainability','Full-process brings customers beyond TSMC, led by server CPUs','ASE’s 2027E full-process wafers by customer (258k) · research assumption, not confirmed orders',full_chart(),swatches([('Server CPU',TEAL),('Other customers','var(--muted)')]),'Source: supplied broker-based customer assumptions for ASE (258k wafers, matching the team model’s ASE 2027E full-process volume), not confirmed orders.',8,''),
       ('3-3 Peer margins','Key point 1 · Economics','ASE ATM gross margin reaches 30.6% in 3Q26','FY2021–25 annual results and 2026 single-quarter results shown separately',margins_chart(),swatches([(r['name'],r['color']) for r in SOURCE['peer_margin']]),'Source: ASEH, Amkor, PTI and JCET reported results and supplied research. ASE uses ATM segment margins; peers are consolidated.',9,''),
       ('A-2 Mix and margins','Appendix',f"LEAP mix rises to {MODEL['leap_mix'][-1]*100:.1f}% of ATM revenue in 2028E",'2024–25 model historical values; 2026–28E estimates',mix_chart(),swatches([('Non-LEAP',GRAY),('LEAP',TEAL),('ATM GM',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup CQ:CU. LEAP mix = row 8 / (7 + 8); ATM GM = row 110 / (7 + 8).',10,''),
       ('3-4 Cash generation','Key point 1 · Economics','Expansion keeps free cash flow negative through 2027E','2024–25 actuals; 2026E includes a 4Q estimate; 2027–28E forecasts',cash_chart(),swatches([('Free cash flow',TEAL),('Cash dividends paid',NAVY)]),'Source: shared team model, Model (C) rows 163 + 171, 173 and 176. Light teal = 4Q26 estimate; 1–3Q26 FCF is actual. Definition and values match 6-2.',11,'The supplied forward NI and OCF series are not mixed with a different GitHub model version. FCF is replaced by gov_val.FCF, dividends by gov_val.DIV_PAID. FCF here equals operating plus all investing cash flow, not OCF minus capex and not FCFF. The original D&A and working-capital amounts are not retained as current forecasts. 2027E capex of NT$400bn is supported by the existing DCF notes. Original source notes above are retained for provenance; these overrides govern this merged slide.'),

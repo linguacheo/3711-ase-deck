@@ -13,15 +13,32 @@ Colour meaning, fixed across these pages:
 Animation: step 0 title; step 1 the main figure; step 2 the takeaway. Appendix tables show at once.
 """
 import json
+import re
 
 from company_economics import (MODEL, SOURCE as CE_SOURCE, NAVY, ORANGE, TEAL, BLUE, esc, text, lines, rect,
                                line, group, svg, swatches)
 from company_economics_pptx import ROOT
 
 PPTX = json.loads((ROOT / '_build/data/company_economics_pptx.json').read_text(encoding='utf-8'))
-MUTED, SOFT, PALE, INK2 = 'var(--muted)', '#e8eef8', '#f4f6f9', 'var(--text-2)'
+# 12/09 polish: boxes were #f4f6f9 on the white card and almost vanished on a projector; now a firmer grey-blue
+# fill plus a 1.5px edge (see _rect below). SOFT, the ASE highlight, moves up one step so it still reads as blue.
+MUTED, SOFT, PALE, INK2 = 'var(--muted)', '#dfe8f8', '#e9eef5', 'var(--text-2)'
+PALE_EDGE = '#c9d3e0'
 MODEL_FILE = '3711_Model_Final_latest_line.xlsx'
 K02, K03, KA = 'Company overview', 'Investment thesis 1 · LEAP growth', 'Appendix'
+
+
+_rect = rect
+
+
+_EDGE = {PALE: PALE_EDGE, SOFT: '#b7c9ea', '#dbe7f7': '#b7c9ea'}
+
+
+def rect(x, y, w, h, fill, radius=0, stroke='none'):
+    """Pale boxes get a thin edge so they hold on a projector (12/09 polish)."""
+    edge = _EDGE.get(fill) if stroke == 'none' and h > 20 else None
+    r = _rect(x, y, w, h, fill, radius, edge or stroke)
+    return r.replace('"/>', ';stroke-width:1.5"/>', 1) if edge else r
 
 
 def _notes_by_label():
@@ -29,7 +46,7 @@ def _notes_by_label():
     s = {x['source_slide']: x['notes'] for x in PPTX['slides']}
     fix = lambda ps: [p.replace('3711_Model_Alltime.xlsx', MODEL_FILE) for p in ps]
     out = {k: fix(s[n]) for k, n in (('2-1', 1), ('2-2', 2), ('2-3', 3), ('2-4', 4), ('2-5', 5))}
-    out.update({k: fix(s[n]) for k, n in (('3-4', 8), ('3-5', 9), ('3-6', 10), ('3-7', 11), ('3-8', 12), ('3-9', 13))})
+    out.update({k: fix(s[n]) for k, n in (('3-3', 8), ('3-4', 9), ('3-5', 10), ('3-6', 11), ('3-7', 12), ('3-8', 13))})
     return out
 
 
@@ -38,6 +55,11 @@ NOTES = _notes_by_label()
 
 def notes(label, *extra):
     return ''.join(f'<p>{esc(p)}</p>' for p in NOTES.get(label, []) + list(extra) if p.strip())
+
+
+def centered(s, h):
+    """12/09: crop the empty bottom of the 1600x600 canvas and centre the drawing in its card."""
+    return s.replace('class="ce-svg" viewBox="0 0 1600 600"', f'class="ce-svg ce-center" viewBox="0 0 1600 {h}"', 1)
 
 
 def arrow(x1, y, x2, color=MUTED, width=3):
@@ -50,8 +72,24 @@ def down_arrow(x, y1, y2, color=MUTED, width=3):
             f'<path d="M{x - 8},{y2 - 12} L{x},{y2} L{x + 8},{y2 - 12}" style="fill:none;stroke:{color};stroke-width:{width}"/>')
 
 
+def draw_g(part, step, delay=0.0):
+    """12/09 fix: 'draw' only reveals strokes, so dots and value labels inside the same group showed before the
+    line. Each <path> now draws itself; dots and labels fade in once the line is drawn."""
+    paths = re.findall(r'<path [^>]*/>', part)
+    rest = re.sub(r'<path [^>]*/>', '', part)
+    # a dashed path (forecast) would be squeezed by the grow-from-left reveal, so it fades in after the solid part
+    lines_ = ''.join(p_.replace('<path ', (f'<path data-step="{step}" data-fx="fade" data-delay="{delay + .5:.2f}" ' if 'dasharray' in p_
+                                           else f'<path data-step="{step}" data-fx="draw" data-delay="{delay:.2f}" '), 1) for p_ in paths)
+    return lines_ + f'<g data-step="{step}" data-fx="fade" data-delay="{delay + .65:.2f}">{rest}</g>'
+
+
 def bars_g(body, step=1, delay=0):
     return f'<g data-step="{step}" data-fx="grow-y" data-delay="{delay:.2f}">{body}</g>'
+
+
+def labels_g(body, step=1, bar_delay=0):
+    """12/09 polish: value labels fade in once their bar has finished growing (grow-y runs .8s)."""
+    return f'<g data-step="{step}" data-fx="fade" data-delay="{bar_delay + .55:.2f}">{body}</g>'
 
 
 def y_grid(x0, x1, sy, ticks, fmt=lambda v: f'{v:,}', right=False):
@@ -60,11 +98,6 @@ def y_grid(x0, x1, sy, ticks, fmt=lambda v: f'{v:,}', right=False):
         out += line(x0, sy(v), x1, sy(v)) + text((x1 + 16) if right else (x0 - 16), sy(v) + 8, fmt(v), 21, 'var(--text-3)',
                                                  anchor='start' if right else 'end')
     return out
-
-
-def takeaway(y, msg, step=2):
-    """Bottom message bar as on the PPTX pages (3-5, 3-6)."""
-    return group(rect(20, y, 1560, 76, PALE) + rect(20, y, 7, 76, BLUE) + text(52, y + 48, msg, 25, NAVY, 700), step, 'rise')
 
 
 # ------------------------------------------------------------------ icons (redrawn from the PPTX originals, 48-unit box)
@@ -96,7 +129,7 @@ _ICON = {
 }
 
 
-def icon(name, cx, cy, size=64, c=BLUE, bg=None, c2=TEAL):
+def icon(name, cx, cy, size=64, c=BLUE, bg=None, c2=BLUE):
     """Icon centred on (cx, cy); with bg, sits in a filled circle like the PPTX originals."""
     k = size / 48
     inner = _ICON[name].format(c=c, c2=c2, bg=bg or '#fff')
@@ -115,7 +148,7 @@ def value_chain():
         ase = k == 2
         part = rect(x, 10, w, 220, SOFT if ase else PALE, 10, BLUE if ase else 'none')
         part += text(x + 24, 50, n, 22, BLUE if ase else 'var(--text-3)', 700)
-        part += icon(ic, x + w / 2, 76, 76, BLUE if ase else NAVY, c2=TEAL)
+        part += icon(ic, x + w / 2, 76, 76, BLUE if ase else NAVY, c2=NAVY if ase else BLUE)
         part += text(x + w / 2, 162, name, 31, BLUE if ase else NAVY, 700, 'middle')
         if firms:
             part += text(x + w / 2, 206, firms, 21, BLUE, 600, 'middle')
@@ -128,7 +161,7 @@ def value_chain():
     split += down_arrow(400, 262, 300, BLUE, 2.5) + down_arrow(1200, 262, 300, BLUE, 2.5)
     for x, name, desc, ic in ((20, 'Packaging', ['Die integration, interconnection,', 'protection and thermal management'], 'package'),
                               (820, 'Testing', ['Wafer probing, final testing', 'and reliability verification'], 'chip')):
-        split += rect(x, 300, 760, 200, PALE, 10) + icon(ic, x + 90, 400, 84, NAVY, c2=TEAL)
+        split += rect(x, 300, 760, 200, PALE, 10) + icon(ic, x + 90, 400, 84, NAVY)
         split += text(x + 180, 362, name, 34, NAVY, 700) + lines(x + 180, 412, desc, 27, INK2, gap=38)
     body += group(split, 2, 'rise')
     return svg(body, 'The semiconductor value chain and where ASE works')
@@ -146,37 +179,42 @@ def mix22(i):
     return {y: [v / sum(vals[i]) * 100 for v in vals[i]] for y, vals in RAW_22.items()}
 
 
+def _frame(x, y, w, h):
+    """Empty card shown on entry; the click that fills it draws the tinted card on top."""
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" style="fill:#fff;stroke:#c9d3e0;stroke-width:1.5"/>'
+
+
 def group_structure():
     body = rect(20, 20, 470, 96, NAVY, 8) + text(255, 62, 'ASE Technology Holding', 30, '#fff', 700, 'middle')
     body += text(255, 98, '3711 TT', 22, '#fff', 400, 'middle')
     body += line(255, 116, 255, 146, MUTED, 2) + line(132, 146, 378, 146, MUTED, 2)
     body += down_arrow(132, 146, 172, MUTED, 2) + down_arrow(378, 146, 172, MUTED, 2)
+    left = ''   # 12/10: frames and headings are there on entry, so the audience sees where each click will land
     for x, name, firms, gm, col in ((20, 'ATM', 'ASE / SPIL', '30.6%', BLUE), (265, 'EMS', 'USI', '8.3%', NAVY)):
-        body += rect(x, 172, 225, 130, SOFT if col == BLUE else PALE, 8)
-        body += text(x + 112, 226, name, 32, col, 700, 'middle') + text(x + 112, 270, firms, 22, INK2, 400, 'middle')
-        body += text(x + 112, 420, gm, 56, col, 700, 'middle') + text(x + 112, 458, name, 22, INK2, 400, 'middle')
+        body += _frame(x, 172, 225, 130) + text(x + 112, 226, name, 32, INK2, 700, 'middle')
+        left += rect(x, 172, 225, 130, SOFT if col == BLUE else PALE, 8)
+        left += text(x + 112, 226, name, 32, col, 700, 'middle') + text(x + 112, 270, firms, 22, INK2, 400, 'middle')
+        left += text(x + 112, 420, gm, 56, col, 700, 'middle') + text(x + 112, 458, name, 22, INK2, 400, 'middle')
     body += text(20, 356, '3Q26 Segment Gross Margin', 23, INK2, 600)
-    body = group(body, 1) + line(545, 10, 545, 540, 'var(--grid)', 1.5)
+    body += line(545, 10, 545, 540, 'var(--grid)', 1.5) + group(left, 1)   # 12/10 (user): three clicks: left, right top, right bottom
     x0, x1 = 700, 1480
     cols = (BLUE, NAVY, MUTED)
-    for i, (title, top, step) in enumerate((('Revenue Mix', 24, 1), ('Gross Profit Mix', 300, 2))):
-        # 12/09: only the bars grow from the left, one row after another; titles, years and % labels fade in
-        # (grow-x on the whole block squeezed the text while it scaled)
-        frame, bars, labels = text(590, top + 6, title, 27, NAVY, 700), '', ''
+    for i, (title, top, step) in enumerate((('Revenue Mix', 24, 2), ('Gross Profit Mix', 300, 3))):
+        # 12/10: year by year, ATM grows from the left and EMS + Others from the right until they meet, then that row's % labels
+        body += text(590, top + 6, title, 27, NAVY, 700)
         for r, (yr, vals) in enumerate(mix22(i).items()):
             y = top + 28 + r * 46
-            frame += text(590, y + 26, yr, 22, INK2)
-            x, row = x0, ''
+            x, parts, labels, d = x0, [], '', r * .12
             for j, v in enumerate(vals):
                 wd = (x1 - x0) * v / 100
-                row += rect(x, y, wd, 34, cols[j])
+                parts.append(rect(x, y, wd, 34, cols[j]))
                 if j < 2:
                     labels += text(x + wd / 2, y + 25, f'{v:.1f}%', 21, '#fff', 700, 'middle')
                 x += wd
             labels += text(1500, y + 25, f'{vals[2]:.1f}%', 19, 'var(--text-3)')
-            bars += f'<g data-step="{step}" data-fx="grow-x" data-delay="{r * .08:.2f}">{row}</g>'
-        body += f'<g data-step="{step}" data-fx="fade">{frame}</g>' + bars
-        body += f'<g data-step="{step}" data-fx="fade" data-delay=".75">{labels}</g>'
+            at = lambda fx, dl, inner, extra='': f'<g data-step="{step}" data-fx="{fx}" data-delay="{dl:.2f}"{extra}>{inner}</g>'
+            body += at('fade', d, text(590, y + 26, yr, 22, INK2)) + at('grow-x', d, parts[0])
+            body += at('grow-x', d, ''.join(parts[1:]), ' data-from-right="1"') + at('fade', d + .6, labels)
     return svg(body, 'ASE group structure, revenue and gross profit mix 2024A to 2028E')
 
 
@@ -186,14 +224,16 @@ GM23 = [.225, .234, .292, .320, .326]    # ATM gross margin, as printed on the P
 
 
 def leap_mix():
-    left = rect(20, 10, 470, 60, NAVY) + text(255, 49, 'ATM  |  Assembly, Testing & Materials', 23, '#fff', 700, 'middle')
+    head = rect(20, 10, 470, 60, NAVY) + text(255, 49, 'ATM  |  Assembly, Testing & Materials', 23, '#fff', 700, 'middle')
+    left = ''
     for y, name, col, rows in ((86, 'LEAP', TEAL, (('Leading Packaging', 'WoS / Full Process / Other'), ('Leading Testing', 'Advanced CP / FT'))),
                                (300, 'Non-LEAP', NAVY, (('Mainstream Packaging', 'FC / FCBGA / WB / QFN / SiP'), ('Testing & Others', 'Mainstream testing / materials')))):
+        head += _frame(20, y, 470, 200) + text(50, y + 46, name, 32, INK2, 700)
         left += rect(20, y, 470, 200, PALE, 8) + rect(20, y, 6, 200, col) + text(50, y + 46, name, 32, col, 700)
         for k, (a, b) in enumerate(rows):
             left += text(50, y + 94 + k * 66, a, 24, NAVY, 600) + text(50, y + 124 + k * 66, b, 21, INK2)
     left += text(255, 540, '3Q26 model estimate', 20, 'var(--text-3)', 400, 'middle')
-    body = group(left, 1) + line(545, 10, 545, 540, 'var(--grid)', 1.5)
+    body = head + group(left, 1) + line(545, 10, 545, 540, 'var(--grid)', 1.5)
     yrs = ['2024', '2025', '2026E', '2027E', '2028E']
     x0, x1, yt, yb = 680, 1430, 50, 470
     sy = lambda p: yb - (yb - yt) * p
@@ -202,41 +242,43 @@ def leap_mix():
     for v in (0, .1, .2, .3, .4):
         body += text(x1 + 16, gy(v) + 8, f'{v * 100:.0f}%', 21, ORANGE)
     xs = [x0 + (x1 - x0) * (k + .5) / 5 for k in range(5)]
-    bars = ''
+    bars = labs = ''
     for x, yr, s in zip(xs, yrs, MIX23):
         bars += rect(x - 50, yt, 100, yb - yt, MUTED) + rect(x - 50, sy(s), 100, yb - sy(s), TEAL)
-        bars += text(x, sy(s) + 30 if s > .1 else sy(s) - 12, f'{s * 100:.1f}%', 22, '#fff' if s > .1 else TEAL, 700, 'middle')
-        bars += text(x, sy(s + (1 - s) * .38) + 8, f'{(1 - s) * 100:.1f}%', 21, NAVY, 600, 'middle')
+        labs += text(x, sy(s) + 30 if s > .1 else sy(s) - 12, f'{s * 100:.1f}%', 22, '#fff' if s > .1 else TEAL, 700, 'middle')
+        labs += text(x, sy(s + (1 - s) * .38) + 8, f'{(1 - s) * 100:.1f}%', 21, NAVY, 600, 'middle')
         body += text(x, yb + 38, yr, 22, INK2, 400, 'middle')
-    body += bars_g(bars, 1)
+    body += bars_g(bars, 2) + labels_g(labs, 2)   # 12/10 (user): three clicks: left, bars, margin line
     path = 'M' + ' L'.join(f'{x:.1f},{gy(v):.1f}' for x, v in zip(xs, GM23))
     ln = f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
     for x, v in zip(xs, GM23):
         ln += f'<circle cx="{x:.1f}" cy="{gy(v):.1f}" r="6" style="fill:{ORANGE}"/>'
         ln += rect(x - 44, gy(v) - 46, 88, 32, '#fff', 4) + text(x, gy(v) - 22, f'{v * 100:.1f}%', 21, ORANGE, 700, 'middle')
-    body += f'<g data-step="2" data-fx="draw">{ln}</g>'
+    body += draw_g(ln, 3)
     return svg(body, 'ATM portfolio and ATM revenue mix with ATM gross margin, 2024 to 2028E')
 
 
 # ------------------------------------------------------------------ 2-4 business model
 def business_model():
-    body = text(20, 30, 'Business model', 27, NAVY, 700)
+    why = text(20, 320, 'Why outsource?', 27, NAVY, 700) + line(20, 340, 1580, 340, 'var(--grid)', 1.5)
+    frames = text(20, 30, 'Business model', 27, NAVY, 700) + why + ''.join(   # 12/10: headings and empty cards on entry
+        _frame(20 + k * 540, 52, 480, 200) + _frame(20 + k * 540, 370, 480, 140) for k in range(3))
+    body = ''
     for k, (name, sub, ic) in enumerate((('Customers', 'Fabless / Foundry / IDM', 'building'), ('ASE', 'Packaging & Testing', 'chip'),
                                          ('Service Revenue', 'Packaging & testing fees', 'dollar'))):
         x = 20 + k * 540
         ase = k == 1
         body += rect(x, 52, 480, 200, SOFT if ase else PALE, 10, BLUE if ase else 'none')
-        body += icon(ic, x + 240, 104, 48, BLUE if ase else TEAL, '#fff' if ase else '#e3f1ef')
+        body += icon(ic, x + 240, 104, 48, BLUE, '#fff' if ase else SOFT)
         body += text(x + 240, 190, name, 36, BLUE if ase else NAVY, 700, 'middle') + text(x + 240, 230, sub, 23, INK2, 400, 'middle')
         if k < 2:
             body += arrow(x + 492, 152, x + 528)
-    body = group(body, 1)
-    why = text(20, 320, 'Why outsource?', 27, NAVY, 700) + line(20, 340, 1580, 340, 'var(--grid)', 1.5)
+    body, why = frames + group(body, 1), ''
     for k, (name, ic) in enumerate((('Technology Expertise', 'chip'), ('Capital Efficiency', 'trend'), ('Capacity Flexibility', 'factory'))):
         x = 20 + k * 540
-        why += rect(x, 370, 480, 140, PALE, 10) + icon(ic, x + 70, 440, 46, TEAL, '#e3f1ef') + text(x + 136, 451, name, 31, NAVY, 700)
-    body += group(why, 2, 'rise')
-    return svg(body, 'ASE business model and why customers outsource')
+        why += rect(x, 370, 480, 140, PALE, 10) + icon(ic, x + 70, 440, 46, BLUE, SOFT) + text(x + 136, 451, name, 31, NAVY, 700)
+    body += group(why, 2)
+    return centered(svg(body, 'ASE business model and why customers outsource'), 530)
 
 
 # ------------------------------------------------------------------ 2-5 revenue drivers
@@ -244,28 +286,37 @@ ICONS25 = ((('trend', 'factory'), ('chip', 'clock')), (('layers', 'scale'), ('ch
 
 
 def revenue_drivers():
-    x0, cw = 300, 640
+    """12/09 redesign: read as revenue = Q x P. Columns are Volume (Q) and Price (P) with a x between them;
+    rows are Packaging and Testing. Same text and icons as the PPTX; click 1 shows Q, click 2 shows P."""
+    xl, xq, xp, cw = 20, 270, 960, 620          # row labels, Q column, P column, column width
+    xm = (xq + cw + xp) / 2                      # centre of the gap, where the x sits
+    y0, rh, gap = 130, 190, 20
     body = ''
+    for x, name in ((xq, 'Volume (Q)'), (xp, 'Price (P)')):
+        body += rect(x, 20, cw, 80, NAVY, 8) + text(x + cw / 2, 71, name, 32, '#fff', 700, 'middle')
     for k, name in enumerate(('Packaging', 'Testing')):
-        x = x0 + k * (cw + 20)
-        body += rect(x, 20, cw, 70, NAVY, 6) + text(x + cw / 2, 66, name, 30, '#fff', 700, 'middle')
-    rows = (('Volume (Q)', TEAL, (('End-market / outsourcing demand', 'Capacity & utilization'), ('Chip shipments', 'Test time / frequency / utilization'))),
-            ('Price (P)', BLUE, (('Process complexity / scope', 'Supply & demand'), ('Test complexity / equipment', 'Supply & demand'))))
-    for r, (name, col, cells) in enumerate(rows):
-        y = 110 + r * 200
-        part = rect(20, y, 1560, 180, PALE, 6) + text(50, y + 102, name, 32, col, 700)
-        for k, (a, b) in enumerate(cells):
-            x = x0 + k * (cw + 20) + 36
-            for j, t in enumerate((a, b)):
-                yy = y + 66 + j * 52
-                part += icon(ICONS25[r][k][j], x + 18, yy, 30, col, '#fff') + text(x + 58, yy + 10, t, 27, NAVY, 600)
-        body += group(part, r + 1, 'rise')
-    return svg(body, 'What determines packaging and testing revenue')
+        y = y0 + k * (rh + gap)
+        body += text(xl, y + rh / 2 + 12, name, 34, NAVY, 800) + _frame(xq, y, cw, rh) + _frame(xp, y, cw, rh)
+    # cells[r][k]: r = Q/P column, k = Packaging/Testing row (ICONS25 keeps the PPTX order)
+    cells = ((('End-market / outsourcing demand', 'Capacity & utilization'), ('Chip shipments', 'Test time / frequency / utilization')),
+             (('Process complexity / scope', 'Supply & demand'), ('Test complexity / equipment', 'Supply & demand')))
+    for r, x in enumerate((xq, xp)):
+        part = ''
+        for k in range(2):
+            y = y0 + k * (rh + gap)
+            part += rect(x, y, cw, rh, PALE, 8)
+            for j, t in enumerate(cells[r][k]):
+                yy = y + rh / 2 - 32 + j * 64
+                part += icon(ICONS25[r][k][j], x + 50, yy, 34, BLUE, '#fff') + text(x + 96, yy + 10, t, 27, NAVY, 600)
+            if r == 1:
+                part += text(xm, y + rh / 2 + 16, '×', 52, 'var(--text-3)', 400, 'middle')
+        body += group(part, r + 1)
+    return centered(svg(body, 'What determines packaging and testing revenue: volume times price'), 560)
 
 
-# ------------------------------------------------------------------ 3-2 CoWoS cross-section
+# ------------------------------------------------------------------ 3-1 CoWoS cross-section
 def _hbm(x, y, w, layers=5, h=24, gap=6):
-    return ''.join(rect(x, y + i * (h + gap), w, h, TEAL if i % 2 == 0 else '#7cc4bd') for i in range(layers))
+    return ''.join(rect(x, y + i * (h + gap), w, h, '#6f94ea' if i % 2 == 0 else '#b4c8f5') for i in range(layers))
 
 
 def _bumps(x0, x1, y, n, r, col):
@@ -274,37 +325,52 @@ def _bumps(x0, x1, y, n, r, col):
 
 
 def cowos():
-    sch = rect(20, 20, 1000, 520, PALE, 10) + text(50, 66, 'CoWoS-S package', 25, NAVY, 700)
-    sch += rect(90, 412, 860, 64, '#5b6b80', 4) + text(520, 452, 'Package substrate', 25, '#fff', 700, 'middle')
+    # 12/09: the package is a 3D model (assets/cowos3d.js, source in _build/cowos3d/) drawn in the foreignObject;
+    # the flat drawing below stays as the fallback for presenter previews, print and machines without WebGL.
+    panel = ('<defs><linearGradient id="c3dbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5ee"/>'
+             '<stop offset="1" stop-color="#c9d3df"/></linearGradient></defs>' + rect(20, 20, 1000, 520, 'url(#c3dbg)', 10)  # 12/09: deeper backdrop
+             + text(50, 66, 'CoWoS-S package', 25, NAVY, 700))
+    fo = ('<foreignObject class="c3d-fo" x="20" y="20" width="1000" height="520">'
+          '<div xmlns="http://www.w3.org/1999/xhtml" class="c3d-box"><div class="c3d-host"></div>'
+          '<svg class="c3d-lines" viewBox="0 0 1000 520"></svg><div class="c3d-labels"></div></div></foreignObject>')
+    sch = rect(90, 412, 860, 64, '#5b6b80', 4) + text(520, 452, 'Package substrate', 25, '#fff', 700, 'middle')
     sch += _bumps(110, 930, 492, 13, 9, MUTED) + _bumps(130, 910, 396, 15, 8, '#c59a5b')
     sch += rect(110, 336, 820, 50, '#9fb3c8', 4) + text(520, 370, 'Silicon interposer', 24, NAVY, 700, 'middle')
     sch += _bumps(150, 890, 322, 19, 6, '#c59a5b')
-    sch += _hbm(140, 160, 150) + _hbm(750, 160, 150) + text(215, 145, 'HBM', 25, TEAL, 700, 'middle') + text(825, 145, 'HBM', 25, TEAL, 700, 'middle')
+    sch += _hbm(140, 160, 150) + _hbm(750, 160, 150) + text(215, 145, 'HBM', 25, BLUE, 700, 'middle') + text(825, 145, 'HBM', 25, BLUE, 700, 'middle')
     sch += rect(320, 160, 400, 144, BLUE, 4) + text(520, 226, 'GPU / AI', 32, '#fff', 700, 'middle') + text(520, 266, 'Accelerator', 32, '#fff', 700, 'middle')
-    body = group(sch, 1)
+    body = panel + group(sch, 1).replace('<g ', '<g class="c3d-fallback" ', 1) + fo
     right = ''
     for k, name in enumerate(('GPU–HBM Integration', 'High Memory Bandwidth', 'High-density Interconnect')):
         y = 90 + k * 160
-        right += icon(('chip', 'swap', 'link')[k], 1130, y + 24, 50, TEAL, '#e3f1ef') + text(1200, y + 35, name, 29, NAVY, 700)
+        right += icon(('chip', 'swap', 'link')[k], 1130, y + 24, 50, BLUE, SOFT) + text(1200, y + 35, name, 29, NAVY, 700)
         if k < 2:
             right += line(1090, y + 90, 1580, y + 90, 'var(--grid)', 1.5)
-    body += group(right, 2, 'rise')
+    body += f'<g data-step="1" data-fx="rise" data-delay=".6">{right}</g>'   # 12/10: with click 1, so click 2 is only ASE's part
+    body += '<g data-step="2" data-fx="fade"></g>'   # nothing to draw: gives the 3D model (cowos3d.js reads the step) its second click
     return svg(body, 'CoWoS-S cross-section and why AI chips need it')
 
 
-# ------------------------------------------------------------------ 3-3 CoWoS variants
+# ------------------------------------------------------------------ 3-2 CoWoS variants
+HBM_A, HBM_B, SI, BUMP = '#6f94ea', '#b4c8f5', '#9fb3c8', '#c59a5b'   # 12/10: HBM blue tints (teal means LEAP / full process), same parts drawn alike on 3-1 to 3-3
+
+
+def _dram(x, y, w, h, gap):
+    return ''.join(rect(x, y + i * (h + gap), w, h, (HBM_A, HBM_B)[i % 2], 1) for i in range(4))
+
+
 def _variant(x, w, kind):
-    out = _hbm(x + 30, 60, 80, 4, 16, 5) + _hbm(x + w - 110, 60, 80, 4, 16, 5)
-    out += rect(x + 130, 64, w - 260, 70, BLUE, 3) + text(x + w / 2, 108, 'Logic', 24, '#fff', 700, 'middle')
-    out += _bumps(x + 30, x + w - 30, 148, 16, 4, NAVY)
+    out = _dram(x + 30, 114, 80, 16, 5) + _dram(x + w - 110, 114, 80, 16, 5)
+    out += rect(x + 130, 114, w - 260, 79, BLUE, 3) + text(x + w / 2, 162, 'Logic', 24, '#fff', 700, 'middle')
+    out += _bumps(x + 30, x + w - 30, 201, 16, 4, BUMP)
     if kind == 'S':
-        out += rect(x + 15, 158, w - 30, 50, '#7f8ea2', 3) + ''.join(line(x + 15 + i * (w - 30) / 6, 160, x + 15 + i * (w - 30) / 6, 206, '#fff', 1.5) for i in range(1, 6))
+        out += rect(x + 15, 210, w - 30, 60, SI, 3)
     else:
-        out += rect(x + 15, 158, w - 30, 50, '#efd9b0', 3) + ''.join(line(x + 25, 170 + i * 12, x + w - 25, 170 + i * 12, '#c08a3e', 1.5) for i in range(3))
-        if kind == 'L':
-            out += rect(x + 100, 166, 90, 32, '#7f8ea2') + rect(x + w - 190, 166, 90, 32, '#7f8ea2')
-    out += _bumps(x + 30, x + w - 30, 222, 12, 6, MUTED)
-    out += rect(x + 5, 234, w - 10, 40, '#5b6b80', 3) + text(x + w / 2, 262, 'Package substrate', 20, '#fff', 700, 'middle')
+        out += rect(x + 15, 210, w - 30, 60, '#efd9b0', 3) + ''.join(line(x + 25, 225 + i * 15, x + w - 25, 225 + i * 15, BUMP, 1.5) for i in range(3))
+        if kind == 'L':   # silicon bridges sit under the HBM / logic seams
+            out += rect(x + 75, 216, 90, 32, SI) + rect(x + w - 165, 216, 90, 32, SI)
+    out += _bumps(x + 30, x + w - 30, 282, 12, 6, BUMP)
+    out += rect(x + 5, 294, w - 10, 44, '#5b6b80', 3) + text(x + w / 2, 323, 'Package substrate', 20, '#fff', 700, 'middle')
     return out
 
 
@@ -314,52 +380,57 @@ def cowos_variants():
     for k, (name, kind, inter) in enumerate((('CoWoS-S', 'S', 'Silicon interposer'), ('CoWoS-R', 'R', 'RDL interposer'),
                                              ('CoWoS-L', 'L', 'RDL + local silicon interconnect'))):
         x = 20 + k * (w + 30)
-        body += group(text(x + w / 2, 30, name, 32, NAVY, 700, 'middle') + _variant(x, w, kind) +
-                      text(x + 70, 52, 'HBM', 19, NAVY, 700, 'middle') + text(x + w - 70, 52, 'HBM', 19, NAVY, 700, 'middle') +
-                      text(x + w / 2, 318, inter, 25, INK2, 600, 'middle'), 1, 'fade')
-    band = rect(20, 380, 1560, 160, SOFT, 10) + text(800, 424, 'ASE Technology', 25, NAVY, 700, 'middle')
-    for k, (ase, col) in enumerate((('2.5D IC', NAVY), ('FOCoS', TEAL), ('FOCoS-Bridge', TEAL))):
-        cx = 20 + k * (w + 30) + w / 2
-        band += text(cx, 500, ase, 38, col, 800, 'middle')
-        if k:
-            band += line(20 + k * (w + 30) - 15, 446, 20 + k * (w + 30) - 15, 520, 'var(--grid)', 1.5)
-    body += group(band, 2, 'rise')
+        body += group(text(x + w / 2, 28, name, 34, NAVY, 700, 'middle') + text(x + w / 2, 62, inter, 25, NAVY, 600, 'middle') + _variant(x, w, kind) +
+                      text(x + 70, 104, 'HBM', 22, INK2, 700, 'middle') + text(x + w - 70, 104, 'HBM', 22, INK2, 700, 'middle'), 1, 'fade')
+    body += rect(20, 376, 1560, 48, NAVY, 8) + text(800, 408, 'ASE Technology', 25, '#fff', 700, 'middle')   # spans the three columns
+    fill = ''
+    for k, ase in enumerate(('2.5D IC', 'FOCoS', 'FOCoS-Bridge')):
+        x = 20 + k * (w + 30)
+        body += _frame(x, 436, w, 104)
+        fill += rect(x, 436, w, 104, SOFT, 8) + text(x + w / 2, 502, ase, 40, TEAL, 800, 'middle')
+    body += group(fill, 2)
     return svg(body, 'TSMC CoWoS variants and ASE equivalents')
 
 
-# ------------------------------------------------------------------ 3-4 two business models
+# ------------------------------------------------------------------ 3-3 two business models
 ASP_WOS, ASP_FULL = 3675, 7000   # Sales-buildup CT97:CT98, 2027E US$/wafer
 
 
 def _stack(x, y, wos):
-    out = rect(x, y, 58, 50, TEAL) + rect(x + 64, y, 58, 50, BLUE) + rect(x + 128, y, 58, 50, TEAL) + rect(x - 8, y + 56, 202, 22, '#9fb3c8')
+    """Package module, 202 wide: HBM | logic | HBM on micro-bumps and interposer; with wos also C4 bumps and substrate."""
+    out = _dram(x, y, 58, 8, 8 / 3) + rect(x + 64, y, 58, 40, BLUE) + _dram(x + 128, y, 58, 8, 8 / 3)
+    out += _bumps(x + 6, x + 180, y + 47, 13, 4, BUMP) + rect(x - 8, y + 54, 202, 20, SI)
     if wos:
-        out += _bumps(x + 6, x + 180, y + 90, 7, 6, '#c59a5b') + rect(x - 14, y + 100, 214, 30, '#5b6b80')
+        out += _bumps(x + 6, x + 180, y + 84, 7, 6, BUMP) + rect(x - 14, y + 93, 214, 26, '#5b6b80')
     return out
 
 
 def business_models():
-    body = text(20, 26, 'ORDER FLOW & SERVICE SCOPE', 21, 'var(--text-3)', 700) + text(1400, 26, 'PRICE PER WAFER', 21, 'var(--text-3)', 700, 'middle')
-    for r, (name, full, price, col) in enumerate((('TSMC-outsourced WoS', False, 'US$3.675k', BLUE), ('ASE Full Process', True, 'US$7.0k', TEAL))):
+    """12/10: the outlined box is ASE's scope: only WoS in the first model, CoW and WoS in the second; the price follows."""
+    scope = lambda x, y, c: f'<rect x="{x}" y="{y + 12}" width="{1100 - x}" height="226" rx="8" style="fill:#fff;stroke:{c};stroke-width:3"/>'
+    body = text(20, 26, 'ORDER FLOW & SERVICE SCOPE', 21, 'var(--text-3)', 700) + text(1400, 26, 'PRICE PER WAFER, 2027E', 21, 'var(--text-3)', 700, 'middle')
+    for r, (name, full, price, col) in enumerate((('TSMC-outsourced WoS', False, 'US$3.7k', BLUE), ('ASE Full Process', True, 'US$7.0k', TEAL))):
         y = 46 + r * 270
+        body += _frame(20, y, 1560, 250) + text(50, y + 50, name, 30, INK2, 700)
         part = rect(20, y, 1560, 250, PALE if r == 0 else SOFT, 8)
-        part += text(50, y + 56, name, 30, NAVY, 700)
-        part += icon('building', 86, y + 150, 34, TEAL, '#fff') + text(140, y + 140, 'AI chip', 23, INK2) + text(140, y + 170, 'designer', 23, INK2)
-        part += arrow(300, y + 150, 370)
+        part += text(50, y + 50, name, 30, NAVY, 700)
+        part += icon('building', 86, y + 142, 34, BLUE, '#fff') + text(140, y + 134, 'AI chip', 23, INK2) + text(140, y + 164, 'designer', 23, INK2)
+        part += arrow(290, y + 142, 370)
+        part += scope(400 if full else 820, y, col)
         if full:
-            part += rect(400, y + 18, 760, 218, '#dbe7f7', 8) + text(780, y + 56, 'ASE  |  CoW + WoS', 25, BLUE, 700, 'middle')
+            part += text(750, y + 50, 'ASE  |  CoW + WoS', 25, TEAL, 700, 'middle')
         else:
-            part += text(530, y + 56, 'TSMC', 25, NAVY, 700, 'middle') + text(960, y + 56, 'ASE', 25, BLUE, 700, 'middle')
-        part += _stack(437, y + 105, False) + text(530, y + 232, 'CoW', 23, NAVY, 700, 'middle')
-        part += arrow(660, y + 128, 760, BLUE if full else MUTED)
-        part += _stack(867, y + 73, True) + text(960, y + 232, 'WoS', 23, NAVY, 700, 'middle')
+            part += text(530, y + 50, 'TSMC', 25, NAVY, 700, 'middle') + text(960, y + 50, 'ASE', 25, BLUE, 700, 'middle')
+        for cx, lab in ((530, 'CoW'), (960, 'WoS')):
+            part += _stack(cx - 93, y + 74, lab == 'WoS') + text(cx, y + 225, lab, 23, NAVY, 700, 'middle')
+        part += arrow(680, y + 142, 800, TEAL if full else MUTED)
         part += line(1220, y + 30, 1220, y + 220, 'var(--grid)', 1.5)
-        part += text(1400, y + 145, price, 54, col, 800, 'middle')
-        body += group(part, r + 1, 'rise')
+        body += group(part, r + 1)
+        body += f'<g data-step="{r + 1}" data-fx="fade" data-delay=".5">{text(1400, y + 147, price, 60, col, 800, "middle")}</g>'
     return svg(body, 'TSMC-outsourced WoS versus ASE full process, price per wafer')
 
 
-# ------------------------------------------------------------------ 3-5 CoWoS output by back-end route
+# ------------------------------------------------------------------ 3-4 CoWoS output by back-end route
 YRS35 = ['2024A', '2025A', '2026E', '2027E', '2028E', '2029E']
 INHOUSE35 = [300, 420, 406, 420, 420, 420]          # Sales-buildup row 84
 OUT35 = [0, 255, 750, 1670, 2160, 2700]             # TSMC total (rows 80/82) less in-house = ASE oS + Xintec
@@ -367,7 +438,7 @@ TOTAL35 = [a + b for a, b in zip(INHOUSE35, OUT35)]
 
 
 def cowos_routes():
-    x0, x1, yt, yb = 110, 1560, 40, 400
+    x0, x1, yt, yb = 110, 1560, 40, 500
     sy = lambda v: yb - (yb - yt) * v / 3200
     body = y_grid(x0, x1, sy, (0, 1000, 2000, 3000))
     n = len(YRS35)
@@ -377,43 +448,41 @@ def cowos_routes():
         b = rect(cx - 70, sy(INHOUSE35[k]), 140, sy(0) - sy(INHOUSE35[k]), MUTED)
         if OUT35[k]:
             b += rect(cx - 70, sy(TOTAL35[k]), 140, sy(INHOUSE35[k]) - sy(TOTAL35[k]), BLUE)
-        body += bars_g(b, 1, k * .12)
+        body += bars_g(b, 1, k * .05)
         body += text(cx, yb + 36, yr, 22, INK2, 400, 'middle')
         lab = text(cx, sy(TOTAL35[k]) - 14, f'{TOTAL35[k]:,}', 25, NAVY, 700, 'middle')
         if OUT35[k] >= 400:
             lab += text(cx, sy(INHOUSE35[k] + OUT35[k] / 2) + 9, f'{OUT35[k]:,}', 23, '#fff', 700, 'middle')
         if OUT35[k]:
             lab += text(cx, sy(INHOUSE35[k] / 2) + 8, f'{INHOUSE35[k]:,}', 20, NAVY, 600, 'middle')
-        body += group(lab, 1)
-    body += takeaway(500, 'With in-house WoS broadly flat in our model, almost all incremental CoWoS output requires external back-end processing.')
+        body += labels_g(lab, 1, k * .05)
     return svg(body, 'TSMC CoWoS output by back-end route, 2024A to 2029E')
 
 
-# ------------------------------------------------------------------ 3-6 non-TSMC CoWoS
+# ------------------------------------------------------------------ 3-5 non-TSMC CoWoS
 YRS36, TSMC36, NON36 = ['2026E', '2027E', '2028E'], [1155.6, 2090, 2580], [41.4, 477, 726]   # Sales-buildup rows 80-83
 
 
 def non_tsmc():
-    x0, x1, yt, yb = 110, 1560, 40, 400
+    x0, x1, yt, yb = 110, 1560, 40, 500
     sy = lambda v: yb - (yb - yt) * v / 3600
     body = y_grid(x0, x1, sy, (0, 1000, 2000, 3000))
     gap = (x1 - x0) / 3
     for k, yr in enumerate(YRS36):
         cx, t, nt = x0 + gap * (k + .5), TSMC36[k], NON36[k]
         b = rect(cx - 120, sy(t), 240, sy(0) - sy(t), MUTED) + rect(cx - 120, sy(t + nt), 240, sy(t) - sy(t + nt), TEAL)
-        body += bars_g(b, 1, k * .15)
+        body += bars_g(b, 1, k * .05)
         body += text(cx, yb + 36, yr, 22, INK2, 400, 'middle')
         lab = text(cx, sy(t / 2) + 9, f'{t:,.0f}', 25, NAVY, 700, 'middle') + text(cx, sy(t + nt) - 14, f'{t + nt:,.0f}', 26, NAVY, 700, 'middle')
         if nt > 100:
             lab += text(cx, sy(t + nt / 2) + 10, f'{nt:,.0f}', 27, '#fff', 800, 'middle')
         else:
             lab += line(cx + 124, sy(t + nt / 2), cx + 160, sy(t + nt / 2), TEAL, 2) + text(cx + 168, sy(t + nt / 2) + 8, f'{nt:.1f}', 23, TEAL, 700)
-        body += group(lab, 1)
-    body += takeaway(500, 'Non-TSMC CoWoS grows +1052% in 2027E and +52.2% in 2028E, expanding the full-process opportunity.')
+        body += labels_g(lab, 1, k * .05)
     return svg(body, 'Total CoWoS demand, TSMC and non-TSMC, 2026E to 2028E')
 
 
-# ------------------------------------------------------------------ 3-7 two growth engines
+# ------------------------------------------------------------------ 3-6 two growth engines
 YRS37 = ['2025A', '2026E', '2027E', '2028E']
 WOS37 = [27799.1, 82735.7, 194384.7, 232675.0]    # Sales-buildup row 10, NT$mn
 FULL37 = [4218.9, 27040.2, 57719.8, 132362.1]     # row 11
@@ -432,9 +501,9 @@ def growth_engines():
     xs = [x0 + gap * (k + .5) for k in range(4)]
     for k, yr in enumerate(YRS37):
         cx, w, f = xs[k], WOS37[k] / 1000, FULL37[k] / 1000
-        body += bars_g(rect(cx - 70, sy(w), 140, sy(0) - sy(w), BLUE) + rect(cx - 70, sy(w + f), 140, sy(w) - sy(w + f), TEAL), 1, k * .12)
+        body += bars_g(rect(cx - 70, sy(w), 140, sy(0) - sy(w), BLUE) + rect(cx - 70, sy(w + f), 140, sy(w) - sy(w + f), TEAL), 1, k * .05)
         body += text(cx, yb + 38, yr, 22, INK2, 400, 'middle')
-        body += group(text(cx, sy(tot[k]) - 14, f'{tot[k]:.1f}', 26, NAVY, 700, 'middle'), 1)
+        body += labels_g(text(cx, sy(tot[k]) - 14, f'{tot[k]:.1f}', 26, NAVY, 700, 'middle'), 1, k * .05)
     yoy = [tot[k] / tot[k - 1] - 1 for k in range(1, 4)]
     path = 'M' + ' L'.join(f'{xs[k + 1]:.1f},{gy(v):.1f}' for k, v in enumerate(yoy))
     ln = f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
@@ -442,7 +511,7 @@ def growth_engines():
         x, y = xs[k + 1], gy(v)
         ln += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" style="fill:{ORANGE}"/>'
         ln += rect(x - 56, y - 50, 112, 32, '#fff', 4) + text(x, y - 26, f'{v * 100:.1f}%', 21, ORANGE, 700, 'middle')
-    body += f'<g data-step="1" data-fx="draw">{ln}</g>'
+    body += draw_g(ln, 1, .3)
     body += line(1120, 20, 1120, 520, 'var(--grid)', 1.5)
     right = text(1150, 40, '2026E–2028E', 25, NAVY, 700) + line(1150, 62, 1580, 62, 'var(--grid)', 1.5)
     for k, (big, col, name, sub) in enumerate((('2.6×', BLUE, 'WoS wafer volume', '750k → 1,981k wafers'),
@@ -456,10 +525,10 @@ def growth_engines():
     return svg(body, 'ASE LEAP packaging revenue from WoS and full process with combined YoY growth, 2025A to 2028E')
 
 
-# ------------------------------------------------------------------ 3-8 gross margin vs peers
+# ------------------------------------------------------------------ 3-7 gross margin vs peers
 PM = {r['name']: list(r['values']) for r in CE_SOURCE['peer_margin']}   # 2021-25 annual, 1Q-3Q26 quarterly
 PM['ASE ATM'][3:5] = [22.5, 23.4]   # 2024-25 as printed on the PPTX 3-8 (model basis, same as 2-3)
-PEER_COL = {'Amkor': '#c0602b', 'PTI': '#5b7a99', 'JCET': '#8a78a8'}   # PPTX 3-8 colours
+PEER_COL = {'Amkor': 'var(--text-1)', 'PTI': '#7f8ea2', 'JCET': '#a3afbf'}   # 12/09: peers in greys, Amkor navy as the main rival (5-2)
 
 
 def margins():
@@ -480,11 +549,11 @@ def margins():
             part += f'<path d="M{pts}" style="fill:none;stroke:{col};stroke-width:{wd}"/>'
             part += ''.join(f'<circle cx="{xs[i]}" cy="{sy(vals[i]):.1f}" r="{6 if main else 4}" style="fill:{col}"/>' for i in idx)
             if main:
-                part += ''.join(text(xs[i], sy(vals[i]) - 16, f'{vals[i]:.1f}%', 21, BLUE, 700, 'middle') for i in idx)
+                part += ''.join(text(xs[i], sy(vals[i]) + (34 if i == 2 else -16), f'{vals[i]:.1f}%', 21, BLUE, 700, 'middle') for i in idx)   # 2023 is the low: label below the line
             elif seg == 'q' and name in ('PTI', 'Amkor', 'JCET'):
                 dy = {'PTI': 0, 'Amkor': -6, 'JCET': 14}[name]
                 part += text(xs[7] + 18, sy(vals[7]) + 7 + dy, f'{vals[7]:.1f}%', 20, col, 700)
-        body += f'<g data-step="{step}" data-fx="draw">{part}</g>'
+        body += draw_g(part, step)
     gap = PM['ASE ATM'][7] - PM['Amkor'][7]
     right = line(1190, 20, 1190, 540, 'var(--grid)', 1.5) + text(1220, 34, 'Margin Advantage', 27, NAVY, 700)
     right += rect(1220, 56, 360, 222, SOFT, 12) + text(1246, 124, f"{PM['ASE ATM'][7]:.1f}%", 58, BLUE, 800) + text(1246, 156, '3Q26 ATM GM', 21, INK2)
@@ -492,12 +561,12 @@ def margins():
     right += text(1220, 324, 'Key Margin Drivers', 27, NAVY, 700)
     for k, (name, ic) in enumerate((('Service Mix', 'layers'), ('Economies of Scale', 'bars'), ('Technology & Pricing', 'chip'))):
         y = 344 + k * 70
-        right += rect(1220, y, 360, 60, PALE, 8) + icon(ic, 1256, y + 30, 30, TEAL, '#e3f1ef') + text(1300, y + 39, name, 23, NAVY, 700)
+        right += rect(1220, y, 360, 60, PALE, 8) + icon(ic, 1256, y + 30, 30, BLUE, SOFT) + text(1300, y + 39, name, 23, NAVY, 700)
     body += group(right, 2, 'rise')
     return svg(body, 'ASE ATM gross margin against Amkor, PTI and JCET, 2021 to 3Q26')
 
 
-# ------------------------------------------------------------------ 3-9 cash generation
+# ------------------------------------------------------------------ 3-8 cash generation
 def cash():
     yrs = ['2024', '2025', '2026E', '2027E', '2028E']
     ser = (('Net Income', MODEL['net_income'], NAVY), ('OCF', MODEL['ocf'], BLUE), ('FCF', MODEL['fcf'], ORANGE))
@@ -519,14 +588,14 @@ def cash():
         for i in range(5):
             part += f'<circle cx="{xs[i]}" cy="{sy(v[i]):.1f}" r="6" style="fill:{col}"/>'
             part += text(xs[i], sy(v[i]) + (30 if name == 'FCF' else -14), f'{v[i]:.0f}', 20, col, 700, 'middle')
-    body += f'<g data-step="1" data-fx="draw">{part}</g>'
+    body += draw_g(part, 1)
     o, c, f = MODEL['ocf'][4] / 1000, max(MODEL['capex']) / 1000, MODEL['fcf'][4] / 1000
     right = line(1110, 20, 1110, 540, 'var(--grid)', 1.5)
     for k, (ic, lab, big, col, sub) in enumerate((('bars', 'Strong Operating Cash Flow', f'NT${o:.0f}bn', BLUE, f"2028E  |  {o / (MODEL['ocf'][1] / 1000):.1f}× vs. 2025A"),
                                                   ('factory', 'Investment-driven Cash Outflow', f'NT${c:.0f}bn', NAVY, 'Peak CapEx in 2027E'),
                                                   ('trend', 'Free Cash Flow Recovery', f'+NT${f:.1f}bn', ORANGE, 'FCF Turns Positive in 2028E'))):
         y = 40 + k * 175
-        right += icon(ic, 1170, y + 20, 30, TEAL, '#e3f1ef') + text(1222, y + 12, lab, 23, NAVY, 700)
+        right += icon(ic, 1170, y + 20, 30, BLUE, SOFT) + text(1222, y + 12, lab, 23, NAVY, 700)
         right += text(1222, y + 72, big, 46, col, 800) + text(1222, y + 108, sub, 20, NAVY, 600)
         if k < 2:
             right += line(1150, y + 140, 1580, y + 140, 'var(--grid)', 1.5)
@@ -591,7 +660,8 @@ def a10():
                   ('FY28 capacity (kwpm): 48 / 51 / 54 / 55; shipment ratios: 95.5% / 93.6% / 94.6% / 95.5%.', False)))
 
 
-def a11():
+def a11(part):
+    """12/09: split over two pages (4 + 3 package types) so the text reads at projector size."""
     rows = [('FOWLP (Fan-Out Wafer-Level Package)', '~ 1500+',
              'FOWLP provides an extended solution/package type to integrate most different functional chips or packages and to have good reduction '
              'in resistance and inductance over FCCSP, better thermal performance and smaller form factors of packages, and can be applied for different stack or SiP solutions.',
@@ -621,10 +691,21 @@ def a11():
              'processes, to realize high-density photonic integrated circuits. This approach enables the implementation of intricate optical functionalities, '
              'such as filtering or modulation, on a compact chip at a low cost.',
              'ASICs on network switch and stand-alone laser engine for high speed.')]
+    rows = rows[:4] if part == 1 else rows[4:]
     return table(('Package Types', 'Number of Leads', 'Description', 'End-Use Applications'), rows, (17, 9, 44, 30), text_cols=(0, 1, 2), cls='nt-dense')
 
 
 TABLE_CSS = '''
+.c3d-fo{display:none}.c3d-on .c3d-fo{display:inline}.c3d-on .c3d-fallback{display:none}
+.c3d-box{position:relative;width:1000px;height:520px;overflow:hidden;font-family:var(--font-sans)}
+.c3d-host,.c3d-lines,.c3d-labels{position:absolute;inset:0;width:1000px;height:520px}
+.c3d-host{opacity:0}.c3d-host canvas{display:block}
+.c3d-lines line{stroke:#5f6f82;stroke-width:1.5}
+.c3d-label,.c3d-group{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;will-change:transform,opacity}
+.c3d-label{font-size:22px;font-weight:700;color:var(--text-1);line-height:30px}
+.c3d-group{font-size:22px;color:var(--text-1);line-height:1.3;border-left:5px solid var(--muted);padding:2px 0 2px 12px}
+.c3d-group b{font-weight:800}.c3d-group span{display:block;font-size:20px;font-weight:700;color:var(--text-2)}
+.c3d-wos{border-left-color:var(--c1);background:rgba(29,78,216,.08);padding:10px 16px 10px 14px;border-radius:0 8px 8px 0}.c3d-wos span{color:var(--c1)}.c3d-wos b{color:var(--c1)}.c3d-wos em{display:inline-block;font-style:normal;font-size:17px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--c1);border-radius:4px;padding:1px 8px;margin-right:10px;vertical-align:2px}.c3d-label.c3d-ase{color:var(--c1)}.c3d-wos .c3d-sub{color:var(--text-1);font-weight:600}
 .nt-table{width:100%;border-collapse:collapse;font-size:21px;color:var(--text-1);margin-top:6px;table-layout:fixed}
 .nt-table th{background:var(--text-1);color:#fff;font-weight:700;text-align:left;padding:12px 16px}
 .nt-table td{padding:10px 16px;border-bottom:1px solid var(--border)}
@@ -634,8 +715,12 @@ TABLE_CSS = '''
 .nt-table tr.b td{font-weight:800}
 .nt-note{font-size:18px;color:var(--text-2);margin:12px 0 0;line-height:1.45}
 .nt-note.strong{font-size:21px;font-weight:800;color:var(--c1)}
-.nt-dense{font-size:15px;line-height:1.35}
-.nt-dense th{padding:8px 12px}.nt-dense td{padding:6px 12px;vertical-align:top}
+.fig:has(> svg.ce-center){justify-content:center}
+/* 12/09 polish: the chart sits in the middle of the space left under the caption row, not stuck to the top */
+.ce-slide .fig > svg.ce-svg{margin-top:auto;margin-bottom:auto}
+.ce-slide .figrow:has(> .figcap:empty:only-child){display:none}
+.nt-table.nt-dense{font-size:18.5px;line-height:1.36}
+.nt-table.nt-dense th{padding:9px 12px}.nt-table.nt-dense td{padding:9px 12px;vertical-align:top}
 '''
 
 
@@ -656,32 +741,32 @@ def build_sections(chart_slide, divider):
         cs('2-5 What Determines Service Revenue?', K02, 'What Determines Service Revenue?', '', revenue_drivers(), '',
            'Source: Team analysis based on ASE business economics.', notes('2-5'))]
     economics = [divider('03', K03, "LEAP drives ASE's earnings growth", '', '', ''),
-        cs('3-2 CoWoS Enables High-Performance AI Computing', K03, 'CoWoS Enables High-Performance AI Computing',
+        cs('3-1 CoWoS package in 3D', K03, 'CoWoS stacks logic and HBM on one interposer; ASE does the back-end WoS step',
            'Chip-on-Wafer-on-Substrate  |  Logic and HBM integrated in one package', cowos(), '',
-           'Source: TSMC 3DFabric, CoWoS® technology overview (3dfabric.tsmc.com); schematic redrawn, not to scale.', notes('3-2')),
-        cs('3-3 TSMC CoWoS Variants and ASE’s Full-Process Solutions', K03, 'TSMC CoWoS Variants and ASE’s Full-Process Solutions', '', cowos_variants(), '',
-           'Sources: TSMC 3DFabric CoWoS®; ASE VIPack™, FOCoS and FOCoS-Bridge. Conceptual schematics; not to scale or identical process equivalence.', notes('3-3')),
-        cs('3-4 Two Business Models of Advanced Packaging', K03, 'Two Business Models of Advanced Packaging', '', business_models(), '',
-           f'Source: {MODEL_FILE}, Sales-buildup CT97:CT98 (2027E ASP, US$/wafer).', notes('3-4')),
-        cs('3-5 Rising CoWoS Output Drives Outsourced WoS Demand', K03, 'Rising CoWoS Output Drives Outsourced WoS Demand',
+           'Source: TSMC 3DFabric, CoWoS® technology overview (3dfabric.tsmc.com); 3D model redrawn, not to scale.', notes('3-1', 'This is a CoWoS-S package, the format NVIDIA and AMD use for AI accelerators. On screen is the finished package. Click one: the layers come apart. From the top: the GPU and the HBM memory stacks sit side by side on a silicon interposer, joined by micro-bumps; the interposer sits on C4 bumps on the package substrate, which has BGA balls to the board. The interposer is what lets the GPU talk to its memory fast enough for AI. Click two: the two halves of the process. TSMC builds the top half on the wafer, chip-on-wafer. The bottom half, wafer-on-substrate, is where TSMC outsources to ASE, and that is the volume we model next.')),
+        cs('3-2 TSMC CoWoS Variants and ASE’s Full-Process Solutions', K03, 'TSMC CoWoS Variants and ASE’s Full-Process Solutions', '', cowos_variants(), '',
+           'Sources: TSMC 3DFabric CoWoS®; ASE VIPack™, FOCoS and FOCoS-Bridge. Conceptual schematics; not to scale or identical process equivalence.', notes('3-2')),
+        cs('3-3 Two Business Models of Advanced Packaging', K03, 'Two Business Models of Advanced Packaging', '', business_models(), '',
+           f'Source: {MODEL_FILE}, Sales-buildup CT97:CT98 (2027E ASP, US$/wafer).', notes('3-3')),
+        cs('3-4 Rising CoWoS Output Drives Outsourced WoS Demand', K03, 'Rising CoWoS Output Drives Outsourced WoS Demand',
            'TSMC CoWoS output by back-end processing route ( k wafers)', cowos_routes(),
            swatches([('TSMC in-house WoS', 'var(--muted)'), ('Outsourced WoS demand', BLUE)]),
-           f'Source: {MODEL_FILE}, Sales-buildup CQ:CV rows 80, 82, 84. 2024–25 historical inputs; 2026–29 estimates.', notes('3-5')),
-        cs('3-6 Non-TSMC Demand Creates a Full-Process Opportunity', K03, 'Non-TSMC Demand Creates a Full-Process Opportunity',
-           'Total Cowos demand by Tsmc & Other (k wafer)', non_tsmc(),
+           f'Source: {MODEL_FILE}, Sales-buildup CQ:CV rows 80, 82, 84. 2024–25 historical inputs; 2026–29 estimates.', notes('3-4')),
+        cs('3-5 Non-TSMC Demand Creates a Full-Process Opportunity', K03, 'Non-TSMC Demand Creates a Full-Process Opportunity',
+           'Total CoWoS demand by TSMC & other (k wafers)', non_tsmc(),
            swatches([('TSMC CoWoS', 'var(--muted)'), ('Non-TSMC CoWoS', TEAL)]),
-           f'Source: {MODEL_FILE}, Sales-buildup CS:CU, rows 80–83. 2026E: GS less Fubon; 2027E–28E: GS less MS. Residual is a market proxy.', notes('3-6')),
-        cs("3-7 Two Growth Engines Drive ASE's LEAP Revenue Expansion", K03, "Two Growth Engines Drive ASE's LEAP Revenue Expansion",
+           f'Source: {MODEL_FILE}, Sales-buildup CS:CU, rows 80–83. 2026E: GS less Fubon; 2027E–28E: GS less MS. Residual is a market proxy.', notes('3-5')),
+        cs("3-6 Two Growth Engines Drive ASE's LEAP Revenue Expansion", K03, "Two Growth Engines Drive ASE's LEAP Revenue Expansion",
            'TSMC-outsourced WoS + Full Process Revenue', growth_engines(),
            swatches([('TSMC-outsourced WoS', BLUE), ('Full Process', TEAL), ('Combined revenue growth (YoY)', ORANGE)]),
-           f'Source: {MODEL_FILE}, Sales-buildup CR:CU rows 10–11, 66–67. Revenue in NT$ bn; volume in k wafers.', notes('3-7')),
-        cs('3-8 ASE ATM Gross Margin Breaks Above 30%', K03, 'ASE ATM Gross Margin Breaks Above 30%', 'Historical Gross Margin (%)', margins(),
+           f'Source: {MODEL_FILE}, Sales-buildup CR:CU rows 10–11, 66–67. Revenue in NT$ bn; volume in k wafers.', notes('3-6')),
+        cs('3-7 ASE ATM Gross Margin Breaks Above 30%', K03, 'ASE ATM Gross Margin Breaks Above 30%', 'Historical Gross Margin (%)', margins(),
            swatches([('ASE ATM', BLUE), ('Amkor', PEER_COL['Amkor']), ('PTI', PEER_COL['PTI']), ('JCET', PEER_COL['JCET'])]),
-           f'Sources: {MODEL_FILE}, Sales-buildup; ASEH earnings releases; Amkor, PTI and JCET financials and research.', notes('3-8')),
-        cs('3-9 Strong Cash Generation Supports Capacity Expansion', K03, 'Strong Cash Generation Supports Capacity Expansion',
+           f'Sources: {MODEL_FILE}, Sales-buildup; ASEH earnings releases; Amkor, PTI and JCET financials and research.', notes('3-7')),
+        cs('3-8 Strong Cash Generation Supports Capacity Expansion', K03, 'Strong Cash Generation Supports Capacity Expansion',
            'Net Income, OCF & FCF', cash(),
            swatches([('Net Income', NAVY), ('OCF', BLUE), ('FCF', ORANGE)]),
-           f'Source: {MODEL_FILE}, Model (C), rows 35, 163, 166, 171, 173. FCF = OCF + investing cash flow.', notes('3-9'))]
+           f'Source: {MODEL_FILE}, Model (C), rows 35, 163, 166, 171, 173. FCF = OCF + investing cash flow.', notes('3-8'))]
     appendix = [
         cs('A-8 LEAP revenue build-up', KA, 'LEAP revenue build-up', 'LEAP revenue reaches US$14.33bn in FY28E.  |  Revenue: US$mn', a8(), '',
            f'Source: {MODEL_FILE} | Sales-buildup rows 8–14, 52–55, 66–67, 97–102. Annual NT$ revenue / FX (31.76 / 31.96 / 31.96). '
@@ -694,6 +779,7 @@ def build_sections(chart_slide, divider):
            'Customer build-up for FY26–27; FY28 customer mix is an illustrative allocation.  |  NT$mn', a10(), '',
            'Source: Sales-buildup rows 11, 67, 92, 94, 98, 144–157, 166. Q = k wafers; revenue = NT$mn. *FY28 customer rows are not populated in Excel; '
            'illustrative allocation holds FY27 customer shares constant. FY28 total is from model. Rounded values may not sum.', ''),
-        cs('A-11 What does ASE mean by LEAP?', KA, 'What does ASE mean by LEAP?', '', a11(), '', '', '')]
+        cs('A-11 What does ASE mean by LEAP? (1/2)', KA, 'What does ASE mean by LEAP? (1/2)', '', a11(1), '', '', ''),
+        cs('A-12 What does ASE mean by LEAP? (2/2)', KA, 'What does ASE mean by LEAP? (2/2)', '', a11(2), '', '', '')]
     clean = lambda ss: '\n'.join(r.rstrip() for r in '\n'.join(ss).splitlines())
     return clean(company), clean(economics), appendix
