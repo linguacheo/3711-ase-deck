@@ -1,7 +1,7 @@
 """Build the presentation deck: Slides/index.html
 
 Style: "J · Navy Card" content slides + H-style section dividers (see build_samples_v3.py, key "J+").
-Sections 02-03 use company_economics_pptx.py; 04-05 use this file and the legacy
+Sections 02-03 and A-8..A-11 use thesis_native.py (native rebuild of the user PPTX, 12/09); 04-05 use this file and the legacy
 company_economics.py charts; 06-07 are in gov_val.py.
 Sections 02-03 follow ASE_Investment_Thesis_Final.pptx; ASE_Appendix.pptx is appended
 after the existing A-1 to A-7 backup pages. Other sections retain teammate content.
@@ -24,8 +24,7 @@ build_samples.SERIES[:] = [("WoS", "oS for TSMC (WoS)", "c1"), ("Full", "Full-pr
 from build_samples_v3 import STYLES as V3  # noqa: E402
 import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
 import company_economics  # noqa: E402  legacy charts used in section 04 and appendix
-import company_economics_pptx  # noqa: E402  exact user-provided chapters 02-03
-import appendix_pptx  # noqa: E402  user-provided Appendix pages, appended after existing backups
+import thesis_native  # noqa: E402  chapters 02-03 and A-8..A-11, rebuilt natively from the user PPTX (12/09)
 import conclusion  # noqa: E402  user-provided chapter 01 summary with blue charts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -441,8 +440,7 @@ def build():
     S.append(conclusion.build_slide())
     S.append(placeholder("01", "1-2 · Market consensus", "At NT$579 the market prices a 16.4% return on capital; we expect 18.1%", ""))
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
-    company_html, economics_html = company_economics_pptx.build_sections(
-        divider, thesis2=(K2, thesis2_title), thesis3=(K3, thesis3_title))
+    company_html, economics_html, appendix_native = thesis_native.build_sections(chart_slide, divider)
     S.extend([company_html, economics_html])
     S.append(divider("04", K2, thesis2_title,
                      "",   # 12/08: no lede on thesis dividers, the title carries it
@@ -494,7 +492,7 @@ def build():
     S.append(dur["mix"])  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
     S.append(gap_slide)   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
     S += gov_val.appendix_slides(chart_slide)   # A-4 to A-7: multiple history, stress bridge, 2023 downturn, DCF inputs (gov_val_appendix.py, 12/08)
-    S += appendix_pptx.build_slides()   # A-8 to A-11: ASE_Appendix.pptx, original page order
+    S += appendix_native   # A-8 to A-11: ASE_Appendix.pptx content, rebuilt natively (thesis_native.py)
     return '\n'.join(S)
 
 
@@ -601,7 +599,7 @@ def page(body):
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" id="theme-link" href="assets/themes/corporate-clean.css">
 <link rel="stylesheet" href="assets/deck.css">
-<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}{company_economics_pptx.EXTRA_CSS}{conclusion.EXTRA_CSS}</style>
+<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}{thesis_native.TABLE_CSS}{conclusion.EXTRA_CSS}</style>
 </head>
 <body>
 <div class="deck">
