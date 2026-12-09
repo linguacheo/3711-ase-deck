@@ -160,19 +160,23 @@ def group_structure():
     x0, x1 = 700, 1480
     cols = (BLUE, NAVY, MUTED)
     for i, (title, top, step) in enumerate((('Revenue Mix', 24, 1), ('Gross Profit Mix', 300, 2))):
-        part = text(590, top + 6, title, 27, NAVY, 700)
+        # 12/09: only the bars grow from the left, one row after another; titles, years and % labels fade in
+        # (grow-x on the whole block squeezed the text while it scaled)
+        frame, bars, labels = text(590, top + 6, title, 27, NAVY, 700), '', ''
         for r, (yr, vals) in enumerate(mix22(i).items()):
             y = top + 28 + r * 46
-            part += text(590, y + 26, yr, 22, INK2)
-            x = x0
+            frame += text(590, y + 26, yr, 22, INK2)
+            x, row = x0, ''
             for j, v in enumerate(vals):
                 wd = (x1 - x0) * v / 100
-                part += rect(x, y, wd, 34, cols[j])
+                row += rect(x, y, wd, 34, cols[j])
                 if j < 2:
-                    part += text(x + wd / 2, y + 25, f'{v:.1f}%', 21, '#fff', 700, 'middle')
+                    labels += text(x + wd / 2, y + 25, f'{v:.1f}%', 21, '#fff', 700, 'middle')
                 x += wd
-            part += text(1500, y + 25, f'{vals[2]:.1f}%', 19, 'var(--text-3)')
-        body += f'<g data-step="{step}" data-fx="grow-x">{part}</g>'
+            labels += text(1500, y + 25, f'{vals[2]:.1f}%', 19, 'var(--text-3)')
+            bars += f'<g data-step="{step}" data-fx="grow-x" data-delay="{r * .08:.2f}">{row}</g>'
+        body += f'<g data-step="{step}" data-fx="fade">{frame}</g>' + bars
+        body += f'<g data-step="{step}" data-fx="fade" data-delay=".75">{labels}</g>'
     return svg(body, 'ASE group structure, revenue and gross profit mix 2024A to 2028E')
 
 

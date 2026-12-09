@@ -9,6 +9,7 @@ after the existing A-1 to A-7 backup pages. Other sections retain teammate conte
 Numbers come from 3711_Model_Final_latest_line.xlsx (12/06 evening, price NT$579) and Outline.md; sources are cited on each slide.
 Run:  python -I _build/build_deck.py   (from the Slides folder)
 """
+import re
 import sys
 from pathlib import Path
 
@@ -482,10 +483,12 @@ def build():
     S.append(gov_val.conclusion_slide(chart_slide))   # 08 back to conclusion (gov_val.py; triggers and prices kept from the former placeholder, 12/08)
     S.append(divider("A", "Appendix", "Backup for Q&A: build-up, sensitivity, valuation history", "", "",
                      "<p>Still missing: the three financial statements (to be added).</p>"))
-    S.append(dur["os"])   # A-1 oS growth (company_economics.py)
-    S.append(dur["mix"])  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
-    S.append(gap_slide)   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
-    S += gov_val.appendix_slides(chart_slide)   # A-4 to A-7: multiple history, stress bridge, 2023 downturn, DCF inputs (gov_val_appendix.py, 12/08)
+    # 12/09 (user): appendix pages are for Q&A look-up, so every element shows on entry, no clicks
+    flat = lambda h: re.sub(r'data-step="\d+"', 'data-step="0"', h)
+    S.append(flat(dur["os"]))   # A-1 oS growth (company_economics.py)
+    S.append(flat(dur["mix"]))  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
+    S.append(flat(gap_slide))   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
+    S += [flat(x) for x in gov_val.appendix_slides(chart_slide)]   # A-4 to A-7 (gov_val_appendix.py, 12/08)
     S += appendix_native   # A-8 to A-11: ASE_Appendix.pptx content, rebuilt natively (thesis_native.py)
     return '\n'.join(S)
 
