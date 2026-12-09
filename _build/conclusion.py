@@ -56,7 +56,7 @@ def build_slide():
              "Actuals are 2024A–2025A; 2026E–2028E are estimates. Revenue is in NT$bn, EPS in NT$, gross margin and ROE in percent.")
     return f'''<section class="slide s-conclusion" data-title="01 · Conclusion" data-conclusion="true">
   <div class="top"><span class="kicker">Conclusion</span><span class="ticker">ASE Technology (3711 TT)</span></div>
-  <h1 class="h2 cn-title" data-step="0" data-fx="rise">BUY: LEAP growth is worth more than NT$579 prices in</h1>
+  <h1 class="h2 cn-title">{html.escape(DATA['company'])}</h1>
   <div class="cn-scorecard">{scorecard}</div>
   <div class="cn-main">
     <div class="cn-outlook"><h2>Financial outlook, 2024A–2028E</h2><div class="cn-charts">{charts}</div></div>
