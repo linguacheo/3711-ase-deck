@@ -237,9 +237,11 @@ def full_chart():
     body=''
     for i,(name,val) in enumerate(firms):
         y=y0+i*rh; w=val*scale; color=TEAL if i<2 else '#739bc4'
-        part=text(x0-26,y+bh/2+11,name,30,NAVY,700 if i<2 else 400,'end')+rect(x0,y,w,bh,color,4)
-        part+=text(x0+w+18,y+bh/2+10,f'{val/total*100:.1f}%  ({val}k)',28,NAVY,600)
-        body+=group(part,1 if i<2 else 2)
+        # 12/09: bars grow from the left (as on 2-2 / 7-2); names fade in, values follow the bar
+        st=1 if i<2 else 2; d=(i if i<2 else i-2)*.1
+        body+=group(text(x0-26,y+bh/2+11,name,30,NAVY,700 if i<2 else 400,'end'),st)
+        body+=f'<g data-step="{st}" data-fx="grow-x" data-delay="{d:.2f}">{rect(x0,y,w,bh,color,4)}</g>'
+        body+=f'<g data-step="{st}" data-fx="fade" data-delay="{d+.7:.2f}">{text(x0+w+18,y+bh/2+10,f"{val/total*100:.1f}%  ({val}k)",28,NAVY,600)}</g>'
     # brace over the two CPU rows, right of the longest label
     bx=x0+firms[0][1]*scale+250; yt,yb=y0+4,y0+rh+bh-4; ym=(yt+yb)/2; bw=20
     d=(f"M{bx:.1f},{yt:.1f} C{bx+bw:.1f},{yt:.1f} {bx:.1f},{ym:.1f} {bx+bw:.1f},{ym:.1f} "
@@ -247,7 +249,7 @@ def full_chart():
     brace=(f'<path d="{d}" style="fill:none;stroke:{TEAL};stroke-width:3.5;stroke-linecap:round"/>'
            +text(bx+bw+16,ym+6,f'{cpu/total*100:.0f}%',60,TEAL,800)
            +text(bx+bw+18,ym+44,'server CPUs',26,TEAL,600))
-    body+=group(brace,1)
+    body+=f'<g data-step="1" data-fx="fade" data-delay=".9">{brace}</g>'
     return svg(body,'ASE full-process customer shipment assumptions, 2027E')
 
 
@@ -357,7 +359,7 @@ def build_sections(chart_slide, divider, wafers):
       ('2-4 End markets','Company overview','Computing reaches 34% of ATM revenue in 3Q26','Company-reported ATM application mix, 1Q25–3Q26',applications_chart(),swatches([('Communications',GRAY),('Computing',TEAL),('Auto, consumer & others','#739bc4')]),'Source: ASEH 3Q26 earnings presentation, ATM Revenue by Application; source chart supplied in the PPTX.',4,''),
       ('3-1 Business model','Key point 1 · Economics','Customers outsource expertise and capacity to ASE','Business model and customer value',business_chart(),'','Source: ASE Technology Holding FY2025 Form 20-F, Item 4.',5,''),
       ('3-2 Revenue drivers','Key point 1 · Economics','Volume, pricing and service mix determine revenue','Packaging and testing have different billable units',drivers_chart(),'','Source: supplied economics framework; company business model disclosures.',6,''),
-      ('A-1 oS growth','Appendix','oS volume more than doubles in 2027E','Shared team model, 2025 modeled allocation and 2026–28E estimates',os_chart(wafers),swatches([('oS revenue',BLUE),('YoY growth',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup rows 10, 66 and 97; same revenue series as 3-6.',7,''),
+      ('A-1 oS growth','Appendix','oS volume more than doubles in 2027E','Shared team model, 2025 modeled allocation and 2026–28E estimates',os_chart(wafers),swatches([('oS revenue',BLUE),('YoY growth',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup rows 10, 66 and 97; same revenue series as 3-7.',7,''),
       ('4-2 Full-process customers','Investment thesis 2 · LEAP sustainability','Server CPUs are about two thirds of ASE’s 2027E full-process wafers','ASE’s 2027E full-process wafers by customer (258k) · research assumption, not confirmed orders',full_chart(),swatches([('Server CPU',TEAL),('Other customers','#739bc4')]),'Source: supplied broker-based customer assumptions for ASE (258k wafers, matching the team model’s ASE 2027E full-process volume), not confirmed orders.',8,''),
       ('3-3 Peer margins','Key point 1 · Economics','ASE ATM gross margin reaches 30.6% in 3Q26','FY2021–25 annual results and 2026 single-quarter results shown separately',margins_chart(),swatches([(r['name'],r['color']) for r in SOURCE['peer_margin']]),'Source: ASEH, Amkor, PTI and JCET reported results and supplied research. ASE uses ATM segment margins; peers are consolidated.',9,''),
       ('A-2 Mix and margins','Appendix',f"LEAP mix rises to {MODEL['leap_mix'][-1]*100:.1f}% of ATM revenue in 2028E",'2024–25 model historical values; 2026–28E estimates',mix_chart(),swatches([('Non-LEAP',GRAY),('LEAP',TEAL),('ATM GM',ORANGE)]),'Source: 3711_Model_Final_latest_line.xlsx, Sales-buildup CQ:CU. LEAP mix = row 8 / (7 + 8); ATM GM = row 110 / (7 + 8).',10,''),

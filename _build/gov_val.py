@@ -424,21 +424,20 @@ def conclusion_chart():
     # steps 2-4: the three key points (sections 03-05)
     top, ch, w = 238, 238, 440
     cards = [
-        (2, 120, "1 · ECONOMICS", "18% vs. 16.4%", ["New capacity earns ~18% on", "capital; NT$579 prices 16.4%"]),
-        (3, 580, "2 · DURATION", "Outsourcing stays", ["TSMC's back-end is short;", "full-process adds new customers"]),
-        (4, 1040, "3 · COMPETITION", "+11 pp share by 2028E", ["LEAP widens the gap to peers;", "Amkor is the one to watch"]),
+        (0.0, 120, "1 · LEAP GROWTH", "18% vs. 16.4%", ["LEAP growth lifts earnings", "and ATM margins"]),
+        (0.15, 580, "2 · LEAP SUSTAINABILITY", "Outsourcing stays", ["TSMC outsourcing sustains", "LEAP demand"]),
+        (0.30, 1040, "3 · COMPETITORS", "+11 pp share by 2028E", ["ASE's scale and technology", "widen its lead over peers"]),
     ]
-    for step, x, head, big, lines in cards:
-        c = (f'<g data-step="{step}" data-fx="rise"><rect class="card" x="{x}" y="{top}" width="{w}" height="{ch}" rx="12"/>'
-             f'<rect class="card-bar c-key" x="{x}" y="{top}" width="{w}" height="10" rx="5"/>'
+    for delay, x, head, big, lines in cards:   # 12/09: the three cards come in together on click 2
+        c = (f'<g data-step="2" data-fx="rise" data-delay="{delay:.2f}"><rect x="{x}" y="{top}" width="{w}" height="2" style="fill:var(--text-1)"/>'
              f'<text class="card-k" x="{x + 28}" y="{top + 56}">{head}</text>'
              f'<text class="card-big" x="{x + 28}" y="{top + 110}">{big}</text>')
         for k, ln in enumerate(lines):
             c += f'<text class="card-t" x="{x + 28}" y="{top + 162 + k * 38}">{ln}</text>'
         o.append(c + '</g>')
-    # step 5: what we watch (7-5 risk, 6-2 dividend)
+    # step 3: what we watch (7-5 risk, 6-2 dividend)
     ys = top + ch + 22
-    o.append(f'<g data-step="5" data-fx="fade"><rect class="watch" x="120" y="{ys}" width="1360" height="64" rx="10"/>'
+    o.append(f'<g data-step="3" data-fx="fade"><rect class="watch" x="120" y="{ys}" width="1360" height="64" rx="10"/>'
              f'<text class="watch-k" x="148" y="{ys + 42}">WHAT WE WATCH</text>'
              f'<text class="card-t" x="380" y="{ys + 42}">Mainstream ATM demand (a 2023 repeat → ~NT$484) · a 70% dividend still funded with debt</text></g>')
     o.append('</svg>')
@@ -531,7 +530,7 @@ def risk_slide(chart_slide):
     r = RATING
     svg, legend = risk_chart()
     v23 = RISK_TP[3][4]
-    return chart_slide("7-5 Risk: 2023 stress test", "Risk", f"If 2023 repeats, the target falls to ~NT${v23}; mainstream ATM, not full-process, drives the risk",
+    return chart_slide("8-1 Risk: 2023 stress test", "Risk", f"If 2023 repeats, the target falls to ~NT${v23}; mainstream ATM, not full-process, drives the risk",
                        "2028E target price (NT$): mainstream ATM growth × full-process utilization", svg, legend,
                        "",   # source line removed at the presenter's request (12/08); method and anchors in the comment above RISK_COLS
                        "Now the risk. We stress-test the two parts of the forecast that capacity does not protect, using 2023, the last real downturn. "
@@ -543,15 +542,15 @@ def risk_slide(chart_slide):
 def conclusion_slide(chart_slide):
     r = RATING
     up = (r["tp"] / r["price"] - 1) * 100
-    return chart_slide("08 · Back to conclusion", "Back to conclusion", f"BUY, NT${r['tp']:.0f} (+{up:.0f}%): ASE's new capacity earns more than the price implies",
+    return chart_slide("09 · Back to conclusion", "Back to conclusion", f"BUY, NT${r['tp']:.0f} (+{up:.0f}%): ASE's new capacity earns more than the price implies",
                        "12-month target price and rating bands (NT$), and the three key points behind the call", conclusion_chart(), "",
                        f"Rating bands: BUY at +10% or more (NT${r['buy']:.0f}), HOLD 0–10%, SELL below today's NT${r['price']:.0f} (TWSE close 4 Dec 2026). "
-                       "Key points from sections 03–05; risk from 7-5; dividend from 6-2.",
+                       "Key points from sections 03–05; risk from 8-1; dividend from 6-2.",
                        f"Our conclusion: BUY, target {r['tp']:.0f}, {up:.0f} percent upside. Click one: anything above {r['buy']:.0f} is BUY, so we are in the BUY zone. "
                        "Click two: economics. New capacity should earn about 18 percent on capital; today's price implies 16.4. "
-                       "Click three: duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. "
-                       "Click four: competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. "
-                       "Click five: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.")
+                       "Duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. "
+                       "Competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. "
+                       "Click three: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.")
 
 
 def build_sections(chart_slide, divider):

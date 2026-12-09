@@ -150,7 +150,7 @@ def bridge_chart():
     o.append(f'<g data-step="3" data-fx="rise"><rect class="watch" x="{tx - 14}" y="{yh}" width="{c3 - tx + 24}" height="{H - 4 - yh}" rx="8"/>'
              f'<text class="watch-k" x="{tx + 4}" y="{yh + 32}">HELD FIXED</text>'
              f'<text class="ap-n" x="{tx + 170}" y="{yh + 32}">15.7× multiple · invested capital · net debt</text>'
-             f'<text class="ap-n" x="{tx + 4}" y="{yh + 66}">Lost sales at the model\'s 32.6% gross margin; 2023 actual: 48.5% (A-6)</text></g>')
+             f'<text class="ap-n" x="{tx + 4}" y="{yh + 66}">Lost sales at the model\'s 32.6% gross margin; 2023 actual: 48.5%</text></g>')
     o.append('</svg>')
     legend = ('<span><i style="background:var(--accent)"></i>Target price</span>'
               '<span><i style="background:#b91c1c"></i>Stress</span>')
@@ -324,7 +324,7 @@ def appendix_slides(chart_slide):
     a7, l7, d7 = dcf_appendix_chart()
     S = []
     S.append(chart_slide("A-4 EV/IC ÷ ROIC history", K,
-                         f"The {d4['p50']:.1f}× median is not a fixed anchor: yearly medians run from 10× to 20×, and each 1× moves the target ~NT$50",
+                         f"Yearly medians run from 10× to 20× around our {d4['p50']:.1f}×; each 1× moves the target ~NT$50",
                          "Forward EV/IC ÷ forward ROIC, weekly, Jan 2019 – 4 Dec 2026 (411 weeks): range and median by year", a4, l4,
                          "Source: team model (Input_Data W, BM; Valuation C96–C97). Target price = (multiple × 2028E ROIC 18.1% × IC NT$1,301bn − net debt NT$619bn) ÷ 4.69bn shares.",
                          f"If asked whether 15.7 times is the right multiple. Click one: across 411 weeks the market paid between 8 and 23 times ROIC. The yearly medians swing from about 10 times in 2020 to 2022 to about 20 times in 2024. "
@@ -333,9 +333,9 @@ def appendix_slides(chart_slide):
                          "We use the median because it covers both a down-cycle and an AI up-cycle."))
     S.append(chart_slide("A-5 Stress-test bridge", K,
                          f"A 2023 repeat takes NT${BRIDGE['base']:.0f} to NT${BRIDGE['both']:.0f}: mainstream ATM costs NT${BRIDGE['base'] - BRIDGE['ms']:.0f}, full-process NT${BRIDGE['ms'] - BRIDGE['both']:.0f}",
-                         "From our 2028E target to the 2023-repeat cell of 7-5, step by step", a5, l5,
+                         "From our 2028E target to the 2023-repeat cell of 8-1, step by step", a5, l5,
                          "Source: team model (sensitivity sheet rows 117–146; Valuation J80–J93). Mainstream ATM −15.3% YoY in 2028 = −26.5% vs. our 2028E; full-process utilization 60% vs. 91% = volume −33.9%.",
-                         f"How 7-5 gets from {BRIDGE['base']:.0f} to {BRIDGE['both']:.0f}. Click one: mainstream ATM falling 15 percent, as in 2023, takes off {BRIDGE['base'] - BRIDGE['ms']:.0f} dollars; full-process at 60 percent utilization takes off another {BRIDGE['ms'] - BRIDGE['both']:.0f}. "
+                         f"How 8-1 gets from {BRIDGE['base']:.0f} to {BRIDGE['both']:.0f}. Click one: mainstream ATM falling 15 percent, as in 2023, takes off {BRIDGE['base'] - BRIDGE['ms']:.0f} dollars; full-process at 60 percent utilization takes off another {BRIDGE['ms'] - BRIDGE['both']:.0f}. "
                          "Click two: the chain. 2028 revenue falls by about 206 billion. At the model's gross margin that is 67 billion of gross profit and 48 billion of after-tax operating profit. "
                          "ROIC falls from 18.1 to 14.2 percent; at the same 15.7 times median, EV to invested capital falls from 2.85 to 2.22 times, and the target from 657 to 484. "
                          "Click three: we hold the multiple, invested capital and net debt fixed, and we use the model's 32.6 percent margin on lost sales. In 2023 the real figure was 48.5 percent, so if anything this is on the light side."))
@@ -343,7 +343,7 @@ def appendix_slides(chart_slide):
                          f"In 2023 revenue fell {abs(d6['drev']) * 100:.0f}%, utilization dropped to ~60% and gross profit fell {abs(d6['dgp']) * 100:.0f}%",
                          "ASE quarterly revenue (NT$bn) and gross margin, 1Q21 – 4Q24; ATM key-equipment utilization in 2023", a6, l6,
                          "Source: team model (Model (C) rows 7, 11); ASE 1Q23–4Q23 earnings calls (ATM key-equipment utilization); ASE 4Q23 results (ATM revenue −15.3%).",
-                         "This is why 7-5 uses 2023 as the anchor. Click one: revenue peaked in 3Q22 at 189 billion and fell to 131 billion in 1Q23. "
+                         "This is why 8-1 uses 2023 as the anchor. Click one: revenue peaked in 3Q22 at 189 billion and fell to 131 billion in 1Q23. "
                          "Click two: gross margin fell from about 20 percent to 14.7 percent in 1Q23, and took all of 2024 to start recovering. "
                          f"Click three: management said ATM key-equipment utilization was around 60 percent in the first half and only mid-60s later in the year. "
                          f"For the full year, revenue fell {abs(d6['drev']) * 100:.0f} percent but gross profit fell {abs(d6['dgp']) * 100:.0f} percent: each dollar of lost sales cost {d6['dec']:.2f} of gross profit, a 48.5 percent decremental margin."))

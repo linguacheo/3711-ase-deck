@@ -1,7 +1,7 @@
 """Build the presentation deck: Slides/index.html
 
 Style: "J · Navy Card" content slides + H-style section dividers (see build_samples_v3.py, key "J+").
-Sections 02-03 use company_economics_pptx.py; 04-05 use this file and the legacy
+Sections 02-03 and A-8..A-11 use thesis_native.py (native rebuild of the user PPTX, 12/09); 04-05 use this file and the legacy
 company_economics.py charts; 06-07 are in gov_val.py.
 Sections 02-03 follow ASE_Investment_Thesis_Final.pptx; ASE_Appendix.pptx is appended
 after the existing A-1 to A-7 backup pages. Other sections retain teammate content.
@@ -9,6 +9,7 @@ after the existing A-1 to A-7 backup pages. Other sections retain teammate conte
 Numbers come from 3711_Model_Final_latest_line.xlsx (12/06 evening, price NT$579) and Outline.md; sources are cited on each slide.
 Run:  python -I _build/build_deck.py   (from the Slides folder)
 """
+import re
 import sys
 from pathlib import Path
 
@@ -24,8 +25,7 @@ build_samples.SERIES[:] = [("WoS", "oS for TSMC (WoS)", "c1"), ("Full", "Full-pr
 from build_samples_v3 import STYLES as V3  # noqa: E402
 import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
 import company_economics  # noqa: E402  legacy charts used in section 04 and appendix
-import company_economics_pptx  # noqa: E402  exact user-provided chapters 02-03
-import appendix_pptx  # noqa: E402  user-provided Appendix pages, appended after existing backups
+import thesis_native  # noqa: E402  chapters 02-03 and A-8..A-11, rebuilt natively from the user PPTX (12/09)
 import conclusion  # noqa: E402  user-provided chapter 01 summary with blue charts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -377,14 +377,13 @@ def divider(num, kicker, title, lede, stat_html, notes, art=True):
   <div class="dv">
     <div class="dv-num" data-step="0" data-fx="rise">{num}</div>
     <div>
-      <p class="kicker{' dv-thesis' if kicker.startswith('Investment thesis') else ''}" data-step="0" data-fx="fade">{kicker}</p>
+      <p class="kicker dv-thesis" data-step="0" data-fx="fade">{kicker}</p>
       <h1 class="h1" data-step="0" data-fx="rise" data-delay=".15">{title}</h1>
-      {f'<p class="lede" data-step="0" data-fx="rise" data-delay=".3">{lede}</p>' if lede else ''}
       {stat_html}
     </div>
   </div>
   {wafer_svg() if art else ''}
-  <div class="notes">{notes}</div>
+  <div class="notes">{notes or (f'<p>{lede}</p>' if lede else '')}</div>
 </section>'''
 
 
@@ -411,18 +410,12 @@ def cover():
 
 
 def placeholder(num, kicker, title, note):
+    # 12/09: content-page layout (Navy header + empty card), so a to-do page no longer looks like a section divider
     return f'''
-<section class="slide s-divider s-todo" data-title="{num} · {kicker}">
-  <div class="dv">
-    <div class="dv-num">{num}</div>
-    <div>
-      <p class="kicker">{kicker}</p>
-      <h1 class="h1">{title}</h1>
-      {f'<p class="lede">{note}</p>' if note else ''}
-      <span class="todo-tag">To be completed by ____</span>
-    </div>
-  </div>
-  {wafer_svg()}
+<section class="slide s-chart s-full s-todo-page" data-title="{num} · {kicker}">
+  <div class="top"><span class="kicker">{kicker.split(' · ')[-1]}</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">{title}</h2>
+  <figure class="fig todo-card">{f'<p class="lede">{note}</p>' if note else ''}<span class="todo-tag">To be completed by ____</span></figure>
   <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
 </section>'''
 
@@ -439,10 +432,9 @@ def build():
     S = [cover()]
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
     S.append(conclusion.build_slide())
-    S.append(placeholder("01", "1-2 · Market consensus", "At NT$579 the market prices a 16.4% return on capital; we expect 18.1%", ""))
+    # 12/09 (user): 1-2 Market consensus moved to the end, next to 09 (now 9-2, consensus_slide below)
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
-    company_html, economics_html = company_economics_pptx.build_sections(
-        divider, thesis2=(K2, thesis2_title), thesis3=(K3, thesis3_title))
+    company_html, economics_html, appendix_native = thesis_native.build_sections(chart_slide, divider)
     S.extend([company_html, economics_html])
     S.append(divider("04", K2, thesis2_title,
                      "",   # 12/08: no lede on thesis dividers, the title carries it
@@ -486,19 +478,78 @@ def build():
     #   12/08: sensitivity now holds TSMC CoWoS / ASE oS (capacity-constrained) and flexes full-process x mainstream ATM
     #     (sheet 'sensative analyst'): mainstream ATM -5% alone -> 631.6 (+9.1%, hold); each -5% ATM ~ -NT$25, each -5% FP ~ -NT$6.
     #     oS and full-process both x0.9 624.9 (+7.9%) | 2028E full-process ~US$3.3bn (CU167 0.80) 635.6 (+9.8%, hold)
-    S.append(gov_val.risk_slide(chart_slide))   # 7-5 risk: 2023 stress test (gov_val.py, 12/08)
+    S.append(divider("08", "Risk", "A 2023-style downturn is the risk to our target", "", "", ""))
+    S.append(gov_val.risk_slide(chart_slide))   # 8-1 risk (was 7-5): 2023 stress test (gov_val.py, 12/08)
     S.append(gov_val.conclusion_slide(chart_slide))   # 08 back to conclusion (gov_val.py; triggers and prices kept from the former placeholder, 12/08)
-    S.append(placeholder("A", "Appendix", "Financial statements, sales build-up, mainstream ATM, sensitivity",
-                         "Three statements must go in the appendix."))
-    S.append(dur["os"])   # A-1 oS growth (company_economics.py)
-    S.append(dur["mix"])  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
-    S.append(gap_slide)   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
-    S += gov_val.appendix_slides(chart_slide)   # A-4 to A-7: multiple history, stress bridge, 2023 downturn, DCF inputs (gov_val_appendix.py, 12/08)
-    S += appendix_pptx.build_slides()   # A-8 to A-11: ASE_Appendix.pptx, original page order
+    S.append(consensus_slide())   # 9-2 market consensus: our target and estimates vs. each broker's latest report (12/09)
+    S.append(divider("A", "Appendix", "Backup for Q&A: build-up, sensitivity, valuation history", "", "",
+                     "<p>Still missing: the three financial statements (to be added).</p>"))
+    # 12/09 (user): appendix pages are for Q&A look-up, so every element shows on entry, no clicks
+    def flat(h):
+        h = re.sub(r'data-step="\d+"', 'data-step="0"', h)
+        # no clicks any more, so drop the "Click one: / Click two: ..." cues from the notes (user OK, 12/09)
+        return re.sub(r'Click (?:one|two|three|four|five|six): (\w)', lambda m: m.group(1).upper(), h)
+    S.append(flat(dur["os"]))   # A-1 oS growth (company_economics.py)
+    S.append(flat(dur["mix"]))  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
+    S.append(flat(gap_slide))   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
+    S += [flat(x) for x in gov_val.appendix_slides(chart_slide)]   # A-4 to A-7 (gov_val_appendix.py, 12/08)
+    S += appendix_native   # A-8 to A-11: ASE_Appendix.pptx content, rebuilt natively (thesis_native.py)
     return '\n'.join(S)
 
 
+# ------------------------------------------------------------------ 9-2 market consensus (12/09, user request)
+# Only reports from around the 3Q26 results (Oct 2026), user 12/09. Dropped as out of date: Capital 9/23 (862), SinoPac 7/31 (755),
+# KGI 7/30 (700). CTBC 10/30 is a results note with no rating or target. No other broker targets in the folder.
+# Team row = _build/data/conclusion_source.json (same numbers as 01 Conclusion).
+BROKERS = [  # house, date, rating, TP, rev26, rev27 (NT$bn), eps26, eps27, gm27 (%), method
+    ("Yuanta",       "29 Oct", "Buy",         900, 871.0, 1080.3, 21.38, 35.85, 25.1, "25x 2027F EPS"),
+    ("Fubon",        "30 Oct", "Buy",         820, 869.6, 1096.5, 20.88, 34.63, None, "24x target P/E"),
+    ("GF Securities","20 Oct", "Buy",         843, 861.6, 1149.2, 19.74, 33.73, 25.3, "25x 2027E EPS"),
+]
+
+
+def consensus_slide():
+    import statistics as st
+    import conclusion as cn
+    D = cn.DATA
+    price = D["current_price_ntd"]
+    ch = {c["key"]: c["values"] for c in D["charts"]}
+    f = lambda v, d=1: "—" if v is None else f"{v + 1e-9:,.{d}f}"   # half-up, so 30.25 shows 30.3 as in the report
+    up = lambda tp: f"+{(tp / price - 1) * 100:.0f}%"
+    med = lambda k: st.median([b[k] for b in BROKERS if b[k] is not None])
+    head = ("", "Date", "Rating", "Target (NT$)", f"vs. NT${price}", "Revenue 26E", "Revenue 27E", "EPS 26E", "EPS 27E", "GM 27E", "Valuation")
+    def row(cells, cls, step, delay=0):
+        tds = ''.join(f'<td class="{"" if k in (0, 1, 2, 10) else "num"}">{c}</td>' for k, c in enumerate(cells))
+        return f'<tr class="{cls}" data-step="{step}" data-fx="fade" data-delay="{delay:.2f}">{tds}</tr>'
+    ours = row(("Our estimate", D["share_price_as_of"].rsplit(" ", 1)[0], D["rating"].title(), f'{D["target_price_ntd"]}',
+                up(D["target_price_ntd"]), f(ch["revenue"][2], 0), f(ch["revenue"][3], 0), f(ch["eps"][2]), f(ch["eps"][3]),
+                f'{ch["gross_margin"][3]:.1f}%', "EV/IC vs. ROIC"), "ours", 0)
+    brk = ''.join(row((h, d, r, f"{tp}", up(tp), f(r6, 0), f(r7, 0), f(e6), f(e7), "—" if g is None else f"{g:.1f}%", m), "", 1, k * .06)
+                  for k, (h, d, r, tp, r6, r7, e6, e7, g, m) in enumerate(BROKERS))
+    tpm = med(3)
+    medr = row(("Broker median", "", f"{len(BROKERS)} of {len(BROKERS)} Buy", f"{tpm:.0f}", up(tpm), f(med(4), 0), f(med(5), 0), f(med(6)), f(med(7)),
+                f"{med(8):.1f}%", "P/E based"), "med", 2)
+    cols = ''.join(f'<col style="width:{w}%">' for w in (13, 7, 9, 9, 8, 9, 9, 7, 7, 7, 15))
+    th = ''.join(f'<th class="{"" if k in (0, 1, 2, 10) else "num"}">{h}</th>' for k, h in enumerate(head))
+    tbl = (f'<div class="nt-wrap cs-wrap"><table class="nt-table cs-table"><colgroup>{cols}</colgroup><thead><tr>{th}</tr></thead>'
+           f'<tbody>{ours}<tr class="gap"><td colspan="11"></td></tr>{brk}{medr}</tbody></table></div>')
+    return chart_slide(
+        "9-2 · Market consensus", "Back to conclusion",
+        f"Our NT${D['target_price_ntd']} target sits below every broker (NT${min(b[3] for b in BROKERS)}–{max(b[3] for b in BROKERS)})",
+        "Our target and estimates vs. broker reports from the 3Q26 results · revenue NT$bn, EPS NT$, GM = consolidated gross margin",
+        tbl, "",
+        f"Source: team model (01 Conclusion); broker reports around the 3Q26 results: Yuanta 29 Oct 2026, Fubon 30 Oct 2026, GF Securities 20 Oct 2026. Upside vs. NT${price}, close {D['share_price_as_of']}. "
+        "Fubon does not show gross margin.",
+        f"Here is where we sit against the street. Our target is {D['target_price_ntd']}, 13 percent upside. "
+        f"Click one: the three brokers that updated after the third-quarter results all rate ASE a buy, with targets from {min(b[3] for b in BROKERS)} to {max(b[3] for b in BROKERS)}. "
+        f"Click two: the median target is about {tpm:.0f}. Our earnings are close to theirs, about {f(ch['eps'][3])} dollars of 2027 EPS against a median of {f(med(7))}; "
+        "the gap is the method. They put 21 to 35 times on 2027 earnings; we value the capital ASE invests against the return it earns.")
+
 EXTRA_CSS = """
+.cs-table{font-size:21px}.cs-table td,.cs-table th{padding:13px 10px}
+.cs-table tr.ours td{font-weight:700;color:var(--c1);background:rgba(37,99,235,.07)}
+.cs-table tr.gap td{padding:4px;border:0;background:none}
+.cs-table tr.med td{font-weight:700;border-top:2px solid var(--text-1)}
 .fig svg .seg.peer,.fig svg .box.peer,.fig svg .pt.peer{fill:var(--muted)}
 .fig svg .flatline{stroke:var(--text-1);stroke-width:2.5;stroke-dasharray:10 7;fill:none}
 .fig svg .chip rect{fill:#fff;stroke:var(--c1);stroke-width:2}
@@ -565,11 +616,16 @@ EXTRA_CSS = """
 .s-divider .dv-stat .cap{font-size:28px}
 /* one text column for every divider and placeholder, whatever the number's width */
 .s-divider .dv{grid-template-columns:380px 1fr!important;gap:56px!important}
+/* wafer art sits 100px lower so two-line titles (e.g. 04 '...to ASE', 02 'Overview') clear the rim */
+.s-divider:not(.s-cover) .dv-art{bottom:-260px}
 .s-divider .h1,.slide .action{text-wrap:balance}
 .s-divider .lede{text-wrap:pretty}
 /* investment-thesis dividers: the thesis label is read from the back of the room, not a small kicker */
 .s-divider .kicker.dv-thesis{font-size:46px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--c1);margin:0 0 8px;line-height:1.15}
-.s-todo .todo-tag{color:var(--text-2);border-color:var(--text-3)}
+.s-todo .todo-tag,.s-todo-page .todo-tag{color:var(--text-2);border-color:var(--text-3)}
+.s-todo-page .todo-card{flex:1;align-items:center;justify-content:center;gap:18px;background:var(--surface);border:2px dashed var(--border-strong);border-radius:12px}
+.s-todo-page .todo-card .lede{font-size:26px;color:var(--text-2);margin:0}
+.s-todo-page .todo-card .todo-tag{font-size:24px;padding:10px 22px;border:2px dashed var(--text-3);border-radius:8px}
 /* cover: name, the call, one line of why; wafer art carries over from the dividers */
 .s-cover{justify-content:center;padding-left:120px!important}
 .s-cover .dv-art{display:block;right:-60px;bottom:auto;top:50%;transform:translateY(-50%);width:860px;height:860px}
@@ -580,7 +636,7 @@ EXTRA_CSS = """
 .s-cover .cv-call>span{display:flex;flex-direction:column;justify-content:center;padding:22px 40px}
 .s-cover .cv-buy{background:var(--c1);color:#fff;font-size:64px;font-weight:800;letter-spacing:.02em}
 .s-cover .cv-call b{font-size:64px;font-weight:800;line-height:1;color:var(--text-1);letter-spacing:-.02em}
-.s-cover .cv-up b{color:var(--good)}
+.s-cover .cv-up b{color:var(--c1)}
 .s-cover .cv-call small{font-size:20px;color:var(--text-2);margin-top:8px}
 .s-cover .cv-tp{border-right:1px solid var(--border)}
 .s-cover .cv-foot{position:absolute;left:120px;bottom:64px;display:flex;align-items:center;gap:32px;font-size:22px;color:var(--text-2);z-index:2}
@@ -599,7 +655,7 @@ def page(body):
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" id="theme-link" href="assets/themes/corporate-clean.css">
 <link rel="stylesheet" href="assets/deck.css">
-<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}{company_economics_pptx.EXTRA_CSS}{conclusion.EXTRA_CSS}</style>
+<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}{thesis_native.TABLE_CSS}{conclusion.EXTRA_CSS}</style>
 </head>
 <body>
 <div class="deck">
