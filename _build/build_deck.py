@@ -376,14 +376,13 @@ def divider(num, kicker, title, lede, stat_html, notes, art=True):
   <div class="dv">
     <div class="dv-num" data-step="0" data-fx="rise">{num}</div>
     <div>
-      <p class="kicker{' dv-thesis' if kicker.startswith('Investment thesis') else ''}" data-step="0" data-fx="fade">{kicker}</p>
+      <p class="kicker dv-thesis" data-step="0" data-fx="fade">{kicker}</p>
       <h1 class="h1" data-step="0" data-fx="rise" data-delay=".15">{title}</h1>
-      {f'<p class="lede" data-step="0" data-fx="rise" data-delay=".3">{lede}</p>' if lede else ''}
       {stat_html}
     </div>
   </div>
   {wafer_svg() if art else ''}
-  <div class="notes">{notes}</div>
+  <div class="notes">{notes or (f'<p>{lede}</p>' if lede else '')}</div>
 </section>'''
 
 
@@ -410,18 +409,12 @@ def cover():
 
 
 def placeholder(num, kicker, title, note):
+    # 12/09: content-page layout (Navy header + empty card), so a to-do page no longer looks like a section divider
     return f'''
-<section class="slide s-divider s-todo" data-title="{num} · {kicker}">
-  <div class="dv">
-    <div class="dv-num">{num}</div>
-    <div>
-      <p class="kicker">{kicker}</p>
-      <h1 class="h1">{title}</h1>
-      {f'<p class="lede">{note}</p>' if note else ''}
-      <span class="todo-tag">To be completed by ____</span>
-    </div>
-  </div>
-  {wafer_svg()}
+<section class="slide s-chart s-full s-todo-page" data-title="{num} · {kicker}">
+  <div class="top"><span class="kicker">{kicker.split(' · ')[-1]}</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">{title}</h2>
+  <figure class="fig todo-card">{f'<p class="lede">{note}</p>' if note else ''}<span class="todo-tag">To be completed by ____</span></figure>
   <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
 </section>'''
 
@@ -484,10 +477,11 @@ def build():
     #   12/08: sensitivity now holds TSMC CoWoS / ASE oS (capacity-constrained) and flexes full-process x mainstream ATM
     #     (sheet 'sensative analyst'): mainstream ATM -5% alone -> 631.6 (+9.1%, hold); each -5% ATM ~ -NT$25, each -5% FP ~ -NT$6.
     #     oS and full-process both x0.9 624.9 (+7.9%) | 2028E full-process ~US$3.3bn (CU167 0.80) 635.6 (+9.8%, hold)
-    S.append(gov_val.risk_slide(chart_slide))   # 7-5 risk: 2023 stress test (gov_val.py, 12/08)
+    S.append(divider("08", "Risk", "A 2023-style downturn is the risk to our target", "", "", ""))
+    S.append(gov_val.risk_slide(chart_slide))   # 8-1 risk (was 7-5): 2023 stress test (gov_val.py, 12/08)
     S.append(gov_val.conclusion_slide(chart_slide))   # 08 back to conclusion (gov_val.py; triggers and prices kept from the former placeholder, 12/08)
-    S.append(placeholder("A", "Appendix", "Financial statements, sales build-up, mainstream ATM, sensitivity",
-                         "Three statements must go in the appendix."))
+    S.append(divider("A", "Appendix", "Backup for Q&A: build-up, sensitivity, valuation history", "", "",
+                     "<p>Still missing: the three financial statements (to be added).</p>"))
     S.append(dur["os"])   # A-1 oS growth (company_economics.py)
     S.append(dur["mix"])  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
     S.append(gap_slide)   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
@@ -569,7 +563,10 @@ EXTRA_CSS = """
 .s-divider .lede{text-wrap:pretty}
 /* investment-thesis dividers: the thesis label is read from the back of the room, not a small kicker */
 .s-divider .kicker.dv-thesis{font-size:46px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--c1);margin:0 0 8px;line-height:1.15}
-.s-todo .todo-tag{color:var(--text-2);border-color:var(--text-3)}
+.s-todo .todo-tag,.s-todo-page .todo-tag{color:var(--text-2);border-color:var(--text-3)}
+.s-todo-page .todo-card{flex:1;align-items:center;justify-content:center;gap:18px;background:var(--surface);border:2px dashed var(--border-strong);border-radius:12px}
+.s-todo-page .todo-card .lede{font-size:26px;color:var(--text-2);margin:0}
+.s-todo-page .todo-card .todo-tag{font-size:24px;padding:10px 22px;border:2px dashed var(--text-3);border-radius:8px}
 /* cover: name, the call, one line of why; wafer art carries over from the dividers */
 .s-cover{justify-content:center;padding-left:120px!important}
 .s-cover .dv-art{display:block;right:-60px;bottom:auto;top:50%;transform:translateY(-50%);width:860px;height:860px}
@@ -580,7 +577,7 @@ EXTRA_CSS = """
 .s-cover .cv-call>span{display:flex;flex-direction:column;justify-content:center;padding:22px 40px}
 .s-cover .cv-buy{background:var(--c1);color:#fff;font-size:64px;font-weight:800;letter-spacing:.02em}
 .s-cover .cv-call b{font-size:64px;font-weight:800;line-height:1;color:var(--text-1);letter-spacing:-.02em}
-.s-cover .cv-up b{color:var(--good)}
+.s-cover .cv-up b{color:var(--c1)}
 .s-cover .cv-call small{font-size:20px;color:var(--text-2);margin-top:8px}
 .s-cover .cv-tp{border-right:1px solid var(--border)}
 .s-cover .cv-foot{position:absolute;left:120px;bottom:64px;display:flex;align-items:center;gap:32px;font-size:22px;color:var(--text-2);z-index:2}

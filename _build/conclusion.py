@@ -44,7 +44,7 @@ def build_slide():
     metrics = [('Rating', DATA['rating'], 'cn-emphasis'),
                ('Current price', f'NT${DATA["current_price_ntd"]}', ''),
                ('12-month target', f'NT${DATA["target_price_ntd"]}', ''),
-               ('Upside potential', f'+{DATA["upside_pct"]:.1f}%', 'cn-emphasis')]
+               ('Upside potential', f'+{DATA["upside_pct"]:.0f}%', 'cn-emphasis')]
     scorecard = ''.join(f'<div class="cn-metric"><span>{label}</span><strong class="{cls}">{value}</strong></div>' for label, value, cls in metrics)
     charts = ''.join(f'<article class="cn-chart"><h3>{html.escape(c["title"])}</h3>{mini_chart(c)}</article>' for c in DATA['charts'])
     theses = ''.join(f'<div class="cn-thesis"><span>{i:02d}</span><p>{html.escape(text)}</p></div>' for i, text in enumerate(DATA['theses'], 1))
@@ -55,8 +55,8 @@ def build_slide():
              "The financial outlook and displayed quote precision follow that source; the share-price date is 4 Dec 2026. "
              "Actuals are 2024A–2025A; 2026E–2028E are estimates. Revenue is in NT$bn, EPS in NT$, gross margin and ROE in percent.")
     return f'''<section class="slide s-conclusion" data-title="01 · Conclusion" data-conclusion="true">
-  <div class="top"><span class="kicker">01 / Conclusion</span><span class="ticker">Share price as of {DATA['share_price_as_of']}</span></div>
-  <h1 class="h2 cn-title">{html.escape(DATA['company'])}</h1>
+  <div class="top"><span class="kicker">Conclusion</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h1 class="h2 cn-title" data-step="0" data-fx="rise">BUY: LEAP growth is worth more than NT$579 prices in</h1>
   <div class="cn-scorecard">{scorecard}</div>
   <div class="cn-main">
     <div class="cn-outlook"><h2>Financial outlook, 2024A–2028E</h2><div class="cn-charts">{charts}</div></div>
@@ -96,7 +96,7 @@ EXTRA_CSS = '''
 .slide[data-conclusion] .cn-value.cn-last{font-weight:800}
 .slide[data-conclusion] .cn-year{font-size:18px;fill:#60758a}
 .slide[data-conclusion] .cn-thesis-list{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:18px;flex:1;min-height:0}
-.slide[data-conclusion] .cn-thesis{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:20px;background:#fff;border:1.5px solid rgba(10,37,64,.12);border-left:6px solid #1d4ed8;padding:24px}
+.slide[data-conclusion] .cn-thesis{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:20px;background:#fff;border:1px solid rgba(10,37,64,.12);padding:24px}
 .slide[data-conclusion] .cn-thesis>span{align-self:start;padding-top:4px;font-size:20px;font-weight:700;color:#1d4ed8}
 .slide[data-conclusion] .cn-thesis p{margin:0;font-size:32px;font-weight:600;line-height:1.3;color:#0a2540}
 .slide[data-conclusion] .cn-footer{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:16px;font-size:14px;color:#60758a;flex:none}

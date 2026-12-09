@@ -16,9 +16,9 @@
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 315 | 2.2 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 509 | 3.6 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 173 | 1.2 分 | 已有講稿 |
-| 07 Valuation | 黃杉彬 | 6 | 420 | 3.0 分 | 已有講稿 |
-| 08 Back to conclusion | 黃杉彬 | 1 | 94 | 0.7 分 | 已有講稿 |
-| **已收段落合計** | | **17** | **1511** | **10.8 分** | |
+| 07 Valuation | 黃杉彬 | 5 | 307 | 2.2 分 | 已有講稿 |
+| 08 Risk | 黃杉彬 | 2 | 113 | 0.8 分 | 已有講稿 |
+| **已收段落合計** | | **17** | **1417** | **10.1 分** | |
 
 ## 數字對照
 
@@ -26,10 +26,10 @@
 
 | 數字 | 頁 |
 |---|---|
-| NT$484 | 34 |
+| NT$484 | 35 |
 | NT$579 | 33 |
 | NT$656 | 32, 33 |
-| NT$657 | 29, 31, 32, 33, 35 |
+| NT$657 | 29, 31, 32, 33 |
 
 ## 逐頁講稿
 
@@ -267,10 +267,27 @@ Click one: EV to invested capital gives 657. Click two: the DCF gives 656; movin
 
 <sub>35 字，約 15 秒</sub>
 
-**第 34 頁 · 7-5 Risk: 2023 stress test**
+### 08 · Risk（講者：黃杉彬）
+
+**第 34 頁 · 08 · Risk**
+
+> 標題：A 2023-style downturn is the risk to our target  
+> 中文：（待補）
+
+**English**
+
+（沒有講者備註）
+
+**中文**
+
+（中文待補）
+
+<sub>0 字，約 0 秒</sub>
+
+**第 35 頁 · 8-1 Risk: 2023 stress test**
 
 > 標題：If 2023 repeats, the target falls to ~NT$484; mainstream ATM, not full-process, drives the risk  
-> 中文：如果 2023 年重演，目標價會掉到約 484 元；主要風險來自主流 ATM，不是全製程
+> 中文：（待補）
 
 **English**
 
@@ -278,23 +295,6 @@ Now the risk. We stress-test the two parts of the forecast that capacity does no
 
 **中文**
 
-接著是風險。我們對預估裡產能保護不到的兩塊做壓力測試，以上一次真實的衰退 2023 年為參考。（點一下）橫軸是 2028 年主流封測營收成長率，從我們預估的 +15% 到 −20%；縱軸是新全製程產線的稼動率，從我們預估的 91% 到 50%。（點兩下）2023 年 ATM 營收衰退 15%、稼動率約 60%。兩者同時重演，目標價掉到約 484 元，比現價低 16%。（點三下）決定評等的是主流 ATM：只要它不再成長，就變成持有，590 元；全製程單獨發生，即使稼動率只有 50%，仍有 605 元。
+（中文待補）
 
 <sub>113 字，約 48 秒</sub>
-
-### 08 · Back to conclusion（講者：黃杉彬）
-
-**第 35 頁 · 08 · Back to conclusion**
-
-> 標題：BUY, NT$657 (+13%): ASE's new capacity earns more than the price implies  
-> 中文：買進，目標價 657 元（+13%）：日月光新產能的報酬，高於股價隱含的水準
-
-**English**
-
-Our conclusion: BUY, target 657, 13 percent upside. Click one: anything above 637 is BUY, so we are in the BUY zone. Click two: economics. New capacity should earn about 18 percent on capital; today's price implies 16.4. Click three: duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. Click four: competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. Click five: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.
-
-**中文**
-
-結論：買進，目標價 657 元，上漲空間 13%。（點一下）637 元以上就是買進，我們在買進區。（點兩下）第一，經濟效益：新產能的資本報酬率約 18%，現價只隱含 16.4%。（點三下）第二，持續性：台積電後段產能不足，委外會持續，全製程還帶來台積電以外的客戶。（點四下）第三，競爭：LEAP 讓日月光到 2028 年市占提高約 11 個百分點；要注意的對手是 Amkor。（點五下）我們會盯主流需求，2023 年重演時目標價約 484 元；還有借錢發的股利。謝謝。
-
-<sub>94 字，約 40 秒</sub>
