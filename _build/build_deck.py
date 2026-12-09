@@ -432,7 +432,7 @@ def build():
     S = [cover()]
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
     S.append(conclusion.build_slide())
-    S.append(placeholder("01", "1-2 · Market consensus", "At NT$579 the market prices a 16.4% return on capital; we expect 18.1%", ""))
+    # 12/09 (user): 1-2 Market consensus moved to the end, next to 09 (now 9-2, consensus_slide below)
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
     company_html, economics_html, appendix_native = thesis_native.build_sections(chart_slide, divider)
     S.extend([company_html, economics_html])
@@ -481,6 +481,7 @@ def build():
     S.append(divider("08", "Risk", "A 2023-style downturn is the risk to our target", "", "", ""))
     S.append(gov_val.risk_slide(chart_slide))   # 8-1 risk (was 7-5): 2023 stress test (gov_val.py, 12/08)
     S.append(gov_val.conclusion_slide(chart_slide))   # 08 back to conclusion (gov_val.py; triggers and prices kept from the former placeholder, 12/08)
+    S.append(consensus_slide())   # 9-2 market consensus: our target and estimates vs. each broker's latest report (12/09)
     S.append(divider("A", "Appendix", "Backup for Q&A: build-up, sensitivity, valuation history", "", "",
                      "<p>Still missing: the three financial statements (to be added).</p>"))
     # 12/09 (user): appendix pages are for Q&A look-up, so every element shows on entry, no clicks
@@ -496,7 +497,62 @@ def build():
     return '\n'.join(S)
 
 
+# ------------------------------------------------------------------ 9-2 market consensus (12/09, user request)
+# Latest report from each house in 券商報告 copy/. CTBC 10/30 is a results note with no rating or target, so it is left out.
+# Team row = _build/data/conclusion_source.json (same numbers as 01 Conclusion).
+BROKERS = [  # house, date, rating, TP, rev26, rev27 (NT$bn), eps26, eps27, gm27 (%), method
+    ("Yuanta",       "29 Oct", "Buy",         900, 871.0, 1080.3, 21.38, 35.85, 25.1, "25x 2027F EPS"),
+    ("Fubon",        "30 Oct", "Buy",         820, 869.6, 1096.5, 20.88, 34.63, None, "24x target P/E"),
+    ("GF Securities","20 Oct", "Buy",         843, 861.6, 1149.2, 19.74, 33.73, 25.3, "25x 2027E EPS"),
+    ("Capital",      "23 Sep", "Buy",         862, None,  None,   17.95, 24.72, 23.6, "35x 2027 P/E"),
+    ("SinoPac",      "31 Jul", "Buy",         755, 838.5, 1100.8, 19.06, 31.06, 23.9, "21x 2H27–1H28 EPS"),
+    ("KGI",          "30 Jul", "Outperform",  700, 850.1, 1075.6, 19.11, 30.25, 24.9, "23x 2027 EPS"),
+]
+
+
+def consensus_slide():
+    import statistics as st
+    import conclusion as cn
+    D = cn.DATA
+    price = D["current_price_ntd"]
+    ch = {c["key"]: c["values"] for c in D["charts"]}
+    f = lambda v, d=1: "—" if v is None else f"{v + 1e-9:,.{d}f}"   # half-up, so 30.25 shows 30.3 as in the report
+    up = lambda tp: f"+{(tp / price - 1) * 100:.0f}%"
+    med = lambda k: st.median([b[k] for b in BROKERS if b[k] is not None])
+    head = ("", "Date", "Rating", "Target (NT$)", f"vs. NT${price}", "Revenue 26E", "Revenue 27E", "EPS 26E", "EPS 27E", "GM 27E", "Valuation")
+    def row(cells, cls, step, delay=0):
+        tds = ''.join(f'<td class="{"" if k in (0, 1, 2, 10) else "num"}">{c}</td>' for k, c in enumerate(cells))
+        return f'<tr class="{cls}" data-step="{step}" data-fx="fade" data-delay="{delay:.2f}">{tds}</tr>'
+    ours = row(("Our estimate", D["share_price_as_of"].rsplit(" ", 1)[0], D["rating"].title(), f'{D["target_price_ntd"]}',
+                up(D["target_price_ntd"]), f(ch["revenue"][2], 0), f(ch["revenue"][3], 0), f(ch["eps"][2]), f(ch["eps"][3]),
+                f'{ch["gross_margin"][3]:.1f}%', "EV/IC vs. ROIC"), "ours", 0)
+    brk = ''.join(row((h, d, r, f"{tp}", up(tp), f(r6, 0), f(r7, 0), f(e6), f(e7), "—" if g is None else f"{g:.1f}%", m), "", 1, k * .06)
+                  for k, (h, d, r, tp, r6, r7, e6, e7, g, m) in enumerate(BROKERS))
+    tpm = med(3)
+    medr = row(("Broker median", "", "6 of 6 Buy", f"{tpm:.0f}", up(tpm), f(med(4), 0), f(med(5), 0), f(med(6)), f(med(7)),
+                f"{med(8):.1f}%", "P/E based"), "med", 2)
+    cols = ''.join(f'<col style="width:{w}%">' for w in (13, 7, 9, 9, 8, 9, 9, 7, 7, 7, 15))
+    th = ''.join(f'<th class="{"" if k in (0, 1, 2, 10) else "num"}">{h}</th>' for k, h in enumerate(head))
+    tbl = (f'<div class="nt-wrap cs-wrap"><table class="nt-table cs-table"><colgroup>{cols}</colgroup><thead><tr>{th}</tr></thead>'
+           f'<tbody>{ours}<tr class="gap"><td colspan="11"></td></tr>{brk}{medr}</tbody></table></div>')
+    return chart_slide(
+        "9-2 · Market consensus", "Back to conclusion",
+        f"Our NT${D['target_price_ntd']} target sits below every broker (NT${min(b[3] for b in BROKERS)}–{max(b[3] for b in BROKERS)})",
+        "Our target and estimates vs. the latest report from each broker · revenue NT$bn, EPS NT$, GM = consolidated gross margin",
+        tbl, "",
+        f"Source: team model (01 Conclusion); broker reports 2026: Yuanta 29 Oct, Fubon 30 Oct, GF Securities 20 Oct, Capital 23 Sep, "
+        f"SinoPac 31 Jul, KGI 30 Jul (latest report per house; CTBC 30 Oct note has no rating or target). Upside vs. NT${price}, close {D['share_price_as_of']}. "
+        "Fubon does not show gross margin; Capital does not show revenue.",
+        f"Here is where we sit against the street. Our target is {D['target_price_ntd']}, 13 percent upside. "
+        f"Click one: all six brokers rate ASE a buy, with targets from {min(b[3] for b in BROKERS)} to {max(b[3] for b in BROKERS)}. "
+        f"Click two: the median target is about {tpm:.0f}. Our earnings are close to theirs, about {f(ch['eps'][3])} dollars of 2027 EPS against a median of {f(med(7))}; "
+        "the gap is the method. They put 21 to 35 times on 2027 earnings; we value the capital ASE invests against the return it earns.")
+
 EXTRA_CSS = """
+.cs-table{font-size:21px}.cs-table td,.cs-table th{padding:13px 10px}
+.cs-table tr.ours td{font-weight:700;color:var(--c1);background:rgba(37,99,235,.07)}
+.cs-table tr.gap td{padding:4px;border:0;background:none}
+.cs-table tr.med td{font-weight:700;border-top:2px solid var(--text-1)}
 .fig svg .seg.peer,.fig svg .box.peer,.fig svg .pt.peer{fill:var(--muted)}
 .fig svg .flatline{stroke:var(--text-1);stroke-width:2.5;stroke-dasharray:10 7;fill:none}
 .fig svg .chip rect{fill:#fff;stroke:var(--c1);stroke-width:2}

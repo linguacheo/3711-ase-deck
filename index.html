@@ -27,6 +27,10 @@
 .s-divider .h1{color:var(--accent)}
 .s-divider .dv-art{display:block;opacity:.8}
 
+.cs-table{font-size:21px}.cs-table td,.cs-table th{padding:13px 10px}
+.cs-table tr.ours td{font-weight:700;color:var(--c1);background:rgba(37,99,235,.07)}
+.cs-table tr.gap td{padding:4px;border:0;background:none}
+.cs-table tr.med td{font-weight:700;border-top:2px solid var(--text-1)}
 .fig svg .seg.peer,.fig svg .box.peer,.fig svg .pt.peer{fill:var(--muted)}
 .fig svg .flatline{stroke:var(--text-1);stroke-width:2.5;stroke-dasharray:10 7;fill:none}
 .fig svg .chip rect{fill:#fff;stroke:var(--c1);stroke-width:2}
@@ -508,13 +512,6 @@
   </div>
   <div class="cn-footer"><div class="cn-key"><span><i class="cn-key-actual"></i>Actual</span><span><i class="cn-key-forecast"></i>Forecast</span></div><span>Source: Team financial model and estimates. Share price as of 4 Dec 2026.</span></div>
   <div class="notes"><p>We rate ASE BUY, with a displayed 12-month target of NT$657 versus NT$579, and 13.4% upside as shown in the reference. LEAP growth lifts earnings and ATM margins. TSMC outsourcing sustains LEAP demand. ASE&#x27;s scale and technology widen its lead over peers. Sources: user-provided Conclusion_reference.png, transcribed in _build/data/conclusion_source.json. The financial outlook and displayed quote precision follow that source; the share-price date is 4 Dec 2026. Actuals are 2024A–2025A; 2026E–2028E are estimates. Revenue is in NT$bn, EPS in NT$, gross margin and ROE in percent.</p></div>
-</section>
-
-<section class="slide s-chart s-full s-todo-page" data-title="01 · 1-2 · Market consensus">
-  <div class="top"><span class="kicker">Market consensus</span><span class="ticker">ASE Technology (3711 TT)</span></div>
-  <h2 class="h2 action" data-step="0" data-fx="rise">At NT$579 the market prices a 16.4% return on capital; we expect 18.1%</h2>
-  <figure class="fig todo-card"><span class="todo-tag">To be completed by ____</span></figure>
-  <div class="notes">Placeholder. See Outline.md for the draft content of this section.</div>
 </section>
 
 <section class="slide s-divider" data-title="02 · Company overview">
@@ -2352,6 +2349,17 @@
   </figure>
   <p class="src">Rating bands: BUY at +10% or more (NT$637), HOLD 0–10%, SELL below today's NT$579 (TWSE close 4 Dec 2026). Key points from sections 03–05; risk from 8-1; dividend from 6-2.</p>
   <div class="notes">Our conclusion: BUY, target 657, 13 percent upside. Click one: anything above 637 is BUY, so we are in the BUY zone. Click two: economics. New capacity should earn about 18 percent on capital; today's price implies 16.4. Duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. Competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. Click three: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.</div>
+</section>
+
+<section class="slide s-chart s-full" data-title="9-2 · Market consensus">
+  <div class="top"><span class="kicker">Back to conclusion</span><span class="ticker">ASE Technology (3711 TT)</span></div>
+  <h2 class="h2 action" data-step="0" data-fx="rise">Our NT$657 target sits below every broker (NT$700–900)</h2>
+  <figure class="fig">
+    <div class="figrow"><figcaption class="figcap">Our target and estimates vs. the latest report from each broker · revenue NT$bn, EPS NT$, GM = consolidated gross margin</figcaption></div>
+    <div class="nt-wrap cs-wrap"><table class="nt-table cs-table"><colgroup><col style="width:13%"><col style="width:7%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:9%"><col style="width:9%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:15%"></colgroup><thead><tr><th class=""></th><th class="">Date</th><th class="">Rating</th><th class="num">Target (NT$)</th><th class="num">vs. NT$579</th><th class="num">Revenue 26E</th><th class="num">Revenue 27E</th><th class="num">EPS 26E</th><th class="num">EPS 27E</th><th class="num">GM 27E</th><th class="">Valuation</th></tr></thead><tbody><tr class="ours" data-step="0" data-fx="fade" data-delay="0.00"><td class="">Our estimate</td><td class="">4 Dec</td><td class="">Buy</td><td class="num">657</td><td class="num">+13%</td><td class="num">885</td><td class="num">1,194</td><td class="num">21.3</td><td class="num">34.8</td><td class="num">25.4%</td><td class="">EV/IC vs. ROIC</td></tr><tr class="gap"><td colspan="11"></td></tr><tr class="" data-step="1" data-fx="fade" data-delay="0.00"><td class="">Yuanta</td><td class="">29 Oct</td><td class="">Buy</td><td class="num">900</td><td class="num">+55%</td><td class="num">871</td><td class="num">1,080</td><td class="num">21.4</td><td class="num">35.9</td><td class="num">25.1%</td><td class="">25x 2027F EPS</td></tr><tr class="" data-step="1" data-fx="fade" data-delay="0.06"><td class="">Fubon</td><td class="">30 Oct</td><td class="">Buy</td><td class="num">820</td><td class="num">+42%</td><td class="num">870</td><td class="num">1,097</td><td class="num">20.9</td><td class="num">34.6</td><td class="num">—</td><td class="">24x target P/E</td></tr><tr class="" data-step="1" data-fx="fade" data-delay="0.12"><td class="">GF Securities</td><td class="">20 Oct</td><td class="">Buy</td><td class="num">843</td><td class="num">+46%</td><td class="num">862</td><td class="num">1,149</td><td class="num">19.7</td><td class="num">33.7</td><td class="num">25.3%</td><td class="">25x 2027E EPS</td></tr><tr class="" data-step="1" data-fx="fade" data-delay="0.18"><td class="">Capital</td><td class="">23 Sep</td><td class="">Buy</td><td class="num">862</td><td class="num">+49%</td><td class="num">—</td><td class="num">—</td><td class="num">18.0</td><td class="num">24.7</td><td class="num">23.6%</td><td class="">35x 2027 P/E</td></tr><tr class="" data-step="1" data-fx="fade" data-delay="0.24"><td class="">SinoPac</td><td class="">31 Jul</td><td class="">Buy</td><td class="num">755</td><td class="num">+30%</td><td class="num">839</td><td class="num">1,101</td><td class="num">19.1</td><td class="num">31.1</td><td class="num">23.9%</td><td class="">21x 2H27–1H28 EPS</td></tr><tr class="" data-step="1" data-fx="fade" data-delay="0.30"><td class="">KGI</td><td class="">30 Jul</td><td class="">Outperform</td><td class="num">700</td><td class="num">+21%</td><td class="num">850</td><td class="num">1,076</td><td class="num">19.1</td><td class="num">30.3</td><td class="num">24.9%</td><td class="">23x 2027 EPS</td></tr><tr class="med" data-step="2" data-fx="fade" data-delay="0.00"><td class="">Broker median</td><td class=""></td><td class="">6 of 6 Buy</td><td class="num">832</td><td class="num">+44%</td><td class="num">862</td><td class="num">1,097</td><td class="num">19.4</td><td class="num">32.4</td><td class="num">24.9%</td><td class="">P/E based</td></tr></tbody></table></div>
+  </figure>
+  <p class="src">Source: team model (01 Conclusion); broker reports 2026: Yuanta 29 Oct, Fubon 30 Oct, GF Securities 20 Oct, Capital 23 Sep, SinoPac 31 Jul, KGI 30 Jul (latest report per house; CTBC 30 Oct note has no rating or target). Upside vs. NT$579, close 4 Dec 2026. Fubon does not show gross margin; Capital does not show revenue.</p>
+  <div class="notes">Here is where we sit against the street. Our target is 657, 13 percent upside. Click one: all six brokers rate ASE a buy, with targets from 700 to 900. Click two: the median target is about 832. Our earnings are close to theirs, about 34.8 dollars of 2027 EPS against a median of 32.4; the gap is the method. They put 21 to 35 times on 2027 earnings; we value the capital ASE invests against the return it earns.</div>
 </section>
 
 <section class="slide s-divider" data-title="A · Appendix">
