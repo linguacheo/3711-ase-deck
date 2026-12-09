@@ -60,7 +60,7 @@ def note(slide, extra=''):
         7: ['The volume assumption rises from 750 thousand wafers in 2026E to 1.655 million in 2027E. Qualified capacity and TSMC order allocation determine how much demand ASE captures. The 2025 figure is a modeled allocation, not separately disclosed company revenue.',
             f"Sources: {MODEL['source_file']}, Sales-buildup rows 10, 66 and 97. Annual revenue is the saved row-10 value and growth is calculated from that series. ASP is the model's direct US$/wafer assumption in row 97, not annual NT$ revenue divided by an annual average FX. Quarterly timing and FX can cause those measures to differ. Revenue uses the same series as 3-6. This research thesis does not represent confirmed orders."],
         8: ["", ''],  # 4-2 notes: script_edit.md
-        10: ["Slide 3-7 showed ATM gross margin passing 30 percent this quarter. Does it hold? "
+        10: ["Slide 3-8 showed ATM gross margin passing 30 percent this quarter. Does it hold? "
              f"Click one: LEAP's share of ATM revenue rises from {MODEL['leap_mix'][1]*100:.1f} percent in 2025 to {MODEL['leap_mix'][4]*100:.1f} percent in 2028. "
              f"Click two: on the same annual model basis, ATM gross margin rises from {MODEL['atm_gross_margin'][1]*100:.1f} to {MODEL['atm_gross_margin'][4]*100:.1f} percent. "
              "Click three: three reasons they move together: a richer product mix, a wider service scope as full-process grows, and fixed costs spread over more volume. "
