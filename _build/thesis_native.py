@@ -214,11 +214,9 @@ def business_model():
             body += arrow(x + 492, 115, x + 528)
     body = group(body, 1)
     why = text(20, 288, 'Why customers outsource', 27, NAVY, 700) + line(20, 308, 1580, 308, 'var(--grid)', 1.5)
-    for k, (name, desc, ic) in enumerate((('Technology expertise', ['Fabless firms keep to chip design;', 'ASE brings the packaging know-how'], 'chip'),
-                                          ('Capital efficiency', ['Utilization and fixed-cost risk', 'move to the OSAT'], 'trend'),
-                                          ('Capacity flexibility', ['Foundries and IDMs add qualified', 'capacity when demand moves'], 'factory'))):
+    for k, (name, ic) in enumerate((('Technology expertise', 'chip'), ('Capital efficiency', 'trend'), ('Capacity flexibility', 'factory'))):
         x = 20 + k * 540
-        why += icon(ic, x + 44, 392, 46, TEAL, '#e3f1ef') + text(x + 110, 380, name, 29, NAVY, 700) + lines(x + 110, 426, desc, 23, INK2, gap=34)
+        why += rect(x, 340, 480, 130, PALE, 10) + icon(ic, x + 70, 405, 46, TEAL, '#e3f1ef') + text(x + 136, 416, name, 31, NAVY, 700)
     body += group(why, 2, 'rise')
     return svg(body, 'ASE business model and why customers outsource')
 
@@ -268,11 +266,9 @@ def cowos():
     sch += rect(320, 160, 400, 144, BLUE, 4) + text(520, 226, 'GPU / AI', 32, '#fff', 700, 'middle') + text(520, 266, 'accelerator', 32, '#fff', 700, 'middle')
     body = group(sch, 1)
     right = ''
-    for k, (name, desc) in enumerate((('GPU–HBM integration', 'Logic and memory in one package'),
-                                      ('High memory bandwidth', 'Short, wide links to the HBM stacks'),
-                                      ('High-density interconnect', 'Fine-pitch wiring in the interposer'))):
+    for k, name in enumerate(('GPU–HBM integration', 'High memory bandwidth', 'High-density interconnect')):
         y = 90 + k * 160
-        right += icon(('chip', 'swap', 'link')[k], 1130, y + 4, 50, TEAL, '#e3f1ef') + text(1200, y, name, 29, NAVY, 700) + text(1200, y + 42, desc, 22, INK2)
+        right += icon(('chip', 'swap', 'link')[k], 1130, y + 24, 50, TEAL, '#e3f1ef') + text(1200, y + 35, name, 29, NAVY, 700)
         if k < 2:
             right += line(1090, y + 90, 1580, y + 90, 'var(--grid)', 1.5)
     body += group(right, 2, 'rise')
