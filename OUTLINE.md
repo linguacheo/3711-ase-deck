@@ -24,7 +24,7 @@
 
 | 新段落 | 目前的頁面 | 要調整的地方 |
 |---|---|---|
-| 01 Conclusion | 01 Conclusion | Conclusion 已依使用者截圖完成：評等與目標價、四張財務圖、按 03–05 順序排列的三句投資論點。市場共識 12/09 移到 9-2（09 之後）：我們的目標價與預估 vs 六家券商最新報告 |
+| 01 Conclusion | 01 Conclusion | Conclusion 已依使用者截圖完成：評等與目標價、四張財務圖、按 03–05 順序排列的三句投資論點。市場共識 12/09 移到 9-2（09 之後）：我們的目標價與預估 vs 3Q26 法說前後的券商報告（元大 10/29、富邦 10/30、廣發 10/20） |
 | 02 Introduction | 依使用者 12/08 最新原稿更新為 2-1～2-5：價值鏈、集團結構、ATM/LEAP mix、商業模式、服務營收驅動 | 第 2 章 Company overview 保留原稿前 5 頁順序 |
 | 03 Thesis 1 | Investment Thesis 總覽置於本章分隔頁之前；本章正文為原稿 3-2～3-9：CoWoS 示意與類型、兩種服務模式、外包需求、Full Process、營收成長、毛利率、現金流 | 分隔頁改為「Investment thesis 1 · LEAP growth」，格式與第 4/5 章一致。總覽 02/03 欄位使用第 4/5 章的名稱與結論 |
 | 04 Thesis 2 | 4-1 Xintec、4-2 Full-process customers | 已改名為「Investment thesis 2 · LEAP sustainability」。維持兩頁；「台積電會繼續外包」在 4-1 講稿口頭說明，不另做一頁 |

@@ -498,15 +498,13 @@ def build():
 
 
 # ------------------------------------------------------------------ 9-2 market consensus (12/09, user request)
-# Latest report from each house in 券商報告 copy/. CTBC 10/30 is a results note with no rating or target, so it is left out.
+# Only reports from around the 3Q26 results (Oct 2026), user 12/09. Dropped as out of date: Capital 9/23 (862), SinoPac 7/31 (755),
+# KGI 7/30 (700). CTBC 10/30 is a results note with no rating or target. No other broker targets in the folder.
 # Team row = _build/data/conclusion_source.json (same numbers as 01 Conclusion).
 BROKERS = [  # house, date, rating, TP, rev26, rev27 (NT$bn), eps26, eps27, gm27 (%), method
     ("Yuanta",       "29 Oct", "Buy",         900, 871.0, 1080.3, 21.38, 35.85, 25.1, "25x 2027F EPS"),
     ("Fubon",        "30 Oct", "Buy",         820, 869.6, 1096.5, 20.88, 34.63, None, "24x target P/E"),
     ("GF Securities","20 Oct", "Buy",         843, 861.6, 1149.2, 19.74, 33.73, 25.3, "25x 2027E EPS"),
-    ("Capital",      "23 Sep", "Buy",         862, None,  None,   17.95, 24.72, 23.6, "35x 2027 P/E"),
-    ("SinoPac",      "31 Jul", "Buy",         755, 838.5, 1100.8, 19.06, 31.06, 23.9, "21x 2H27–1H28 EPS"),
-    ("KGI",          "30 Jul", "Outperform",  700, 850.1, 1075.6, 19.11, 30.25, 24.9, "23x 2027 EPS"),
 ]
 
 
@@ -529,7 +527,7 @@ def consensus_slide():
     brk = ''.join(row((h, d, r, f"{tp}", up(tp), f(r6, 0), f(r7, 0), f(e6), f(e7), "—" if g is None else f"{g:.1f}%", m), "", 1, k * .06)
                   for k, (h, d, r, tp, r6, r7, e6, e7, g, m) in enumerate(BROKERS))
     tpm = med(3)
-    medr = row(("Broker median", "", "6 of 6 Buy", f"{tpm:.0f}", up(tpm), f(med(4), 0), f(med(5), 0), f(med(6)), f(med(7)),
+    medr = row(("Broker median", "", f"{len(BROKERS)} of {len(BROKERS)} Buy", f"{tpm:.0f}", up(tpm), f(med(4), 0), f(med(5), 0), f(med(6)), f(med(7)),
                 f"{med(8):.1f}%", "P/E based"), "med", 2)
     cols = ''.join(f'<col style="width:{w}%">' for w in (13, 7, 9, 9, 8, 9, 9, 7, 7, 7, 15))
     th = ''.join(f'<th class="{"" if k in (0, 1, 2, 10) else "num"}">{h}</th>' for k, h in enumerate(head))
@@ -538,13 +536,12 @@ def consensus_slide():
     return chart_slide(
         "9-2 · Market consensus", "Back to conclusion",
         f"Our NT${D['target_price_ntd']} target sits below every broker (NT${min(b[3] for b in BROKERS)}–{max(b[3] for b in BROKERS)})",
-        "Our target and estimates vs. the latest report from each broker · revenue NT$bn, EPS NT$, GM = consolidated gross margin",
+        "Our target and estimates vs. broker reports from the 3Q26 results · revenue NT$bn, EPS NT$, GM = consolidated gross margin",
         tbl, "",
-        f"Source: team model (01 Conclusion); broker reports 2026: Yuanta 29 Oct, Fubon 30 Oct, GF Securities 20 Oct, Capital 23 Sep, "
-        f"SinoPac 31 Jul, KGI 30 Jul (latest report per house; CTBC 30 Oct note has no rating or target). Upside vs. NT${price}, close {D['share_price_as_of']}. "
-        "Fubon does not show gross margin; Capital does not show revenue.",
+        f"Source: team model (01 Conclusion); broker reports around the 3Q26 results: Yuanta 29 Oct 2026, Fubon 30 Oct 2026, GF Securities 20 Oct 2026. Upside vs. NT${price}, close {D['share_price_as_of']}. "
+        "Fubon does not show gross margin.",
         f"Here is where we sit against the street. Our target is {D['target_price_ntd']}, 13 percent upside. "
-        f"Click one: all six brokers rate ASE a buy, with targets from {min(b[3] for b in BROKERS)} to {max(b[3] for b in BROKERS)}. "
+        f"Click one: the three brokers that updated after the third-quarter results all rate ASE a buy, with targets from {min(b[3] for b in BROKERS)} to {max(b[3] for b in BROKERS)}. "
         f"Click two: the median target is about {tpm:.0f}. Our earnings are close to theirs, about {f(ch['eps'][3])} dollars of 2027 EPS against a median of {f(med(7))}; "
         "the gap is the method. They put 21 to 35 times on 2027 earnings; we value the capital ASE invests against the return it earns.")
 
