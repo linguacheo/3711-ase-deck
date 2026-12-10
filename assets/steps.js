@@ -126,7 +126,7 @@
       else if (fx === 'draw') track(gsap.to(el, Object.assign(isDashed(el) ? { scaleX: 1 } : { strokeDashoffset: 0 },
         { duration: +(el.getAttribute('data-dur') || .8), ease: 'power2.inOut', delay: delay, onComplete: function () { attachMarker(el); } })));
       else if (fx === 'grow-y') track(gsap.to(el, Object.assign({ scaleY: 1, duration: +(el.getAttribute('data-dur') || .8) }, base)));
-      else if (fx === 'grow-x') track(gsap.to(el, Object.assign({ scaleX: 1, duration: .8 }, base)));
+      else if (fx === 'grow-x') track(gsap.to(el, Object.assign({ scaleX: 1, duration: +(el.getAttribute('data-dur') || .8) }, base)));
       else if (fx === 'pop') track(gsap.to(el, Object.assign({ scale: 1, opacity: 1, duration: .5, ease: 'back.out(2)' }, { delay: delay })));
       else if (fx === 'count') {
         var o = { v: +(el.getAttribute('data-from') || 0) };
