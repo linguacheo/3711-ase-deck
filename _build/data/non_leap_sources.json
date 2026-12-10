@@ -52,6 +52,7 @@
     "Tomahawk 5 and Spectrum-4 illustrate networking demand. Their exact variants, package choices and classification in ASE's LEAP revenue are not established here. CPO versions are outside this mainstream FCBGA concept.",
     "Broadcom and NVIDIA are representative networking product suppliers. No source here establishes ASE as the packaging subcontractor for these specific products.",
     "The PMIC panel is intentionally concise: a packaging concept plus application and demand lines. Its demand statement is a qualitative interpretation of AI expansion and management's automotive/industrial recovery comments, not a quantified PMIC-only growth forecast.",
-    "DDR5 is one PMIC application, not the whole category. AI-server power management also includes component categories such as multiphase controllers and power stages. The slide does not equate every GPU power component with a multi-output PMIC."
+    "DDR5 is one PMIC application, not the whole category. AI-server power management also includes component categories such as multiphase controllers and power stages. The slide does not equate every GPU power component with a multi-output PMIC.",
+    "Both packaging diagrams share one visual structure. Product models and the general-market growth outlook appear only in notes. Gradual recovery is a qualitative summary requested for automotive and industrial demand, not a verbatim management quote or a quantified recovery rate."
   ]
 }
