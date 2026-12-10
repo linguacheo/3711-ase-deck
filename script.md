@@ -15,10 +15,10 @@
 |---|---|---:|---:|---:|---|
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 240 | 1.7 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 363 | 2.6 分 | 已有講稿 |
-| 06 Governance | 黃杉彬 | 3 | 173 | 1.2 分 | 已有講稿 |
-| 07 Valuation | 黃杉彬 | 5 | 295 | 2.1 分 | 已有講稿 |
-| 08 Risk | 黃杉彬 | 2 | 111 | 0.8 分 | 已有講稿 |
-| **已收段落合計** | | **17** | **1182** | **8.4 分** | |
+| 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
+| 07 Valuation | 黃杉彬 | 5 | 225 | 1.6 分 | 已有講稿 |
+| 08 Risk | 黃杉彬 | 2 | 78 | 0.6 分 | 已有講稿 |
+| **已收段落合計** | | **17** | **1036** | **7.4 分** | |
 
 ## 數字對照
 
@@ -151,13 +151,13 @@ When could these threats hit? Click one: Xintec is already in our numbers. Click
 
 **English**
 
-Governance. Four of the five governance questions from class are fine; the one we flag is the dividend.
+Governance. Four of the five questions from class are fine; we flag the dividend.
 
 **中文**
 
-治理。課堂上的五個治理問題，四題沒有問題；我們標記的是股利。
+治理。課堂上的五個問題，四題沒問題；我們標記的是股利。
 
-<sub>18 字，約 8 秒</sub>
+<sub>14 字，約 6 秒</sub>
 
 **第 26 頁 · 6-1 Governance check**
 
@@ -166,13 +166,13 @@ Governance. Four of the five governance questions from class are fine; the one w
 
 **English**
 
-Click one: three of nine directors are independent and the audit committee is all independent, but four seats are Chang family, so the board is a watch item, not a red flag. Click two: no material litigation; the only case, a 2013 wastewater fine, was settled in 2024. Click three: the one flag is the dividend.
+Click one: four of nine directors are Chang family, but three are independent and make up the audit committee, so the board is a watch item. Click two: no material litigation. Click three: the one flag is the dividend.
 
 **中文**
 
-（點一下）9 席董事有 3 席獨立董事，審計委員會全由獨立董事組成；但 4 席是張家人，所以董事會列為「觀察」，不算紅旗。（點兩下）沒有重大訴訟；唯一的案子是 2013 年的廢水罰款，已在 2024 年和解。（點三下）唯一的旗標是股利。
+（點一下）9 席董事中 4 席是張家人，但有 3 席獨立董事，審計委員會由他們組成，所以董事會列為「觀察」。（點兩下）沒有重大訴訟。（點三下）唯一的旗標是股利。
 
-<sub>56 字，約 24 秒</sub>
+<sub>39 字，約 17 秒</sub>
 
 **第 27 頁 · 6-2 Dividends vs FCF**
 
@@ -181,13 +181,13 @@ Click one: three of nine directors are independent and the audit committee is al
 
 **English**
 
-Click one: navy bars are dividends paid, 29 billion this year. Click two: the orange line is the payout ratio, kept at about 70 percent since 2024. Click three: teal is free cash flow. Since 2024 it no longer covers the dividend, because AI capex takes the cash: minus 168 billion this year. So ASE has borrowed to pay it, and net debt rose from 108 to 334 billion. Click four: if the board keeps a 70 percent payout, it has to keep borrowing. Without new debt, cash left after 2027 capex supports only about a 2.5 percent payout.
+Click one: navy bars are dividends paid. Click two: the orange line, the payout ratio, has stayed near 70 percent. Click three: teal is free cash flow. Since 2024 it has not covered the dividend, because AI capex takes the cash, so ASE has borrowed and net debt has tripled. Click four: to keep a 70 percent payout it must keep borrowing; without new debt, cash left after 2027 capex supports only about a 2.5 percent payout.
 
 **中文**
 
-（點一下）深藍長條是實際發放的股利，今年是 290 億元。（點兩下）橘線是配息率，2024 年起維持在約 70%。（點三下）綠色是自由現金流。2024 年起已經不夠支應股利，因為 AI 資本支出吃掉了現金：今年是負 1,680 億元。所以日月光借錢發股利，淨負債從 1,080 億元升到 3,340 億元。（點四下）如果董事會要維持 70% 的配息率，就得繼續借錢。如果不借錢，2027 年帳上現金付完資本支出後，只夠發約 2.5% 的配息率。
+（點一下）深藍長條是發放的股利。（點兩下）橘線是配息率，一直維持在約 70%。（點三下）綠色是自由現金流。2024 年起已經不夠發股利，因為 AI 資本支出吃掉了現金，所以日月光借錢發股利，淨負債變成三倍。（點四下）要維持 70% 的配息率就得繼續借錢；如果不借錢，2027 年付完資本支出後的現金只夠發約 2.5%。
 
-<sub>99 字，約 42 秒</sub>
+<sub>77 字，約 33 秒</sub>
 
 ### 07 · Valuation（講者：黃杉彬）
 
@@ -199,13 +199,13 @@ Click one: navy bars are dividends paid, 29 billion this year. Click two: the or
 
 **English**
 
-Valuation. Our primary method, EV to invested capital against ROIC, gives a 12-month target of 657, 13 percent above 579. The DCF cross-check gives 656.
+Valuation. EV to invested capital against ROIC gives a 12-month target of 657, 13 percent upside; the DCF cross-check gives 656.
 
 **中文**
 
-估值。主要方法是 EV/IC 對 ROIC，12 個月目標價 657 元，比 579 元高 13%。交叉驗證的 DCF 得到 656 元。
+估值。EV/IC 對 ROIC 得到 12 個月目標價 657 元，上漲 13%；交叉驗證的 DCF 是 656 元。
 
-<sub>25 字，約 11 秒</sub>
+<sub>21 字，約 9 秒</sub>
 
 **第 29 頁 · 7-1 EV/IC vs ROIC**
 
@@ -214,13 +214,13 @@ Valuation. Our primary method, EV to invested capital against ROIC, gives a 12-m
 
 **English**
 
-ASE is capital-heavy, so we value it on the return it earns on capital. Click one: forward EV to invested capital has a median of 1.3 times since 2019; today it is 2.9. Click two: but ROIC rose too, from about 10 to 17 percent, and our model has 18 percent in 2028. Click three: so we use the ratio. The market has paid a median 15.7 times ROIC; today it pays 16.3, close to history. So we assume no re-rating; the upside comes from higher ROIC. Click four: price to book against ROE already looks full, but ROE is lifted by debt, so we use EV to invested capital.
+ASE is capital-heavy, so we value it on return on capital. Click one: EV to invested capital is 2.9 times, against a 1.3 median. Click two: but ROIC rose too, from about 10 to 17 percent, and 18 in 2028. Click three: so we use the ratio: a median 15.7 times ROIC, 16.3 today, close to history. No re-rating; the upside comes from higher ROIC. Click four: price to book looks full, but ROE is lifted by debt.
 
 **中文**
 
-日月光是資本密集的公司，所以我們看它投入資本能賺多少報酬來估值。（點一下）未來 12 個月 EV/IC，2019 年以來中位數 1.3 倍，現在是 2.9 倍。（點兩下）但 ROIC 也升了，從約 10% 升到 17%，我們的模型 2028 年是 18%。（點三下）所以看兩者的比值。市場過去付的中位數是 ROIC 的 15.7 倍，現在是 16.3 倍，和歷史接近。所以我們不假設倍數上修，上漲空間來自 ROIC 提高。（點四下）用 P/B 對 ROE 看，股價已經偏滿；但 ROE 被負債墊高，所以我們用 EV/IC。
+日月光是資本密集的公司，所以用資本報酬來估值。（點一下）EV/IC 現在 2.9 倍，中位數是 1.3 倍。（點兩下）但 ROIC 也升了，從約 10% 到 17%，2028 年是 18%。（點三下）所以看比值：中位數是 ROIC 的 15.7 倍，現在 16.3 倍，和歷史接近。不假設倍數上修，上漲空間來自 ROIC 提高。（點四下）P/B 看起來偏滿，但 ROE 被負債墊高。
 
-<sub>110 字，約 47 秒</sub>
+<sub>78 字，約 33 秒</sub>
 
 **第 30 頁 · 7-2 EV/IC target**
 
@@ -229,13 +229,13 @@ ASE is capital-heavy, so we value it on the return it earns on capital. Click on
 
 **English**
 
-2028 is the next twelve months at our target date. ROIC of 18.1 percent times the 15.7 times median gives a target EV to invested capital of 2.85 times. Click one: on 1.3 trillion of invested capital, that is 3.7 trillion of enterprise value. Click two: less 619 billion of net debt, over 4.69 billion shares: 657 dollars, 13 percent upside.
+ROIC of 18.1 percent times the 15.7 times median gives a target EV to invested capital of 2.85 times. Click one: on 1.3 trillion of invested capital, that is 3.7 trillion of EV. Click two: less 619 billion of net debt, over 4.69 billion shares: 657 dollars.
 
 **中文**
 
-2028 年就是目標日往後看的 12 個月。ROIC 18.1% 乘上 15.7 倍中位數，目標 EV/IC 是 2.85 倍。（點一下）投入資本 1.3 兆元，企業價值 3.7 兆元。（點兩下）扣掉 6,190 億元淨負債，除以 46.9 億股：657 元，上漲空間 13%。
+ROIC 18.1% 乘上 15.7 倍中位數，目標 EV/IC 是 2.85 倍。（點一下）投入資本 1.3 兆元，企業價值 3.7 兆元。（點兩下）扣掉 6,190 億元淨負債，除以 46.9 億股：657 元。
 
-<sub>61 字，約 26 秒</sub>
+<sub>47 字，約 20 秒</sub>
 
 **第 31 頁 · 7-3 DCF**
 
@@ -244,13 +244,13 @@ ASE is capital-heavy, so we value it on the return it earns on capital. Click on
 
 **English**
 
-The DCF is our cross-check: WACC 8 percent, terminal growth 2 percent. Click one: free cash flow is negative in 2027 on 400 billion of capex, then turns positive as capex fades. Click two: 83 percent of the 3.1 trillion EV is terminal value, which is why the DCF is only a cross-check. Click three: it gives 656, within a dollar of EV to invested capital.
+The DCF is our cross-check: WACC 8 percent, growth 2 percent. Click one: free cash flow is negative in 2027 on 400 billion of capex, then turns positive. Click two: 83 percent of EV is terminal value, so the DCF is only a cross-check. Click three: it gives 656, in line with 657.
 
 **中文**
 
-DCF 是交叉驗證：WACC 8%、永續成長率 2%。（點一下）2027 年因為 4,000 億元的資本支出，自由現金流是負的，之後資本支出下降就轉正。（點兩下）3.1 兆元的 EV 裡有 83% 是終值，所以 DCF 只當交叉驗證。（點三下）DCF 得到 656 元，和 EV/IC 相差不到 1 元。
+DCF 是交叉驗證：WACC 8%、永續成長率 2%。（點一下）2027 年因為 4,000 億元的資本支出，自由現金流是負的，之後轉正。（點兩下）EV 有 83% 是終值，所以 DCF 只當交叉驗證。（點三下）得到 656 元，和 657 元一致。
 
-<sub>66 字，約 28 秒</sub>
+<sub>53 字，約 23 秒</sub>
 
 **第 32 頁 · 7-4 Methods**
 
@@ -259,13 +259,13 @@ DCF 是交叉驗證：WACC 8%、永續成長率 2%。（點一下）2027 年因�
 
 **English**
 
-EV to invested capital gives 657. Click one: the DCF gives 656; moving WACC half a point either way gives 587 to 737, all above the 579 price. So our target is 657.
+EV to invested capital gives 657. Click one: the DCF gives 656, and 587 to 737 with WACC half a point either way, all above 579.
 
 **中文**
 
-EV/IC 得到 657 元。（點一下）DCF 得到 656 元；WACC 上下調 0.5 個百分點，區間 587 到 737 元，全部高於股價 579 元。所以目標價是 657 元。
+EV/IC 得到 657 元。（點一下）DCF 得到 656 元；WACC 上下調 0.5 個百分點是 587 到 737 元，全部高於 579 元。
 
-<sub>33 字，約 14 秒</sub>
+<sub>26 字，約 11 秒</sub>
 
 ### 08 · Risk（講者：黃杉彬）
 
@@ -291,10 +291,10 @@ EV/IC 得到 657 元。（點一下）DCF 得到 656 元；WACC 上下調 0.5 �
 
 **English**
 
-Now the risk. We stress-test the two parts of the forecast that capacity does not protect, using 2023, the last real downturn. Across the top, mainstream packaging and testing growth in 2028, from our plus 15 percent to minus 20; down the side, utilization of the new full-process lines, from our 91 percent to 50. Click one: in 2023, ATM revenue fell 15 percent and utilization was about 60 percent. If both repeat, the target falls to about 484, 16 percent below today. Click two: the rating is driven by mainstream ATM. If it merely stops growing, we are at HOLD, 590; full-process alone, even at 50 percent, still gives 605.
+We stress-test what capacity does not protect, using 2023, the last downturn. Across the top is mainstream ATM growth in 2028; down the side, full-process utilization. Click one: in 2023, ATM revenue fell 15 percent and utilization was about 60 percent. If both repeat, the target falls to about 484, 16 percent below today. Click two: mainstream ATM drives the rating: if it stops growing, we are at HOLD, 590; full-process alone, even at 50 percent, gives 605.
 
 **中文**
 
-接著是風險。我們對預估裡產能保護不到的兩塊做壓力測試，以上一次真實的衰退 2023 年為參考。橫軸是 2028 年主流封測營收成長率，從我們預估的 +15% 到 −20%；縱軸是新全製程產線的稼動率，從我們預估的 91% 到 50%。（點一下）2023 年 ATM 營收衰退 15%、稼動率約 60%。兩者同時重演，目標價掉到約 484 元，比現價低 16%。（點兩下）決定評等的是主流 ATM：只要它不再成長，就變成持有，590 元；全製程單獨發生，即使稼動率只有 50%，仍有 605 元。
+我們對產能保護不到的部分做壓力測試，參考上一次衰退 2023 年。橫軸是 2028 年主流 ATM 成長率，縱軸是全製程稼動率。（點一下）2023 年 ATM 營收衰退 15%、稼動率約 60%；兩者同時重演，目標價掉到約 484 元，比現價低 16%。（點兩下）決定評等的是主流 ATM：只要它不再成長，就是持有，590 元；全製程單獨發生，即使稼動率 50%，仍有 605 元。
 
-<sub>111 字，約 48 秒</sub>
+<sub>78 字，約 33 秒</sub>

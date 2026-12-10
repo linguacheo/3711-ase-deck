@@ -119,8 +119,8 @@ When could these threats hit? Click one: Xintec is already in our numbers. Click
 
 ### English
 
-Click one: the three brokers that updated after the third-quarter results all say buy, with targets of 820 to 900. Click two: our 2027 EPS of 33.0 is close to their 34.6 median, so the gap is the method. They put 24 to 25 times on 2027 earnings; we value the capital ASE invests against the return it earns. Thank you.
+Click one: all three brokers that updated after the third-quarter results say buy, at 820 to 900. Click two: our 2027 EPS of 33.0 is close to their 34.6, so the gap is the method: they pay 24 to 25 times earnings; we pay for return on capital. Thank you.
 
 ### 中文
 
-（點一下）第三季法說後更新的三家券商都給買進，目標價 820 到 900 元。（點兩下）我們 2027 年 EPS 33.0 元，和券商中位數 34.6 元接近，所以差距來自方法：券商用 2027 年獲利乘 24 到 25 倍，我們看日月光投入的資本和它賺到的報酬。謝謝。
+（點一下）第三季法說後更新的三家券商都給買進，目標價 820 到 900 元。（點兩下）我們 2027 年 EPS 33.0 元，和券商的 34.6 元接近，所以差距在方法：券商用獲利乘 24 到 25 倍，我們看的是資本報酬。謝謝。
