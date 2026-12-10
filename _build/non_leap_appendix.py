@@ -36,7 +36,7 @@ def fcbga(x, y):
 
 
 def qfn(x, y):
-    """Generic wire-bond QFN cutaway, not the internal construction of TI's IC."""
+    """Generic wire-bond QFN concept, not a product-specific cross-section."""
     b = rect(x + 22, y + 33, 270, 78, '#d6e1f1', 6, EDGE)
     b += rect(x + 107, y + 60, 100, 32, BLUE, 3)
     b += text(x + 157, y + 84, 'Die', 23, '#fff', 700, 'middle')
@@ -65,16 +65,6 @@ def switch_icon(x, y):
     return b
 
 
-def dimm(x, y):
-    b = rect(x, y, 164, 49, '#a7bad5', 3)
-    for p in (9, 44, 114):
-        b += rect(x + p, y + 9, 27, 26, NAVY, 2)
-    b += rect(x + 80, y + 10, 25, 25, BLUE, 2)
-    for p in range(8, 156, 9):
-        b += rect(x + p, y + 43, 5, 9, '#c39b51')
-    return b
-
-
 def car(x, y):
     return (path(f'M{x},{y+35} V{y+18} H{x+12} L{x+24},{y+4} H{x+55} L{x+67},{y+18} H{x+78} V{y+35} Z', BLUE, 3)
             + f'<circle cx="{x+18}" cy="{y+35}" r="8" style="fill:{BLUE}"/><circle cx="{x+60}" cy="{y+35}" r="8" style="fill:{BLUE}"/>'
@@ -95,7 +85,7 @@ def exhibit():
                          'as offsets to weak smartphone and PC demand'], 23, NAVY, gap=32)
 
     for x, n, title_, subtitle in ((12, '01', 'AI networking', 'FCBGA capability [2]'),
-                                  (816, '02', 'Power management', 'QFN capability [2]')):
+                                  (816, '02', 'Power management (PMIC)', 'QFN packaging example [2]')):
         b += rect(x, 103, 772, 369, PALE, 8, EDGE)
         b += text(x + 23, 140, n, 25, BLUE, 800)
         b += text(x + 77, 140, title_, 30, NAVY, 700)
@@ -103,22 +93,18 @@ def exhibit():
         b += line(x + 23, 188, x + 749, 188, EDGE, 1.5)
 
     b += fcbga(30, 202)
-    b += qfn(831, 202)
+    b += qfn(986, 202)
 
-    # Application mini-diagrams beside the package cutaways.
+    # Keep the networking example. PMIC uses only a labeled cutaway and two lines.
     b += switch_icon(608, 216)
     b += text(663, 298, 'Data-center', 23, NAVY, 600, 'middle')
     b += text(663, 327, 'switches', 23, NAVY, 600, 'middle')
     b += arrow(494, 247, 587)
-    b += dimm(1391, 216)
-    b += text(1473, 298, 'DDR5 server', 23, NAVY, 600, 'middle')
-    b += text(1473, 327, 'memory', 23, NAVY, 600, 'middle')
-    b += arrow(1297, 247, 1370)
 
     b += text(35, 400, 'Demand: higher bandwidth in AI cluster networks', 24, NAVY, 600)
     b += text(35, 440, 'Examples: Broadcom Tomahawk 5 / NVIDIA Spectrum-4 [3]', 22, INK)
-    b += text(839, 400, 'Demand: local voltage regulation for server memory', 24, NAVY, 600)
-    b += text(839, 440, 'Example: TI TPS53830, 35-pin QFN, 5 × 5 mm [4]', 22, INK)
+    b += text(839, 400, 'Use: AI servers, automotive & industrial systems [4]', 24, NAVY, 600)
+    b += text(839, 440, 'Demand: AI expansion and auto / industrial recovery [1]', 23, INK)
 
     b += rect(12, 494, 1576, 97, '#dfe8f8', 8, '#b7c9ea')
     b += car(37, 519) + factory(154, 518)
@@ -138,13 +124,17 @@ def build_slide(chart_slide):
         'supported by automotive and industrial recovery and, more importantly, AI-adjacent chips. '
         'The two concepts illustrate where these applications use packaging: flip-chip BGA for high-I/O networking, '
         'and QFN for power management. Tomahawk 5 and Spectrum-4 are networking product examples. '
-        'TI TPS53830 powers DDR5 server DIMMs, so the PMIC example connects directly to server memory. '
+        'The simplified PMIC panel shows a representative QFN packaging concept, followed by its applications '
+        'and demand drivers. Power management serves AI servers, automotive and industrial systems. '
+        'DDR5 memory is one PMIC application, not the sole source of demand. '
         'These examples explain the demand mechanism, not each product\'s contribution to ASE revenue.</p>'
         '<p><b>中文</b></p><p>這頁用來回應：手機與 PC 偏弱，主流封測為何仍能成長？'
         '管理層在 2026 年 10 月 29 日法說預期，當年 general market business 成長超過 20%，'
         '動能來自車用、工業復甦，以及更重要的 AI 周邊晶片需求。左圖說明交換器晶片的高密度連接需求，'
-        '右圖以 TI TPS53830 說明 DDR5 伺服器記憶體的電源管理需求。TI、Broadcom、NVIDIA 是產品供應商例子，'
-        '此頁沒有宣稱日月光承接這些具體產品。下方再補上管理層指出的車用與工業復甦。</p>'
+        '右圖簡化為 QFN 封裝示意，下方各用一句說明用途與需求：AI 伺服器、車用及工業系統都需要電源管理，'
+        '成長背景為 AI 擴建與車用／工業復甦。DDR5 只是應用之一，並非 PMIC 唯一需求來源。'
+        'QFN 是封裝例子，並非所有 PMIC 的唯一封裝。此頁沒有宣稱日月光承接圖中產品或量化 PMIC 的營收貢獻。'
+        '下方再補上管理層指出的車用與工業復甦。</p>'
         '<p><b>Scope and interpretation</b></p>'
         + ''.join(f'<p>{esc(s)}</p>' for s in DATA['scope_notes'])
         + '<p><b>Sources</b></p><ol>' + links + '</ol>'
@@ -155,7 +145,8 @@ def build_slide(chart_slide):
         '<a href="' + sources[2]['url'] + '" target="_blank" rel="noopener">QFN</a>'
         ' · [3] <a href="' + sources[3]['url'] + '" target="_blank" rel="noopener">Broadcom Tomahawk 5</a> / '
         '<a href="' + sources[4]['url'] + '" target="_blank" rel="noopener">NVIDIA Spectrum-4</a>'
-        ' · [4] <a href="' + sources[5]['url'] + '" target="_blank" rel="noopener">TI TPS53830</a>'
+        ' · [4] <a href="' + sources[5]['url'] + '" target="_blank" rel="noopener">TI PMIC applications</a> / '
+        '<a href="' + sources[6]['url'] + '" target="_blank" rel="noopener">data-center power</a>'
         '<br>Concept diagrams and application examples. No confirmed ASE product awards implied. '
         'General market guidance and the team\'s Non-LEAP model use distinct scopes.'
     )
