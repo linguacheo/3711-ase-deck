@@ -27,6 +27,7 @@ import gov_val  # noqa: E402  sections 06 Governance + 07 Valuation/DCF
 import company_economics  # noqa: E402  legacy charts used in section 04 and appendix
 import thesis_native  # noqa: E402  chapters 02-03 and A-8..A-11, rebuilt natively from the user PPTX (12/09)
 import conclusion  # noqa: E402  user-provided chapter 01 summary with blue charts
+import non_leap_appendix  # noqa: E402  A-13 mainstream demand capabilities and product examples
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLE_CSS = next(s for s in V3 if s["key"] == "J+")["css"]
@@ -504,6 +505,7 @@ def build():
     S.append(flat(gap_slide))   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
     S += [flat(x) for x in gov_val.appendix_slides(chart_slide)]   # A-4 to A-7 (gov_val_appendix.py, 12/08)
     S += appendix_native   # A-8 to A-11: ASE_Appendix.pptx content, rebuilt natively (thesis_native.py)
+    S.append(non_leap_appendix.build_slide(chart_slide))   # A-13, shown in full on entry
     return play_first_on_entry('\n'.join(S))
 
 

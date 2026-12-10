@@ -1,0 +1,50 @@
+{
+  "slide": "A-13 Non-LEAP growth drivers",
+  "accessed": "2026-12-10",
+  "sources": [
+    {
+      "title": "ASE Technology Holding, Q3 FY2026 earnings call, 29 October 2026 (transcript hosted by ROIC AI)",
+      "url": "https://www.roic.ai/quote/TWSE-3711/transcripts/2026-year/3-quarter",
+      "supports": "CFO Joseph Tung's response to Charlie Chan: expected more than 20% growth in 2026 general market business, with automotive and industrial recovery and AI-adjacent chips offsetting weak phone and PC demand.",
+      "type": "management statement, third-party transcript"
+    },
+    {
+      "title": "ASE ChungLi, Flip Chip Packaging",
+      "url": "https://www.asecl.com.tw/products-services/flip-chip-packaging.html",
+      "supports": "Flip chip uses bumps to connect a flipped die to its substrate and supports high I/O density. Network switch chips are listed among applications.",
+      "type": "official capability description"
+    },
+    {
+      "title": "ASE Kaohsiung, Lead Frame, QFN/DRQFN",
+      "url": "https://asekh.aseglobal.com/products-services/lead-frame.html",
+      "supports": "QFN leadframe structure, bonding wires, exposed die pad, thermal benefits and PMIC application. Generic QFN illustration only.",
+      "type": "official capability description"
+    },
+    {
+      "title": "Broadcom Ships Tomahawk 5, Industry's Highest Bandwidth Switch Chip to Accelerate AI/ML Workloads",
+      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-ships-tomahawk-5-industrys-highest-bandwidth-switch",
+      "supports": "Tomahawk 5 is a 51.2 Tb/s Ethernet switch for data centers and AI/ML networks. Product example, not a disclosed ASE assignment.",
+      "type": "official product announcement"
+    },
+    {
+      "title": "NVIDIA Announces Spectrum High-Performance Data Center Networking Infrastructure Platform",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-spectrum-high-performance-data-center-networking-infrastructure-platform",
+      "supports": "Spectrum-4 is a 51.2 Tb/s networking ASIC for data centers. Product example, not proof of a particular packaging variant or ASE award.",
+      "type": "official product announcement"
+    },
+    {
+      "title": "Texas Instruments, TPS53830 High current PMIC for DDR5 server DIMMs",
+      "url": "https://www.ti.com/product/TPS53830",
+      "supports": "DDR5 server DIMM power management, VDD/VDDQ/VPP supply rails, thermally enhanced 35-pin QFN, 5 x 5 mm.",
+      "type": "official product specification"
+    }
+  ],
+  "scope_notes": [
+    "The more-than-20% statement is management's 2026 general market outlook at the 29 October 2026 call. It is not a realized full-year result, an exact forecast for the team's Non-LEAP series, or a guarantee of the same annual rate in 2027-28.",
+    "LEAP / Non-LEAP is the deck's service classification, not an AI / non-AI end-market split. The evidence establishes demand mechanisms, not quantified product-level contributions to Non-LEAP revenue growth.",
+    "The FCBGA and QFN drawings are generic packaging concepts. Do not interpret them as verified internal structures of Tomahawk 5, Spectrum-4 or TPS53830. In particular, the QFN wire-bond concept does not establish TI's internal interconnection design.",
+    "Tomahawk 5 and Spectrum-4 illustrate networking demand. Their exact variants, package choices and classification in ASE's LEAP revenue are not established here. CPO versions are outside this mainstream FCBGA concept.",
+    "TI, Broadcom and NVIDIA are representative product suppliers. No source here establishes ASE as the packaging subcontractor for these specific products.",
+    "The PMIC illustration uses the server-specific TPS53830 instead of the previously discussed industrial TPS65219, to show a directly documented data-center peripheral application. No front-end process node is inferred for this TI part."
+  ]
+}
