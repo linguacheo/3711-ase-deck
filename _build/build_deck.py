@@ -413,8 +413,7 @@ def cover():
     <p class="cv-tick" data-step="0" data-fx="fade" data-delay=".1">3711 TT · Taiwan · Semiconductor packaging &amp; test</p>
   </div>
   <div class="cv-foot">
-    <span>Equity research analyst training · NCU · December 2026</span>
-    <span class="todo-tag">Team: ____</span>
+    <span>Group 2 · Equity research analyst training · NCU · December 2026</span>
   </div>
   {ase_logo(animate=True)}
   <div class="notes"><p>Good afternoon. Our company is ASE Technology, ticker 3711, the world's largest outsourced semiconductor packaging and test company. Let us start with our conclusion.</p></div>
