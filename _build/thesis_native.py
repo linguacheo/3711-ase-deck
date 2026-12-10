@@ -196,15 +196,15 @@ def group_structure():
         left += text(x + 112, 226, name, 32, col, 700, 'middle') + text(x + 112, 270, firms, 22, INK2, 400, 'middle')
         left += text(x + 112, 420, gm, 56, col, 700, 'middle') + text(x + 112, 458, name, 22, INK2, 400, 'middle')
     body += text(20, 356, '3Q26 Segment Gross Margin', 23, INK2, 600)
-    body += line(545, 10, 545, 540, 'var(--grid)', 1.5) + group(left, 1)   # 12/10 (user): three clicks: left, right top, right bottom
+    body += line(545, 10, 545, 540, 'var(--grid)', 1.5) + group(left, 1)   # click 1: left; click 2: both right charts
     x0, x1 = 700, 1480
     cols = (BLUE, NAVY, MUTED)
-    for i, (title, top, step) in enumerate((('Revenue Mix', 24, 2), ('Gross Profit Mix', 300, 3))):
-        # 12/10: year by year, ATM grows from the left and EMS + Others from the right until they meet, then that row's % labels
+    for i, (title, top, step) in enumerate((('Revenue Mix', 24, 2), ('Gross Profit Mix', 300, 2))):
+        # Both charts run together; shorter row delays and .4s bars keep this reveal quick.
         body += text(590, top + 6, title, 27, NAVY, 700)
         for r, (yr, vals) in enumerate(mix22(i).items()):
             y = top + 28 + r * 46
-            x, parts, labels, d = x0, [], '', r * .12
+            x, parts, labels, d = x0, [], '', r * .04
             for j, v in enumerate(vals):
                 wd = (x1 - x0) * v / 100
                 parts.append(rect(x, y, wd, 34, cols[j]))
@@ -213,8 +213,8 @@ def group_structure():
                 x += wd
             labels += text(1500, y + 25, f'{vals[2]:.1f}%', 19, 'var(--text-3)')
             at = lambda fx, dl, inner, extra='': f'<g data-step="{step}" data-fx="{fx}" data-delay="{dl:.2f}"{extra}>{inner}</g>'
-            body += at('fade', d, text(590, y + 26, yr, 22, INK2)) + at('grow-x', d, parts[0])
-            body += at('grow-x', d, ''.join(parts[1:]), ' data-from-right="1"') + at('fade', d + .6, labels)
+            body += at('fade', d, text(590, y + 26, yr, 22, INK2)) + at('grow-x', d, parts[0], ' data-dur=".4"')
+            body += at('grow-x', d, ''.join(parts[1:]), ' data-from-right="1" data-dur=".4"') + at('fade', d + .3, labels)
     return svg(body, 'ASE group structure, revenue and gross profit mix 2024A to 2028E')
 
 
@@ -248,13 +248,13 @@ def leap_mix():
         labs += text(x, sy(s) + 30 if s > .1 else sy(s) - 12, f'{s * 100:.1f}%', 22, '#fff' if s > .1 else TEAL, 700, 'middle')
         labs += text(x, sy(s + (1 - s) * .38) + 8, f'{(1 - s) * 100:.1f}%', 21, NAVY, 600, 'middle')
         body += text(x, yb + 38, yr, 22, INK2, 400, 'middle')
-    body += bars_g(bars, 2) + labels_g(labs, 2)   # 12/10 (user): three clicks: left, bars, margin line
+    body += bars_g(bars, 2) + labels_g(labs, 2)   # click 2: bars and margin line together
     path = 'M' + ' L'.join(f'{x:.1f},{gy(v):.1f}' for x, v in zip(xs, GM23))
     ln = f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
     for x, v in zip(xs, GM23):
         ln += f'<circle cx="{x:.1f}" cy="{gy(v):.1f}" r="6" style="fill:{ORANGE}"/>'
         ln += rect(x - 44, gy(v) - 46, 88, 32, '#fff', 4) + text(x, gy(v) - 22, f'{v * 100:.1f}%', 21, ORANGE, 700, 'middle')
-    body += draw_g(ln, 3)
+    body += draw_g(ln, 2)
     return svg(body, 'ATM portfolio and ATM revenue mix with ATM gross margin, 2024 to 2028E')
 
 
@@ -738,7 +738,12 @@ TABLE_CSS = '''
 
 def build_sections(chart_slide, divider):
     """Return (company, economics, appendix) HTML. Titles, captions, labels and sources follow the PPTX pages (12/09)."""
-    cs = lambda *a: chart_slide(*a).replace('class="slide s-chart s-full"', 'class="slide s-chart s-full ce-slide"', 1)
+    def cs(*args):
+        slide = chart_slide(*args).replace('class="slide s-chart s-full"', 'class="slide s-chart s-full ce-slide"', 1)
+        # Actual deck pages 8, 15, 16, 17: show everything immediately, including the title.
+        if args[0].startswith(('2-5 ', '3-6 ', '3-7 ', '3-8 ')):
+            slide = re.sub(r' data-(?:step|fx|delay|dur|from-right)="[^"]*"', '', slide)
+        return slide
     company = [divider('02', K02, 'Company Overview', '', '', ''),
         cs('2-1 ASE in the Semiconductor Value Chain', K02, 'ASE in the Semiconductor Value Chain', '', value_chain(), '',
            'Sources: Company business overview; DIGITIMES (29 Jul 2026).', notes('2-1')),
