@@ -110,3 +110,17 @@ When could these threats hit? Click one: Xintec is already in our numbers. Click
 ### 中文
 
 這些威脅何時會來？（點一下）精材已在我們的數字裡。（點兩下）台積電的 3D 堆疊 SoIC 會把更多工作留在自己手上，但目前仍和 CoWoS 一起用，我們看作 2030 年後的議題。（點三下）資料中心放緩會先影響全製程和主流封測，價格影響在風險段說明。（點四下）我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。這不在我們的數字裡，而且搶的是全製程，正是我們高於指引的地方。我們認真看待，但產能蓋好還要填滿，而日月光起步領先，所以我們對日月光仍有信心。接下來是公司治理。
+
+## 9-2 · Market consensus
+
+### 中文標題
+
+我們的目標價 657 元，低於每一家券商（820–900 元）
+
+### English
+
+Against the street, our target is the most conservative. Click one: the three brokers that updated after the third-quarter results all say buy, with targets of 820 to 900. Click two: our 2027 EPS of 33.0 is close to their 34.6 median, so the gap is the method. They put 24 to 25 times on 2027 earnings; we value the capital ASE invests against the return it earns. Thank you.
+
+### 中文
+
+和市場相比，我們的目標價最保守。（點一下）第三季法說後更新的三家券商都給買進，目標價 820 到 900 元。（點兩下）我們 2027 年 EPS 33.0 元，和券商中位數 34.6 元接近，所以差距來自方法：券商用 2027 年獲利乘 24 到 25 倍，我們看日月光投入的資本和它賺到的報酬。謝謝。

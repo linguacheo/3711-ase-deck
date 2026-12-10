@@ -287,7 +287,7 @@ EV/IC 得到 657 元。（點一下）DCF 得到 656 元；WACC 上下調 0.5 �
 **第 34 頁 · 8-1 Risk: 2023 stress test**
 
 > 標題：If 2023 repeats, the target falls to ~NT$484; mainstream ATM, not full-process, drives the risk  
-> 中文：（待補）
+> 中文：如果 2023 年重演，目標價會掉到約 484 元；主要風險來自主流 ATM，不是全製程
 
 **English**
 
@@ -295,6 +295,6 @@ Now the risk. We stress-test the two parts of the forecast that capacity does no
 
 **中文**
 
-（中文待補）
+接著是風險。我們對預估裡產能保護不到的兩塊做壓力測試，以上一次真實的衰退 2023 年為參考。橫軸是 2028 年主流封測營收成長率，從我們預估的 +15% 到 −20%；縱軸是新全製程產線的稼動率，從我們預估的 91% 到 50%。（點一下）2023 年 ATM 營收衰退 15%、稼動率約 60%。兩者同時重演，目標價掉到約 484 元，比現價低 16%。（點兩下）決定評等的是主流 ATM：只要它不再成長，就變成持有，590 元；全製程單獨發生，即使稼動率只有 50%，仍有 605 元。
 
 <sub>111 字，約 48 秒</sub>

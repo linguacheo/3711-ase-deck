@@ -559,10 +559,10 @@ def conclusion_slide(chart_slide):
                        f"Rating bands: BUY at +10% or more (NT${r['buy']:.0f}), HOLD 0–10%, SELL below today's NT${r['price']:.0f} (TWSE close 4 Dec 2026). "
                        "Key points from sections 03–05; risk from 8-1; dividend from 6-2.",
                        f"Our conclusion: BUY, target {r['tp']:.0f}, {up:.0f} percent upside. Click one: anything above {r['buy']:.0f} is BUY, so we are in the BUY zone. "
-                       "Click two: economics. New capacity should earn about 18 percent on capital; today's price implies 16.4. "
-                       "Click three: duration. TSMC's back-end is short, so outsourcing stays, and full-process adds customers beyond TSMC. "
-                       "Click four: competition. LEAP lifts ASE's share by about 11 points by 2028; Amkor is the rival to watch. "
-                       "Click five: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt. Thank you.")
+                       "Click two: LEAP growth lifts earnings and ATM margins; new capacity earns about 18 percent on capital, against 16.4 priced in. "
+                       "Click three: TSMC keeps outsourcing, which sustains LEAP demand. "
+                       "Click four: ASE's scale and technology widen its lead, adding about 11 points of share by 2028. "
+                       "Click five: we watch mainstream demand, where a 2023 repeat means about 484, and a dividend funded with debt.")
 
 
 def build_sections(chart_slide, divider):
