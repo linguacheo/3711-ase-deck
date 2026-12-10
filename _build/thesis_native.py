@@ -646,9 +646,9 @@ def a8():
 
 
 def a9():
-    rows = [('TSMC Total CoWoS shipments', '1,197', '2,567', '3,306', 'GS forecast (row 81)'),
-            ('TSMC-produced CoWoS', '—', '2,090', '2,580', 'FY27 MS input; FY28 200×6 + (200+260)/2×6'),
-            ('Non-TSMC CoWoS', '—', '477', '726', 'Global shipments − TSMC-produced'),
+    rows = [('TSMC Total CoWoS shipments', '1,394', '2,567', '3,306', 'FY26 MS (row 82); FY27–28 GS (row 81)'),
+            ('TSMC-produced CoWoS', '1,155.6', '2,090', '2,580', 'FY26 Fubon; FY27 MS; FY28 200×6 + (200+260)/2×6'),
+            ('Non-TSMC CoWoS', '238.4', '477', '726', 'Global shipments − TSMC-produced'),
             ('TSMC in-house oS', '405.6', '420', '420', 'FY26 Fubon 1,155.6 − 750; FY27–28 flat vs FY25'),
             ('Xintec oS outsourcing', '—', '15', '179.0', 'Σ quarterly capacity × 3 × ramp ratio'),
             ('ASE WoS shipments', '750', '1,655', '1,981.0', 'FY26 Fubon; FY27–28 TSMC − in-house − Xintec'),
@@ -772,7 +772,7 @@ def build_sections(chart_slide, divider):
         cs('3-5 Non-TSMC Demand Creates a Full-Process Opportunity', K03, 'Non-TSMC Demand Creates a Full-Process Opportunity',
            'Total CoWoS demand by TSMC & other (k wafers)', non_tsmc(),
            swatches([('TSMC CoWoS', 'var(--muted)'), ('Non-TSMC CoWoS', TEAL)]),
-           'Source: team model, Sales-buildup; 2026E updated from rows 82–84, 2027E–28E unchanged. Non-TSMC is a market proxy.', notes('3-5')),
+           'Source: team model. Total CoWoS: Morgan Stanley (2026E), Goldman Sachs (2027E–28E); TSMC: Fubon (2026E), Morgan Stanley (2027E–28E). Non-TSMC is the difference, a market proxy.', notes('3-5')),
         cs("3-6 Two Growth Engines Drive ASE's LEAP Revenue Expansion", K03, "Two Growth Engines Drive ASE's LEAP Revenue Expansion",
            'TSMC-outsourced WoS + Full Process Revenue', growth_engines(),
            swatches([('TSMC-outsourced WoS', BLUE), ('Full Process', TEAL), ('Combined revenue growth (YoY)', ORANGE)]),
@@ -790,8 +790,8 @@ def build_sections(chart_slide, divider):
            'FY26 Q1–Q3 use fixed 31.3 in revenue formulas; rounding may affect sums.', ''),
         cs('A-9 WoS outsourcing: volume and revenue derivation', KA, 'WoS outsourcing: volume and revenue derivation',
            'From global CoWoS supply to ASE outsourced WoS volume  |  Shipments: k wafers', a9(), '',
-           'Source: Sales-buildup rows 66, 77–87, 97, 102, 161. FY26 TSMC volume not populated; FY27–28 assumes 100% residual allocated to ASE. '
-           'FY26 Fubon total differs from GS global forecast.', ''),
+           'Source: Sales-buildup rows 66, 77–87, 97, 102, 161. FY27–28 assumes 100% residual allocated to ASE. '
+           '', ''),
         cs('A-10 Full Process: customer-level revenue mix', KA, 'Full Process: customer-level revenue mix',
            'Customer build-up for FY26–27; FY28 customer mix is an illustrative allocation.  |  NT$mn', a10(), '',
            'Source: Sales-buildup rows 11, 67, 92, 94, 98, 144–157, 166. Q = k wafers; revenue = NT$mn. *FY28 customer rows are not populated in Excel; '

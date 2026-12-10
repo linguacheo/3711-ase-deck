@@ -478,7 +478,7 @@ def build():
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Threats by timing and impact on ASE: competition, plus data-centre demand (team view)", thr_svg, "",
-                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model (TSMC CoWoS held, capacity-constrained; base already includes 2028E full-process −5%); price impact in the Risk section. Placement is the team's judgement.",
+                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model (TSMC CoWoS held, capacity-constrained); price impact in the Risk section. Placement is the team's judgement.",
                          ""))  # notes: script_edit.md
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
     S.append(gov_html)
@@ -575,7 +575,7 @@ def consensus_slide():
         "Our target and estimates vs. broker reports from the 3Q26 results · revenue NT$bn, EPS NT$, GM = consolidated gross margin",
         tbl, "",
         f"Source: team model (01 Conclusion); broker reports around the 3Q26 results: Yuanta 29 Oct 2026, Fubon 30 Oct 2026, GF Securities 20 Oct 2026. Upside vs. NT${price}, close {D['share_price_as_of']}. "
-        "Fubon does not show gross margin.",
+        "Fubon does not show gross margin. EPS: ours and Fubon fully diluted; Yuanta and GF as reported, on fewer shares.",
         f"Here is where we sit against the street. Our target is {D['target_price_ntd']}, 13 percent upside. "
         f"Click one: the three brokers that updated after the third-quarter results all rate ASE a buy, with targets from {min(b[3] for b in BROKERS)} to {max(b[3] for b in BROKERS)}. "
         f"Click two: the median target is about {tpm:.0f}. Our earnings are close to theirs, about {f(ch['eps'][3])} dollars of 2027 EPS against a median of {f(med(7))}; "

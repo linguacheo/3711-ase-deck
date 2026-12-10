@@ -1,7 +1,7 @@
 {
   "source_file": "_build/source/Conclusion_reference.png",
   "source_sha256": "a415c665237a36d9a9016ac65c19286aba04714ec871a66f7b43d4d0379c2305",
-  "source_description": "User-provided conclusion screenshot; financial values transcribed without changing their displayed precision.",
+  "source_description": "User-provided conclusion screenshot; financial values transcribed without changing their displayed precision. 2026-12-10 (user): EPS changed to fully diluted, 3711_Model_Alltime_final.xlsx, Model (C) row 39, CQ:CU.",
   "company": "ASE Technology (3711 TT)",
   "rating": "BUY",
   "current_price_ntd": 579,
@@ -33,14 +33,14 @@
     },
     {
       "key": "eps",
-      "title": "EPS (NT$)",
+      "title": "Diluted EPS (NT$)",
       "kind": "bar",
       "values": [
-        7.5,
-        9.4,
-        21.3,
-        34.8,
-        43.8
+        7.4,
+        9.1,
+        20.4,
+        33.0,
+        41.8
       ],
       "max": 50,
       "decimals": 1
