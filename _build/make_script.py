@@ -59,6 +59,7 @@ def parse(page):
             "label": html.unescape(data_title),
             "title": clean(title.group(1)) if title else "",
             "notes": clean(notes.group(1)) if notes else "",
+            "source": clean(script_edit.unmark_cues(notes.group(1))) if notes else "",   # wording before the [Click N] cues
             "todo": "s-todo" in cls,
             "divider": "s-divider" in cls,
         })
@@ -130,7 +131,7 @@ def render(slides, zh, edits):
             if s["todo"]:
                 out += [head, "", f"> 標題：{s['title']}", "", "（佔位頁，講稿待寫；草稿見 `Outline.md`）", ""]
                 continue
-            fp = fingerprint(s["notes"])
+            fp = fingerprint(s["source"])
             if s["label"] in edits:   # script_edit.md: English and Chinese are kept together
                 z = {"title": edits[s["label"]]["zh_title"] or "（待補）", "notes": edits[s["label"]]["zh"] or "（中文待補）", "en": fp}
             else:
@@ -146,8 +147,8 @@ def render(slides, zh, edits):
             out += [head, "",
                     f"> 標題：{s['title']}  ",
                     f"> 中文：{z.get('title', '（待補）')}", "",
-                    "**English**", "", s["notes"] or "（沒有講者備註）", "",
-                    "**中文**", "", zh_note, "",
+                    "**English**", "", script_edit.mark_cues_md(s["notes"]) or "（沒有講者備註）", "",
+                    "**中文**", "", script_edit.mark_cues_md(zh_note), "",
                     f"<sub>{w} 字，約 {w / WPM * 60:.0f} 秒</sub>", ""]
     return "\n".join(out).rstrip() + "\n"
 
