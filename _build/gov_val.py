@@ -558,7 +558,7 @@ def conclusion_slide(chart_slide):
                        "12-month target price and rating bands (NT$), and the three key points behind the call", conclusion_chart(), "",
                        f"Rating bands: BUY at +10% or more (NT${r['buy']:.0f}), HOLD 0–10%, SELL below today's NT${r['price']:.0f} (TWSE close 4 Dec 2026). "
                        "Key points from sections 03–05; risk from 8-1; dividend from 6-2.",
-                       f"Our conclusion: BUY, target {r['tp']:.0f}, {up:.0f} percent upside. Click one: anything above {r['buy']:.0f} is BUY, so we are in the BUY zone. "
+                       f"Click one: our conclusion: BUY, target {r['tp']:.0f}, {up:.0f} percent upside. "   # the first cue is dropped on entry (play_first_on_entry)
                        "Click two: LEAP growth lifts earnings and ATM margins; new capacity earns about 18 percent on capital, against 16.4 priced in. "
                        "Click three: TSMC keeps outsourcing, which sustains LEAP demand. "
                        "Click four: ASE's scale and technology widen its lead, adding about 11 points of share by 2028. "
@@ -610,7 +610,7 @@ def build_sections(chart_slide, divider):
                          f"Click one: forward EV to invested capital has a median of 1.3 times since 2019; today it is {ev_now_txt}. "
                          "Click two: but ROIC rose too, from about 10 to 17 percent, and our model has 18 percent in 2028. "
                          f"Click three: so we use the ratio. The market has paid a median {EVIC['ratio']:.1f} times ROIC; today it pays {ratio_now:.1f}, close to history. So we assume no re-rating; the upside comes from higher ROIC. "
-                         f"Click four: on price to book against ROE the stock already looks full, {ratio_pb:.1f} against a {PB_RATIO_MDN:.1f} median, but ROE is lifted by debt, so we use EV to invested capital."))
+                         "Click four: price to book against ROE already looks full, but ROE is lifted by debt, so we use EV to invested capital."))
     V.append(chart_slide("7-2 EV/IC target", VAL, f"2028E ROIC of {EVIC['roic'] * 100:.0f}% × the {EVIC['ratio']:.1f}× median gives a target EV/IC of {EVIC['evic']:.2f}× and NT${EVIC['tp']:.0f}",
                          "EV/IC vs. ROIC target price, 12 months out (end-2027, on 2028E)", tb_svg, tb_leg,
                          "Source: team model (Valuation rows 78–97, column J = 2028E, the NTM year at the target date; Model (C) rows 50, 138, 142, 265). Price NT$579 = TWSE close on 4 Dec 2026.",

@@ -16,9 +16,9 @@
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 240 | 1.7 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 363 | 2.6 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 173 | 1.2 分 | 已有講稿 |
-| 07 Valuation | 黃杉彬 | 5 | 303 | 2.2 分 | 已有講稿 |
+| 07 Valuation | 黃杉彬 | 5 | 295 | 2.1 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 111 | 0.8 分 | 已有講稿 |
-| **已收段落合計** | | **17** | **1190** | **8.5 分** | |
+| **已收段落合計** | | **17** | **1182** | **8.4 分** | |
 
 ## 數字對照
 
@@ -214,13 +214,13 @@ Valuation. Our primary method, EV to invested capital against ROIC, gives a 12-m
 
 **English**
 
-ASE is capital-heavy, so we value it on the return it earns on capital. Click one: forward EV to invested capital has a median of 1.3 times since 2019; today it is 2.9. Click two: but ROIC rose too, from about 10 to 17 percent, and our model has 18 percent in 2028. Click three: so we use the ratio. The market has paid a median 15.7 times ROIC; today it pays 16.3, close to history. So we assume no re-rating; the upside comes from higher ROIC. Click four: on price to book against ROE the stock already looks full, 15.9 against a 12.3 median, but ROE is lifted by debt, so we use EV to invested capital.
+ASE is capital-heavy, so we value it on the return it earns on capital. Click one: forward EV to invested capital has a median of 1.3 times since 2019; today it is 2.9. Click two: but ROIC rose too, from about 10 to 17 percent, and our model has 18 percent in 2028. Click three: so we use the ratio. The market has paid a median 15.7 times ROIC; today it pays 16.3, close to history. So we assume no re-rating; the upside comes from higher ROIC. Click four: price to book against ROE already looks full, but ROE is lifted by debt, so we use EV to invested capital.
 
 **中文**
 
-日月光是資本密集的公司，所以我們看它投入資本能賺多少報酬來估值。（點一下）未來 12 個月 EV/IC，2019 年以來中位數 1.3 倍，現在是 2.9 倍。（點兩下）但 ROIC 也升了，從約 10% 升到 17%，我們的模型 2028 年是 18%。（點三下）所以看兩者的比值。市場過去付的中位數是 ROIC 的 15.7 倍，現在是 16.3 倍，和歷史接近。所以我們不假設倍數上修，上漲空間來自 ROIC 提高。（點四下）用 P/B 對 ROE 看，股價已經偏滿，15.9 倍對中位數 12.3 倍；但 ROE 被負債墊高，所以我們用 EV/IC。
+日月光是資本密集的公司，所以我們看它投入資本能賺多少報酬來估值。（點一下）未來 12 個月 EV/IC，2019 年以來中位數 1.3 倍，現在是 2.9 倍。（點兩下）但 ROIC 也升了，從約 10% 升到 17%，我們的模型 2028 年是 18%。（點三下）所以看兩者的比值。市場過去付的中位數是 ROIC 的 15.7 倍，現在是 16.3 倍，和歷史接近。所以我們不假設倍數上修，上漲空間來自 ROIC 提高。（點四下）用 P/B 對 ROE 看，股價已經偏滿；但 ROE 被負債墊高，所以我們用 EV/IC。
 
-<sub>118 字，約 51 秒</sub>
+<sub>110 字，約 47 秒</sub>
 
 **第 30 頁 · 7-2 EV/IC target**
 
