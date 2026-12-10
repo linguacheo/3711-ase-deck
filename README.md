@@ -30,7 +30,8 @@ LEAP 營收成長頁左圖同樣以 NT$bn 呈現，營收標籤與刻度保留�
 - [ ] **結論段講稿，第 35、36 頁**：順序不變，最後結束在 9-2 券商共識。第 35 頁刪掉結尾的 "Thank you."；第 36 頁結尾加 "So even with a more conservative method, we still see 13 percent upside: BUY. Thank you."（所以即使用比較保守的方法，仍有 13% 的上漲空間：買進。謝謝。）
 - [ ] **投影片 3-8，第 17 頁標題**：標題 "Strong Cash Generation Supports Capacity Expansion" 說現金流強，但 6-2（第 27 頁）說借錢發股利，互相矛盾。建議改成 "Heavy capex keeps free cash flow negative until 2028E"。
 - [ ] **投影片 6-1，第 26 頁標題**：標題說五題過四題，但標籤只有兩題是 Fair／Clean，另外是 Watch、Neutral、Flag 各一。建議改成 "Governance is acceptable; the one red flag is a dividend above free cash flow"；06 分隔頁講稿的 "Four of the five governance questions … are fine" 也要一起改。
-- [ ] **投影片 3-5 與 3-6，第 14、15 頁**：2026E 非台積電 CoWoS 只有 41k 片，日月光全製程卻有 122k 片。41k＝高盛 1,197k − 富邦 1,155.6k，兩家口徑對不起來（同算法 2025 年為 −45k），模型第 83 列 2026 也是空白；建議 3-5 拿掉 2026E。122k 是客戶片數加總（第 144–149 列），55% 塞在 4Q26（67.1k，滿載產能 45k）；4Q26 以滿載計全年約 100k，若下修，3-6 的 4.8× 與 2026E 營收要跟著改。
+- [x] **投影片 3-5，第 14 頁**：依使用者 12/10 提供的模型第 82–84 列截圖，2026E 改為總量 1,394k、TSMC 1,097k、Non-TSMC 297k，取代原 1,197k／1,155.6k／41.4k；2027–28E 不變，2027E Non-TSMC YoY 改為 60.6%。來源截圖及數列位於 `_build/source/CoWoS_2026_update.png`、`_build/data/cowos_demand_20261210.json`。
+- [ ] **投影片 3-6，第 15 頁**：2026E 日月光全製程 122k 是客戶片數加總（第 144–149 列），55% 塞在 4Q26（67.1k，滿載產能 45k）；4Q26 以滿載計全年約 100k，若下修，3-6 的 4.8× 與 2026E 營收要跟著改。
 
 ### 組內一起決定
 

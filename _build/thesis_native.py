@@ -460,7 +460,19 @@ def cowos_routes():
 
 
 # ------------------------------------------------------------------ 3-5 non-TSMC CoWoS
-YRS36, TSMC36, NON36 = ['2026E', '2027E', '2028E'], [1155.6, 2090, 2580], [41.4, 477, 726]   # Sales-buildup rows 80-83
+# 12/10: user supplied revised 2026E rows 82-84; later years retain the existing figures.
+DEMAND36 = json.loads((ROOT / '_build/data/cowos_demand_20261210.json').read_text(encoding='utf-8'))
+YRS36 = [r['year'] for r in DEMAND36['rows']]
+TSMC36 = [r['tsmc'] for r in DEMAND36['rows']]
+NON36 = [r['non_tsmc'] for r in DEMAND36['rows']]
+NON_YOY36 = [(NON36[i] / NON36[i-1] - 1) * 100 for i in range(1, len(NON36))]
+NOTES['3-5'] = [
+    'Source: team model, Sales-buildup. The user-provided 2026E update (rows 82–84) gives total CoWoS '
+    f'{TSMC36[0]+NON36[0]:,}k wafers, TSMC {TSMC36[0]:,}k and non-TSMC {NON36[0]:,}k. '
+    f'2027E and 2028E retain TSMC {TSMC36[1]:,}k / {TSMC36[2]:,}k and non-TSMC {NON36[1]:,}k / {NON36[2]:,}k. '
+    f'Non-TSMC YoY is {NON_YOY36[0]:.1f}% in 2027E and {NON_YOY36[1]:.1f}% in 2028E. '
+    'This residual is a market proxy, not confirmed unmet demand or ASE-only orders.'
+]
 
 
 def non_tsmc():
@@ -755,7 +767,7 @@ def build_sections(chart_slide, divider):
         cs('3-5 Non-TSMC Demand Creates a Full-Process Opportunity', K03, 'Non-TSMC Demand Creates a Full-Process Opportunity',
            'Total CoWoS demand by TSMC & other (k wafers)', non_tsmc(),
            swatches([('TSMC CoWoS', 'var(--muted)'), ('Non-TSMC CoWoS', TEAL)]),
-           f'Source: {MODEL_FILE}, Sales-buildup CS:CU, rows 80–83. 2026E: GS less Fubon; 2027E–28E: GS less MS. Residual is a market proxy.', notes('3-5')),
+           'Source: team model, Sales-buildup; 2026E updated from rows 82–84, 2027E–28E unchanged. Non-TSMC is a market proxy.', notes('3-5')),
         cs("3-6 Two Growth Engines Drive ASE's LEAP Revenue Expansion", K03, "Two Growth Engines Drive ASE's LEAP Revenue Expansion",
            'TSMC-outsourced WoS + Full Process Revenue', growth_engines(),
            swatches([('TSMC-outsourced WoS', BLUE), ('Full Process', TEAL), ('Combined revenue growth (YoY)', ORANGE)]),

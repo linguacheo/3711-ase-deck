@@ -26,7 +26,7 @@
 |---|---|---|
 | 01 Conclusion | 01 Conclusion | Conclusion 已依使用者截圖完成：評等與目標價、四張財務圖、按 03–05 順序排列的三句投資論點。原 1-2 Market consensus 占位頁 12/09 刪除，內容移到 9-2 |
 | 02 Introduction | 依使用者 12/08 最新原稿更新為 2-1～2-5：價值鏈、集團結構、ATM/LEAP mix、商業模式、服務營收驅動 | 第 2 章 Company overview 保留原稿前 5 頁順序。12/09：標題、圖說、標籤、圖示、來源全部改回 PPTX 原稿，只換成 Navy 樣式 |
-| 03 Thesis 1 | Investment Thesis 總覽置於本章分隔頁之前；本章正文為 3-1～3-8（12/09 重新編號，原稿 3-2～3-9）：CoWoS 示意與類型、兩種服務模式、外包需求、Full Process、營收成長、毛利率、現金流 | 分隔頁改為「Investment thesis 1 · LEAP growth」，格式與第 4/5 章一致。總覽 02/03 欄位使用第 4/5 章的名稱與結論。12/09：內容同樣改回 PPTX 原稿（含 3-4、3-5 底部結論框、3-6 合計 YoY 線、3-7、3-8 右側面板）。12/09：3-1 改成 3D CoWoS 動畫（取代平面示意圖，標題改為結論式）；3-5 圖說改成「TSMC」，結論改寫成片數（41k → 477k → 726k） |
+| 03 Thesis 1 | Investment Thesis 總覽置於本章分隔頁之前；本章正文為 3-1～3-8（12/09 重新編號，原稿 3-2～3-9）：CoWoS 示意與類型、兩種服務模式、外包需求、Full Process、營收成長、毛利率、現金流 | 分隔頁改為「Investment thesis 1 · LEAP growth」，格式與第 4/5 章一致。總覽 02/03 欄位使用第 4/5 章的名稱與結論。12/09：內容同樣改回 PPTX 原稿（含 3-4、3-5 底部結論框、3-6 合計 YoY 線、3-7、3-8 右側面板）。12/09：3-1 改成 3D CoWoS 動畫（取代平面示意圖，標題改為結論式）；3-5 圖說改成「TSMC」，結論改寫成片數（297k → 477k → 726k；2026E 依使用者 12/10 更新） |
 | 04 Thesis 2 | 4-1 Xintec、4-2 Full-process customers | 已改名為「Investment thesis 2 · LEAP sustainability」。維持兩頁；「台積電會繼續外包」在 4-1 講稿口頭說明，不另做一頁 |
 | 05 Thesis 3 | 5-1 Market share、5-2 Peer screen、5-3 Threats | 已改名為「Investment thesis 3 · Competitors」。5-3 只點出威脅（精材、SoIC、需求放緩、Amkor），不寫價格；價格影響交給 08 Risk |
 | 06 Governance | 6-1、6-2 | 不變 |
