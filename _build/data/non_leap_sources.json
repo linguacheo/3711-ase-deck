@@ -33,18 +33,26 @@
       "type": "official product announcement"
     },
     {
-      "title": "Texas Instruments, TPS53830 High current PMIC for DDR5 server DIMMs",
-      "url": "https://www.ti.com/product/TPS53830",
-      "supports": "DDR5 server DIMM power management, VDD/VDDQ/VPP supply rails, thermally enhanced 35-pin QFN, 5 x 5 mm.",
-      "type": "official product specification"
+      "title": "Texas Instruments, Multi-channel ICs (PMICs)",
+      "url": "https://www.ti.com/en-us/product-category/power-management/multi-channel-ics-pmic",
+      "supports": "PMIC applications include processors, microcontrollers, ASICs, FPGAs and DDR, with automotive and industrial use cases. This establishes that DDR5 is only one application.",
+      "type": "official application description"
+    },
+    {
+      "title": "Texas Instruments, Data center compute",
+      "url": "https://www.ti.com/en-us/applications/data-center/compute",
+      "supports": "Power management serves AI compute, CPU servers and data-center memory/storage. AI processor core power uses multiphase controllers and power stages, so these should not all be described as DDR PMICs.",
+      "type": "official application description"
     }
   ],
   "scope_notes": [
     "The more-than-20% statement is management's 2026 general market outlook at the 29 October 2026 call. It is not a realized full-year result, an exact forecast for the team's Non-LEAP series, or a guarantee of the same annual rate in 2027-28.",
     "LEAP / Non-LEAP is the deck's service classification, not an AI / non-AI end-market split. The evidence establishes demand mechanisms, not quantified product-level contributions to Non-LEAP revenue growth.",
-    "The FCBGA and QFN drawings are generic packaging concepts. Do not interpret them as verified internal structures of Tomahawk 5, Spectrum-4 or TPS53830. In particular, the QFN wire-bond concept does not establish TI's internal interconnection design.",
+    "The FCBGA and QFN drawings are generic packaging concepts, not verified internal structures of named products. QFN is a representative PMIC packaging option, not the only package for all PMICs. No front-end manufacturing node is implied.",
     "Tomahawk 5 and Spectrum-4 illustrate networking demand. Their exact variants, package choices and classification in ASE's LEAP revenue are not established here. CPO versions are outside this mainstream FCBGA concept.",
-    "TI, Broadcom and NVIDIA are representative product suppliers. No source here establishes ASE as the packaging subcontractor for these specific products.",
-    "The PMIC illustration uses the server-specific TPS53830 instead of the previously discussed industrial TPS65219, to show a directly documented data-center peripheral application. No front-end process node is inferred for this TI part."
+    "Broadcom and NVIDIA are representative networking product suppliers. No source here establishes ASE as the packaging subcontractor for these specific products.",
+    "The PMIC panel is intentionally concise: a packaging concept plus application and demand lines. Its demand statement is a qualitative interpretation of AI expansion and management's automotive/industrial recovery comments, not a quantified PMIC-only growth forecast.",
+    "DDR5 is one PMIC application, not the whole category. AI-server power management also includes component categories such as multiphase controllers and power stages. The slide does not equate every GPU power component with a multi-output PMIC.",
+    "Both packaging diagrams share one visual structure. Product models and the general-market growth outlook appear only in notes. Gradual recovery is a qualitative summary requested for automotive and industrial demand, not a verbatim management quote or a quantified recovery rate."
   ]
 }
