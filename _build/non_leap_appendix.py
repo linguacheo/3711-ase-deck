@@ -1,4 +1,4 @@
-"""A-13: two packaging examples behind the mainstream demand discussion.
+"""A-14: two packaging examples behind the mainstream demand discussion.
 
 The product examples illustrate applications, not disclosed ASE customer awards.
 Diagrams are editable SVG concepts, not cross-sections of the named products.
@@ -160,7 +160,7 @@ def build_slide(chart_slide):
         'General market guidance and the team\'s Non-LEAP model use distinct scopes.'
     )
     return chart_slide(
-        'A-13 Non-LEAP growth drivers', 'Appendix',
+        'A-14 Non-LEAP growth drivers', 'Appendix',
         'AI Peripherals and End-Market Recovery Support Non-LEAP',
         'Packaging capabilities and product examples behind the mainstream demand discussion',
         exhibit(), '', src, notes,

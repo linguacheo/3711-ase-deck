@@ -1,0 +1,28 @@
+{
+  "slide": "A-13 Annual revenue and growth",
+  "source_title": "Team financial model, Consolidated Overview, user-provided screenshot",
+  "source_date": "2026-12-10",
+  "source_image": "_build/source/Annual_revenue_reference_20261210.png",
+  "source_sha256": "fdbd50c3a9e6c5f984d48a709ec08fa45e5ecd65405403fde9bb1d85baa1c297",
+  "input_unit": "NT$mn",
+  "display_unit": "NT$bn",
+  "years": [2025, 2026, 2027, 2028],
+  "display_years": [2026, 2027, 2028],
+  "rows": [
+    {"key": "non_leap", "label": "Non-LEAP ATM", "values": [335222, 424883, 519027, 596044]},
+    {"key": "leap", "label": "LEAP", "values": [50091, 144679, 332018, 458089]},
+    {"key": "packaging", "label": "Leading packaging", "parent": "leap", "values": [37568, 113935, 256347, 369364]},
+    {"key": "testing", "label": "Leading testing", "parent": "leap", "values": [12523, 30744, 59692, 72745]},
+    {"key": "cpo", "label": "CPO", "parent": "leap", "values": [0, 0, 15980, 15980]},
+    {"key": "ems", "label": "EMS", "values": [257194, 312766, 340369, 357499]},
+    {"key": "others", "label": "Others (Materials)", "values": [2880, 2465, 2435, 2434]},
+    {"key": "total", "label": "Total", "values": [645387, 884793, 1193849, 1414066]}
+  ],
+  "method": "Revenue = source NT$mn / 1,000. YoY = (current-year NT$mn / prior-year NT$mn - 1) x 100. Both displays use one decimal with half-up rounding. Zero-base YoY is undefined and shown as an em dash. Display negative zero as 0.0%.",
+  "scope_notes": [
+    "The screenshot is the designated numeric source for this page. No values were substituted from another model vintage. 2025 is retained only as the base for 2026E YoY.",
+    "2026E-2028E are estimates. The growth rates are calculated model figures, not company guidance.",
+    "LEAP includes leading packaging, leading testing and CPO. Its detail rows are already included in LEAP and must not be added again to consolidated total.",
+    "At the screenshot's NT$mn precision, the three LEAP details in 2027E sum to 332,019 versus the displayed parent total of 332,018, a difference of NT$1mn. Preserve every source value. This difference is immaterial at the NT$0.1bn display precision. Consolidated totals reconcile exactly in every displayed year."
+  ]
+}
