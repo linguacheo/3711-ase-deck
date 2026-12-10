@@ -771,7 +771,7 @@ def unique_marker_ids(html):
 
 if __name__ == "__main__":
     import script_edit  # noqa: E402  speaker notes edited directly in Slides/script_edit.md
-    (ROOT / "index.html").write_text(script_edit.apply(unique_marker_ids(page(build()))), encoding="utf-8")
+    (ROOT / "index.html").write_text(script_edit.mark_cues(script_edit.apply(unique_marker_ids(page(build())))), encoding="utf-8")
     print("wrote index.html")
     import make_script  # noqa: E402  script.md from the speaker notes
     make_script.main()

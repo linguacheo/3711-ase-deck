@@ -46,6 +46,26 @@ def load(path=PATH):
     return out
 
 
+def mark_cues(page):
+    """12/11 (user): show "Click two: the ..." in the notes as bold "[Click 2] The ...". The source wording stays in
+    data-src, so make_script.py can still fingerprint the original English (see unmark_cues)."""
+    def cue(m):
+        n = EN_CLICK[m.group(1)]
+        return f'<strong class="cue" data-src="{m.group(0)}">[Click {n}]</strong> {m.group(2).upper()}'
+    pat = re.compile(r'\bClick (' + '|'.join(EN_CLICK) + r'): (\w)')
+    return NOTES_RE.sub(lambda m: pat.sub(cue, m.group(0)), page)
+
+
+def unmark_cues(notes):
+    return re.sub(r'<strong class="cue" data-src="([^"]*)">[^<]*</strong> \w', lambda m: m.group(1), notes)
+
+
+def mark_cues_md(text):
+    """Cleaned notes text (English or Chinese) -> the same bold cues in script.md."""
+    text = re.sub(r'\[Click \d+\]', lambda m: f'**{m.group(0)}**', text)
+    return re.sub(r'（點([一兩二三四五六七八九十])下）', lambda m: f' **[點 {ZH_CLICK[m.group(1)]}]** ', text).strip()
+
+
 def clicks(en, zh):
     n_en = max([EN_CLICK[w.lower()] for w in re.findall(r'\bClick (\w+)\b', en) if w.lower() in EN_CLICK] or [0])
     n_zh = max([ZH_CLICK[w] for w in re.findall(r'（點(.)下）', zh) if w in ZH_CLICK] or [0])
