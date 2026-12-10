@@ -1,0 +1,27 @@
+{
+  "unit": "k wafers",
+  "updated_date": "2026-12-10",
+  "source_image": "_build/source/CoWoS_2026_update.png",
+  "source_sha256": "bfeb9a9c89995d97f845aaf17ab71f3ae01f7fc9dfed8c956a02995a8332b6d2",
+  "source_description": "2026E supplied by user from model rows 82–84; 2027E and 2028E retain the existing chart figures.",
+  "rows": [
+    {
+      "year": "2026E",
+      "total": 1394,
+      "tsmc": 1097,
+      "non_tsmc": 297
+    },
+    {
+      "year": "2027E",
+      "total": 2567,
+      "tsmc": 2090,
+      "non_tsmc": 477
+    },
+    {
+      "year": "2028E",
+      "total": 3306,
+      "tsmc": 2580,
+      "non_tsmc": 726
+    }
+  ]
+}
