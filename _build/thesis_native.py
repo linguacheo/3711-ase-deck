@@ -460,14 +460,14 @@ def cowos_routes():
 
 
 # ------------------------------------------------------------------ 3-5 non-TSMC CoWoS
-# 12/10: user supplied revised 2026E rows 82-84; later years retain the existing figures.
+# 12/10: user corrected the 2026E split to 1,156 / 238, total 1,394; later years retain the existing figures.
 DEMAND36 = json.loads((ROOT / '_build/data/cowos_demand_20261210.json').read_text(encoding='utf-8'))
 YRS36 = [r['year'] for r in DEMAND36['rows']]
 TSMC36 = [r['tsmc'] for r in DEMAND36['rows']]
 NON36 = [r['non_tsmc'] for r in DEMAND36['rows']]
 NON_YOY36 = [(NON36[i] / NON36[i-1] - 1) * 100 for i in range(1, len(NON36))]
 NOTES['3-5'] = [
-    'Source: team model, Sales-buildup. The user-provided 2026E update (rows 82–84) gives total CoWoS '
+    'Source: team model, Sales-buildup, with the user-confirmed 2026E split correction. Total CoWoS is '
     f'{TSMC36[0]+NON36[0]:,}k wafers, TSMC {TSMC36[0]:,}k and non-TSMC {NON36[0]:,}k. '
     f'2027E and 2028E retain TSMC {TSMC36[1]:,}k / {TSMC36[2]:,}k and non-TSMC {NON36[1]:,}k / {NON36[2]:,}k. '
     f'Non-TSMC YoY is {NON_YOY36[0]:.1f}% in 2027E and {NON_YOY36[1]:.1f}% in 2028E. '
