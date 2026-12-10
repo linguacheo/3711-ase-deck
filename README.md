@@ -36,6 +36,7 @@ LEAP 營收成長頁左圖同樣以 NT$bn 呈現，營收標籤與刻度保留�
 - [ ] **投影片 6-1，第 26 頁標題**：標題說五題過四題，但標籤只有兩題是 Fair／Clean，另外是 Watch、Neutral、Flag 各一。建議改成 "Governance is acceptable; the one red flag is a dividend above free cash flow"；06 分隔頁講稿的 "Four of the five governance questions … are fine" 也要一起改。
 - [x] **投影片 3-5，第 14 頁**：依使用者 12/10 最後確認，2026E 總量維持 1,394k，TSMC（灰色）改為 1,156k、Non-TSMC（淺綠色）改為 238k，柱內比例同步調整；2027–28E 不變，備註中的 2027E Non-TSMC YoY 隨基期修正為 100.4%。數列與修正來源記錄位於 `_build/data/cowos_demand_20261210.json`；`_build/source/CoWoS_2026_update.png` 保留先前截圖供追溯。
 - [ ] **投影片 3-6，第 15 頁**：2026E 日月光全製程 122k 是客戶片數加總（第 144–149 列），55% 塞在 4Q26（67.1k，滿載產能 45k）；4Q26 以滿載計全年約 100k，若下修，3-6 的 4.8× 與 2026E 營收要跟著改。
+- [ ] **投影片 8-1，第 34 頁風險表**：表還在用舊基準。「我們的」全製程利用率 91% ＝ 95.5% × 0.95，但最終版模型（`3711_Model_Alltime_final.xlsx`）的基準已沒有 −5%（Sales-buildup CU167 = 1），應該約 95%。請用最終版重算整張表（主流 ATM 2028E 也從 NT$601.2bn 變成 596.0bn）；左上角 NT$657 不變，其他格會略低。講稿的 "from our 91 percent" 和附錄寫 "60% vs. 91%" 的那頁也要一起改。
 
 ### 組內一起決定
 
