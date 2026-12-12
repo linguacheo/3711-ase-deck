@@ -268,19 +268,25 @@ def threat_chart():
     for k in range(5):
         o.append(f'<line class="gridline" x1="{xa + k * cw:.1f}" x2="{xa + k * cw:.1f}" y1="{y0}" y2="{y0 + 4 * rh}"/>'
                  f'<line class="gridline th-row" x1="0" x2="1600" y1="{y0 + k * rh}" y2="{y0 + k * rh}"/>')
+    # 12/13 (user): rows sorted from least to most severe; rough levels only; demand is sized in Risk 7-5.
     rows = [
-        ("Medium", 2028.0, "Xintec enters TSMC oS", ["Already in our model: 7% of 2028E, ~19% of 2029E"], "var(--c3)"),
-        ("High", 2030.0, "Shift to SoIC", ["TSMC-led 3D; an issue after 2030"], "#64748b"),
-        ("High", 2028.0, "Data-centre demand slows", ["Not competition; hits full-process", "and mainstream ATM, not CoWoS"], "hollow"),
-        ("High", 2028.9, "Amkor matches ASE's CoWoS-class capacity", ["Catch-up not in our numbers; competes for full-process"], "var(--text-1)"),
+        ("Low", 2028.0, "Xintec enters TSMC oS", [], "var(--c3)"),
+        ("Low", 2030.0, "Shift to SoIC", [], "#64748b"),
+        ("Medium", 2028.9, "Amkor matches ASE's CoWoS-class capacity", [], "var(--text-1)"),
+        ("High", 2028.0, "Data-centre demand slows", [], "hollow"),
     ]
     for k, (impact, t, name, sub, col) in enumerate(rows):
-        y, st, rival, hollow = y0 + k * rh, k + 1, k == 3, col == "hollow"
+        y, st, rival, hollow = y0 + k * rh, k + 1, name.startswith("Amkor"), col == "hollow"
         yc, xs = y + rh / 2, X(t) + (16 if t == int(t) else 0)   # a threat that starts with the year sits just inside its column
         if rival:
-            o.append(f'<g data-step="{st}" data-fx="fade" data-delay="0"><rect class="th-box" x="3" y="{y + 5}" width="1594" height="{rh - 10}" rx="12"/></g>')
-        y1 = yc - 6 - (len(sub) - 1) * 16
-        g = (f'<text class="th-imp{" hi" if impact == "High" else ""}" x="20" y="{yc + 9:.0f}">{impact}</text>'
+            # 12/13 (user): the Amkor frame comes last (click 5), after all four rows are on
+            o.append(f'<g data-step="{len(rows) + 1}" data-fx="fade" data-delay="0"><rect class="th-box" x="3" y="{y + 5}" width="1594" height="{rh - 10}" rx="12"/></g>')
+        y1 = yc - 6 - (len(sub) - 1) * 16 if sub else yc + 9   # 12/13 (user): names only, no sub-lines
+        imp = impact.split("|")   # a label too wide for the column takes two lines
+        hi = " hi" if impact in ("Medium", "High") else ""
+        imp = (f'<text class="th-imp" x="20" y="{yc - 6:.0f}">{imp[0]}</text><text class="th-imp" x="20" y="{yc + 24:.0f}">{imp[1]}</text>'
+               if len(imp) == 2 else f'<text class="th-imp{hi}" x="20" y="{yc + 9:.0f}">{impact}</text>')
+        g = (imp +
              f'<text class="th-name{" main" if rival else ""}" x="{xt}" y="{y1:.0f}">{name}</text>')
         for q, ln in enumerate(sub):
             g += f'<text class="th-sub" x="{xt}" y="{y1 + 36 + q * 31:.0f}">{ln}</text>'
