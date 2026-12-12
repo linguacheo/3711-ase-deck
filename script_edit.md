@@ -105,11 +105,11 @@ Who could take this business? We check ASE's five largest rivals. Click one: Hua
 
 ### English
 
-When could these threats hit? Click one: Xintec is already in our numbers. Click two: TSMC's 3D stacking, SoIC, is still used with CoWoS today, so we see it as a post-2030 issue. Click three: a data-centre slowdown would hit full-process and mainstream work first; the Risk section covers the price impact. Click four: on competition, the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. That is not in our numbers, and it targets full-process, where we are above guidance. We take it seriously, but ASE starts ahead, so we remain confident. Next, governance.
+When could these threats hit? Click one: Xintec is already in our numbers. Click two: TSMC's 3D stacking, SoIC, is still used with CoWoS today, so we see it as a post-2030 issue. Click three: a data-centre slowdown would hit full-process and mainstream work first. Click four: on competition, the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. That is not in our numbers, and it targets full-process, where we are above guidance. We take it seriously, but ASE starts ahead, so we remain confident. Next, governance.
 
 ### 中文
 
-這些威脅何時會來？（點一下）精材已在我們的數字裡。（點兩下）台積電的 3D 堆疊 SoIC 目前仍和 CoWoS 一起用，我們看作 2030 年後的議題。（點三下）資料中心放緩會先影響全製程和主流封測，價格影響在風險段說明。（點四下）競爭面我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。這不在我們的數字裡，而且搶的是全製程，正是我們高於指引的地方。我們認真看待，但日月光起步領先，所以我們仍有信心。接下來是公司治理。
+這些威脅何時會來？（點一下）精材已在我們的數字裡。（點兩下）台積電的 3D 堆疊 SoIC 目前仍和 CoWoS 一起用，我們看作 2030 年後的議題。（點三下）資料中心放緩會先影響全製程和主流封測。（點四下）競爭面我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。這不在我們的數字裡，而且搶的是全製程，正是我們高於指引的地方。我們認真看待，但日月光起步領先，所以我們仍有信心。接下來是公司治理。
 
 ## 9-2 · Market consensus
 
