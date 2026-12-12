@@ -14,11 +14,11 @@
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 254 | 1.8 分 | 已有講稿 |
-| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 348 | 2.5 分 | 已有講稿 |
+| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 339 | 2.4 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 225 | 1.6 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 78 | 0.6 分 | 已有講稿 |
-| **已收段落合計** | | **17** | **1035** | **7.4 分** | |
+| **已收段落合計** | | **17** | **1026** | **7.3 分** | |
 
 ## 數字對照
 
@@ -134,13 +134,13 @@ So ASE is ahead overall. But who could really challenge it in AI? We check its f
 
 **English**
 
-Amkor is one threat; TSMC itself and demand are others. So when could each one hit? Nothing here bites before 2028. **[Click 1]** Xintec is already in our numbers. **[Click 2]** TSMC's 3D stacking, SoIC, is still used with CoWoS today, so we see it as a post-2030 issue. **[Click 3]** A data-centre slowdown would hit full-process and mainstream work first. **[Click 4]** On competition, the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. That is not in our numbers, and it targets full-process, where we are above guidance. We take it seriously, but ASE starts ahead, with almost twice Amkor's capacity at end-2027, so we remain confident.
+Beyond rivals, when could each threat hit? Nothing here bites before 2028. **[Click 1]** Xintec is already in our numbers. **[Click 2]** TSMC's 3D stacking, SoIC, is still used with CoWoS today, so we see it as a post-2030 issue. **[Click 3]** A data-centre slowdown would hit full-process and mainstream work first. **[Click 4]** On competition, the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. That is not in our numbers, and it targets full-process, where we are above guidance. We take it seriously, but ASE starts ahead, with almost twice Amkor's capacity at end-2027, so we remain confident.
 
 **中文**
 
-Amkor 是一個威脅，台積電本身和需求是另外兩個。那它們各自什麼時候會發生？這張圖上，沒有任何威脅會在 2028 年前發生。 **[點 1]** 精材已在我們的數字裡。 **[點 2]** 台積電的 3D 堆疊 SoIC 目前仍和 CoWoS 一起用，我們看作 2030 年後的議題。 **[點 3]** 資料中心放緩會先影響全製程和主流封測。 **[點 4]** 競爭面我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。這不在我們的數字裡，而且搶的是全製程，正是我們高於指引的地方。我們認真看待，但日月光起步領先，2027 年底產能接近 Amkor 的兩倍，所以我們仍有信心。
+除了同業，各個威脅什麼時候會發生？這張圖上，沒有任何威脅會在 2028 年前發生。 **[點 1]** 精材已在我們的數字裡。 **[點 2]** 台積電的 3D 堆疊 SoIC 目前仍和 CoWoS 一起用，我們看作 2030 年後的議題。 **[點 3]** 資料中心放緩會先影響全製程和主流封測。 **[點 4]** 競爭面我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。這不在我們的數字裡，而且搶的是全製程，正是我們高於指引的地方。我們認真看待，但日月光起步領先，2027 年底產能接近 Amkor 的兩倍，所以我們仍有信心。
 
-<sub>117 字，約 50 秒</sub>
+<sub>108 字，約 46 秒</sub>
 
 ### 06 · Governance（講者：黃杉彬）
 
