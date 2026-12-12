@@ -23,8 +23,6 @@ LEAP 營收成長頁左圖同樣以 NT$bn 呈現，營收標籤與刻度保留�
 改內容請改 `_build/build_deck.py` 再執行 `python -I _build/build_deck.py`，不要直接改 `index.html`（會被覆蓋）。
 組員自己的頁面也可以直接寫在 `build_deck.py` 的 `build()` 裡，照 `chart_slide()` 或 `placeholder()` 的格式。
 
-風格樣張在 `samples/index.html`（三輪，共 17 款），只供參考。
-
 ## 組員待辦
 
 做完請把 `[ ]` 改成 `[x]`。要改投影片時，照下方「協作規則」開分支。
