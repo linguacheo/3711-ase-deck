@@ -479,7 +479,7 @@ def build():
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
                          "Threats by timing and impact on ASE: competition, plus data-centre demand (team view)", thr_svg, "",
-                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: team model (TSMC CoWoS held, capacity-constrained); price impact in the Risk section. Placement is the team's judgement.",
+                         "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: ASE 3Q26 call (p.11, 2027 demand above capacity); Fubon 2027 outlook; team model (TSMC CoWoS held, capacity-constrained); price impact in the Risk section. Placement is the team's judgement.",
                          ""))  # notes: script_edit.md
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
     S.append(gov_html)

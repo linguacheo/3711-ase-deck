@@ -105,11 +105,11 @@ So ASE is ahead overall. But who could really challenge it in AI? We check its f
 
 ### English
 
-Amkor is one threat; TSMC itself and demand are others. So when could each one hit? Nothing here bites before 2028. Click one: Xintec is already in our numbers. Click two: TSMC's 3D stacking, SoIC, is still used with CoWoS today, so we see it as a post-2030 issue. Click three: a data-centre slowdown would hit full-process and mainstream work first. Click four: on competition, the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. That is not in our numbers, and it targets full-process, where we are above guidance. We take it seriously, but ASE starts ahead, with almost twice Amkor's capacity at end-2027, so we remain confident.
+Beyond rivals, when could each threat hit? Nothing here bites before 2028. Click one: Xintec is already in our numbers. Click two: TSMC's 3D stacking, SoIC, is still used with CoWoS today, so we see it as a post-2030 issue. Click three: a data-centre slowdown would hit full-process and mainstream work first. Click four: on competition, the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. That is not in our numbers, and it targets full-process, where we are above guidance. We take it seriously, but ASE starts ahead, with almost twice Amkor's capacity at end-2027, so we remain confident.
 
 ### 中文
 
-Amkor 是一個威脅，台積電本身和需求是另外兩個。那它們各自什麼時候會發生？這張圖上，沒有任何威脅會在 2028 年前發生。（點一下）精材已在我們的數字裡。（點兩下）台積電的 3D 堆疊 SoIC 目前仍和 CoWoS 一起用，我們看作 2030 年後的議題。（點三下）資料中心放緩會先影響全製程和主流封測。（點四下）競爭面我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。這不在我們的數字裡，而且搶的是全製程，正是我們高於指引的地方。我們認真看待，但日月光起步領先，2027 年底產能接近 Amkor 的兩倍，所以我們仍有信心。
+除了同業，各個威脅什麼時候會發生？這張圖上，沒有任何威脅會在 2028 年前發生。（點一下）精材已在我們的數字裡。（點兩下）台積電的 3D 堆疊 SoIC 目前仍和 CoWoS 一起用，我們看作 2030 年後的議題。（點三下）資料中心放緩會先影響全製程和主流封測。（點四下）競爭面我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。這不在我們的數字裡，而且搶的是全製程，正是我們高於指引的地方。我們認真看待，但日月光起步領先，2027 年底產能接近 Amkor 的兩倍，所以我們仍有信心。
 
 ## 9-2 · Market consensus
 
