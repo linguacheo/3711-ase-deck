@@ -168,7 +168,9 @@ def xintec_chart():
             xv = 0
         tot = base + xv
         o.append(f'<text class="val" data-step="{2 if xv else 1}" data-fx="fade" data-delay=".7" x="{cx[k]:.1f}" y="{sy(tot) - 16:.1f}" text-anchor="middle">{total[k]:,.0f}</text>')
-        o.append(brace_share(cx[k] + bw / 2 + 10, sy(inh[k] + ase[k]), sy(inh[k]), ase[k] / total[k], 2, .2 + k * .05))
+        # 12/13 (user): ASE's share shows with the bars where Xintec has no slice yet (2026E-27E); 2028E-29E with Xintec on click 2
+        o.append(brace_share(cx[k] + bw / 2 + 10, sy(inh[k] + ase[k]), sy(inh[k]), ase[k] / total[k],
+                             2 if xv else 1, .2 + k * .05 if xv else .7 + k * .05))
     # step 3: ASE wafers keep growing, 2027E -> 2028E -> 2029E
     ya = sy(150)   # low, beside the in-house segments, clear of the share braces
     for k in (1, 2):
@@ -268,7 +270,7 @@ def threat_chart():
                  f'<line class="gridline th-row" x1="0" x2="1600" y1="{y0 + k * rh}" y2="{y0 + k * rh}"/>')
     rows = [
         ("Medium", 2028.0, "Xintec enters TSMC oS", ["Already in our model: 7% of 2028E, ~19% of 2029E"], "var(--c3)"),
-        ("High", 2030.0, "Shift to SoIC / CoPoS", ["TSMC-led 3D; an issue after 2030"], "#64748b"),
+        ("High", 2030.0, "Shift to SoIC", ["TSMC-led 3D; an issue after 2030"], "#64748b"),
         ("High", 2028.0, "Data-centre demand slows", ["Not competition; hits full-process", "and mainstream ATM, not CoWoS"], "hollow"),
         ("High", 2028.9, "Amkor matches ASE's CoWoS-class capacity", ["Catch-up not in our numbers; competes for full-process"], "var(--text-1)"),
     ]
