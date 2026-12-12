@@ -758,7 +758,7 @@ def build_sections(chart_slide, divider):
         cs('2-5 What Determines Service Revenue?', K02, 'What Determines Service Revenue?', '', revenue_drivers(), '',
            'Source: Team analysis based on ASE business economics.', notes('2-5'))]
     economics = [divider('03', K03, "LEAP drives ASE's earnings growth", '', '', ''),
-        cs('3-1 CoWoS package in 3D', K03, 'CoWoS stacks logic and HBM on one interposer; ASE does the back-end WoS step',
+        cs('3-1 CoWoS package in 3D', K03, 'CoWoS',
            'Chip-on-Wafer-on-Substrate  |  Logic and HBM integrated in one package', cowos(), '',
            'Source: TSMC 3DFabric, CoWoS® technology overview (3dfabric.tsmc.com); 3D model redrawn, not to scale.', notes('3-1', 'This is a CoWoS-S package, the format NVIDIA and AMD use for AI accelerators. On screen is the finished package. Click one: the layers come apart. From the top: the GPU and the HBM memory stacks sit side by side on a silicon interposer, joined by micro-bumps; the interposer sits on C4 bumps on the package substrate, which has BGA balls to the board. The interposer is what lets the GPU talk to its memory fast enough for AI. Click two: the two halves of the process. TSMC builds the top half on the wafer, chip-on-wafer. The bottom half, wafer-on-substrate, is where TSMC outsources to ASE, and that is the volume we model next.')),
         cs('3-2 TSMC CoWoS Variants and ASE’s Full-Process Solutions', K03, 'TSMC CoWoS Variants and ASE’s Full-Process Solutions', '', cowos_variants(), '',
