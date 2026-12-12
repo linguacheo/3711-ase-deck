@@ -763,7 +763,7 @@ def build_sections(chart_slide, divider):
            'Source: TSMC 3DFabric, CoWoS® technology overview (3dfabric.tsmc.com); 3D model redrawn, not to scale.', notes('3-1', 'This is a CoWoS-S package, the format NVIDIA and AMD use for AI accelerators. On screen is the finished package. Click one: the layers come apart. From the top: the GPU and the HBM memory stacks sit side by side on a silicon interposer, joined by micro-bumps; the interposer sits on C4 bumps on the package substrate, which has BGA balls to the board. The interposer is what lets the GPU talk to its memory fast enough for AI. Click two: the two halves of the process. TSMC builds the top half on the wafer, chip-on-wafer. The bottom half, wafer-on-substrate, is where TSMC outsources to ASE, and that is the volume we model next.')),
         cs('3-2 TSMC CoWoS Variants and ASE’s Full-Process Solutions', K03, 'TSMC CoWoS Variants and ASE’s Full-Process Solutions', '', cowos_variants(), '',
            'Sources: TSMC 3DFabric CoWoS®; ASE VIPack™, FOCoS and FOCoS-Bridge. Conceptual schematics; not to scale or identical process equivalence.', notes('3-2')),
-        cs('3-3 Two Business Models of Advanced Packaging', K03, 'Two Business Models of Advanced Packaging', '', business_models(), '',
+        cs('3-3 Two Business Models of Advanced Packaging', K03, 'Two main Business Models of LEAP', '', business_models(), '',
            f'Source: {MODEL_FILE}, Sales-buildup CT97:CT98 (2027E ASP, US$/wafer).', notes('3-3')),
         cs('3-4 Rising CoWoS Output Drives Outsourced WoS Demand', K03, 'Rising CoWoS Output Drives Outsourced WoS Demand',
            'TSMC CoWoS output by back-end processing route ( k wafers)', cowos_routes(),
