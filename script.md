@@ -57,11 +57,11 @@ Our second thesis is that LEAP growth can last. We are confident in this, so let
 
 **English**
 
-First, TSMC. It has said on several earnings calls, including the latest, that back-end capacity is short and it will work more with packaging partners. So we expect outsourcing to continue. Click one: this is the last packaging step for TSMC's AI chips, and ASE already does most of it. Click two: the new player is Xintec. We assume it takes 7 percent in 2028 and 19 percent in 2029, so ASE's share slips to 67 percent. Click three: but the total grows faster than Xintec takes. ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029. ASE may give up some share, but we expect it to keep growing.
+First, TSMC. It has said on several earnings calls, including the latest, that back-end capacity is short and it will work more with packaging partners. So we expect outsourcing to continue. **[Click 1]** This is the last packaging step for TSMC's AI chips, and ASE already does most of it. **[Click 2]** The new player is Xintec. We assume it takes 7 percent in 2028 and 19 percent in 2029, so ASE's share slips to 67 percent. **[Click 3]** But the total grows faster than Xintec takes. ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029. ASE may give up some share, but we expect it to keep growing.
 
 **中文**
 
-先看台積電。它在包括最近一次的多次法說會上說後段產能不足，要擴大和封測廠合作，所以我們預期外包會持續。（點一下）這是台積電 AI 晶片的最後封裝步驟，日月光已經做了大半。（點兩下）新進者是精材。我們假設它 2028 年拿 7%、2029 年拿 19%，日月光占比降到 67%。（點三下）但總量增加得比精材拿走的更多，日月光片數 2028 年仍增約 20%、2029 年增約 6%。占比可能讓出一些，但我們預期日月光會繼續成長。
+先看台積電。它在包括最近一次的多次法說會上說後段產能不足，要擴大和封測廠合作，所以我們預期外包會持續。 **[點 1]** 這是台積電 AI 晶片的最後封裝步驟，日月光已經做了大半。 **[點 2]** 新進者是精材。我們假設它 2028 年拿 7%、2029 年拿 19%，日月光占比降到 67%。 **[點 3]** 但總量增加得比精材拿走的更多，日月光片數 2028 年仍增約 20%、2029 年增約 6%。占比可能讓出一些，但我們預期日月光會繼續成長。
 
 <sub>114 字，約 49 秒</sub>
 
@@ -72,11 +72,11 @@ First, TSMC. It has said on several earnings calls, including the latest, that b
 
 **English**
 
-Second, is full-process demand real? Full-process means ASE does the whole packaging job. We believe the demand is there: ASE guides revenue from about 300 million US dollars this year to over one billion in 2027. We estimate that two server CPUs, AMD's Venice and NVIDIA's Vera, are about two thirds of 2027 volume. Click one: Broadcom, AWS and Marvell make up the rest. This split is an estimate, not confirmed orders, but the direction is clear: ASE is building a growth engine beyond TSMC.
+Second, is full-process demand real? Full-process means ASE does the whole packaging job. We believe the demand is there: ASE guides revenue from about 300 million US dollars this year to over one billion in 2027. We estimate that two server CPUs, AMD's Venice and NVIDIA's Vera, are about two thirds of 2027 volume. **[Click 1]** Broadcom, AWS and Marvell make up the rest. This split is an estimate, not confirmed orders, but the direction is clear: ASE is building a growth engine beyond TSMC.
 
 **中文**
 
-第二，全製程需求是真的嗎？全製程是整段封裝都由日月光做。我們相信需求存在：公司指引營收從今年約 3 億美元，成長到 2027 年逾 10 億。我們估計 AMD Venice 和 NVIDIA Vera 約占 2027 年的三分之二。（點一下）其餘是 Broadcom、AWS 和 Marvell。這是估計，不是已確認的訂單，但方向很清楚：日月光正在建立台積電以外的成長引擎。
+第二，全製程需求是真的嗎？全製程是整段封裝都由日月光做。我們相信需求存在：公司指引營收從今年約 3 億美元，成長到 2027 年逾 10 億。我們估計 AMD Venice 和 NVIDIA Vera 約占 2027 年的三分之二。 **[點 1]** 其餘是 Broadcom、AWS 和 Marvell。這是估計，不是已確認的訂單，但方向很清楚：日月光正在建立台積電以外的成長引擎。
 
 <sub>85 字，約 36 秒</sub>
 
@@ -104,11 +104,11 @@ Our third thesis is that ASE is pulling away from its peers. Three questions: ho
 
 **English**
 
-We saw that ASE earns higher margins than its peers. It is also pulling ahead in size. Click one: this is the global outsourced packaging and testing market. Click two: ASE held about 25 percent through 2025. As LEAP ramps, we expect 36 percent by 2028. Click three: Amkor, the number two, falls from 16 to 10 percent. Click four: most other peers lose share too. Why ASE? It has the capacity, and customers have already qualified it. That is hard to copy quickly, so we expect the lead to widen.
+We saw that ASE earns higher margins than its peers. It is also pulling ahead in size. **[Click 1]** This is the global outsourced packaging and testing market. **[Click 2]** ASE held about 25 percent through 2025. As LEAP ramps, we expect 36 percent by 2028. **[Click 3]** Amkor, the number two, falls from 16 to 10 percent. **[Click 4]** Most other peers lose share too. Why ASE? It has the capacity, and customers have already qualified it. That is hard to copy quickly, so we expect the lead to widen.
 
 **中文**
 
-前面看到日月光毛利比同業高，規模也在拉開。（點一下）這是全球委外封測市場。（點兩下）日月光到 2025 年約 25%，隨 LEAP 放量，我們預期 2028 年到 36%。（點三下）第二名 Amkor 從 16% 降到 10%。（點四下）其他同業多數也下滑。為什麼是日月光？它有產能，也已通過客戶認證。這很難快速複製，所以我們預期差距會再拉大。
+前面看到日月光毛利比同業高，規模也在拉開。 **[點 1]** 這是全球委外封測市場。 **[點 2]** 日月光到 2025 年約 25%，隨 LEAP 放量，我們預期 2028 年到 36%。 **[點 3]** 第二名 Amkor 從 16% 降到 10%。 **[點 4]** 其他同業多數也下滑。為什麼是日月光？它有產能，也已通過客戶認證。這很難快速複製，所以我們預期差距會再拉大。
 
 <sub>91 字，約 39 秒</sub>
 
@@ -119,11 +119,11 @@ We saw that ASE earns higher margins than its peers. It is also pulling ahead in
 
 **English**
 
-So who could take this business from ASE? We check its five largest rivals. Click one: Huatian makes nearly two thirds of its sales in China. Click two: a domestic player, so it is out. Click three: JCET has 2.5D, the packaging AI chips use, but discloses no TSMC link, and its growth is domestic. Click four: different customers. Click five: TFME packages for AMD, but discloses no 2.5D. Click six: a different product. Click seven: Powertech is about half memory, and its panel-level packaging only targets volume from 2027. Click eight: a different track. Click nine: that leaves Amkor, a TSMC partner with eleven 2.5D customers and a US plant from 2028. Click ten: so we see one serious rival for ASE's AI work, not five.
+So who could take this business from ASE? We check its five largest rivals. **[Click 1]** Huatian makes nearly two thirds of its sales in China. **[Click 2]** A domestic player, so it is out. **[Click 3]** JCET has 2.5D, the packaging AI chips use, but discloses no TSMC link, and its growth is domestic. **[Click 4]** Different customers. **[Click 5]** TFME packages for AMD, but discloses no 2.5D. **[Click 6]** A different product. **[Click 7]** Powertech is about half memory, and its panel-level packaging only targets volume from 2027. **[Click 8]** A different track. **[Click 9]** That leaves Amkor, a TSMC partner with eleven 2.5D customers and a US plant from 2028. **[Click 10]** So we see one serious rival for ASE's AI work, not five.
 
 **中文**
 
-誰能搶走這門生意？我們檢查五大對手。（點一下）華天近三分之二營收在中國。（點兩下）內需型，排除。（點三下）長電有 AI 晶片用的 2.5D，但沒揭露和台積電合作，成長也在本土。（點四下）客戶不同。（點五下）通富替 AMD 封裝，但沒揭露 2.5D。（點六下）產品不同。（點七下）力成約一半是記憶體，面板級封裝 2027 年才打算量產。（點八下）路線不同。（點九下）剩下 Amkor：台積電夥伴，2.5D 有 11 家客戶，美國廠 2028 年投產。（點十下）所以 AI 業務上，我們認為認真的對手只有一家，不是五家。
+誰能搶走這門生意？我們檢查五大對手。 **[點 1]** 華天近三分之二營收在中國。 **[點 2]** 內需型，排除。 **[點 3]** 長電有 AI 晶片用的 2.5D，但沒揭露和台積電合作，成長也在本土。 **[點 4]** 客戶不同。 **[點 5]** 通富替 AMD 封裝，但沒揭露 2.5D。 **[點 6]** 產品不同。 **[點 7]** 力成約一半是記憶體，面板級封裝 2027 年才打算量產。 **[點 8]** 路線不同。 **[點 9]** 剩下 Amkor：台積電夥伴，2.5D 有 11 家客戶，美國廠 2028 年投產。 **[點 10]** 所以 AI 業務上，我們認為認真的對手只有一家，不是五家。
 
 <sub>127 字，約 54 秒</sub>
 
@@ -134,11 +134,11 @@ So who could take this business from ASE? We check its five largest rivals. Clic
 
 **English**
 
-When could these threats hit? Click one: Xintec is already in our numbers. Click two: SoIC, TSMC's 3D stacking, keeps more work inside TSMC. But today it is used together with CoWoS, so we see it as a post-2030 issue. Click three: a data-centre slowdown would hit full-process and mainstream work first; the Risk section covers the price impact. Click four: the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. That is not in our numbers, and it targets full-process, where we are above guidance. We take it seriously, but capacity still has to be filled, and ASE starts ahead. That is why we remain confident in ASE. Next, governance.
+When could these threats hit? **[Click 1]** Xintec is already in our numbers. **[Click 2]** SoIC, TSMC's 3D stacking, keeps more work inside TSMC. But today it is used together with CoWoS, so we see it as a post-2030 issue. **[Click 3]** A data-centre slowdown would hit full-process and mainstream work first; the Risk section covers the price impact. **[Click 4]** The one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. That is not in our numbers, and it targets full-process, where we are above guidance. We take it seriously, but capacity still has to be filled, and ASE starts ahead. That is why we remain confident in ASE. Next, governance.
 
 **中文**
 
-這些威脅何時會來？（點一下）精材已在我們的數字裡。（點兩下）台積電的 3D 堆疊 SoIC 會把更多工作留在自己手上，但目前仍和 CoWoS 一起用，我們看作 2030 年後的議題。（點三下）資料中心放緩會先影響全製程和主流封測，價格影響在風險段說明。（點四下）我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。這不在我們的數字裡，而且搶的是全製程，正是我們高於指引的地方。我們認真看待，但產能蓋好還要填滿，而日月光起步領先，所以我們對日月光仍有信心。接下來是公司治理。
+這些威脅何時會來？ **[點 1]** 精材已在我們的數字裡。 **[點 2]** 台積電的 3D 堆疊 SoIC 會把更多工作留在自己手上，但目前仍和 CoWoS 一起用，我們看作 2030 年後的議題。 **[點 3]** 資料中心放緩會先影響全製程和主流封測，價格影響在風險段說明。 **[點 4]** 我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。這不在我們的數字裡，而且搶的是全製程，正是我們高於指引的地方。我們認真看待，但產能蓋好還要填滿，而日月光起步領先，所以我們對日月光仍有信心。接下來是公司治理。
 
 <sub>119 字，約 51 秒</sub>
 
@@ -166,11 +166,11 @@ Governance. Four of the five questions from class are fine; we flag the dividend
 
 **English**
 
-Click one: four of nine directors are Chang family, but three are independent and make up the audit committee, so the board is a watch item. Click two: no material litigation. Click three: the one flag is the dividend.
+**[Click 1]** Four of nine directors are Chang family, but three are independent and make up the audit committee, so the board is a watch item. **[Click 2]** No material litigation. **[Click 3]** The one flag is the dividend.
 
 **中文**
 
-（點一下）9 席董事中 4 席是張家人，但有 3 席獨立董事，審計委員會由他們組成，所以董事會列為「觀察」。（點兩下）沒有重大訴訟。（點三下）唯一的旗標是股利。
+**[點 1]** 9 席董事中 4 席是張家人，但有 3 席獨立董事，審計委員會由他們組成，所以董事會列為「觀察」。 **[點 2]** 沒有重大訴訟。 **[點 3]** 唯一的旗標是股利。
 
 <sub>39 字，約 17 秒</sub>
 
@@ -181,11 +181,11 @@ Click one: four of nine directors are Chang family, but three are independent an
 
 **English**
 
-Click one: navy bars are dividends paid. Click two: the orange line, the payout ratio, has stayed near 70 percent. Click three: teal is free cash flow. Since 2024 it has not covered the dividend, because AI capex takes the cash, so ASE has borrowed and net debt has tripled. Click four: to keep a 70 percent payout it must keep borrowing; without new debt, cash left after 2027 capex supports only about a 2.5 percent payout.
+**[Click 1]** Navy bars are dividends paid. **[Click 2]** The orange line, the payout ratio, has stayed near 70 percent. **[Click 3]** Teal is free cash flow. Since 2024 it has not covered the dividend, because AI capex takes the cash, so ASE has borrowed and net debt has tripled. **[Click 4]** To keep a 70 percent payout it must keep borrowing; without new debt, cash left after 2027 capex supports only about a 2.5 percent payout.
 
 **中文**
 
-（點一下）深藍長條是發放的股利。（點兩下）橘線是配息率，一直維持在約 70%。（點三下）綠色是自由現金流。2024 年起已經不夠發股利，因為 AI 資本支出吃掉了現金，所以日月光借錢發股利，淨負債變成三倍。（點四下）要維持 70% 的配息率就得繼續借錢；如果不借錢，2027 年付完資本支出後的現金只夠發約 2.5%。
+**[點 1]** 深藍長條是發放的股利。 **[點 2]** 橘線是配息率，一直維持在約 70%。 **[點 3]** 綠色是自由現金流。2024 年起已經不夠發股利，因為 AI 資本支出吃掉了現金，所以日月光借錢發股利，淨負債變成三倍。 **[點 4]** 要維持 70% 的配息率就得繼續借錢；如果不借錢，2027 年付完資本支出後的現金只夠發約 2.5%。
 
 <sub>77 字，約 33 秒</sub>
 
@@ -214,11 +214,11 @@ Valuation. EV to invested capital against ROIC gives a 12-month target of 657, 1
 
 **English**
 
-ASE is capital-heavy, so we value it on return on capital. Click one: EV to invested capital is 2.9 times, against a 1.3 median. Click two: but ROIC rose too, from about 10 to 17 percent, and 18 in 2028. Click three: so we use the ratio: a median 15.7 times ROIC, 16.3 today, close to history. No re-rating; the upside comes from higher ROIC. Click four: price to book looks full, but ROE is lifted by debt.
+ASE is capital-heavy, so we value it on return on capital. **[Click 1]** EV to invested capital is 2.9 times, against a 1.3 median. **[Click 2]** But ROIC rose too, from about 10 to 17 percent, and 18 in 2028. **[Click 3]** So we use the ratio: a median 15.7 times ROIC, 16.3 today, close to history. No re-rating; the upside comes from higher ROIC. **[Click 4]** Price to book looks full, but ROE is lifted by debt.
 
 **中文**
 
-日月光是資本密集的公司，所以用資本報酬來估值。（點一下）EV/IC 現在 2.9 倍，中位數是 1.3 倍。（點兩下）但 ROIC 也升了，從約 10% 到 17%，2028 年是 18%。（點三下）所以看比值：中位數是 ROIC 的 15.7 倍，現在 16.3 倍，和歷史接近。不假設倍數上修，上漲空間來自 ROIC 提高。（點四下）P/B 看起來偏滿，但 ROE 被負債墊高。
+日月光是資本密集的公司，所以用資本報酬來估值。 **[點 1]** EV/IC 現在 2.9 倍，中位數是 1.3 倍。 **[點 2]** 但 ROIC 也升了，從約 10% 到 17%，2028 年是 18%。 **[點 3]** 所以看比值：中位數是 ROIC 的 15.7 倍，現在 16.3 倍，和歷史接近。不假設倍數上修，上漲空間來自 ROIC 提高。 **[點 4]** P/B 看起來偏滿，但 ROE 被負債墊高。
 
 <sub>78 字，約 33 秒</sub>
 
@@ -229,11 +229,11 @@ ASE is capital-heavy, so we value it on return on capital. Click one: EV to inve
 
 **English**
 
-ROIC of 18.1 percent times the 15.7 times median gives a target EV to invested capital of 2.85 times. Click one: on 1.3 trillion of invested capital, that is 3.7 trillion of EV. Click two: less 619 billion of net debt, over 4.69 billion shares: 657 dollars.
+ROIC of 18.1 percent times the 15.7 times median gives a target EV to invested capital of 2.85 times. **[Click 1]** On 1.3 trillion of invested capital, that is 3.7 trillion of EV. **[Click 2]** Less 619 billion of net debt, over 4.69 billion shares: 657 dollars.
 
 **中文**
 
-ROIC 18.1% 乘上 15.7 倍中位數，目標 EV/IC 是 2.85 倍。（點一下）投入資本 1.3 兆元，企業價值 3.7 兆元。（點兩下）扣掉 6,190 億元淨負債，除以 46.9 億股：657 元。
+ROIC 18.1% 乘上 15.7 倍中位數，目標 EV/IC 是 2.85 倍。 **[點 1]** 投入資本 1.3 兆元，企業價值 3.7 兆元。 **[點 2]** 扣掉 6,190 億元淨負債，除以 46.9 億股：657 元。
 
 <sub>47 字，約 20 秒</sub>
 
@@ -244,11 +244,11 @@ ROIC 18.1% 乘上 15.7 倍中位數，目標 EV/IC 是 2.85 倍。（點一下�
 
 **English**
 
-The DCF is our cross-check: WACC 8 percent, growth 2 percent. Click one: free cash flow is negative in 2027 on 400 billion of capex, then turns positive. Click two: 83 percent of EV is terminal value, so the DCF is only a cross-check. Click three: it gives 656, in line with 657.
+The DCF is our cross-check: WACC 8 percent, growth 2 percent. **[Click 1]** Free cash flow is negative in 2027 on 400 billion of capex, then turns positive. **[Click 2]** 83 percent of EV is terminal value, so the DCF is only a cross-check. **[Click 3]** It gives 656, in line with 657.
 
 **中文**
 
-DCF 是交叉驗證：WACC 8%、永續成長率 2%。（點一下）2027 年因為 4,000 億元的資本支出，自由現金流是負的，之後轉正。（點兩下）EV 有 83% 是終值，所以 DCF 只當交叉驗證。（點三下）得到 656 元，和 657 元一致。
+DCF 是交叉驗證：WACC 8%、永續成長率 2%。 **[點 1]** 2027 年因為 4,000 億元的資本支出，自由現金流是負的，之後轉正。 **[點 2]** EV 有 83% 是終值，所以 DCF 只當交叉驗證。 **[點 3]** 得到 656 元，和 657 元一致。
 
 <sub>53 字，約 23 秒</sub>
 
@@ -259,11 +259,11 @@ DCF 是交叉驗證：WACC 8%、永續成長率 2%。（點一下）2027 年因�
 
 **English**
 
-EV to invested capital gives 657. Click one: the DCF gives 656, and 587 to 737 with WACC half a point either way, all above 579.
+EV to invested capital gives 657. **[Click 1]** The DCF gives 656, and 587 to 737 with WACC half a point either way, all above 579.
 
 **中文**
 
-EV/IC 得到 657 元。（點一下）DCF 得到 656 元；WACC 上下調 0.5 個百分點是 587 到 737 元，全部高於 579 元。
+EV/IC 得到 657 元。 **[點 1]** DCF 得到 656 元；WACC 上下調 0.5 個百分點是 587 到 737 元，全部高於 579 元。
 
 <sub>26 字，約 11 秒</sub>
 
@@ -291,10 +291,10 @@ EV/IC 得到 657 元。（點一下）DCF 得到 656 元；WACC 上下調 0.5 �
 
 **English**
 
-We stress-test what capacity does not protect, using 2023, the last downturn. Across the top is mainstream ATM growth in 2028; down the side, full-process utilization. Click one: in 2023, ATM revenue fell 15 percent and utilization was about 60 percent. If both repeat, the target falls to about 484, 16 percent below today. Click two: mainstream ATM drives the rating: if it stops growing, we are at HOLD, 590; full-process alone, even at 50 percent, gives 605.
+We stress-test what capacity does not protect, using 2023, the last downturn. Across the top is mainstream ATM growth in 2028; down the side, full-process utilization. **[Click 1]** In 2023, ATM revenue fell 15 percent and utilization was about 60 percent. If both repeat, the target falls to about 484, 16 percent below today. **[Click 2]** Mainstream ATM drives the rating: if it stops growing, we are at HOLD, 590; full-process alone, even at 50 percent, gives 605.
 
 **中文**
 
-我們對產能保護不到的部分做壓力測試，參考上一次衰退 2023 年。橫軸是 2028 年主流 ATM 成長率，縱軸是全製程稼動率。（點一下）2023 年 ATM 營收衰退 15%、稼動率約 60%；兩者同時重演，目標價掉到約 484 元，比現價低 16%。（點兩下）決定評等的是主流 ATM：只要它不再成長，就是持有，590 元；全製程單獨發生，即使稼動率 50%，仍有 605 元。
+我們對產能保護不到的部分做壓力測試，參考上一次衰退 2023 年。橫軸是 2028 年主流 ATM 成長率，縱軸是全製程稼動率。 **[點 1]** 2023 年 ATM 營收衰退 15%、稼動率約 60%；兩者同時重演，目標價掉到約 484 元，比現價低 16%。 **[點 2]** 決定評等的是主流 ATM：只要它不再成長，就是持有，590 元；全製程單獨發生，即使稼動率 50%，仍有 605 元。
 
 <sub>78 字，約 33 秒</sub>
