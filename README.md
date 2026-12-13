@@ -83,7 +83,7 @@ git merge main                # 把別人已合併的最新內容帶進來
 
 ### 小提醒
 
-- **講稿**：直接改 `script_edit.md`（一頁一段，`## data-title` 底下寫 `### 中文標題`、`### English`、`### 中文`，格式見檔頭說明），再執行 `python -I _build/build_deck.py`，投影片的講者備註和 `script.md` 會一起更新。「Click one / two …」的次數要等於該頁的動畫步驟數，對不上時重建會印出提醒。`script.md` 是產生出來的（每頁講稿、各段時間、金額對照），不要手動改。還沒搬進 `script_edit.md` 的頁面，講稿仍在自己段落 build 程式的 notes 裡，中文在 `_build/data/講稿_zh.json`；要搬，照格式在 `script_edit.md` 加一段即可。`script.md` 目前收第 4–7 段；要放自己的段落，在 `_build/make_script.py` 的 `INCLUDE` 加段落編號，講者名字填在 `SPEAKERS`。開 PR 前看一下「數字對照」，同一件事不同頁的數字要一致。
+- **講稿**：直接改 `script_edit.md`（一頁一段，`## data-title` 底下寫 `### 中文標題`、`### English`、`### 中文`，格式見檔頭說明），再執行 `python -I _build/build_deck.py`，投影片的講者備註和 `script.md` 會一起更新。講稿若有「Click one / two …」提示，其次數要等於該頁的動畫步驟數；連續講稿可不標點擊。`script.md` 是產生出來的（每頁講稿、各段時間、金額對照），不要手動改。還沒搬進 `script_edit.md` 的頁面，講稿仍在自己段落 build 程式的 notes 裡，中文在 `_build/data/講稿_zh.json`；要搬，照格式在 `script_edit.md` 加一段即可。`script.md` 目前收第 00–08 段；要放自己的段落，在 `_build/make_script.py` 的 `INCLUDE` 加段落編號，講者名字填在 `SPEAKERS`。開 PR 前看一下「數字對照」，同一件事不同頁的數字要一致。
 - `index.html` 是產生出來的檔案。合併時如果它衝突，先解決 `build_deck.py` 的衝突，再重新執行 build 產生 `index.html`，不要手動修 `index.html`。
 - 每個人只改自己負責段落的程式碼，避免動到別人的函式，衝突會少很多。
 - 不確定時先問，不要用 `git push --force`。
