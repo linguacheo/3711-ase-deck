@@ -554,12 +554,12 @@ def risk_slide(chart_slide):
 def conclusion_slide(chart_slide):
     r = RATING
     up = (r["tp"] / r["price"] - 1) * 100
-    return chart_slide("09 · Back to conclusion", "Back to conclusion", f"BUY, NT${r['tp']:.0f} (+{up:.0f}%): ASE's new capacity earns more than the price implies",
+    return chart_slide("09 · Back to conclusion", "Back to conclusion", f"BUY, NT${r['tp']:.0f} (+{up:.0f}%): LEAP lifts ASE's ROIC above what the price implies",
                        "12-month target price and rating bands (NT$), and the three key points behind the call", conclusion_chart(), "",
                        f"Rating bands: BUY at +10% or more (NT${r['buy']:.0f}), HOLD 0–10%, SELL below today's NT${r['price']:.0f} (TWSE close 4 Dec 2026). "
                        "Key points from sections 03–05; risk from 8-1; dividend from 6-2.",
                        f"Click one: our conclusion: BUY, {r['tp']:.0f}, {up:.0f} percent upside, for three reasons, with one thing to watch. "   # the first cue is dropped on entry (play_first_on_entry)
-                       "Click two: one, LEAP growth: new capacity earns about 18 percent on capital, against 16.4 priced in. "
+                       "Click two: one, LEAP growth: it lifts ASE's ROIC to 18 percent in 2028, against 16.4 priced in. "
                        "Click three: two, LEAP lasts: TSMC keeps outsourcing. "
                        "Click four: three, competitors: ASE's scale and technology add about 11 points of share by 2028. "
                        "Click five: what we watch: mainstream demand, about 484 if 2023 repeats, and a dividend funded with debt.")
