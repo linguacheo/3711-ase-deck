@@ -105,11 +105,11 @@ But who could really challenge ASE in AI? We screen its five largest rivals. Cli
 
 ### English
 
-Next, timing. When could each threat hit, and how would ASE respond? None of them hits before 2028. Click one: Xintec has the smallest impact; the CFO expects little change in market share. Click two: SoIC is TSMC's 3D chip stacking, done inside TSMC. If it replaced CoWoS, less work would be outsourced. But today SoIC chips still go into CoWoS packages, where ASE takes part, so we see it as a post-2030 issue. Click three: among rivals, Amkor matters most; one broker expects it to match ASE's AI capacity by end-2028. But in 2027 ASE has almost twice Amkor's capacity, and it is still expanding. Click four: the biggest risk is demand. But 2027 demand is above ASE's capacity, so a mild slowdown would first absorb the excess, not ASE's volume. Click five: so on competition, Amkor is the one to watch, and ASE remains ahead.
+Next, when could each threat hit, and how would ASE respond? Click one: Xintec has the smallest impact; the CFO expects little change in share. Click two: SoIC is TSMC's in-house 3D stacking. If it replaced CoWoS, less work would be outsourced, but today SoIC chips still go into CoWoS packages, so we see it as a post-2030 issue. Click three: one broker expects Amkor to match ASE's AI capacity by end-2028. But in 2027 ASE has almost twice Amkor's capacity, and it is still expanding. Click four: the biggest risk is demand. But 2027 demand is above ASE's capacity, so a mild slowdown would absorb the excess first. Click five: on competition, Amkor is the one to watch, and ASE remains ahead.
 
 ### 中文
 
-接著看時間。各個威脅什麼時候會發生，日月光又怎麼應對？沒有一個會在 2028 年前發生。（點一下）精材影響最小，財務長預期市占不會有太大變化。（點兩下）SoIC 是台積電的 3D 晶片堆疊，在台積電內部完成。如果它取代 CoWoS，外包的工作就會變少。但目前 SoIC 晶片仍要放進 CoWoS 封裝，日月光仍參與其中，所以我們看作 2030 年後的議題。（點三下）同業裡最重要的是 Amkor，一家券商預期它 2028 年底的 AI 產能會追上日月光。但 2027 年日月光的產能接近 Amkor 的兩倍，而且還在擴。（點四下）最大的風險是需求。不過 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉多出來的需求，而不是日月光的出貨量。（點五下）所以在競爭面，要盯的是 Amkor，而日月光仍然領先。
+接著看各個威脅什麼時候會發生，日月光又怎麼應對？（點一下）精材影響最小，財務長預期市占不會有太大變化。（點兩下）SoIC 是台積電內部的 3D 堆疊。如果它取代 CoWoS，外包的工作會變少；但目前 SoIC 晶片仍要放進 CoWoS 封裝，所以我們看作 2030 年後的議題。（點三下）一家券商預期 Amkor 在 2028 年底的 AI 產能會追上日月光。但 2027 年日月光的產能接近 Amkor 的兩倍，而且還在擴。（點四下）最大的風險是需求。不過 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉多出來的部分。（點五下）在競爭面，要盯的是 Amkor，而日月光仍然領先。
 
 ## 9-2 · Market consensus
 

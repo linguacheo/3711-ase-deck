@@ -18,11 +18,11 @@
 | 02 Company overview | 黃振維 | 6 | 238 | 1.7 分 | 已有講稿 |
 | 03 Investment thesis 1 · LEAP growth | 黃振維 | 9 | 432 | 3.1 分 | 已有講稿 |
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 175 | 1.2 分 | 已有講稿 |
-| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 352 | 2.5 分 | 已有講稿 |
+| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 328 | 2.3 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 225 | 1.6 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 78 | 0.6 分 | 已有講稿 |
-| **已收段落合計** | | **34** | **1713** | **12.2 分** | |
+| **已收段落合計** | | **34** | **1689** | **12.1 分** | |
 
 ## 數字對照
 
@@ -401,13 +401,13 @@ But who could really challenge ASE in AI? We screen its five largest rivals. **[
 
 **English**
 
-Next, timing. When could each threat hit, and how would ASE respond? None of them hits before 2028. **[Click 1]** Xintec has the smallest impact; the CFO expects little change in market share. **[Click 2]** SoIC is TSMC's 3D chip stacking, done inside TSMC. If it replaced CoWoS, less work would be outsourced. But today SoIC chips still go into CoWoS packages, where ASE takes part, so we see it as a post-2030 issue. **[Click 3]** Among rivals, Amkor matters most; one broker expects it to match ASE's AI capacity by end-2028. But in 2027 ASE has almost twice Amkor's capacity, and it is still expanding. **[Click 4]** The biggest risk is demand. But 2027 demand is above ASE's capacity, so a mild slowdown would first absorb the excess, not ASE's volume. **[Click 5]** So on competition, Amkor is the one to watch, and ASE remains ahead.
+Next, when could each threat hit, and how would ASE respond? **[Click 1]** Xintec has the smallest impact; the CFO expects little change in share. **[Click 2]** SoIC is TSMC's in-house 3D stacking. If it replaced CoWoS, less work would be outsourced, but today SoIC chips still go into CoWoS packages, so we see it as a post-2030 issue. **[Click 3]** One broker expects Amkor to match ASE's AI capacity by end-2028. But in 2027 ASE has almost twice Amkor's capacity, and it is still expanding. **[Click 4]** The biggest risk is demand. But 2027 demand is above ASE's capacity, so a mild slowdown would absorb the excess first. **[Click 5]** On competition, Amkor is the one to watch, and ASE remains ahead.
 
 **中文**
 
-接著看時間。各個威脅什麼時候會發生，日月光又怎麼應對？沒有一個會在 2028 年前發生。 **[點 1]** 精材影響最小，財務長預期市占不會有太大變化。 **[點 2]** SoIC 是台積電的 3D 晶片堆疊，在台積電內部完成。如果它取代 CoWoS，外包的工作就會變少。但目前 SoIC 晶片仍要放進 CoWoS 封裝，日月光仍參與其中，所以我們看作 2030 年後的議題。 **[點 3]** 同業裡最重要的是 Amkor，一家券商預期它 2028 年底的 AI 產能會追上日月光。但 2027 年日月光的產能接近 Amkor 的兩倍，而且還在擴。 **[點 4]** 最大的風險是需求。不過 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉多出來的需求，而不是日月光的出貨量。 **[點 5]** 所以在競爭面，要盯的是 Amkor，而日月光仍然領先。
+接著看各個威脅什麼時候會發生，日月光又怎麼應對？ **[點 1]** 精材影響最小，財務長預期市占不會有太大變化。 **[點 2]** SoIC 是台積電內部的 3D 堆疊。如果它取代 CoWoS，外包的工作會變少；但目前 SoIC 晶片仍要放進 CoWoS 封裝，所以我們看作 2030 年後的議題。 **[點 3]** 一家券商預期 Amkor 在 2028 年底的 AI 產能會追上日月光。但 2027 年日月光的產能接近 Amkor 的兩倍，而且還在擴。 **[點 4]** 最大的風險是需求。不過 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉多出來的部分。 **[點 5]** 在競爭面，要盯的是 Amkor，而日月光仍然領先。
 
-<sub>147 字，約 63 秒</sub>
+<sub>123 字，約 53 秒</sub>
 
 ### 06 · Governance（講者：黃杉彬）
 
