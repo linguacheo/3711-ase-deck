@@ -101,15 +101,15 @@ So ASE is ahead overall. But who could really challenge it in AI? We check its f
 
 ### 中文標題
 
-精材已在我們的數字裡；Amkor 才是全製程預估真正的考驗
+2028 年前沒有威脅會發生；面對 Amkor，日月光靠產能維持領先
 
 ### English
 
-Beyond rivals, when could each threat hit, and how hard? Nothing here bites before 2028. Click one: Xintec is already in our numbers. Click two: TSMC's 3D stacking, SoIC, is still used with CoWoS today, so we see it as a post-2030 issue, beyond our valuation year. Click three: on competition, the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. That is not in our numbers, and it targets full-process, where we are above guidance. Click four: the biggest hit would come from demand. A data-centre slowdown would hit full-process and mainstream work first; we size it in the Risk section. Click five: we take these seriously, but ASE starts ahead, with almost twice Amkor's capacity at end-2027, so we remain confident.
+Beyond rivals, when could each threat hit, how hard, and how does ASE respond? Nothing here hits before 2028. Click one: Xintec. ASE keeps adding capacity, and the CFO says Xintec will not move market share much. Click two: TSMC's 3D stacking, SoIC. Those chips still go into CoWoS packages, so they still need the on-substrate step ASE does. We see it as a post-2030 issue. Click three: on competition, the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028, and it targets full-process, where we are above guidance. ASE's answer is to stay ahead: almost twice Amkor's capacity at end-2027, and still building. Click four: the biggest hit would come from demand. Today, 2027 demand is above ASE's capacity, so a mild slowdown would first eat that gap; we size a deeper one in the Risk section. Click five: so Amkor is the one to watch, but ASE starts ahead. We remain confident.
 
 ### 中文
 
-除了同業，各個威脅什麼時候會發生、影響多大？這張圖上，沒有任何威脅會在 2028 年前發生。（點一下）精材已在我們的數字裡。（點兩下）台積電的 3D 堆疊 SoIC 目前仍和 CoWoS 一起用，我們看作 2030 年後的議題，超出評價年度。（點三下）競爭面我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。這不在我們的數字裡，而且搶的是全製程，正是我們高於指引的地方。（點四下）影響最大的是需求。資料中心放緩會先影響全製程和主流封測，影響多少在 Risk 段落說明。（點五下）我們認真看待，但日月光起步領先，2027 年底產能接近 Amkor 的兩倍，所以我們仍有信心。
+除了同業，各個威脅什麼時候會發生、影響多大，日月光又怎麼應對？這張圖上，沒有任何威脅會在 2028 年前發生。（點一下）精材：日月光持續擴產，財務長也說精材不太會改變市占。（點兩下）台積電的 3D 堆疊 SoIC：這些晶片仍要放進 CoWoS 封裝，還是需要日月光做的基板段。我們看作 2030 年後的議題。（點三下）競爭面我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上，而且搶的是全製程，正是我們高於指引的地方。日月光的做法是維持領先：2027 年底產能接近 Amkor 的兩倍，而且還在擴。（點四下）影響最大的是需求。2027 年需求仍高於日月光的產能，溫和放緩會先吃掉這個缺口；更大的下修在 Risk 段落說明。（點五下）所以要盯的是 Amkor，但日月光起步領先，我們仍有信心。
 
 ## 9-2 · Market consensus
 
