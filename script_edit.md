@@ -124,3 +124,241 @@ Click one: all three brokers that updated after the third-quarter results say bu
 ### 中文
 
 （點一下）第三季法說後更新的三家券商都給買進，目標價 820 到 900 元。（點兩下）我們 2027 年 EPS 33.0 元，和券商的 34.6 元接近，所以差距在方法：券商用獲利乘 24 到 25 倍，我們看的是資本報酬。謝謝。
+
+## 00 · Cover
+
+### 中文標題
+
+### English
+
+Today, we would like to recommend ASE Technology Holding as our stock pick.
+
+### 中文
+
+## 01 · Conclusion
+
+### 中文標題
+
+### English
+
+We rate ASE a Buy, with a current price of NT$579, a target price of NT$657, and a 13% upside.
+
+Our investment thesis is based on three key drivers.
+
+First, LEAP growth lifts earnings and ATM margins.
+
+Second, TSMC outsourcing sustains LEAP demand.
+
+Third, ASE's scale and technology widen its lead over peers.
+
+Supported by these drivers, we expect revenue, EPS, gross margin, and ROE to continue improving through 2028.
+
+### 中文
+
+## 02 · Company overview
+
+### 中文標題
+
+### English
+
+Before discussing these investment drivers, let's take a quick look at ASE's business.
+
+### 中文
+
+## 2-1 ASE in the Semiconductor Value Chain
+
+### 中文標題
+
+### English
+
+ASE operates in the back end of the semiconductor value chain, focusing on two main services: packaging and testing.
+
+Packaging integrates, connects, and protects chips, while testing ensures their functionality, performance, and reliability.
+
+### 中文
+
+## 2-2 Group Structure and Profit Drivers
+
+### 中文標題
+
+### English
+
+Moving on to its business structure, ASE has two main segments: ATM, or Assembly, Testing and Materials, and EMS, or Electronics Manufacturing Services.
+
+ATM has a much higher gross margin than EMS.
+
+By 2028, we expect ATM to account for around 75% of total revenue and over 90% of total gross profit.
+
+### 中文
+
+## 2-3 Breakdown of ATM & LEAP Mix Shift
+
+### 中文標題
+
+### English
+
+Looking more closely at ATM, it can be divided into LEAP and Non-LEAP.
+
+LEAP stands for Leading-Edge Advanced Packaging and Testing, including WoS, Full Process, and related testing.
+
+Non-LEAP includes mainstream packaging and testing, such as FC, FCBGA, Wire Bonding, and QFN.
+
+As shown on the right, a rising share of higher-margin LEAP should further improve ATM margins.
+
+### 中文
+
+## 2-4 Business Model & Value Creation
+
+### 中文標題
+
+### English
+
+So, how does ASE create value for its customers?
+
+Fabless companies, foundries, and IDMs outsource packaging and testing to ASE, which charges service fees.
+
+ASE's technical expertise allows customers to focus on their core businesses while providing greater capital efficiency and capacity flexibility.
+
+### 中文
+
+## 2-5 What Determines Service Revenue?
+
+### 中文標題
+
+### English
+
+Revenue is driven by two key factors: volume and pricing.
+
+Packaging volume depends on demand, capacity, and utilization, while testing also depends on chip shipments, test time, and frequency.
+
+Pricing reflects service complexity, equipment, and market supply and demand.
+
+### 中文
+
+## 03 · Investment thesis 1 · LEAP growth
+
+### 中文標題
+
+### English
+
+Now, let's move on to our first investment thesis: LEAP growth drives earnings and ATM margin expansion.
+
+### 中文
+
+## 3-1 CoWoS package in 3D
+
+### 中文標題
+
+### English
+
+As AI chips become more complex, chip design is shifting from single-chip to multi-chip integration, making advanced packaging increasingly important.
+
+CoWoS integrates GPUs and HBM, providing high memory bandwidth and high-density interconnects.
+
+As shown here, CoWoS consists of two main stages: CoW and WoS.
+
+The blue box highlights WoS, the main CoWoS process TSMC outsources to ASE.
+
+### 中文
+
+## 3-2 TSMC CoWoS Variants and ASE’s Full-Process Solutions
+
+### 中文標題
+
+### English
+
+CoWoS comes in three main types: S, R, and L, which mainly differ in their interposer structures.
+
+ASE also offers comparable packaging solutions, including 2.5D IC, FOCoS, and FOCoS-Bridge.
+
+### 中文
+
+## 3-3 Two Business Models of Advanced Packaging
+
+### 中文標題
+
+### English
+
+This brings us to the two main business models of LEAP.
+
+The first is WoS outsourcing, where TSMC outsources the WoS process to ASE.
+
+The second is Full Process, where IC designers directly engage ASE for both CoW and WoS.
+
+Because Full Process covers a broader service scope, it has a significantly higher ASP.
+
+### 中文
+
+## 3-4 Rising CoWoS Output Drives Outsourced WoS Demand
+
+### 中文標題
+
+### English
+
+Let's first look at WoS outsourcing.
+
+Given limited capital and capacity, we believe TSMC prioritizes wafer fabrication and higher-value CoW processes, creating more WoS outsourcing opportunities.
+
+As shown in the chart, we expect outsourced WoS demand to more than double in 2027 and continue growing through 2029.
+
+### 中文
+
+## 3-5 Non-TSMC Demand Creates a Full-Process Opportunity
+
+### 中文標題
+
+### English
+
+Beyond WoS outsourcing, Full Process represents another growth opportunity.
+
+We believe TSMC prioritizes wafer fabrication because of its higher profitability.
+
+As overall CoWoS demand grows beyond TSMC's own capacity, other packaging providers have an opportunity to capture this demand.
+
+This creates a growing market opportunity for ASE's Full Process business.
+
+### 中文
+
+## 3-6 Two Growth Engines Drive ASE's LEAP Revenue Expansion
+
+### 中文標題
+
+### English
+
+So, how do these opportunities translate into revenue growth?
+
+By 2028, we expect WoS and Full Process volumes to reach 2.6 and 4.8 times their 2026 levels, respectively.
+
+WoS will remain the main growth driver in 2027, while Full Process will ramp up significantly in 2028.
+
+Driven by both volume and pricing, we expect combined revenue to more than triple in just two years.
+
+### 中文
+
+## 3-7 ASE ATM Gross Margin Breaks Above 30%
+
+### 中文標題
+
+### English
+
+More importantly, this revenue growth also supports margin expansion.
+
+ASE has historically maintained higher margins than its peers, supported by economies of scale, technology, and pricing power.
+
+Its ATM gross margin has steadily improved throughout 2026, breaking through the 30% ceiling in the third quarter.
+
+As WoS and Full Process account for a larger share of revenue, we expect 30% to become the new floor for ATM gross margins, in line with management's guidance.
+
+### 中文
+
+## 3-8 Strong Cash Generation Supports Capacity Expansion
+
+### 中文標題
+
+### English
+
+Finally, strong operating cash flow supports ASE's capacity expansion.
+
+Although high capital expenditure puts pressure on free cash flow in 2026 and 2027, we expect it to turn positive in 2028, supported by strong earnings growth and operating cash flow.
+
+### 中文

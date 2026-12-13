@@ -2,7 +2,7 @@
 
 這份檔案由 `_build/make_script.py` 從 `index.html` 的講者備註產生，每次執行 `python -I _build/build_deck.py` 都會一起更新。
 要改講稿，直接改 `script_edit.md`（格式見檔頭說明），重建後再提交。還沒搬進 `script_edit.md` 的頁面，講稿仍在 build 程式的 notes 裡（`build_deck.py`、`company_economics.py`、`gov_val.py`）。
-目前收錄的段落：04、05、06、07、08。要把自己的段落放進來，在 `_build/make_script.py` 的 `INCLUDE` 加上段落編號，講者名字填在 `SPEAKERS`。
+目前收錄的段落：00、01、02、03、04、05、06、07、08。要把自己的段落放進來，在 `_build/make_script.py` 的 `INCLUDE` 加上段落編號，講者名字填在 `SPEAKERS`。
 頁碼是整份簡報的頁碼。
 
 中文對照：`script_edit.md` 裡的頁面，中英文寫在同一段。其他頁面的中文寫在 `_build/data/講稿_zh.json`，以投影片的 data-title 對應（就是每頁粗體「第 N 頁 · 」後面那串）；那些頁的英文改了，會標「中文需更新」，改好中文後，把那一頁的 `en` 欄位刪掉，重建時會重新記錄。
@@ -13,12 +13,16 @@
 
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
+| 00 Cover | 黃振維 | 1 | 13 | 0.1 分 | 已有講稿 |
+| 01 Conclusion | 黃振維 | 1 | 70 | 0.5 分 | 已有講稿 |
+| 02 Company overview | 黃振維 | 6 | 238 | 1.7 分 | 已有講稿 |
+| 03 Investment thesis 1 · LEAP growth | 黃振維 | 9 | 432 | 3.1 分 | 已有講稿 |
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 185 | 1.3 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 357 | 2.5 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 225 | 1.6 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 78 | 0.6 分 | 已有講稿 |
-| **已收段落合計** | | **17** | **975** | **7.0 分** | |
+| **已收段落合計** | | **34** | **1728** | **12.3 分** | |
 
 ## 數字對照
 
@@ -27,11 +31,274 @@
 | 數字 | 頁 |
 |---|---|
 | NT$484 | 34 |
-| NT$579 | 32 |
+| NT$579 | 2, 32 |
 | NT$656 | 31, 32 |
-| NT$657 | 28, 30, 31, 32 |
+| NT$657 | 2, 28, 30, 31, 32 |
 
 ## 逐頁講稿
+
+### 00 · Cover（講者：黃振維）
+
+**第 1 頁 · 00 · Cover**
+
+> 標題：  
+> 中文：（待補）
+
+**English**
+
+Today, we would like to recommend ASE Technology Holding as our stock pick.
+
+**中文**
+
+（中文待補）
+
+<sub>13 字，約 6 秒</sub>
+
+### 01 · Conclusion（講者：黃振維）
+
+**第 2 頁 · 01 · Conclusion**
+
+> 標題：ASE Technology (3711 TT)  
+> 中文：（待補）
+
+**English**
+
+We rate ASE a Buy, with a current price of NT$579, a target price of NT$657, and a 13% upside. Our investment thesis is based on three key drivers. First, LEAP growth lifts earnings and ATM margins. Second, TSMC outsourcing sustains LEAP demand. Third, ASE's scale and technology widen its lead over peers. Supported by these drivers, we expect revenue, EPS, gross margin, and ROE to continue improving through 2028.
+
+**中文**
+
+（中文待補）
+
+<sub>70 字，約 30 秒</sub>
+
+### 02 · Company overview（講者：黃振維）
+
+**第 3 頁 · 02 · Company overview**
+
+> 標題：Company Overview  
+> 中文：（待補）
+
+**English**
+
+Before discussing these investment drivers, let's take a quick look at ASE's business.
+
+**中文**
+
+（中文待補）
+
+<sub>13 字，約 6 秒</sub>
+
+**第 4 頁 · 2-1 ASE in the Semiconductor Value Chain**
+
+> 標題：ASE in the Semiconductor Value Chain  
+> 中文：（待補）
+
+**English**
+
+ASE operates in the back end of the semiconductor value chain, focusing on two main services: packaging and testing. Packaging integrates, connects, and protects chips, while testing ensures their functionality, performance, and reliability.
+
+**中文**
+
+（中文待補）
+
+<sub>33 字，約 14 秒</sub>
+
+**第 5 頁 · 2-2 Group Structure and Profit Drivers**
+
+> 標題：Group Structure and Profit Drivers  
+> 中文：（待補）
+
+**English**
+
+Moving on to its business structure, ASE has two main segments: ATM, or Assembly, Testing and Materials, and EMS, or Electronics Manufacturing Services. ATM has a much higher gross margin than EMS. By 2028, we expect ATM to account for around 75% of total revenue and over 90% of total gross profit.
+
+**中文**
+
+（中文待補）
+
+<sub>52 字，約 22 秒</sub>
+
+**第 6 頁 · 2-3 Breakdown of ATM & LEAP Mix Shift**
+
+> 標題：Breakdown of ATM & LEAP Mix Shift  
+> 中文：（待補）
+
+**English**
+
+Looking more closely at ATM, it can be divided into LEAP and Non-LEAP. LEAP stands for Leading-Edge Advanced Packaging and Testing, including WoS, Full Process, and related testing. Non-LEAP includes mainstream packaging and testing, such as FC, FCBGA, Wire Bonding, and QFN. As shown on the right, a rising share of higher-margin LEAP should further improve ATM margins.
+
+**中文**
+
+（中文待補）
+
+<sub>58 字，約 25 秒</sub>
+
+**第 7 頁 · 2-4 Business Model & Value Creation**
+
+> 標題：Business Model & Value Creation  
+> 中文：（待補）
+
+**English**
+
+So, how does ASE create value for its customers? Fabless companies, foundries, and IDMs outsource packaging and testing to ASE, which charges service fees. ASE's technical expertise allows customers to focus on their core businesses while providing greater capital efficiency and capacity flexibility.
+
+**中文**
+
+（中文待補）
+
+<sub>43 字，約 18 秒</sub>
+
+**第 8 頁 · 2-5 What Determines Service Revenue?**
+
+> 標題：What Determines Service Revenue?  
+> 中文：（待補）
+
+**English**
+
+Revenue is driven by two key factors: volume and pricing. Packaging volume depends on demand, capacity, and utilization, while testing also depends on chip shipments, test time, and frequency. Pricing reflects service complexity, equipment, and market supply and demand.
+
+**中文**
+
+（中文待補）
+
+<sub>39 字，約 17 秒</sub>
+
+### 03 · Investment thesis 1 · LEAP growth（講者：黃振維）
+
+**第 9 頁 · 03 · Investment thesis 1 · LEAP growth**
+
+> 標題：LEAP drives ASE's earnings growth  
+> 中文：（待補）
+
+**English**
+
+Now, let's move on to our first investment thesis: LEAP growth drives earnings and ATM margin expansion.
+
+**中文**
+
+（中文待補）
+
+<sub>17 字，約 7 秒</sub>
+
+**第 10 頁 · 3-1 CoWoS package in 3D**
+
+> 標題：CoWoS  
+> 中文：（待補）
+
+**English**
+
+As AI chips become more complex, chip design is shifting from single-chip to multi-chip integration, making advanced packaging increasingly important. CoWoS integrates GPUs and HBM, providing high memory bandwidth and high-density interconnects. As shown here, CoWoS consists of two main stages: CoW and WoS. The blue box highlights WoS, the main CoWoS process TSMC outsources to ASE.
+
+**中文**
+
+（中文待補）
+
+<sub>57 字，約 24 秒</sub>
+
+**第 11 頁 · 3-2 TSMC CoWoS Variants and ASE’s Full-Process Solutions**
+
+> 標題：TSMC CoWoS Variants and ASE’s Full-Process Solutions  
+> 中文：（待補）
+
+**English**
+
+CoWoS comes in three main types: S, R, and L, which mainly differ in their interposer structures. ASE also offers comparable packaging solutions, including 2.5D IC, FOCoS, and FOCoS-Bridge.
+
+**中文**
+
+（中文待補）
+
+<sub>29 字，約 12 秒</sub>
+
+**第 12 頁 · 3-3 Two Business Models of Advanced Packaging**
+
+> 標題：Two main Business Models of LEAP  
+> 中文：（待補）
+
+**English**
+
+This brings us to the two main business models of LEAP. The first is WoS outsourcing, where TSMC outsources the WoS process to ASE. The second is Full Process, where IC designers directly engage ASE for both CoW and WoS. Because Full Process covers a broader service scope, it has a significantly higher ASP.
+
+**中文**
+
+（中文待補）
+
+<sub>54 字，約 23 秒</sub>
+
+**第 13 頁 · 3-4 Rising CoWoS Output Drives Outsourced WoS Demand**
+
+> 標題：Rising CoWoS Output Drives Outsourced WoS Demand  
+> 中文：（待補）
+
+**English**
+
+Let's first look at WoS outsourcing. Given limited capital and capacity, we believe TSMC prioritizes wafer fabrication and higher-value CoW processes, creating more WoS outsourcing opportunities. As shown in the chart, we expect outsourced WoS demand to more than double in 2027 and continue growing through 2029.
+
+**中文**
+
+（中文待補）
+
+<sub>47 字，約 20 秒</sub>
+
+**第 14 頁 · 3-5 Non-TSMC Demand Creates a Full-Process Opportunity**
+
+> 標題：Non-TSMC Demand Creates a Full-Process Opportunity  
+> 中文：（待補）
+
+**English**
+
+Beyond WoS outsourcing, Full Process represents another growth opportunity. We believe TSMC prioritizes wafer fabrication because of its higher profitability. As overall CoWoS demand grows beyond TSMC's own capacity, other packaging providers have an opportunity to capture this demand. This creates a growing market opportunity for ASE's Full Process business.
+
+**中文**
+
+（中文待補）
+
+<sub>50 字，約 21 秒</sub>
+
+**第 15 頁 · 3-6 Two Growth Engines Drive ASE's LEAP Revenue Expansion**
+
+> 標題：Two Growth Engines Drive ASE's LEAP Revenue Expansion  
+> 中文：（待補）
+
+**English**
+
+So, how do these opportunities translate into revenue growth? By 2028, we expect WoS and Full Process volumes to reach 2.6 and 4.8 times their 2026 levels, respectively. WoS will remain the main growth driver in 2027, while Full Process will ramp up significantly in 2028. Driven by both volume and pricing, we expect combined revenue to more than triple in just two years.
+
+**中文**
+
+（中文待補）
+
+<sub>64 字，約 27 秒</sub>
+
+**第 16 頁 · 3-7 ASE ATM Gross Margin Breaks Above 30%**
+
+> 標題：ASE ATM Gross Margin Breaks Above 30%  
+> 中文：（待補）
+
+**English**
+
+More importantly, this revenue growth also supports margin expansion. ASE has historically maintained higher margins than its peers, supported by economies of scale, technology, and pricing power. Its ATM gross margin has steadily improved throughout 2026, breaking through the 30% ceiling in the third quarter. As WoS and Full Process account for a larger share of revenue, we expect 30% to become the new floor for ATM gross margins, in line with management's guidance.
+
+**中文**
+
+（中文待補）
+
+<sub>74 字，約 32 秒</sub>
+
+**第 17 頁 · 3-8 Strong Cash Generation Supports Capacity Expansion**
+
+> 標題：Strong Cash Generation Supports Capacity Expansion  
+> 中文：（待補）
+
+**English**
+
+Finally, strong operating cash flow supports ASE's capacity expansion. Although high capital expenditure puts pressure on free cash flow in 2026 and 2027, we expect it to turn positive in 2028, supported by strong earnings growth and operating cash flow.
+
+**中文**
+
+（中文待補）
+
+<sub>40 字，約 17 秒</sub>
 
 ### 04 · Investment thesis 2 · LEAP sustainability（講者：林冠丞）
 

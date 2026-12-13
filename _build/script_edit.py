@@ -86,7 +86,9 @@ def apply(page, edits=None):
         e = edits[label]
         steps = max([int(x) for x in STEP_RE.findall(body)] or [0])
         n_en, n_zh = clicks(e["en"], e["zh"])
-        if n_en != steps:
+        # A continuous script may intentionally leave click timing to the presenter.
+        # When cues are present, still check that their count matches the slide.
+        if n_en and n_en != steps:
             print(f"script_edit.md · {label}: English says {n_en} click(s), the slide has {steps} animation step(s)")
         if e["zh"] and n_zh != n_en:
             print(f"script_edit.md · {label}: 中文寫了 {n_zh} 次點擊，英文是 {n_en} 次")
