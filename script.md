@@ -17,12 +17,12 @@
 | 01 Conclusion | 黃振維 | 1 | 70 | 0.5 分 | 已有講稿 |
 | 02 Company overview | 黃振維 | 6 | 238 | 1.7 分 | 已有講稿 |
 | 03 Investment thesis 1 · LEAP growth | 黃振維 | 9 | 432 | 3.1 分 | 已有講稿 |
-| 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 172 | 1.2 分 | 已有講稿 |
+| 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 175 | 1.2 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 352 | 2.5 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 225 | 1.6 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 78 | 0.6 分 | 已有講稿 |
-| **已收段落合計** | | **34** | **1710** | **12.2 分** | |
+| **已收段落合計** | | **34** | **1713** | **12.2 分** | |
 
 ## 數字對照
 
@@ -324,13 +324,13 @@ Our second thesis is that LEAP growth can last. The bear case has two concerns: 
 
 **English**
 
-First, TSMC and Xintec. **[Click 1]** ASE already handles most of TSMC's CoWoS back-end work: 65 percent in 2026 and 79 percent in 2027. **[Click 2]** We assume Xintec reaches about 19 percent by 2029, so ASE's share slips to 67 percent. **[Click 3]** But total volume grows faster than Xintec's gain, so ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029. ASE gives up share, not volume.
+First, TSMC and Xintec. **[Click 1]** ASE already handles most of TSMC's CoWoS back-end work: 65 percent in 2026 and 79 percent in 2027. **[Click 2]** We assume Xintec reaches about 19 percent by 2029, so ASE's share slips to 67 percent. **[Click 3]** But TSMC's total CoWoS volume keeps growing, so ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029. In short, ASE's share shrinks, but its volume keeps growing.
 
 **中文**
 
-先看台積電和精材。 **[點 1]** 台積電 CoWoS 的後段，日月光已經做了大半：2026 年 65%、2027 年 79%。 **[點 2]** 我們假設精材到 2029 年拿到約 19%，日月光占比降到 67%。 **[點 3]** 但總量成長得比精材拿走的更快，日月光片數 2028 年仍增約 20%、2029 年增約 6%。日月光讓出的是占比，不是片數。
+先看台積電和精材。 **[點 1]** 台積電 CoWoS 的後段，日月光已經做了大半：2026 年 65%、2027 年 79%。 **[點 2]** 我們假設精材到 2029 年拿到約 19%，日月光占比降到 67%。 **[點 3]** 但台積電 CoWoS 總量持續成長，所以日月光片數 2028 年仍增約 20%、2029 年增約 6%。簡單說，日月光占比下降，但片數持續成長。
 
-<sub>73 字，約 31 秒</sub>
+<sub>76 字，約 33 秒</sub>
 
 **第 20 頁 · 4-2 Full-process customers**
 
