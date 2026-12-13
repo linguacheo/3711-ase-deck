@@ -17,12 +17,12 @@
 | 01 Conclusion | 黃振維 | 1 | 70 | 0.5 分 | 已有講稿 |
 | 02 Company overview | 黃振維 | 6 | 238 | 1.7 分 | 已有講稿 |
 | 03 Investment thesis 1 · LEAP growth | 黃振維 | 9 | 432 | 3.1 分 | 已有講稿 |
-| 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 167 | 1.2 分 | 已有講稿 |
-| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 296 | 2.1 分 | 已有講稿 |
+| 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 172 | 1.2 分 | 已有講稿 |
+| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 329 | 2.4 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 225 | 1.6 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 78 | 0.6 分 | 已有講稿 |
-| **已收段落合計** | | **34** | **1649** | **11.8 分** | |
+| **已收段落合計** | | **34** | **1687** | **12.1 分** | |
 
 ## 數字對照
 
@@ -309,13 +309,13 @@ Finally, strong operating cash flow supports ASE's capacity expansion. Although 
 
 **English**
 
-Our second thesis is that LEAP growth can last. Bears worry that TSMC shifts work to its affiliate Xintec, and that full-process demand falls short. We think both are manageable.
+Our second thesis is that LEAP growth can last. The bear case has two concerns: that TSMC shifts work to its affiliate Xintec, and that full-process demand falls short. We think both are manageable.
 
 **中文**
 
-第二個論點是 LEAP 成長能持續。看空的人擔心台積電把工作轉給旗下的精材，以及全製程需求不如預期。我們認為兩者都在可控範圍內。
+第二個論點是 LEAP 成長能持續。看空的觀點有兩個擔心：台積電把工作轉給旗下的精材，以及全製程需求不如預期。我們認為兩者都在可控範圍內。
 
-<sub>30 字，約 13 秒</sub>
+<sub>34 字，約 15 秒</sub>
 
 **第 19 頁 · 4-1 Xintec**
 
@@ -324,13 +324,13 @@ Our second thesis is that LEAP growth can last. Bears worry that TSMC shifts wor
 
 **English**
 
-First, TSMC and Xintec. **[Click 1]** ASE already does most of this back-end work: 65 percent in 2026 and 79 percent in 2027. **[Click 2]** We assume Xintec reaches about 19 percent by 2029, so ASE's share slips to 67 percent. **[Click 3]** But the total grows faster than Xintec takes. ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029. ASE gives up share, not volume.
+First, TSMC and Xintec. **[Click 1]** ASE already handles most of TSMC's CoWoS back-end work: 65 percent in 2026 and 79 percent in 2027. **[Click 2]** We assume Xintec reaches about 19 percent by 2029, so ASE's share slips to 67 percent. **[Click 3]** But total volume grows faster than Xintec's gain, so ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029. ASE gives up share, not volume.
 
 **中文**
 
-先看台積電和精材。 **[點 1]** 這段後段製程，日月光已經做了大半：2026 年 65%、2027 年 79%。 **[點 2]** 我們假設精材到 2029 年拿到約 19%，日月光占比降到 67%。 **[點 3]** 但總量增加得比精材拿走的更多，日月光片數 2028 年仍增約 20%、2029 年增約 6%。日月光讓出的是占比，不是片數。
+先看台積電和精材。 **[點 1]** 台積電 CoWoS 的後段，日月光已經做了大半：2026 年 65%、2027 年 79%。 **[點 2]** 我們假設精材到 2029 年拿到約 19%，日月光占比降到 67%。 **[點 3]** 但總量成長得比精材拿走的更快，日月光片數 2028 年仍增約 20%、2029 年增約 6%。日月光讓出的是占比，不是片數。
 
-<sub>71 字，約 30 秒</sub>
+<sub>73 字，約 31 秒</sub>
 
 **第 20 頁 · 4-2 Full-process customers**
 
@@ -339,13 +339,13 @@ First, TSMC and Xintec. **[Click 1]** ASE already does most of this back-end wor
 
 **English**
 
-Second, is full-process demand real? On the latest call, the CFO said ASE has multiple customers engaged, and that next year's demand can be way higher than it can deliver. We estimate that two server CPUs, AMD's Venice and NVIDIA's Vera, are about two thirds of 2027 volume. **[Click 1]** Broadcom, AWS and Marvell make up the rest. ASE is building a growth engine beyond TSMC.
+Second, full-process demand. On the latest call, the CFO said ASE has multiple customers engaged, and that 2027 demand could be well above what ASE can deliver. We estimate that two server CPUs, AMD's Venice and NVIDIA's Vera, make up about two thirds of 2027 full-process volume. **[Click 1]** Broadcom, AWS and Marvell make up the rest. This gives ASE a growth engine beyond TSMC.
 
 **中文**
 
-第二，全製程需求是真的嗎？最近一次法說會，財務長說全製程已有多家客戶洽談，明年需求可能遠高於日月光能交付的量。我們估計 AMD Venice 和 NVIDIA Vera 約占 2027 年的三分之二。 **[點 1]** 其餘是 Broadcom、AWS 和 Marvell。日月光正在建立台積電以外的成長引擎。
+第二，全製程需求。最近一次法說會，財務長說已有多家客戶洽談，2027 年需求可能遠高於日月光能交付的量。我們估計 AMD Venice 和 NVIDIA Vera 兩顆伺服器 CPU 約占 2027 年全製程量的三分之二。 **[點 1]** 其餘是 Broadcom、AWS 和 Marvell。這讓日月光有了台積電以外的成長引擎。
 
-<sub>66 字，約 28 秒</sub>
+<sub>65 字，約 28 秒</sub>
 
 ### 05 · Investment thesis 3 · Competitors（講者：林冠丞）
 
@@ -356,13 +356,13 @@ Second, is full-process demand real? On the latest call, the CFO said ASE has mu
 
 **English**
 
-Our third thesis is that ASE is pulling away from its peers. Three questions: how far ahead is it, who could really challenge it, and when?
+Our third thesis is that ASE is pulling away from its peers. We look at three questions: how far ahead it is, who could really challenge it, and when.
 
 **中文**
 
-第三個論點是日月光正在拉開與同業的距離。三個問題：領先多少、誰真的能挑戰、什麼時候？
+第三個論點是日月光正在拉開與同業的距離。我們看三個問題：領先多少、誰真的能挑戰、什麼時候。
 
-<sub>26 字，約 11 秒</sub>
+<sub>29 字，約 12 秒</sub>
 
 **第 22 頁 · 5-1 Market share**
 
@@ -371,13 +371,13 @@ Our third thesis is that ASE is pulling away from its peers. Three questions: ho
 
 **English**
 
-ASE already earns higher margins than its peers; it is also pulling ahead in size. **[Click 1]** Global OSAT market share. **[Click 2]** ASE held about 25 percent through 2025. As LEAP ramps, we expect 36 percent by 2028. **[Click 3]** Amkor, the number two, falls from 14 to 10 percent. **[Click 4]** Most other peers lose share too.
+We saw earlier that ASE earns higher margins than its peers. It is also gaining scale. **[Click 1]** This is global OSAT market share. **[Click 2]** ASE held about 25 percent through 2025. As LEAP ramps, we expect 36 percent by 2028. **[Click 3]** Amkor, the number two, falls from 14 to 10 percent. **[Click 4]** Most other peers lose share too.
 
 **中文**
 
-日月光的毛利已經比同業高，規模也在拉開。 **[點 1]** 全球委外封測市占。 **[點 2]** 日月光到 2025 年約 25%，隨 LEAP 放量，我們預期 2028 年到 36%。 **[點 3]** 第二名 Amkor 從 14% 降到 10%。 **[點 4]** 其他同業多數也下滑。
+前面看過日月光的毛利率高於同業，規模也在拉開。 **[點 1]** 這是全球委外封測的市占。 **[點 2]** 日月光到 2025 年約 25%，隨 LEAP 放量，我們預期 2028 年到 36%。 **[點 3]** 第二名 Amkor 從 14% 降到 10%。 **[點 4]** 其他同業多數也在下滑。
 
-<sub>59 字，約 25 秒</sub>
+<sub>62 字，約 27 秒</sub>
 
 **第 23 頁 · 5-2 Peer screen**
 
@@ -386,13 +386,13 @@ ASE already earns higher margins than its peers; it is also pulling ahead in siz
 
 **English**
 
-But who could really challenge ASE in AI? We check its five largest rivals. **[Click 1]** Huatian makes nearly two thirds of its sales in China. **[Click 2]** A domestic player, so it is out. **[Click 3]** JCET has 2.5D but no disclosed TSMC link. **[Click 4]** Different customers. **[Click 5]** TFME packages for AMD, but discloses no 2.5D. **[Click 6]** A different product. **[Click 7]** Powertech is about half memory. **[Click 8]** A different track. **[Click 9]** Amkor is in TSMC's 3DFabric alliance, with eleven 2.5D customers. **[Click 10]** So Amkor is the main rival, the only one that competes head-on with ASE in AI.
+But who could really challenge ASE in AI? We screen its five largest rivals. **[Click 1]** Huatian makes nearly two thirds of its sales in China. **[Click 2]** A domestic market, so we rule it out. **[Click 3]** JCET has 2.5D capability, but no disclosed link to TSMC. **[Click 4]** Different customers. **[Click 5]** TFME packages for AMD, but has disclosed no 2.5D work. **[Click 6]** A different product. **[Click 7]** Powertech gets about half its sales from memory. **[Click 8]** A different track. **[Click 9]** Amkor is in TSMC's 3DFabric alliance and has eleven 2.5D customers. **[Click 10]** So Amkor is the main rival, the only one competing head-on with ASE in AI.
 
 **中文**
 
-但 AI 業務上誰真的能挑戰日月光？我們檢查它的五大對手。 **[點 1]** 華天近三分之二營收在中國。 **[點 2]** 內需型，排除。 **[點 3]** 長電有 2.5D，但沒揭露和台積電合作。 **[點 4]** 客戶不同。 **[點 5]** 通富替 AMD 封裝，但沒揭露 2.5D。 **[點 6]** 產品不同。 **[點 7]** 力成約一半是記憶體。 **[點 8]** 路線不同。 **[點 9]** Amkor 在台積電 3DFabric 聯盟，2.5D 有 11 家客戶。 **[點 10]** 所以 Amkor 是主要對手，也是唯一在 AI 業務上和日月光正面競爭的一家。
+但 AI 業務上誰真的能挑戰日月光？我們篩選它的五大對手。 **[點 1]** 華天近三分之二營收在中國。 **[點 2]** 以內需市場為主，排除。 **[點 3]** 長電有 2.5D 能力，但沒揭露和台積電合作。 **[點 4]** 客戶不同。 **[點 5]** 通富替 AMD 封裝，但沒揭露 2.5D。 **[點 6]** 產品不同。 **[點 7]** 力成約一半營收來自記憶體。 **[點 8]** 路線不同。 **[點 9]** Amkor 在台積電 3DFabric 聯盟，2.5D 有 11 家客戶。 **[點 10]** 所以 Amkor 是主要對手，也是唯一在 AI 業務上和日月光正面競爭的一家。
 
-<sub>106 字，約 45 秒</sub>
+<sub>114 字，約 49 秒</sub>
 
 **第 24 頁 · 5-3 Threats**
 
@@ -401,13 +401,13 @@ But who could really challenge ASE in AI? We check its five largest rivals. **[C
 
 **English**
 
-When could each threat hit, and how does ASE respond? None hits before 2028. **[Click 1]** Xintec is the mildest; the CFO says it will not move share much. **[Click 2]** SoIC comes after 2030, and still needs ASE for CoWoS packaging. **[Click 3]** Among rivals, Amkor matters most and could match ASE's AI capacity by end-2028. But ASE has almost twice its capacity in 2027 and is still building. **[Click 4]** The biggest risk is demand, but 2027 demand is above ASE's capacity, so a mild slowdown first eats that gap. **[Click 5]** So on competition, Amkor is the test, and ASE is ahead.
+Next, timing. When could each threat hit, and how would ASE respond? None of them hits before 2028. **[Click 1]** Xintec has the smallest impact; the CFO expects little change in market share. **[Click 2]** SoIC is a post-2030 issue, and SoIC chips still need CoWoS packaging, where ASE takes part. **[Click 3]** Among rivals, Amkor matters most; one broker expects it to match ASE's AI capacity by end-2028. But in 2027 ASE has almost twice Amkor's capacity, and it is still expanding. **[Click 4]** The biggest risk is demand. But 2027 demand is above ASE's capacity, so a mild slowdown would first absorb the excess, not ASE's volume. **[Click 5]** So on competition, Amkor is the one to watch, and ASE remains ahead.
 
 **中文**
 
-各個威脅什麼時候會發生，日月光又怎麼應對？沒有一個會在 2028 年前發生。 **[點 1]** 精材影響最小，財務長說它不太會改變市占。 **[點 2]** SoIC 是 2030 年後的事，而且仍需要日月光做 CoWoS 封裝。 **[點 3]** 同業裡最重要的是 Amkor，2028 年底的 AI 產能可能追上；但日月光 2027 年的產能接近它的兩倍，而且還在擴。 **[點 4]** 最大的風險是需求，但 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉這個缺口。 **[點 5]** 所以在競爭面，Amkor 是考驗，而日月光領先。
+接著看時間。各個威脅什麼時候會發生，日月光又怎麼應對？沒有一個會在 2028 年前發生。 **[點 1]** 精材影響最小，財務長預期市占不會有太大變化。 **[點 2]** SoIC 是 2030 年後的議題，而且 SoIC 晶片仍要做 CoWoS 封裝，日月光仍參與其中。 **[點 3]** 同業裡最重要的是 Amkor，一家券商預期它 2028 年底的 AI 產能會追上日月光。但 2027 年日月光的產能接近 Amkor 的兩倍，而且還在擴。 **[點 4]** 最大的風險是需求。不過 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉多出來的需求，而不是日月光的出貨量。 **[點 5]** 所以在競爭面，要盯的是 Amkor，而日月光仍然領先。
 
-<sub>105 字，約 45 秒</sub>
+<sub>124 字，約 53 秒</sub>
 
 ### 06 · Governance（講者：黃杉彬）
 
