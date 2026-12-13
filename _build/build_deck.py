@@ -446,7 +446,7 @@ def build():
     thr_svg, _ = threat_chart()
     peer_svg, _ = peer_chart()
     K1, K2, K3 = "Key point 1 · Economics", "Investment thesis 2 · LEAP sustainability", "Investment thesis 3 · Competitors"
-    thesis2_title = "TSMC likely keeps outsourcing to ASE"
+    thesis2_title = "WoS outsourcing and full-process support continued LEAP growth"
     thesis3_title = "ASE is pulling away from peers"
     S = [cover()]
     # Section 01 follows Outline.md (2026/12/06 evening; 02-03 adapt the supplied English PPTX): BUY at NT$579, TP NT$657; thesis = "new capacity earns ~18%, the price implies 16.4%"
