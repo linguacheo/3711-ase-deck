@@ -339,7 +339,7 @@ First, TSMC and Xintec. **[Click 1]** ASE already handles most of TSMC's CoWoS b
 
 **English**
 
-Second, full-process demand. On the latest call, the CFO said ASE has multiple customers engaged, and that 2027 demand could be well above what ASE can deliver. We estimate that two server CPUs, AMD's Venice and NVIDIA's Vera, account for about two thirds of 2027 full-process volume. **[Click 1]** Broadcom, AWS and Marvell make up the rest. This gives ASE a growth engine beyond TSMC.
+Second, full-process demand. On the latest call, the CFO said ASE has multiple customers engaged, and that 2027 demand could be way higher than ASE can deliver. We estimate that two server CPUs, AMD's Venice and NVIDIA's Vera, account for about two thirds of 2027 full-process volume. **[Click 1]** Broadcom, AWS and Marvell make up the rest. This gives ASE a growth engine beyond TSMC.
 
 **中文**
 
