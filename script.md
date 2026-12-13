@@ -304,8 +304,8 @@ Finally, strong operating cash flow supports ASE's capacity expansion. Although 
 
 **第 18 頁 · 04 · Investment thesis 2 · LEAP sustainability**
 
-> 標題：TSMC likely keeps outsourcing to ASE  
-> 中文：台積電很可能繼續外包給日月光
+> 標題：WoS outsourcing and full-process support continued LEAP growth  
+> 中文：WoS 外包與全製程支撐 LEAP 持續成長
 
 **English**
 
