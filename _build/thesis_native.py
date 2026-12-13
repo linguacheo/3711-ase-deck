@@ -740,8 +740,8 @@ def build_sections(chart_slide, divider):
     """Return (company, economics, appendix) HTML. Titles, captions, labels and sources follow the PPTX pages (12/09)."""
     def cs(*args):
         slide = chart_slide(*args).replace('class="slide s-chart s-full"', 'class="slide s-chart s-full ce-slide"', 1)
-        # Actual deck pages 8, 15, 16, 17: show everything immediately, including the title.
-        if args[0].startswith(('2-5 ', '3-6 ', '3-7 ', '3-8 ')):
+        # Selected pages show everything immediately, including the title.
+        if args[0].startswith(('2-4 ', '2-5 ', '3-6 ', '3-7 ', '3-8 ')):
             slide = re.sub(r' data-(?:step|fx|delay|dur|from-right)="[^"]*"', '', slide)
         return slide
     company = [divider('02', K02, 'Company Overview', '', '', ''),
