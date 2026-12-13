@@ -227,9 +227,9 @@ def valuation_history_chart():
         g.append(f'<path class="ts-roic fc" data-step="{b}" data-fx="fade" data-delay=".6" d="{f_r}"><title>{name_r}, team model</title></path>')
         g.append(f'<g data-step="{b}" data-fx="fade" data-delay=".7"><circle class="dot-now c2" cx="{xt:.1f}" cy="{sr(r_t):.1f}" r="8"/>'
                  f'<text class="end-lab c2" x="{xt:.1f}" y="{sr(r_t) - 18:.1f}" text-anchor="middle">{r_t * 100:.1f}%</text></g>')
-        # multiple implied at the median ratio, and the ratio callout
-        g.append(f'<path class="ts-main fc" data-step="{c}" data-fx="fade" data-delay=".1" d="{f_m}"><title>{name_m} at the median {mdn_ratio:.1f}× {name_r}</title></path>')
-        g.append(f'<g data-step="{c}" data-fx="fade" data-delay=".3"><circle class="dot-now c1" cx="{xt:.1f}" cy="{sl(m_t):.1f}" r="8"/>'
+        # multiple implied at the median ratio: appears with the multiple (click 1, like ROIC on click 2); callout stays on click 3
+        g.append(f'<path class="ts-main fc" data-step="{a}" data-fx="fade" data-delay=".6" d="{f_m}"><title>{name_m} at the median {mdn_ratio:.1f}× {name_r}</title></path>')
+        g.append(f'<g data-step="{a}" data-fx="fade" data-delay=".7"><circle class="dot-now c1" cx="{xt:.1f}" cy="{sl(m_t):.1f}" r="8"/>'
                  f'<text class="end-lab c1" x="{xt:.1f}" y="{sl(m_t) + 34:.1f}" text-anchor="middle">{m_t:.2f}×</text></g>')
         # ratio card (right column)
         cx_, cw, cy, ch = x1 + 96, W - x1 - 104, top, bot - top
