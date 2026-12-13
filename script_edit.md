@@ -21,11 +21,11 @@ WoS 外包與全製程支撐 LEAP 持續成長
 
 ### English
 
-Our second thesis is that LEAP growth can last. Bears worry that TSMC shifts work to Xintec, and that full-process demand falls short. We think both are manageable.
+Our second thesis is that LEAP growth can last. Bears worry that TSMC shifts work to its affiliate Xintec, and that full-process demand falls short. We think both are manageable.
 
 ### 中文
 
-第二個論點是 LEAP 成長能持續。看空的人擔心台積電把工作轉給精材，以及全製程需求不如預期。我們認為兩者都在可控範圍內。
+第二個論點是 LEAP 成長能持續。看空的人擔心台積電把工作轉給旗下的精材，以及全製程需求不如預期。我們認為兩者都在可控範圍內。
 
 ## 4-1 Xintec
 
@@ -105,11 +105,11 @@ But who could really challenge ASE in AI? We check its five largest rivals. Clic
 
 ### English
 
-When could each threat hit, and how does ASE respond? Nothing here hits before 2028. Click one: Xintec. ASE keeps adding capacity, and the CFO says Xintec will not move market share much. Click two: TSMC's 3D stacking, SoIC, still goes into CoWoS packages that need ASE, and we see it as a post-2030 issue. Click three: on competition, the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. ASE's answer is to stay ahead: almost twice Amkor's capacity at end-2027, and still building. Click four: the biggest hit would come from demand. Today, 2027 demand is above ASE's capacity, so a mild slowdown would first eat that gap. Click five: so Amkor is the one to watch, but ASE starts ahead. We remain confident.
+When could each threat hit, and how does ASE respond? Nothing here hits before 2028. Click one: Xintec: the CFO says it will not move share much. Click two: SoIC still goes into CoWoS packages, so it still needs ASE, and only after 2030. Click three: Amkor, the one we watch most, could match ASE's AI capacity by end-2028. ASE stays ahead, with almost twice Amkor's capacity at end-2027 and still building. Click four: demand would hit hardest, but 2027 demand is above ASE's capacity, so a mild slowdown first eats that gap. Click five: so Amkor is the one to watch. We remain confident.
 
 ### 中文
 
-各個威脅什麼時候會發生，日月光又怎麼應對？這張圖上，沒有任何威脅會在 2028 年前發生。（點一下）精材：日月光持續擴產，財務長也說精材不太會改變市占。（點兩下）台積電的 3D 堆疊 SoIC 仍要放進需要日月光的 CoWoS 封裝，我們看作 2030 年後的議題。（點三下）競爭面我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。日月光的做法是維持領先：2027 年底產能接近 Amkor 的兩倍，而且還在擴。（點四下）影響最大的是需求。2027 年需求仍高於日月光的產能，溫和放緩會先吃掉這個缺口。（點五下）所以要盯的是 Amkor，但日月光起步領先，我們仍有信心。
+各個威脅什麼時候會發生，日月光又怎麼應對？沒有任何威脅會在 2028 年前發生。（點一下）精材：財務長說它不太會改變市占。（點兩下）SoIC 仍要放進 CoWoS 封裝，還是需要日月光，而且是 2030 年後的事。（點三下）我們最注意的 Amkor，2028 年底的 AI 產能可能追上；日月光維持領先，2027 年底產能接近它的兩倍，而且還在擴。（點四下）需求的影響最大，但 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉這個缺口。（點五下）所以要盯的是 Amkor。我們仍有信心。
 
 ## 9-2 · Market consensus
 
