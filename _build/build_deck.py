@@ -483,7 +483,7 @@ def build():
                          "TrendForce top six OSATs: revenue, and whether each meets ASE in AI packaging (team view)", peer_svg, "",
                          "Source: 1–3Q26 revenue: ASE ATM from team model (Sales-buildup rows 19 and 8 at quarterly FX); peers from company 3Q26 reports (RMB 7.129, NT$ 31.167 per US$, as in the team model); Amkor 10-K and investor day; JCET 2025 annual report p.11–16; TFME 2025 annual report p.14–22; Huatian 2025 annual report; Powertech 3Q26 call (product mix; panel-level fan-out volume target 2027); TSMC 3DFabric Alliance list. Verdicts are the team's judgement.",
                          ""))  # notes: script_edit.md
-    S.append(chart_slide("5-3 Threats", K3, "Xintec is already in our numbers; Amkor is the real test of our full-process forecast",
+    S.append(chart_slide("5-3 Threats", K3, "No threat hits before 2028; ASE's answer to Amkor is to stay ahead on capacity",
                          "Threats by timing and impact on ASE: competition, plus data-centre demand (team view)", thr_svg, "",
                          "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: ASE 3Q26 call (p.11, 2027 demand above capacity); Fubon 2027 outlook; team model (TSMC CoWoS held, capacity-constrained); price impact in the Risk section. Placement is the team's judgement.",
                          ""))  # notes: script_edit.md
