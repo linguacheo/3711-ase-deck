@@ -17,12 +17,12 @@
 | 01 Conclusion | 黃振維 | 1 | 70 | 0.5 分 | 已有講稿 |
 | 02 Company overview | 黃振維 | 6 | 238 | 1.7 分 | 已有講稿 |
 | 03 Investment thesis 1 · LEAP growth | 黃振維 | 9 | 432 | 3.1 分 | 已有講稿 |
-| 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 165 | 1.2 分 | 已有講稿 |
-| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 320 | 2.3 分 | 已有講稿 |
+| 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 167 | 1.2 分 | 已有講稿 |
+| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 292 | 2.1 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 225 | 1.6 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 78 | 0.6 分 | 已有講稿 |
-| **已收段落合計** | | **34** | **1671** | **11.9 分** | |
+| **已收段落合計** | | **34** | **1645** | **11.8 分** | |
 
 ## 數字對照
 
@@ -309,13 +309,13 @@ Finally, strong operating cash flow supports ASE's capacity expansion. Although 
 
 **English**
 
-Our second thesis is that LEAP growth can last. Bears worry that TSMC shifts work to Xintec, and that full-process demand falls short. We think both are manageable.
+Our second thesis is that LEAP growth can last. Bears worry that TSMC shifts work to its affiliate Xintec, and that full-process demand falls short. We think both are manageable.
 
 **中文**
 
-第二個論點是 LEAP 成長能持續。看空的人擔心台積電把工作轉給精材，以及全製程需求不如預期。我們認為兩者都在可控範圍內。
+第二個論點是 LEAP 成長能持續。看空的人擔心台積電把工作轉給旗下的精材，以及全製程需求不如預期。我們認為兩者都在可控範圍內。
 
-<sub>28 字，約 12 秒</sub>
+<sub>30 字，約 13 秒</sub>
 
 **第 19 頁 · 4-1 Xintec**
 
@@ -401,13 +401,13 @@ But who could really challenge ASE in AI? We check its five largest rivals. **[C
 
 **English**
 
-When could each threat hit, and how does ASE respond? Nothing here hits before 2028. **[Click 1]** Xintec. ASE keeps adding capacity, and the CFO says Xintec will not move market share much. **[Click 2]** TSMC's 3D stacking, SoIC, still goes into CoWoS packages that need ASE, and we see it as a post-2030 issue. **[Click 3]** On competition, the one we watch most is Amkor. One broker sees it matching ASE's AI packaging capacity by end-2028. ASE's answer is to stay ahead: almost twice Amkor's capacity at end-2027, and still building. **[Click 4]** The biggest hit would come from demand. Today, 2027 demand is above ASE's capacity, so a mild slowdown would first eat that gap. **[Click 5]** So Amkor is the one to watch, but ASE starts ahead. We remain confident.
+When could each threat hit, and how does ASE respond? Nothing here hits before 2028. **[Click 1]** Xintec: the CFO says it will not move share much. **[Click 2]** SoIC still goes into CoWoS packages, so it still needs ASE, and only after 2030. **[Click 3]** Amkor, the one we watch most, could match ASE's AI capacity by end-2028. ASE stays ahead, with almost twice Amkor's capacity at end-2027 and still building. **[Click 4]** Demand would hit hardest, but 2027 demand is above ASE's capacity, so a mild slowdown first eats that gap. **[Click 5]** So Amkor is the one to watch. We remain confident.
 
 **中文**
 
-各個威脅什麼時候會發生，日月光又怎麼應對？這張圖上，沒有任何威脅會在 2028 年前發生。 **[點 1]** 精材：日月光持續擴產，財務長也說精材不太會改變市占。 **[點 2]** 台積電的 3D 堆疊 SoIC 仍要放進需要日月光的 CoWoS 封裝，我們看作 2030 年後的議題。 **[點 3]** 競爭面我們最注意的是 Amkor。一家券商認為它 2028 年底的 AI 封裝產能會追上。日月光的做法是維持領先：2027 年底產能接近 Amkor 的兩倍，而且還在擴。 **[點 4]** 影響最大的是需求。2027 年需求仍高於日月光的產能，溫和放緩會先吃掉這個缺口。 **[點 5]** 所以要盯的是 Amkor，但日月光起步領先，我們仍有信心。
+各個威脅什麼時候會發生，日月光又怎麼應對？沒有任何威脅會在 2028 年前發生。 **[點 1]** 精材：財務長說它不太會改變市占。 **[點 2]** SoIC 仍要放進 CoWoS 封裝，還是需要日月光，而且是 2030 年後的事。 **[點 3]** 我們最注意的 Amkor，2028 年底的 AI 產能可能追上；日月光維持領先，2027 年底產能接近它的兩倍，而且還在擴。 **[點 4]** 需求的影響最大，但 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉這個缺口。 **[點 5]** 所以要盯的是 Amkor。我們仍有信心。
 
-<sub>133 字，約 57 秒</sub>
+<sub>105 字，約 45 秒</sub>
 
 ### 06 · Governance（講者：黃杉彬）
 
