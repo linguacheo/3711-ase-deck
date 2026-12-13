@@ -233,7 +233,7 @@ def leap_mix():
         for k, (a, b) in enumerate(rows):
             left += text(50, y + 94 + k * 66, a, 24, NAVY, 600) + text(50, y + 124 + k * 66, b, 21, INK2)
     left += text(255, 540, '3Q26 model estimate', 20, 'var(--text-3)', 400, 'middle')
-    body = head + group(left, 1) + line(545, 10, 545, 540, 'var(--grid)', 1.5)
+    body = head + left + line(545, 10, 545, 540, 'var(--grid)', 1.5)
     yrs = ['2024', '2025', '2026E', '2027E', '2028E']
     x0, x1, yt, yb = 680, 1430, 50, 470
     sy = lambda p: yb - (yb - yt) * p
@@ -248,13 +248,13 @@ def leap_mix():
         labs += text(x, sy(s) + 30 if s > .1 else sy(s) - 12, f'{s * 100:.1f}%', 22, '#fff' if s > .1 else TEAL, 700, 'middle')
         labs += text(x, sy(s + (1 - s) * .38) + 8, f'{(1 - s) * 100:.1f}%', 21, NAVY, 600, 'middle')
         body += text(x, yb + 38, yr, 22, INK2, 400, 'middle')
-    body += bars_g(bars, 2) + labels_g(labs, 2)   # click 2: bars and margin line together
+    body += bars_g(bars, 1) + labels_g(labs, 1)   # left details are visible on entry; one click reveals the chart
     path = 'M' + ' L'.join(f'{x:.1f},{gy(v):.1f}' for x, v in zip(xs, GM23))
     ln = f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
     for x, v in zip(xs, GM23):
         ln += f'<circle cx="{x:.1f}" cy="{gy(v):.1f}" r="6" style="fill:{ORANGE}"/>'
         ln += rect(x - 44, gy(v) - 46, 88, 32, '#fff', 4) + text(x, gy(v) - 22, f'{v * 100:.1f}%', 21, ORANGE, 700, 'middle')
-    body += draw_g(ln, 2)
+    body += draw_g(ln, 1)
     return svg(body, 'ATM portfolio and ATM revenue mix with ATM gross margin, 2024 to 2028E')
 
 
