@@ -401,11 +401,11 @@ But who could really challenge ASE in AI? We check its five largest rivals. **[C
 
 **English**
 
-When could each threat hit, and how does ASE respond? Nothing here hits before 2028. **[Click 1]** Xintec: the CFO says it will not move share much. **[Click 2]** SoIC still goes into CoWoS packages, so it still needs ASE, and only after 2030. **[Click 3]** Amkor, the one we watch most, could match ASE's AI capacity by end-2028. ASE stays ahead, with almost twice Amkor's capacity at end-2027 and still building. **[Click 4]** Demand would hit hardest, but 2027 demand is above ASE's capacity, so a mild slowdown first eats that gap. **[Click 5]** So Amkor is the one to watch. We remain confident.
+When could each threat hit, and how does ASE respond? None hits before 2028. **[Click 1]** Xintec is the mildest; the CFO says it will not move share much. **[Click 2]** SoIC comes after 2030, and still needs ASE for CoWoS packaging. **[Click 3]** Among rivals, Amkor matters most and could match ASE's AI capacity by end-2028. But ASE has almost twice its capacity in 2027 and is still building. **[Click 4]** The biggest risk is demand, but 2027 demand is above ASE's capacity, so a mild slowdown first eats that gap. **[Click 5]** So on competition, Amkor is the test, and ASE is ahead.
 
 **中文**
 
-各個威脅什麼時候會發生，日月光又怎麼應對？沒有任何威脅會在 2028 年前發生。 **[點 1]** 精材：財務長說它不太會改變市占。 **[點 2]** SoIC 仍要放進 CoWoS 封裝，還是需要日月光，而且是 2030 年後的事。 **[點 3]** 我們最注意的 Amkor，2028 年底的 AI 產能可能追上；日月光維持領先，2027 年底產能接近它的兩倍，而且還在擴。 **[點 4]** 需求的影響最大，但 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉這個缺口。 **[點 5]** 所以要盯的是 Amkor。我們仍有信心。
+各個威脅什麼時候會發生，日月光又怎麼應對？沒有一個會在 2028 年前發生。 **[點 1]** 精材影響最小，財務長說它不太會改變市占。 **[點 2]** SoIC 是 2030 年後的事，而且仍需要日月光做 CoWoS 封裝。 **[點 3]** 同業裡最重要的是 Amkor，2028 年底的 AI 產能可能追上；但日月光 2027 年的產能接近它的兩倍，而且還在擴。 **[點 4]** 最大的風險是需求，但 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉這個缺口。 **[點 5]** 所以在競爭面，Amkor 是考驗，而日月光領先。
 
 <sub>105 字，約 45 秒</sub>
 
