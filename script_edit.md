@@ -35,11 +35,11 @@ Our second thesis is that LEAP growth can last. Bears raise two concerns: that T
 
 ### English
 
-First, TSMC. It keeps saying back-end capacity is short and it will work more with partners, so we expect outsourcing to continue. Click one: this is the last packaging step for TSMC's AI chips, and ASE already does most of it: 65 percent in 2026 and 79 percent in 2027. Click two: the new player is Xintec. We assume Xintec reaches about 19 percent by 2029, so ASE's share slips to 67 percent. Click three: but the total grows faster than Xintec takes. ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029. ASE gives up share, not volume.
+First, TSMC. It keeps saying back-end capacity is short and it will work more with partners, so we expect outsourcing to continue. Click one: ASE already does most of this back-end work: 65 percent in 2026 and 79 percent in 2027. Click two: we assume Xintec reaches about 19 percent by 2029, so ASE's share slips to 67 percent. Click three: but the total grows faster than Xintec takes. ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029. ASE gives up share, not volume.
 
 ### 中文
 
-先看台積電。它多次說後段產能不足、要擴大和封測廠合作，所以我們預期外包會持續。（點一下）這是台積電 AI 晶片的最後封裝步驟，日月光已經做了大半：2026 年 65%、2027 年 79%。（點兩下）新進者是精材。我們假設精材到 2029 年拿到約 19%，日月光占比降到 67%。（點三下）但總量增加得比精材拿走的更多，日月光片數 2028 年仍增約 20%、2029 年增約 6%。日月光讓出的是占比，不是片數。
+先看台積電。它多次說後段產能不足、要擴大和封測廠合作，所以我們預期外包會持續。（點一下）這段後段製程，日月光已經做了大半：2026 年 65%、2027 年 79%。（點兩下）我們假設精材到 2029 年拿到約 19%，日月光占比降到 67%。（點三下）但總量增加得比精材拿走的更多，日月光片數 2028 年仍增約 20%、2029 年增約 6%。日月光讓出的是占比，不是片數。
 
 ## 4-2 Full-process customers
 
@@ -49,11 +49,11 @@ First, TSMC. It keeps saying back-end capacity is short and it will work more wi
 
 ### English
 
-Second, is full-process demand real? Full-process means ASE does the whole packaging job. We believe the demand is there. On the latest call, the CFO said ASE has multiple customers engaged, and that next year's demand can be way higher than it can deliver. Its guidance, over one billion dollars in 2027, is limited by capacity, not orders. That is why we forecast above guidance. We estimate that two server CPUs, AMD's Venice and NVIDIA's Vera, are about two thirds of 2027 volume. Click one: Broadcom, AWS and Marvell make up the rest. This split is an estimate, not confirmed orders, but the direction is clear: ASE is building a growth engine beyond TSMC.
+Second, is full-process demand real? We believe the demand is there. On the latest call, the CFO said ASE has multiple customers engaged, and that next year's demand can be way higher than it can deliver. Its guidance, over one billion dollars in 2027, is limited by capacity, not orders. That is why we forecast above guidance. We estimate that two server CPUs, AMD's Venice and NVIDIA's Vera, are about two thirds of 2027 volume. Click one: Broadcom, AWS and Marvell make up the rest. This split is an estimate, not confirmed orders, but the direction is clear: ASE is building a growth engine beyond TSMC.
 
 ### 中文
 
-第二，全製程需求是真的嗎？全製程是整段封裝都由日月光做。我們相信需求存在。最近一次法說會，財務長說全製程已有多家客戶洽談，明年需求可能遠高於日月光能交付的量；逾 10 億美元的指引受限的是產能，不是訂單，這也是我們預估高於指引的原因。我們估計 AMD Venice 和 NVIDIA Vera 約占 2027 年的三分之二。（點一下）其餘是 Broadcom、AWS 和 Marvell。這是估計，不是已確認的訂單，但方向很清楚：日月光正在建立台積電以外的成長引擎。
+第二，全製程需求是真的嗎？我們相信需求存在。最近一次法說會，財務長說全製程已有多家客戶洽談，明年需求可能遠高於日月光能交付的量；逾 10 億美元的指引受限的是產能，不是訂單，這也是我們預估高於指引的原因。我們估計 AMD Venice 和 NVIDIA Vera 約占 2027 年的三分之二。（點一下）其餘是 Broadcom、AWS 和 Marvell。這是估計，不是已確認的訂單，但方向很清楚：日月光正在建立台積電以外的成長引擎。
 
 ## 05 · Investment thesis 3 · Competitors
 
