@@ -192,7 +192,7 @@ def xintec_chart():
 # ASE ATM: model Sales-buildup BP19:BR19 / quarterly FX BP102:BR102; LEAP: BP8:BR8 / same FX.
 # Peers: 3711_同業營收預測.xlsx 輸入 D5:D8 (RMB / 7.129, NT$ / 31.167, the FX the model uses for 2026E peers); Amkor C13:C15.
 PEERS = [  # name, 1-3Q26 revenue US$bn, verdict, description (two lines of (text, bold) parts), step (0 = always shown)
-    ("ASE (ATM)", 12.2, "Benchmark", ([("TSMC CoWoS oS + full-process", 1)], [("LEAP US$2.8bn in 1–3Q26", 0)]), 0),
+    ("ASE (ATM)", 12.2, "Benchmark", ([("TSMC WoS + full-process", 1)], [("LEAP US$2.8bn in 1–3Q26", 0)]), 0),
     ("Amkor", 5.6, "Main rival", ([("In TSMC 3DFabric", 1), ("; 2.5D for 11 customers", 0)], [("US plant from 2028", 0)]), 5),
     ("JCET", 4.3, "Different customers", ([("2.5D ramping, but ", 0), ("no TSMC link disclosed", 1)], [("growth is domestic", 0)]), 2),
     ("TFME", 3.5, "Different product", ([("Packages for AMD, but", 0)], [("no 2.5D disclosed", 1)]), 3),
@@ -270,9 +270,9 @@ def threat_chart():
                  f'<line class="gridline th-row" x1="0" x2="1600" y1="{y0 + k * rh}" y2="{y0 + k * rh}"/>')
     # 12/13 (user): rows sorted from least to most severe; rough levels only; demand is sized in Risk 7-5.
     rows = [
-        ("Low", 2028.0, "Xintec enters TSMC oS", [], "var(--c3)"),
+        ("Low", 2028.0, "Xintec enters TSMC WoS", [], "var(--c3)"),
         ("Low", 2030.0, "Shift to SoIC", [], "#64748b"),
-        ("Medium", 2028.9, "Amkor matches ASE's CoWoS-class capacity", [], "var(--text-1)"),
+        ("Medium", 2028.9, "Amkor matches ASE's AI capacity", [], "var(--text-1)"),
         ("High", 2028.0, "Data-centre demand slows", [], "hollow"),
     ]
     for k, (impact, t, name, sub, col) in enumerate(rows):
@@ -480,11 +480,11 @@ def build():
                          "Source: team model (Market share rows 59–68); Gartner (outsourced OSAT, 2023–24); 2025 extrapolated; 2026E+ = ASE ATM + 9 listed top-10 peers + others (team estimates). Rest of top 10 = PTI, Huatian, Hana Micron, KYEC, ChipMOS.",
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-2 Peer screen", K3, "Among the top six OSATs, Amkor looks like the only head-on rival for ASE's AI work",
-                         "TrendForce top six OSATs: revenue, and whether each meets ASE in AI packaging (team view)", peer_svg, "",
+                         "TrendForce top six OSATs: revenue, and whether each meets ASE in AI packaging", peer_svg, "",
                          "Source: 1–3Q26 revenue: ASE ATM from team model (Sales-buildup rows 19 and 8 at quarterly FX); peers from company 3Q26 reports (RMB 7.129, NT$ 31.167 per US$, as in the team model); Amkor 10-K and investor day; JCET 2025 annual report p.11–16; TFME 2025 annual report p.14–22; Huatian 2025 annual report; Powertech 3Q26 call (product mix; panel-level fan-out volume target 2027); TSMC 3DFabric Alliance list. Verdicts are the team's judgement.",
                          ""))  # notes: script_edit.md
     S.append(chart_slide("5-3 Threats", K3, "No threat hits before 2028; ASE's answer to Amkor is to stay ahead on capacity",
-                         "Threats by timing and impact on ASE: competition, plus data-centre demand (team view)", thr_svg, "",
+                         "Threats by timing and impact on ASE: competition, plus data-centre demand", thr_svg, "",
                          "Source: ASE 3Q26 call (p.21–22); GF Securities (Amkor vs. ASE CoWoS-class capacity, 4Q27–4Q28); Amkor investor day; broker reports. Demand: ASE 3Q26 call (p.11, 2027 demand above capacity); Fubon 2027 outlook; team model (TSMC CoWoS held, capacity-constrained); price impact in the Risk section. Placement is the team's judgement.",
                          ""))  # notes: script_edit.md
     gov_html, val_html = gov_val.build_sections(chart_slide, divider)   # sections 06-07: see gov_val.py
@@ -652,8 +652,8 @@ EXTRA_CSS = """
 .fig svg .zone-lab{font-size:21px}.fig svg .axis-title{font-size:22px}
 .fig svg .pt-sub{font-size:22px}.fig svg .anno-sub{font-size:23px;fill:var(--text-2)}
 .fig svg .pt.rival{fill:var(--accent)}.fig svg .pt.hollow{fill:#fff;stroke:var(--text-2);stroke-width:4}
-.fig svg .th-imp{font-size:27px;fill:var(--text-2)}.fig svg .th-imp.hi{font-weight:800;fill:var(--text-1)}.fig svg .th-name{font-size:27px;font-weight:700;fill:var(--text-1)}.fig svg .th-name.main{font-size:28px;font-weight:800}.fig svg .th-sub{font-size:24px;fill:var(--text-2)}.s-full .fig svg .th-yr{font-size:24px;font-weight:600;fill:var(--text-2)}
-.fig svg .th-box{fill:#fff;stroke:var(--accent);stroke-width:2.5}.fig svg .pt-name.th-main{fill:var(--accent);font-size:27px;font-weight:800}
+.fig svg .th-imp{font-size:27px;font-weight:600;fill:var(--text-1)}.fig svg .th-name{font-size:27px;font-weight:700;fill:var(--text-1)}.fig svg .th-name.main{font-size:28px;font-weight:800}.fig svg .th-sub{font-size:24px;fill:var(--text-2)}.s-full .fig svg .th-yr{font-size:24px;font-weight:600;fill:var(--text-2)}
+.fig svg .th-box{fill:#eef2f7;stroke:var(--accent);stroke-width:2.5}.fig svg .pt-name.th-main{fill:var(--accent);font-size:27px;font-weight:800}
 .fig svg .th-lab{paint-order:stroke;stroke:#fff;stroke-width:10px;stroke-linejoin:round}
 .fig svg .ps-verdict{font-size:24px;font-weight:700;fill:var(--text-1)}.fig svg .ps-verdict.ps-ase{fill:var(--c1)}.fig svg .ps-verdict.ps-main{fill:var(--accent);font-size:30px;font-weight:800}
 .fig svg .ps-zone-rival{fill:color-mix(in srgb,var(--accent) 9%,transparent);stroke:var(--accent);stroke-width:2.5}
