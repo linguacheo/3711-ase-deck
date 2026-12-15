@@ -14,15 +14,15 @@
 | 段落 | 講者 | 頁數 | 字數 | 估計時間 | 狀態 |
 |---|---|---:|---:|---:|---|
 | 00 Cover | 黃振維 | 1 | 13 | 0.1 分 | 已有講稿 |
-| 01 Conclusion | 黃振維 | 1 | 70 | 0.5 分 | 已有講稿 |
+| 01 Conclusion | 黃振維 | 1 | 73 | 0.5 分 | 已有講稿 |
 | 02 Company overview | 黃振維 | 6 | 238 | 1.7 分 | 已有講稿 |
 | 03 Investment thesis 1 · LEAP growth | 黃振維 | 9 | 432 | 3.1 分 | 已有講稿 |
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 175 | 1.2 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 328 | 2.3 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 246 | 1.8 分 | 已有講稿 |
-| 08 Risk | 黃杉彬 | 2 | 91 | 0.7 分 | 已有講稿 |
-| **已收段落合計** | | **34** | **1723** | **12.3 分** | |
+| 08 Risk | 黃杉彬 | 2 | 138 | 1.0 分 | 已有講稿 |
+| **已收段落合計** | | **34** | **1773** | **12.7 分** | |
 
 ## 數字對照
 
@@ -30,7 +30,7 @@
 
 | 數字 | 頁 |
 |---|---|
-| NT$484 | 34 |
+| NT$387 | 34 |
 | NT$485 | 2, 32 |
 | NT$656 | 31, 32 |
 | NT$657 | 2, 28, 30, 31, 32 |
@@ -63,13 +63,13 @@ Today, we would like to recommend ASE Technology Holding as our stock pick.
 
 **English**
 
-We rate ASE a Buy, with a current price of NT$485, a target price of NT$657, and a 35% upside. Our investment thesis is based on three key drivers. First, LEAP growth lifts earnings and ATM margins. Second, TSMC outsourcing sustains LEAP demand. Third, ASE's scale and technology widen its lead over peers. Supported by these drivers, we expect revenue, EPS, gross margin, and ROE to continue improving through 2028.
+We rate ASE a Buy, with a current price of NT$485, a target price of NT$657, and a 35% upside. Our investment thesis is based on three key drivers. First, LEAP growth lifts earnings and ATM margins. Second, WoS outsourcing and full-process support continued LEAP growth. Third, ASE's scale and technology widen its lead over peers. Supported by these drivers, we expect revenue, EPS, gross margin, and ROE to continue improving through 2028.
 
 **中文**
 
 （中文待補）
 
-<sub>70 字，約 30 秒</sub>
+<sub>73 字，約 31 秒</sub>
 
 ### 02 · Company overview（講者：黃振維）
 
@@ -553,15 +553,15 @@ EV/IC 得到 657 元。 **[點 1]** DCF 得到 656 元；WACC 上下調 0.5 個�
 
 **第 34 頁 · 8-1 Risk: 2023 stress test**
 
-> 標題：Even if 2023 repeats, the target (NT$484) only falls to today's price  
-> 中文：就算 2023 年重演，目標價（484 元）也只是回到現價
+> 標題：A 2023 repeat cuts the target to NT$387 (−20%); our case is +35%  
+> 中文：2023 年重演，目標價降到 387 元（−20%）；我們的情境是 +35%
 
 **English**
 
-We test the worst recent case: a repeat of 2023, the last downturn. Our case: mainstream ATM grows 15 percent in 2028 and full-process runs at 91 percent; ROIC is 18 percent and the target 657. **[Click 1]** A 2023 repeat: mainstream ATM falls 15 percent and full-process runs at 60 percent. Revenue is about 200 billion lower, ROIC falls to 14 percent, and the target to 484. **[Click 2]** That is today's price. In other words, the price already assumes a 2023-style year, while our case gives 35 percent upside.
+We test the worst recent case: a repeat of 2023, the last downturn. Our case: mainstream ATM grows 15 percent in 2028 and full-process runs at 91 percent; ROIC is 18 percent and the target 657. **[Click 1]** A 2023 repeat: mainstream ATM falls 15 percent and full-process runs at 60 percent. Revenue is about 200 billion lower. And as in 2023, the lost sales take away about half their value in gross profit, so gross margin falls from 26.6 to 22.8 percent. ROIC falls to 12 percent, and the target to 387. **[Click 2]** That is 20 percent below today's price, against 35 percent upside in our case. The price implies a ROIC of 14.2 percent, between our 18 and the 12 of a 2023 year: the market already prices in more than half of a downturn.
 
 **中文**
 
-我們測試最近一次最糟的情況：2023 年重演，也就是上一次的衰退。我們的情境：2028 年主流 ATM 成長 15%，全製程稼動率 91%；ROIC 18%，目標價 657 元。 **[點 1]** 2023 年重演：主流 ATM 衰退 15%，全製程稼動率 60%。營收少約 2,000 億，ROIC 降到 14%，目標價降到 484 元。 **[點 2]** 這就是現在的股價。換句話說，現價已經反映一個像 2023 年的情境，而我們的情境有 35% 上漲空間。
+我們測試最近一次最糟的情況：2023 年重演，也就是上一次的衰退。我們的情境：2028 年主流 ATM 成長 15%，全製程稼動率 91%；ROIC 18%，目標價 657 元。 **[點 1]** 2023 年重演：主流 ATM 衰退 15%，全製程稼動率 60%，營收少約 2,000 億。而且就像 2023 年，少掉的營收大約一半是毛利，所以毛利率從 26.6% 掉到 22.8%。ROIC 降到 12%，目標價降到 387 元。 **[點 2]** 這比現價低 20%，而我們的情境有 35% 上漲空間。現價隱含的 ROIC 是 14.2%，介於我們的 18% 和 2023 年的 12% 之間：市場已經反映了超過一半的衰退。
 
-<sub>91 字，約 39 秒</sub>
+<sub>138 字，約 59 秒</sub>

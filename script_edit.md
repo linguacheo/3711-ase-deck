@@ -147,7 +147,7 @@ Our investment thesis is based on three key drivers.
 
 First, LEAP growth lifts earnings and ATM margins.
 
-Second, TSMC outsourcing sustains LEAP demand.
+Second, WoS outsourcing and full-process support continued LEAP growth.
 
 Third, ASE's scale and technology widen its lead over peers.
 
