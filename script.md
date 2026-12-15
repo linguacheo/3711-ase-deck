@@ -21,8 +21,8 @@
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 328 | 2.3 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 246 | 1.8 分 | 已有講稿 |
-| 08 Risk | 黃杉彬 | 2 | 138 | 1.0 分 | 已有講稿 |
-| **已收段落合計** | | **34** | **1773** | **12.7 分** | |
+| 08 Risk | 黃杉彬 | 2 | 113 | 0.8 分 | 已有講稿 |
+| **已收段落合計** | | **34** | **1748** | **12.5 分** | |
 
 ## 數字對照
 
@@ -30,7 +30,7 @@
 
 | 數字 | 頁 |
 |---|---|
-| NT$387 | 34 |
+| NT$397 | 34 |
 | NT$485 | 2, 32 |
 | NT$656 | 31, 32 |
 | NT$657 | 2, 28, 30, 31, 32 |
@@ -553,15 +553,15 @@ EV/IC 得到 657 元。 **[點 1]** DCF 得到 656 元；WACC 上下調 0.5 個�
 
 **第 34 頁 · 8-1 Risk: 2023 stress test**
 
-> 標題：A 2023 repeat cuts the target to NT$387 (−20%); our case is +35%  
-> 中文：2023 年重演，目標價降到 387 元（−20%）；我們的情境是 +35%
+> 標題：If 2023 repeats, the target falls to NT$397 (−18%); mainstream ATM drives the risk  
+> 中文：如果 2023 年重演，目標價降到 397 元（−18%）；風險主要來自主流 ATM
 
 **English**
 
-We test the worst recent case: a repeat of 2023, the last downturn. Our case: mainstream ATM grows 15 percent in 2028 and full-process runs at 91 percent; ROIC is 18 percent and the target 657. **[Click 1]** A 2023 repeat: mainstream ATM falls 15 percent and full-process runs at 60 percent. Revenue is about 200 billion lower. And as in 2023, the lost sales take away about half their value in gross profit, so gross margin falls from 26.6 to 22.8 percent. ROIC falls to 12 percent, and the target to 387. **[Click 2]** That is 20 percent below today's price, against 35 percent upside in our case. The price implies a ROIC of 14.2 percent, between our 18 and the 12 of a 2023 year: the market already prices in more than half of a downturn.
+Our case is already the optimistic one, so we test only the downside, using 2023, the last downturn. Across the top is mainstream ATM growth in 2028. When it falls, its margin falls too: in 2023, ASE's ATM gross margin fell 6.7 points. Down the side is full-process utilization. **[Click 1]** If 2023 repeats, with mainstream ATM down 15 percent, its margin down 6.7 points and utilization at 60 percent, the target falls to 397, 18 percent below today. **[Click 2]** Mainstream ATM drives the risk. Utilization at 60 percent alone still gives 618, a buy. So the trade-off is 35 percent upside in our case against 18 percent downside if 2023 repeats.
 
 **中文**
 
-我們測試最近一次最糟的情況：2023 年重演，也就是上一次的衰退。我們的情境：2028 年主流 ATM 成長 15%，全製程稼動率 91%；ROIC 18%，目標價 657 元。 **[點 1]** 2023 年重演：主流 ATM 衰退 15%，全製程稼動率 60%，營收少約 2,000 億。而且就像 2023 年，少掉的營收大約一半是毛利，所以毛利率從 26.6% 掉到 22.8%。ROIC 降到 12%，目標價降到 387 元。 **[點 2]** 這比現價低 20%，而我們的情境有 35% 上漲空間。現價隱含的 ROIC 是 14.2%，介於我們的 18% 和 2023 年的 12% 之間：市場已經反映了超過一半的衰退。
+我們的情境本身就偏樂觀，所以只測下檔，用上一次衰退的 2023 年當參考。 **[點 1]** 橫軸是 2028 年主流 ATM 的成長；主流 ATM 衰退時，毛利率也會一起掉：2023 年日月光 ATM 毛利率掉了 6.7 個百分點。縱軸是全製程稼動率。 **[點 2]** 如果 2023 年重演：主流 ATM 衰退 15%、毛利率掉 6.7 個百分點、稼動率 60%，目標價降到 397 元，比現價低 18%。 **[點 3]** 風險主要來自主流 ATM：只有稼動率掉到 60% 的話，目標價還有 618 元，仍然是買進。所以這是上漲 35% 對比 2023 年重演下跌 18% 的取捨。
 
-<sub>138 字，約 59 秒</sub>
+<sub>113 字，約 48 秒</sub>

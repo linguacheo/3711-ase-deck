@@ -473,16 +473,21 @@ def conclusion_chart():
     return chr(10).join(o)
 
 
-# ------------------------------------------------------------------ 8-1 risk: our case vs. a 2023 repeat (12/15, user: compare the worst case only)
-# Same engine as the team's 'sensative analyst' sheet (rows 117-146, 185-209): only 2028E revenue changes; lost revenue loses gross
-# profit at 2023's actual decremental gross margin, 48.5% (12/15, user: apply the 2023 margin change too; the model's ATM GM
-# 32.6% gave NT$484), SG&A / R&D move with the model's elasticity; IC, net debt, shares and the 15.7x median
-# multiple held (Valuation J89, J91, J93, C97). TSMC CoWoS / ASE oS held (capacity-constrained).
-# 2023 repeat: mainstream (non-LEAP) ATM 2028 YoY -15.3% (ASE ATM 2023 actual) vs. ours +15.2%; full-process utilization ~60%
-# (ASE ATM key-equipment utilization through 2023, 1Q23-4Q23 calls) vs. ours 90.7% (95.5% x CU167 0.95). Bridge: appendix A-5.
-# The full 6 x 5 grid (12/08) was dropped 12/15; its corner cells: ours 657, 2023 repeat 484 (check file 簡報_估值治理_查核/敏感度分析_2023壓力測試.png)
-OURS = dict(ms="+15%", util="91%", rev=1413, gm=0.266, roic=0.181, tp=657.0)
-STRESS = dict(ms="−15%", util="~60%", rev=1207, gm=0.228, roic=0.119, tp=387.0)   # risk2/calc.py tp(ms, fp, gm=0.4853) on the NT$485 model
+# ------------------------------------------------------------------ 8-1 risk: downside-only stress test, 3 x 3 (12/15)
+# User 12/15: the teacher did not object to the utilization grid, but 6 x 5 cells of red looked bad, and a worst case equal to
+# today's price reads as "cannot lose". So: our case in the top-left corner, moving only to the downside (our case is the
+# optimistic one), with 2023 as the far corner. Same engine as the team's 'sensative analyst' sheet (risk2/calc.py): lost revenue
+# loses gross profit at the model ATM GM (32.6%), SG&A / R&D flex; IC, net debt, shares and the 15.7x median held.
+# Added 12/15 (P and Q): what is still sold in mainstream ATM also loses margin, as in 2023, when ASE's ATM gross margin fell
+# 28.5% -> 21.8% (-6.7 pp; ASE 4Q23 earnings release, 6-K). The squeeze scales with the mainstream shock (0% growth = half of
+# 2023's -3.4 pp) and applies to mainstream only (AI / LEAP did not fall in 2023). Implied: 0.47 of gross profit per NT$1 of lost
+# sales at the corner, close to the 0.49 ASE lost in 2023 (A-6). Bridge in A-5. Numbers: risk2/grid3.json.
+RISK_COLS = [("+15%", "Ours", ""), ("0%", "", "margin −3.4 pp"), ("−15%", "2023 actual", "margin −6.7 pp")]
+RISK_ROWS = [("91%", "Ours", 0), ("75%", "", 17), ("60%", "2023 level", 34)]
+RISK_TP = [[657, 539, 436],
+           [637, 519, 416],
+           [618, 500, 397]]
+STRESS = dict(tp=RISK_TP[2][2])
 
 
 def pct(x):
@@ -491,57 +496,58 @@ def pct(x):
 
 def risk_chart():
     r = RATING
+    o = svg_open("2028E target price by mainstream ATM growth and full-process utilization, downside only")
+    gx, cw, top, hh, rh, gap, r0 = 300, 300, 110, 60, 136, 8, 50
     band = lambda v: "z-buy" if v >= r["buy"] else ("z-hold" if v >= r["price"] else "z-sell")
-    o = svg_open("2028E target price: our case against a repeat of 2023")
-    lx, c1x, c2x, cw, top, hh, rh, gap = 40, 520, 890, 350, 20, 76, 72, 8
-    rows = [("Mainstream ATM, 2028 vs. 2027", OURS["ms"], STRESS["ms"] + "  (2023 actual)"),
-            ("Full-process utilization", OURS["util"], STRESS["util"] + "  (2023 level)"),
-            ("2028E revenue, NT$bn", f'{OURS["rev"]:,}', f'{STRESS["rev"]:,}'),
-            ("2028E gross margin", f'{OURS["gm"] * 100:.1f}%', f'{STRESS["gm"] * 100:.1f}%  (2023 decline)'),
-            ("2028E ROIC", f'{OURS["roic"] * 100:.1f}%', f'{STRESS["roic"] * 100:.1f}%')]
-    y0 = top + hh + gap
-    # step 1: row labels and our case
-    g = ['<g data-step="1" data-fx="fade">',
-         f'<rect class="rk-head" x="{c1x}" y="{top}" width="{cw - gap}" height="{hh}" rx="8"/>'
-         f'<text class="rk-h" x="{c1x + (cw - gap) / 2}" y="{top + 49}" text-anchor="middle">Our case</text>']
-    for i, (lab, a, _) in enumerate(rows):
-        y = y0 + i * rh
-        g.append(f'<rect class="sc-row" x="{lx - 14}" y="{y}" width="{c2x + cw - gap - lx + 14}" height="{rh - gap}" rx="6"/>'
-                 f'<text class="rk-lab" x="{lx}" y="{y + 42}">{lab}</text>'
-                 f'<text class="rk-val" x="{c1x + (cw - gap) / 2}" y="{y + 44}" text-anchor="middle">{a}</text>')
-    yt = y0 + len(rows) * rh
-    th = H - 6 - yt
-    g.append(f'<text class="rk-lab b" x="{lx}" y="{yt + th / 2 + 10:.1f}">Target price, NT$</text>'
-             f'<rect class="zone {band(OURS["tp"])}" x="{c1x}" y="{yt}" width="{cw - gap}" height="{th}" rx="8"/>'
-             f'<text class="rk-v {band(OURS["tp"])}" x="{c1x + (cw - gap) / 2}" y="{yt + th / 2 + 4:.1f}" text-anchor="middle">{OURS["tp"]:.0f}</text>'
-             f'<text class="rk-p {band(OURS["tp"])}" x="{c1x + (cw - gap) / 2}" y="{yt + th / 2 + 34:.1f}" text-anchor="middle">{pct(OURS["tp"] / r["price"] - 1)} vs. NT${r["price"]:.0f}</text></g>')
+    wave = lambda d: f'<g data-step="1" data-fx="fade" data-delay="{d * .12:.2f}">'
+    # step 1: axes, then the grid fills from our case (top left) to 2023 (bottom right)
+    g = ['<g data-step="1" data-fx="fade" data-delay="0">',
+         f'<text class="rk-ax" x="{gx}" y="{top - 70}">Mainstream ATM revenue, 2028 vs. 2027 →</text>',
+         f'<text class="rk-ax" x="20" y="{top - 30}">Full-process</text>',
+         f'<text class="rk-ax" x="20" y="{top - 2}">utilization ↓</text>',
+         f'<text class="rk-eq" x="20" y="{top + 34}" text-anchor="start">volume vs. ours</text></g>']
+    for j, (lab, tag, sub) in enumerate(RISK_COLS):
+        x = gx + j * cw
+        cls = " hl" if tag == "2023 actual" else ""
+        g.append(wave(j) + f'<rect class="rk-head{cls}" x="{x}" y="{top - 52}" width="{cw - gap}" height="{hh}" rx="6"/>'
+                 f'<text class="rk-h" x="{x + (cw - gap) / 2}" y="{top - 22 if tag else top - 10}" text-anchor="middle">{lab}</text>')
+        if tag:
+            g.append(f'<text class="rk-hs" x="{x + (cw - gap) / 2}" y="{top + 2}" text-anchor="middle">{tag}</text>')
+        g.append(f'<text class="rk-eq" x="{x + (cw - gap) / 2}" y="{top + 34}" text-anchor="middle">{sub or "margin as modelled"}</text></g>')
+    for i, (lab, tag, cut) in enumerate(RISK_ROWS):
+        y = top + r0 + i * rh
+        cls = " hl" if tag == "2023 level" else ""
+        g.append(wave(i) + f'<rect class="rk-head{cls}" x="20" y="{y}" width="{gx - 20 - gap}" height="{rh - gap}" rx="6"/>'
+                 f'<text class="rk-h" x="40" y="{y + 56}">{lab}</text>'
+                 f'<text class="rk-hs" x="40" y="{y + 90}" text-anchor="start">{("2023 · " if tag == "2023 level" else tag + " · ") if tag else ""}{"vol. 0%" if not cut else f"vol. −{cut}%"}</text></g>')
+        for j, v in enumerate(RISK_TP[i]):
+            x = gx + j * cw
+            g.append(wave(i + j + 1) + f'<rect class="zone {band(v)}" x="{x}" y="{y}" width="{cw - gap}" height="{rh - gap}" rx="6"/>'
+                     f'<text class="rk-v {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 62}" text-anchor="middle">{v}</text>'
+                     f'<text class="rk-p {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 94}" text-anchor="middle">{pct(v / r["price"] - 1)}</text></g>')
     o.append(''.join(g))
     # step 2: the 2023 repeat
-    g = ['<g data-step="2" data-fx="rise">',
-         f'<rect class="rk-head hl" x="{c2x}" y="{top}" width="{cw - gap}" height="{hh}" rx="8"/>'
-         f'<text class="rk-h" x="{c2x + (cw - gap) / 2}" y="{top + 49}" text-anchor="middle">2023 repeat</text>']
-    for i, (_, _, b) in enumerate(rows):
-        y = y0 + i * rh
-        val, _, tag = b.partition("  ")
-        g.append(f'<text class="rk-val neg" x="{c2x + (cw - gap) / 2}" y="{y + 44}" text-anchor="middle">{val}'
-                 + (f'<tspan class="rk-tag"> {tag}</tspan>' if tag else '') + '</text>')
-    g.append(f'<rect class="zone {band(STRESS["tp"])}" x="{c2x}" y="{yt}" width="{cw - gap}" height="{th}" rx="8"/>'
-             f'<text class="rk-v {band(STRESS["tp"])}" x="{c2x + (cw - gap) / 2}" y="{yt + th / 2 + 4:.1f}" text-anchor="middle">{STRESS["tp"]:.0f}</text>'
-             f'<text class="rk-p {band(STRESS["tp"])}" x="{c2x + (cw - gap) / 2}" y="{yt + th / 2 + 34:.1f}" text-anchor="middle">{pct(STRESS["tp"] / r["price"] - 1)} vs. NT${r["price"]:.0f}</text></g>')
-    o.append(''.join(g))
-    # step 3: what it means
-    cx, cwid = 1272, 308
-    o.append(f'<g data-step="3" data-fx="rise"><rect class="node navy" x="{cx}" y="{top}" width="{cwid}" height="{H - 6 - top}" rx="12"/>'
-             f'<text class="cd-k" x="{cx + 24}" y="{top + 44}">IF 2023 REPEATS</text>'
-             f'<text class="cd-big" x="{cx + 24}" y="{top + 112}">NT${STRESS["tp"]:.0f}</text>'
-             f'<text class="cd-m" x="{cx + 24}" y="{top + 152}">{pct(STRESS["tp"] / r["price"] - 1)} vs. today</text>'
-             f'<line x1="{cx + 24}" x2="{cx + cwid - 24}" y1="{top + 190}" y2="{top + 190}" stroke="#ffffff55" stroke-width="2"/>'
-             f'<text class="cd-s" x="{cx + 24}" y="{top + 236}">The price implies a</text>'
-             f'<text class="cd-s b" x="{cx + 24}" y="{top + 268}">2028E ROIC of {IMPLIED_ROIC * 100:.1f}%,</text>'
-             f'<text class="cd-s" x="{cx + 24}" y="{top + 300}">between ours ({OURS["roic"] * 100:.1f}%)</text>'
-             f'<text class="cd-s" x="{cx + 24}" y="{top + 332}">and 2023\'s ({STRESS["roic"] * 100:.1f}%)</text>'
-             f'<text class="cd-s" x="{cx + 24}" y="{top + 392}">Our case:</text>'
-             f'<text class="cd-big" x="{cx + 24}" y="{top + 452}">{pct(OURS["tp"] / r["price"] - 1)}</text></g>')
+    x, y = gx + 2 * cw, top + r0 + 2 * rh
+    v = RISK_TP[2][2]
+    o.append(f'<g data-step="2" data-fx="pop"><rect class="rk-anchor" x="{x - 4}" y="{y - 4}" width="{cw - gap + 8}" height="{rh - gap + 8}" rx="9"/></g>')
+    cx, cwid = 1236, 344
+    o.append(f'<g data-step="2" data-fx="rise"><rect class="node navy" x="{cx}" y="{top - 52}" width="{cwid}" height="262" rx="12"/>'
+             f'<text class="cd-k" x="{cx + 24}" y="{top - 14}">IF 2023 REPEATS</text>'
+             f'<text class="cd-big" x="{cx + 24}" y="{top + 50}">NT${v}</text>'
+             f'<text class="cd-m" x="{cx + 24}" y="{top + 90}">{pct(v / r["price"] - 1)} vs. NT${r["price"]:.0f}</text>'
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 128}">Mainstream ATM −15%</text>'
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 156}">and its margin −6.7 pp</text>'
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 184}">Utilization ~60%</text></g>')
+    # step 3: what drives it, and the trade-off
+    y3 = top + 230
+    o.append(f'<g data-step="3" data-fx="rise"><rect class="card" x="{cx}" y="{y3}" width="{cwid}" height="{top + r0 + 3 * rh - gap - y3}" rx="12"/>'
+             f'<rect class="card-bar c-hold" x="{cx}" y="{y3}" width="{cwid}" height="10" rx="5"/>'
+             f'<text class="rk-ck" x="{cx + 24}" y="{y3 + 46}">WHAT DRIVES IT</text>'
+             f'<text class="rk-ct" x="{cx + 24}" y="{y3 + 86}">Mainstream ATM</text>'
+             f'<text class="rk-cs" x="{cx + 24}" y="{y3 + 124}">Utilization 60% alone:</text>'
+             f'<text class="rk-cs b" x="{cx + 24}" y="{y3 + 154}">NT${RISK_TP[2][0]}, still BUY</text>'
+             f'<text class="rk-cs" x="{cx + 24}" y="{y3 + 196}">Upside vs. 2023 downside:</text>'
+             f'<text class="rk-cs b" x="{cx + 24}" y="{y3 + 226}">{pct(RISK_TP[0][0] / r["price"] - 1)} vs. {pct(v / r["price"] - 1)}</text></g>')
     o.append('</svg>')
     legend = (f'<span><i style="background:color-mix(in srgb,var(--c1) 30%,#fff)"></i>BUY ≥ {r["buy"]:.0f}</span>'
               f'<span><i style="background:color-mix(in srgb,var(--c3) 40%,#fff)"></i>HOLD {r["price"]:.0f}–{r["buy"]:.0f}</span>'
@@ -552,18 +558,17 @@ def risk_chart():
 def risk_slide(chart_slide):
     r = RATING
     svg, legend = risk_chart()
-    v23, up = STRESS["tp"], (OURS["tp"] / r["price"] - 1) * 100
+    v23, up = RISK_TP[2][2], (RISK_TP[0][0] / r["price"] - 1) * 100
     dn = (1 - v23 / r["price"]) * 100
-    return chart_slide("8-1 Risk: 2023 stress test", "Risk", f"A 2023 repeat cuts the target to NT${v23:.0f} (−{dn:.0f}%); our case is +{up:.0f}%",
-                       "2028E: our case vs. 2023 repeated (mainstream ATM −15%, full-process at 60%, 2023 margin drop)", svg, legend,
-                       "",   # source line removed at the presenter's request (12/08); method and anchors in the comment above OURS
-                       "We test the worst recent case: a repeat of 2023, the last downturn. "
-                       f"Click one: our case: mainstream ATM grows 15 percent in 2028 and full-process runs at 91 percent; ROIC is 18 percent and the target {OURS['tp']:.0f}. "
-                       f"Click two: a 2023 repeat: mainstream ATM falls 15 percent and full-process runs at 60 percent. Revenue is about 200 billion lower. "
-                       "And as in 2023, the lost sales take away about half their value in gross profit, so gross margin falls from 26.6 to 22.8 percent. "
-                       f"ROIC falls to 12 percent, and the target to {v23:.0f}. "
-                       f"Click three: that is {dn:.0f} percent below today's price, against {up:.0f} percent upside in our case. "
-                       f"The price implies a ROIC of {IMPLIED_ROIC * 100:.1f} percent, between our 18 and the 12 of a 2023 year: the market already prices in more than half of a downturn.")
+    return chart_slide("8-1 Risk: 2023 stress test", "Risk", f"If 2023 repeats, the target falls to NT${v23} (−{dn:.0f}%); mainstream ATM drives the risk",
+                       "2028E target price (NT$), downside only: mainstream ATM growth and its margin × full-process utilization", svg, legend,
+                       "",   # source line removed at the presenter's request (12/08); method and anchors in the comment above RISK_COLS
+                       "Our case is already the optimistic one, so we test only the downside, using 2023, the last downturn. "
+                       "Click one: across the top is mainstream ATM growth in 2028. When it falls, its margin falls too: in 2023, ASE's ATM gross margin fell 6.7 points. "
+                       "Down the side is full-process utilization. "
+                       f"Click two: if 2023 repeats, with mainstream ATM down 15 percent, its margin down 6.7 points and utilization at 60 percent, the target falls to {v23}, {dn:.0f} percent below today. "
+                       f"Click three: mainstream ATM drives the risk. Utilization at 60 percent alone still gives {RISK_TP[2][0]}, a buy. "
+                       f"So the trade-off is {up:.0f} percent upside in our case against {dn:.0f} percent downside if 2023 repeats.")
 
 
 def conclusion_slide(chart_slide):
