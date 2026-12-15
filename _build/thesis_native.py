@@ -648,8 +648,8 @@ def a9():
     rows = [('TSMC Total CoWoS shipments', '1,394', '2,567', '3,306', 'FY26 MS (row 82); FY27–28 GS (row 81)'),
             ('TSMC-produced CoWoS', '1,155.6', '2,090', '2,580', 'FY26 Fubon; FY27 MS; FY28 200×6 + (200+260)/2×6'),
             ('Non-TSMC CoWoS', '238.4', '477', '726', 'Global shipments − TSMC-produced'),
-            ('TSMC in-house oS', '405.6', '420', '420', 'FY26 Fubon 1,155.6 − 750; FY27–28 flat vs FY25'),
-            ('Xintec oS outsourcing', '—', '15', '179.0', 'Σ quarterly capacity × 3 × ramp ratio'),
+            ('TSMC in-house WoS', '405.6', '420', '420', 'FY26 Fubon 1,155.6 − 750; FY27–28 flat vs FY25'),
+            ('Xintec WoS outsourcing', '—', '15', '179.0', 'Σ quarterly capacity × 3 × ramp ratio'),
             ('ASE WoS shipments', '750', '1,655', '1,981.0', 'FY26 Fubon; FY27–28 TSMC − in-house − Xintec'),
             ('ASP (US$/wafer)', '3,500', '3,675', '3,675', 'FY27 +5%; FY28 flat'),
             ('WoS revenue (NT$mn)', '82,736', '194,385', '232,675', 'Σ quarterly Q × ASP × FX / 1,000')]
