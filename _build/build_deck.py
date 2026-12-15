@@ -151,7 +151,7 @@ def xintec_chart():
         o.append(f'<text class="axis" x="{cx[k]:.1f}" y="{AXIS_Y1 + 38}" text-anchor="middle">{yrs[k]}</text>')
         base = 0
         o.append(f'<g data-step="1" data-fx="grow-y" data-delay="{k * .05:.2f}">')
-        for name, v, cls in (("TSMC in-house", inh[k], "peer"), ("ASE oS", ase[k], "c1")):
+        for name, v, cls in (("TSMC in-house", inh[k], "peer"), ("ASE WoS", ase[k], "c1")):
             o.append(f'<rect class="seg {cls}" x="{cx[k] - bw / 2:.1f}" y="{sy(base + v):.1f}" width="{bw}" height="{sy(base) - sy(base + v):.1f}">'
                      f'<title>{yrs[k]} · {name}: {v:,.0f}k</title></rect>')
             base += v
@@ -183,7 +183,7 @@ def xintec_chart():
     o.append(f'<text class="anno-sub" data-step="3" data-fx="fade" data-delay="0" x="{xg:.1f}" y="{ya - 30:.1f}" text-anchor="middle">ASE</text>'
              f'<text class="anno-sub" data-step="3" data-fx="fade" data-delay="0" x="{xg:.1f}" y="{ya:.1f}" text-anchor="middle">wafers</text>')
     o.append('</svg>')
-    legend = ('<span><i style="background:var(--c1)"></i>ASE oS</span>'
+    legend = ('<span><i style="background:var(--c1)"></i>ASE WoS</span>'
               '<span><i style="background:var(--c3)"></i>Xintec (TSMC group)</span>'
               '<span><i style="background:var(--muted)"></i>TSMC in-house</span>')
     return '\n'.join(o), legend
@@ -469,7 +469,7 @@ def build():
                          "Click three: our forecast, about 3.9 billion, is worth 657, about 13 percent upside. Below about 3.3 billion the upside falls to about 10 percent, and we would move to hold.")
     S.append(chart_slide("4-1 Xintec", K2, f"In our model ASE's wafers still grow through 2029E, even as Xintec reaches ~{COWOS_29['xintec'] / COWOS_29['total'] * 100:.0f}%",
                          "TSMC CoWoS back-end by supplier, '000 wafers", xin_svg, xin_leg,
-                         "Source: team model (Sales-buildup rows 66, 77, 80, 82, 84–86); 2026E total from Fubon, 2027E from Morgan Stanley (10/30), 2028E from Morgan Stanley year-end capacity (200→260 kwpm), 2029E = 260 kwpm × 12 (model column CV, beyond the valuation year); Xintec capacity (40→50 kwpm) is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).",
+                         "Source: team model (Sales-buildup rows 66, 77, 80, 83, 85–87); 2026E total from Fubon, 2027E from Morgan Stanley (10/30), 2028E from Morgan Stanley year-end capacity (200→260 kwpm), 2029E = 260 kwpm × 12 (model column CV, beyond the valuation year); Xintec capacity (40→50 kwpm) is a single US-broker estimate. ASE CFO: Xintec will not change share materially (3Q26 call).",
                          ""))  # notes: script_edit.md
     S.append(dur["full"])   # 4-2 Full-process customers (company_economics.py)
     S.append(divider("05", K3, thesis3_title,
