@@ -345,7 +345,9 @@ def cowos():
     # Keep the model and its labels in the same 1000 x 520 coordinate space.
     body = panel + '<g transform="translate(212,-16) scale(1.13)">'
     body += '<g class="c3d-fallback">' + sch + '</g>' + fo + '</g>'
-    body += '<g data-step="1" data-fx="fade">' + text(55, 230, 'CoW', 32, NAVY, 700) + '</g>'
+    body += '<g data-step="1" data-fx="fade"><g class="cow-module">'
+    body += text(235, 90, 'CoW module', 29, NAVY, 700, 'end')
+    body += f'<path d="M280 0 H255 V160 H280" fill="none" stroke="{NAVY}" stroke-width="4" stroke-linejoin="round"/></g></g>'
     body += '<g data-step="2" data-fx="fade">' + text(55, 465, 'WoS', 32, BLUE, 700)
     body += '<g class="c3d-fallback">' + rect(300, 421, 1000, 147, 'none', 8, BLUE) + '</g></g>'
     return svg(body, 'CoWoS-S package with CoW and outsourced WoS stages')
@@ -698,6 +700,10 @@ def a11(part):
 
 
 TABLE_CSS = '''
+.cow-module{transform:translate(40px,130px);transition:transform .45s ease}
+svg:not(.c3d-on) .cow-module path{transform:scaleY(1.8)}
+.c3d-on .cow-module{transform:translate(125px,150px)}
+.c3d-on:has(.c3d-ase) .cow-module{transform:translate(40px,88px)}
 .c3d-fo{display:none}.c3d-on .c3d-fo{display:inline}.c3d-on .c3d-fallback{display:none}
 .c3d-box{position:relative;width:1000px;height:520px;overflow:hidden;font-family:var(--font-sans)}
 .c3d-host,.c3d-lines,.c3d-labels{position:absolute;inset:0;width:1000px;height:520px}
