@@ -1,7 +1,7 @@
 """Appendix A-4 to A-7 for the presenter's sections 07 / 7-5 (12/08): back-up slides for Q&A.
 
 A-4  EV/IC ÷ ROIC: distribution by year (data/valuation_weekly.csv, 411 weeks, Jan 2019 - 4 Dec 2026)
-A-5  8-1 stress test bridge, NT$657 -> NT$397 (12/15: lost sales at the model GM + 2023's 6.7 pp ATM margin drop on what is still sold) (same engine as the 7-5 grid: sensative analyst rows 117-146,
+A-5  8-1 stress test bridge, NT$657 -> NT$398 (12/15: lost sales at the model GM + 2023's 6.7 pp ATM margin drop on what is still sold) (same engine as the 7-5 grid: sensative analyst rows 117-146,
      Valuation J80-J93; mainstream ATM -15.3% YoY in 2028 = -26.5% vs. our 2028E, full-process 60% utilization = volume -33.9%)
 A-6  2023 downturn: quarterly revenue and gross margin 1Q21-4Q24 (Model (C) rows 7, 11);
      ATM key-equipment utilization from ASE's 1Q23-4Q23 earnings calls
@@ -88,18 +88,18 @@ def dist_chart():
 
 
 # ------------------------------------------------------------------ A-5 data (risk2/calc.py, same engine as 7-5)
-BRIDGE = dict(base=656.8, ms=523.1, sq=435.7, both=396.54)   # risk2/grid3.json: volume, then ATM margin squeeze, then full-process
+BRIDGE = dict(base=657.37, ms=526.0, sq=439.02, both=397.80)   # 3711_Model_Alltime_final.xlsx (12/15 night): volume, then ATM margin squeeze, then full-process
 CHAIN = [  # label, ours, 2023 repeat, change   (NT$bn unless stated)
-    ("2028E revenue", "1,413", "1,207", "−206"),
-    ("  mainstream ATM", "601", "442", "−159"),
-    ("  full-process + its testing", "198", "151", "−47"),
+    ("2028E revenue", "1,414", "1,209", "−205"),
+    ("  mainstream ATM", "596", "440", "−156"),
+    ("  full-process + its testing", "205", "156", "−49"),
     ("Gross profit: lost sales × 32.6%", "", "", "−67"),
-    ("Gross profit: ATM margin −6.7 pp × 442", "", "", "−30"),
+    ("Gross profit: ATM margin −6.7 pp × 440", "", "", "−29"),
     ("NOPAT lost (opex flex, 18% tax)", "", "", "−72"),
-    ("2028E ROIC", "18.1%", "12.2%", "−6.0 pp"),
+    ("2028E ROIC", "18.2%", "12.2%", "−6.0 pp"),
     ("EV/IC (× median 15.7×)", "2.85×", "1.91×", ""),
-    ("EV (× IC NT$1,301bn)", "3,701", "2,480", "−1,221"),
-    ("Target price (− ND 619, ÷ 4.69bn sh.)", "NT$657", "NT$397", "−260"),
+    ("EV (× IC NT$1,301bn)", "3,704", "2,486", "−1,218"),
+    ("Target price (− ND 619, ÷ 4.69bn sh.)", "NT$657", "NT$398", "−259"),
 ]
 
 
@@ -250,16 +250,16 @@ DCF_ROWS = [
     ("hl", "Implied exit EV/EBITDA", "7.9×", "History: median 5.0×, peak 7.8×"),
 ]
 WACC_G = dict(g=[0.010, 0.015, 0.020, 0.025, 0.030], wacc=[0.0703, 0.0753, 0.0803, 0.0853, 0.0903],
-              tp=[[675.6, 748.2, 835.3, 941.6, 1074.3],
-                  [604.9, 665.6, 737.3, 823.2, 928.1],
-                  [544.6, 596.0, 655.8, 726.5, 811.3],
-                  [492.5, 536.5, 587.1, 646.2, 716.0],
-                  [447.1, 485.1, 528.5, 578.5, 636.8]])
+              tp=[[683.6, 757.0, 845.0, 952.5, 1086.6],
+                  [612.2, 673.5, 746.0, 832.8, 938.8],
+                  [551.2, 603.1, 663.6, 735.1, 820.8],
+                  [498.6, 543.0, 594.2, 653.9, 724.4],
+                  [452.7, 491.1, 534.9, 585.4, 644.4]])   # 3711_Model_Alltime_final.xlsx DCF C72:G76 (12/15 night)
 
 
 # 12/15: at NT$485 the price is outside the grid along both lines, so the break-evens come from Excel Goal Seek on the model
 # (DCF C63 = 485 by changing C14, the WACC adjustment, at g 2%; and by changing C16, g, at WACC 8.03%); not saved to the model
-DCF_BE = dict(wacc=0.0946, g=0.0031)   # Excel goal seek on DCF!C63 = 485 (12/15): WACC adj +1.42pp → 9.46%; g → 0.31%
+DCF_BE = dict(wacc=0.0952, g=0.0024)   # secant search on DCF!C63 = 485 (Alltime_final, 12/15 night): WACC adj +1.49pp → 9.52%; g → 0.24%
 
 
 def _cross(xs, ys, target):
@@ -326,21 +326,21 @@ def dcf_appendix_chart():
 # Same engine as risk2/calc.py + the ATM margin squeeze (gov_val.py, comment above RISK_COLS). Worked numbers on the NT$485 model:
 # corner (−15%, 60%) and middle (0%, 75%); our case is the top-left cell, NT$657.
 FLOW = [
-    ("1", "Revenue", ["Mainstream ATM: 2027E 522 × (1 + g), vs. 601 in our 2028E",
+    ("1", "Revenue", ["Mainstream ATM: 2027E 519 × (1 + g), vs. 596 in our 2028E",
                       "Full-process + its testing: volume × u ÷ 91%"],
-     "−159 − 47 = −206", "−79 − 24 = −103"),
+     "−156 − 49 = −205", "−77 − 25 = −102"),
     ("2", "Gross profit", ["Volume (Q): lost revenue × 32.6% model ATM margin",
                            "Price (P): ATM still sold × 6.7 pp × s (0, ½, 1 by column)"],
-     "−67 − 30 = −97", "−34 − 17 = −51"),
+     "−67 − 29 = −96", "−33 − 17 = −50"),
     ("3", "NOPAT", ["(Gross profit + SG&A and R&D saved, 4.1% of lost revenue)",
                     "× (1 − 18% tax)"],
-     "(−97 + 8) × 0.82 = −72", "(−51 + 4) × 0.82 = −38"),
-    ("4", "2028E ROIC", ["18.1% + NOPAT change ÷ NT$1,207bn", "(the model's ROIC denominator)"],
-     "18.1% − 6.0 pp = 12.2%", "18.1% − 3.2 pp = 15.0%"),
+     "(−96 + 8) × 0.82 = −72", "(−50 + 4) × 0.82 = −38"),
+    ("4", "2028E ROIC", ["18.2% + NOPAT change ÷ NT$1,207bn", "(the model's ROIC denominator)"],
+     "18.2% − 6.0 pp = 12.2%", "18.2% − 3.1 pp = 15.0%"),
     ("5", "EV", ["EV/IC = ROIC × 15.7× (2019–26 median)", "EV = EV/IC × invested capital NT$1,301bn"],
-     "1.91× → 2,480", "2.35× → 3,053"),
+     "1.91× → 2,486", "2.36× → 3,064"),
     ("6", "Target price", ["(EV − net debt NT$619bn) ÷ 4.69bn shares", ""],
-     "NT$397 (−18%)", "NT$519 (+7%)"),
+     "NT$398 (−18%)", "NT$521 (+7%)"),
 ]
 
 
@@ -390,7 +390,7 @@ def appendix_slides(chart_slide):
     S.append(chart_slide("A-4 EV/IC ÷ ROIC history", K,
                          f"Yearly medians run from 10× to 20× around our {d4['p50']:.1f}×; each 1× moves the target ~NT$50",
                          "Forward EV/IC ÷ forward ROIC, weekly, Jan 2019 – 4 Dec 2026 (411 weeks): range and median by year", a4, l4,
-                         "Source: team model (Input_Data W, BM; Valuation C96–C97). Target price = (multiple × 2028E ROIC 18.1% × IC NT$1,301bn − net debt NT$619bn) ÷ 4.69bn shares.",
+                         "Source: team model (Input_Data W, BM; Valuation C96–C97). Target price = (multiple × 2028E ROIC 18.2% × IC NT$1,301bn − net debt NT$619bn) ÷ 4.69bn shares.",
                          f"If asked whether 15.7 times is the right multiple. Click one: across 411 weeks the market paid between 8 and 23 times ROIC. The yearly medians swing from about 10 times in 2020 to 2022 to about 20 times in 2024. "
                          f"Click two: today's price needs only {d4['be']:.1f} times; our target uses the full-period median, {d4['p50']:.1f}. "
                          f"Click three: each one times of multiple is worth about 50 dollars. At the 25th percentile the target would be about {tp_at(d4['p25']):.0f}; at the 75th, about {tp_at(d4['p75']):.0f}. "
@@ -400,21 +400,21 @@ def appendix_slides(chart_slide):
                          "From our 2028E target to the 2023 repeat in 8-1, step by step", a5, l5,
                          "Source: team model (sensitivity sheet rows 117–146; Valuation J80–J93); ASE 4Q23 earnings release (6-K): ATM gross margin 28.5% (2022), 21.8% (2023). Mainstream ATM −15.3% YoY in 2028 = −26.5% vs. our 2028E; full-process utilization 60% vs. 91% = volume −33.9%.",
                          f"How 8-1 gets from {BRIDGE['base']:.0f} to {BRIDGE['both']:.0f}. Click one: mainstream ATM falling 15 percent, as in 2023, takes off {BRIDGE['base'] - BRIDGE['ms']:.0f} dollars; its margin falling 6.7 points, as in 2023, another {BRIDGE['ms'] - BRIDGE['sq']:.0f}; full-process at 60 percent utilization, another {BRIDGE['sq'] - BRIDGE['both']:.0f}. "
-                         "Click two: the chain. 2028 revenue falls by about 206 billion, which costs 67 billion of gross profit at the model's margin. What is still sold in mainstream ATM also loses 6.7 points of margin, as in 2023: another 30 billion. "
-                         "After tax that is 72 billion. ROIC falls from 18.1 to 12.2 percent; at the same 15.7 times median, EV to invested capital falls from 2.85 to 1.91 times, and the target from 657 to 397. "
+                         "Click two: the chain. 2028 revenue falls by about 205 billion, which costs 67 billion of gross profit at the model's margin. What is still sold in mainstream ATM also loses 6.7 points of margin, as in 2023: another 29 billion. "
+                         "After tax that is 72 billion. ROIC falls from 18.2 to 12.2 percent; at the same 15.7 times median, EV to invested capital falls from 2.85 to 1.91 times, and the target from 657 to 398. "
                          "Click three: we hold the multiple, invested capital and net debt fixed. Together, each dollar of lost sales costs 47 cents of gross profit, close to the 49 cents ASE actually lost in 2023."))
     S.append(chart_slide("A-5b Stress-test calculation", K,
                          "8-1 in six steps: two shocks → ROIC → target price",
                          "Worked for two 8-1 cells, NT$bn; our case (top-left, NT$657) has zero in every step", flow_chart(), "",
                          "Held fixed: 15.7× median multiple, invested capital NT$1,301bn, net debt NT$619bn, 4.69bn shares. s scales the 2023 ATM margin drop (28.5% → 21.8%, ASE 4Q23 6-K) "
-                         "by the mainstream shock: 0 at +15%, ½ at 0%, 1 at −15%. Check: −97 of gross profit on −206 of revenue = 0.47 per NT$1, vs. 0.49 in 2023 (A-6). Source: team model (sensitivity sheet rows 117–146; Valuation J80–J93).",
+                         "by the mainstream shock: 0 at +15%, ½ at 0%, 1 at −15%. Check: −96 of gross profit on −205 of revenue = 0.47 per NT$1, vs. 0.49 in 2023 (A-6). Source: team model (sensitivity sheet rows 117–146; Valuation J80–J93).",
                          "If asked how a number in 8-1 is computed, here are the six steps, worked for the 2023 corner and for the middle cell. "
-                         "Step one, revenue. Mainstream ATM grows g from 522 billion in 2027; at minus 15 percent that is 159 billion below our 2028. Full-process volume scales with utilization over our 91 percent; at 60 percent it loses 47 billion, including its testing. Total, minus 206. "
-                         "Step two, gross profit, in two parts. Volume: lost revenue times the model's 32.6 percent margin, minus 67. Price: what is still sold in mainstream ATM loses 2023's 6.7-point margin drop, minus 30; in the middle column only half of it. "
+                         "Step one, revenue. Mainstream ATM grows g from 519 billion in 2027; at minus 15 percent that is 156 billion below our 2028. Full-process volume scales with utilization over our 91 percent; at 60 percent it loses 49 billion, including its testing. Total, minus 205. "
+                         "Step two, gross profit, in two parts. Volume: lost revenue times the model's 32.6 percent margin, minus 67. Price: what is still sold in mainstream ATM loses 2023's 6.7-point margin drop, minus 29; in the middle column only half of it. "
                          "Step three, after the saved SG&A and R&D and 18 percent tax, NOPAT falls 72 billion. "
-                         "Step four, ROIC falls from 18.1 to 12.2 percent. "
-                         "Step five, times the 15.7 times median gives EV to invested capital of 1.91 times, an EV of 2,480 billion. "
-                         "Step six, minus net debt of 619 billion, over 4.69 billion shares: 397 dollars. The middle cell works the same way and gives 519."))
+                         "Step four, ROIC falls from 18.2 to 12.2 percent. "
+                         "Step five, times the 15.7 times median gives EV to invested capital of 1.91 times, an EV of 2,486 billion. "
+                         "Step six, minus net debt of 619 billion, over 4.69 billion shares: 398 dollars. The middle cell works the same way and gives 521."))
     S.append(chart_slide("A-6 2023 downturn", K,
                          f"In 2023 revenue fell {abs(d6['drev']) * 100:.0f}%, utilization dropped to ~60% and gross profit fell {abs(d6['dgp']) * 100:.0f}%",
                          "ASE quarterly revenue (NT$bn) and gross margin, 1Q21 – 4Q24; ATM key-equipment utilization in 2023", a6, l6,
@@ -429,7 +429,7 @@ def appendix_slides(chart_slide):
                          "Source: team model (DCF rows 6–28, 52–76). 12-month target = value per share at end-2026 × (1 + cost of equity) − 2027E dividend.",
                          "The DCF inputs, in case they come up. Click one: WACC is 8.03 percent: risk-free 1.96, beta 1.35, equity premium 5.01, so cost of equity 8.72; debt is 12 percent of value at 2.95 after tax. "
                          "Terminal growth is 2 percent, margin converges to 15.2 percent, and terminal capex equals depreciation. The terminal value is 83 percent of EV, and the implied exit multiple is 7.9 times EBITDA, close to the historical peak. That is why the DCF is only a cross-check. "
-                         "Click two: the grid. Our case, 656, is in the box. "
+                         "Click two: the grid. Our case, 664, is in the box. "
                          f"Click three: the DCF only falls below today's price if WACC is above {d7['w_be'] * 100:.1f} percent or terminal growth is below {d7['g_be'] * 100:.1f} percent."))
     return S
 

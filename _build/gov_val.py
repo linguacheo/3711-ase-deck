@@ -3,7 +3,8 @@
 Called from build_deck.build(); uses the same chart_slide() / divider() helpers and the same
 SVG frame (1600 x 600, baseline y = 500) as sections 4 and 5.
 
-Numbers: 3711_Model_Final_latest_line.xlsx (12/06 evening; price NT$485 from 12/15, was NT$579; EV/IC primary TP 656.8; DCF 655.8 after D/V 15% -> 12%, WACC 8.03%).
+Numbers: 3711_Model_Alltime_final.xlsx (12/15 night, team's latest: full-process ASP and 2028E volume link updated; price NT$485; EV/IC TP 657.4; DCF 663.6).
+  Before 12/15 night: 3711_Model_Final_latest_line.xlsx (EV/IC 656.8; DCF 655.8 after D/V 15% -> 12%, WACC 8.03%).
   Earlier version: 3711_Model_Final_latest(1).xlsx (12/02, TP 611, DCF 612.5)
   Valuation  rows 78-97 (EV/IC), 103-111 (summary), 14-31 (P/B-ROE), 38-71 (EV/GCI)
   DCF        rows 6-69, sensitivity rows 71-76
@@ -25,24 +26,24 @@ YEARS10 = ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027
 FCF26_ACT = -122.312452   # 1Q-3Q26 actual FCF, _line workbook Model (C) BP173:BR173 / 1000
 PAYOUT = [None, 0.51, 0.66, 0.47, 0.61, 0.71, 0.71, 0.71, 0.70, 0.70]   # dividends paid / prior-year net income (r176 / r35);
 #   2019 left out: 2018 net income covers 2Q-4Q only (ASEH formed Apr 2018). 2027E+ = Forecast drivers row 27 (70%)
-DIV_PAID = [10.6, 8.5, 18.1, 30.0, 37.8, 22.5, 23.0, 29.0, 65.5, 108.6]        # NT$bn, Model (C) r176
-FCF = [17.7, 14.1, 32.6, 37.0, 59.3, 6.9, -23.4, -167.6, -133.4, 14.7]          # NT$bn, Model (C) r173
-NET_DEBT = [156.5, 142.0, 136.7, 125.2, 107.8, 116.5, 163.4, 334.3, 529.1, 619.1]  # r138
+DIV_PAID = [10.6, 8.5, 18.1, 30.0, 37.8, 22.5, 23.0, 29.0, 65.7, 107.8]        # NT$bn, Model (C) r176
+FCF = [17.7, 14.1, 32.6, 37.0, 59.3, 6.9, -23.4, -167.3, -134.5, 14.8]          # NT$bn, Model (C) r173
+NET_DEBT = [156.5, 142.0, 136.7, 125.2, 107.8, 116.5, 163.4, 334.0, 530.1, 619.2]  # r138
 
 PRICE = 485.0                      # share price on 15 Dec 2026 (user, 12/15; model Valuation C5 = 485). Was 579 (4 Dec close)
 PRICE_DATE = "15 Dec 2026"
-R_EVIC, R_PB = 0.552, 0.524        # weekly correlation, 411 weeks: EV/IC vs ROIC, P/B vs ROE (Regression E16, E9)
-EVIC = dict(roic=0.18144, ratio=15.6841, evic=2.8457, ic=1300.56, ev=3701.07, nd=619.06,
-            eq=3082.01, shares=4692.375, tp=656.813)                       # Valuation J86:J94, C97
-EVIC_MDN, ROIC_MDN = 1.3369, 0.0989                                         # Input_Data AZ5, BA5
-PB_MDN, ROE_MDN, PB_RATIO_MDN = 1.4962, 0.1462, 12.2873                     # Input_Data AV5, AW5; Valuation C31
-TP = dict(pb=556.52, evgci=383.74, evic=656.81, dcf=655.83)                 # Valuation C103:C109
+R_EVIC, R_PB = 0.549, 0.521        # weekly correlation, 411 weeks: EV/IC vs ROIC, P/B vs ROE (Regression E16, E9)
+EVIC = dict(roic=0.18158, ratio=15.6841, evic=2.8478, ic=1300.57, ev=3703.83, nd=619.18,
+            eq=3084.64, shares=4692.375, tp=657.373)                       # Valuation J86:J94, C97
+EVIC_MDN, ROIC_MDN = 1.3375, 0.0994                                         # Input_Data AZ5, BA5
+PB_MDN, ROE_MDN, PB_RATIO_MDN = 1.4985, 0.1478, 12.2873                     # Input_Data AV5, AW5; Valuation C31
+TP = dict(pb=558.36, evgci=384.31, evic=657.37, dcf=663.64)                 # Valuation C103:C109
 DCF_YEARS = ["2027E", "2028E", "2029E", "2030E", "2031E", "2032E", "2033E"]
-FCFF = [-112.7, 39.7, 82.1, 125.1, 171.9, 218.9, 262.1]                     # DCF C44:I44, NT$bn
-DCF = dict(pv_fcff=513.17, pv_tv=2581.26, ev=3094.43, tv_share=0.8342, lti=68.44, nd=334.25,
-           mi=31.91, eq=2796.70, per_share=616.80, re=0.0872, dps27=14.77, tp=655.83,
+FCFF = [-113.8, 39.8, 82.7, 126.3, 173.7, 221.3, 264.9]                     # DCF C44:I44, NT$bn
+DCF = dict(pv_fcff=518.19, pv_tv=2608.75, ev=3126.94, tv_share=0.8343, lti=68.44, nd=334.00,
+           mi=31.92, eq=2829.47, per_share=624.03, re=0.0872, dps27=14.82, tp=663.64,
            wacc=0.0803, g=0.02, opm=0.1515, capex=0.1107)
-DCF_WACC_RANGE = (587.13, 737.29)   # DCF E73 / E75: WACC -/+ 0.5 pp at g = 2.0%
+DCF_WACC_RANGE = (594.21, 745.97)   # DCF E73 / E75: WACC -/+ 0.5 pp at g = 2.0%
 
 
 def svg_open(label):
@@ -101,9 +102,9 @@ def gov_scorecard():
 
 # ------------------------------------------------------------------ 6-2 dividends vs free cash flow
 # Governance page = facts only: 2019-2026, no forecast dividends (teacher, 9 Dec 2026).
-CASH26, ESOP27, NI26 = 131.7, 4.0, 93.5      # NT$bn: end-2026 cash + ST inv. (r94), 2027E ESOP proceeds (r177), 2026 net income (r35)
-NODEBT_DIV27 = CASH26 + ESOP27 + FCF[8]      # dividend ASE could pay in 2027E with no new debt, ~2.3
-NODEBT_PAYOUT27 = NODEBT_DIV27 / NI26        # ~2.5%
+CASH26, ESOP27, NI26 = 132.4, 4.0, 93.8      # NT$bn: end-2026 cash + ST inv. (r94), 2027E ESOP proceeds (r177), 2026 net income (r35)
+NODEBT_DIV27 = CASH26 + ESOP27 + FCF[8]      # dividend ASE could pay in 2027E with no new debt, ~2.0 (Alltime_final)
+NODEBT_PAYOUT27 = NODEBT_DIV27 / NI26        # ~2.1% (was ~2.5% on the 12/06 workbook)
 
 
 def dividend_chart():
@@ -484,9 +485,9 @@ def conclusion_chart():
 # sales at the corner, close to the 0.49 ASE lost in 2023 (A-6). Bridge in A-5. Numbers: risk2/grid3.json.
 RISK_COLS = [("+15%", "Ours", ""), ("0%", "", "margin −3.4 pp"), ("−15%", "2023 actual", "margin −6.7 pp")]
 RISK_ROWS = [("91%", "Ours", 0), ("75%", "", 17), ("60%", "2023 level", 34)]
-RISK_TP = [[657, 539, 436],
-           [637, 519, 416],
-           [618, 500, 397]]
+RISK_TP = [[657, 542, 439],
+           [636, 521, 418],
+           [616, 501, 398]]
 STRESS = dict(tp=RISK_TP[2][2])
 
 
@@ -594,7 +595,7 @@ def build_sections(chart_slide, divider):
     dcf_svg, dcf_leg = dcf_chart()
     mt_svg, mt_leg = methods_chart()
     div_sum, fcf_sum = sum(DIV_PAID[5:]), sum(FCF[5:])
-    up = (TP["evic"] / PRICE - 1) * 100
+    up = (round(TP["evic"]) / PRICE - 1) * 100   # rounded NT$657, so every page shows the same +35%
 
     G = []
     G.append(divider("06", GOV, "Fair governance, stretched dividend",
@@ -613,7 +614,7 @@ def build_sections(chart_slide, divider):
                          "Click one: navy bars are dividends paid. "
                          "Click two: the orange line, the payout ratio, has stayed near 70 percent. "
                          "Click three: teal is free cash flow. Since 2024 it has not covered the dividend, because AI capex takes the cash, so ASE has borrowed and net debt has tripled. "
-                         "Click four: to keep a 70 percent payout it must keep borrowing; without new debt, cash left after 2027 capex supports only about a 2.5 percent payout."))
+                         f"Click four: to keep a 70 percent payout it must keep borrowing; without new debt, cash left after 2027 capex supports only about a {NODEBT_PAYOUT27 * 100:.0f} percent payout."))
 
     V = []
     V.append(divider("07", VAL, f"NT${TP['evic']:.0f} target,<br>+{up:.0f}% upside",
