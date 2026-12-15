@@ -524,11 +524,13 @@ def growth_engines():
     points = list(zip(xs, GM23[1:]))
     path = 'M' + ' L'.join(f'{x:.1f},{gy(v):.1f}' for x, v in points)
     body += f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
-    for x, v in points:
+    for (x, v), revenue in zip(points, tot):
         y = gy(v)
-        body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" style="fill:{ORANGE}"/>'
-        body += rect(x - 51, y - 51, 102, 36, '#fff', 4)
-        body += text(x, y - 25, f'{v * 100:.1f}%', 24, ORANGE, 700, 'middle')
+        # Keep the margin label inside the bar when the point sits near its top (2028E).
+        label_top = y + 17 if 0 <= y - sy(revenue) < 65 else y - 51
+        body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" style="fill:{ORANGE};stroke:#fff;stroke-width:2"/>'
+        body += rect(x - 51, label_top, 102, 36, '#fff', 4)
+        body += text(x, label_top + 26, f'{v * 100:.1f}%', 24, ORANGE, 700, 'middle')
     return svg(body, 'WoS and full-process revenue with ATM gross margin, 2025A to 2028E')
 
 
