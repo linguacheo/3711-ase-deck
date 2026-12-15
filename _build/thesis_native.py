@@ -191,14 +191,14 @@ def group_structure():
     body += down_arrow(132, 146, 172, MUTED, 2) + down_arrow(378, 146, 172, MUTED, 2)
     left = ''   # 12/10: frames and headings are there on entry, so the audience sees where each click will land
     for x, name, firms, gm, col in ((20, 'ATM', 'ASE / SPIL', '30.6%', BLUE), (265, 'EMS', 'USI', '8.3%', NAVY)):
-        body += _frame(x, 172, 225, 130) + text(x + 112, 226, name, 32, INK2, 700, 'middle')
-        left += rect(x, 172, 225, 130, SOFT if col == BLUE else PALE, 8)
+        body += _frame(x, 172, 225, 182) + text(x + 112, 274, name, 32, INK2, 700, 'middle')
+        left += rect(x, 172, 225, 182, SOFT if col == BLUE else PALE, 8)
         full_name = ('Assembly, Testing', 'and Materials') if name == 'ATM' else ('Electronics', 'Manufacturing Services')
-        left += text(x + 112, 205, name, 30, col, 700, 'middle')
-        left += lines(x + 112, 233, full_name, 18, INK2, gap=21, anchor='middle')
-        left += text(x + 112, 286, firms, 20, NAVY, 600, 'middle')
-        left += text(x + 112, 420, gm, 56, col, 700, 'middle') + text(x + 112, 458, name, 22, INK2, 400, 'middle')
-    body += text(20, 356, '3Q26 Segment Gross Margin', 23, INK2, 600)
+        left += text(x + 112, 215, name, 30, col, 700, 'middle')
+        left += lines(x + 112, 254, full_name, 18, INK2, gap=26, anchor='middle')
+        left += text(x + 112, 330, firms, 20, NAVY, 600, 'middle')
+        left += text(x + 112, 475, gm, 56, col, 700, 'middle') + text(x + 112, 514, name, 22, INK2, 400, 'middle')
+    body += text(20, 408, '3Q26 Segment Gross Margin', 23, INK2, 600)
     body += line(545, 10, 545, 540, 'var(--grid)', 1.5) + group(left, 1)   # click 1: left; click 2: both right charts
     x0, x1 = 700, 1480
     cols = (BLUE, NAVY, MUTED)
