@@ -33,7 +33,7 @@
 | 07 Valuation | 7-1～7-4 | 不變 |
 | 08 Risk | 7-5 Risk: 2023 stress test（從 Valuation 移出）；附錄 A-5、A-6 可視需要提到正文 | 新的一段，需要分隔頁 |
 | 09 Back to conclusion | 09 Back to conclusion、9-2 Market consensus | 09：三張卡片改成三個投資論點（LEAP GROWTH／LEAP SUSTAINABILITY／COMPETITORS）。9-2（12/09 新增）：我們的目標價 NT$657 與 2026–27E 營收、EPS、2027E 毛利率，對照 3Q26 法說前後的券商報告：元大 10/29（900）、富邦 10/30（820）、廣發 10/20（843），中位數 843。較舊的群益 9/23、永豐 7/31、凱基 7/30 不列；中信 10/30 沒有目標價。標題與講稿待定 |
-| 附錄 | 既有 A-3～A-12；新增 A-13～A-14 | 12/15：A-1 oS growth、A-2 Mix and margins 刪除，其餘編號不變（附錄從 A-3 開始）。A-8～A-12 為使用者指定的 `ASE_Appendix.pptx`：LEAP build-up、WoS 推導、Full Process 客戶組成、LEAP 定義（12/09 拆成 A-11、A-12 兩頁）。12/10 新增 A-13 年度營收與 YoY：2026E～2028E 每年營收右接年增率，LEAP 保留三項明細。A-14 為 Non-LEAP 成長來源，以 FCBGA 交換器、QFN 伺服器記憶體 PMIC 圖解及車用／工業復甦，回應主流封測成長的問題。附錄全部不用點擊，翻到就全部顯示 |
+| 附錄 | 既有 A-4～A-12；新增 A-13～A-14 | 12/15：A-1 oS growth、A-2 Mix and margins、A-3 Full-process sensitivity 刪除，其餘編號不變（附錄從 A-4 開始）。A-8～A-12 為使用者指定的 `ASE_Appendix.pptx`：LEAP build-up、WoS 推導、Full Process 客戶組成、LEAP 定義（12/09 拆成 A-11、A-12 兩頁）。12/10 新增 A-13 年度營收與 YoY：2026E～2028E 每年營收右接年增率，LEAP 保留三項明細。A-14 為 Non-LEAP 成長來源，以 FCBGA 交換器、QFN 伺服器記憶體 PMIC 圖解及車用／工業復甦，回應主流封測成長的問題。附錄全部不用點擊，翻到就全部顯示 |
 
 ## 段與段之間的分工（避免重複）
 
