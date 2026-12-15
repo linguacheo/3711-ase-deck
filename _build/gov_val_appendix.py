@@ -10,7 +10,7 @@ A-7  DCF assumptions (DCF rows 6-28, 52-67) and the WACC x g grid (DCF rows 71-7
 import csv
 import statistics as st
 
-from gov_val import DATA, W, H, svg_open, RATING, EVIC
+from gov_val import DATA, W, H, svg_open, RATING, EVIC, today_multiples
 
 # ------------------------------------------------------------------ A-4 data
 def _ratio_rows():
@@ -63,7 +63,7 @@ def dist_chart():
     o.append(''.join(g))
     # step 2: what the multiples mean in NT$
     o.append(f'<g data-step="2" data-fx="fade"><line class="ds-ref sell" x1="{sx(be):.1f}" x2="{sx(be):.1f}" y1="{top + 96}" y2="{bot}"/>'
-             f'<text class="ds-rl sell" x="{sx(be) - 10:.1f}" y="{top + 88}" text-anchor="end">NT$579 = {be:.1f}×</text>'
+             f'<text class="ds-rl sell" x="{sx(be) - 10:.1f}" y="{top + 88}" text-anchor="end">NT${RATING["price"]:.0f} = {be:.1f}×</text>'
              f'<line class="ds-ref" x1="{sx(p50):.1f}" x2="{sx(p50):.1f}" y1="{top + 96}" y2="{bot}"/>'
              f'<text class="ds-rl" x="{sx(p50) + 10:.1f}" y="{top + 88}">NT$657 = {p50:.1f}×</text></g>')
     # step 3: card
@@ -76,8 +76,8 @@ def dist_chart():
              f'<text class="cd-s b" x="{cx + 24}" y="{top + 236}">NT${tp_at(p25):.0f}</text>'
              f'<text class="cd-s" x="{cx + 24}" y="{top + 280}">At p75 ({p75:.1f}×):</text>'
              f'<text class="cd-s b" x="{cx + 24}" y="{top + 310}">NT${tp_at(p75):.0f}</text>'
-             f'<text class="cd-s" x="{cx + 24}" y="{top + 354}">Today at NT$579:</text>'
-             f'<text class="cd-s b" x="{cx + 24}" y="{top + 384}">{x[-1]:.1f}×</text>'
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 354}">Today at NT${RATING["price"]:.0f}:</text>'
+             f'<text class="cd-s b" x="{cx + 24}" y="{top + 384}">{today_multiples()["ev_ic_over_roic"]:.1f}×</text>'
              f'<text class="cd-s" x="{cx + 24}" y="{top + 428}">Weeks at or above {be:.1f}×:</text>'
              f'<text class="cd-s b" x="{cx + 24}" y="{top + 458}">{share_be * 100:.0f}%</text></g>')
     o.append('</svg>')
@@ -109,7 +109,7 @@ def bridge_chart():
     sy = lambda v: base_y - v * k
     xs, bw = (90, 250, 410, 570), 120
     o.append(f'<line class="baseline" x1="60" x2="720" y1="{base_y}" y2="{base_y}"/>')
-    for v, cls, lab in ((r["buy"], "", "BUY 637"), (r["price"], " sell", "Price 579")):
+    for v, cls, lab in ((r["buy"], "", f"BUY {r['buy']:.0f}"), (r["price"], " sell", f"Price {r['price']:.0f}")):
         o.append(f'<line class="ds-ref{cls}" x1="60" x2="720" y1="{sy(v):.1f}" y2="{sy(v):.1f}"/>'
                  f'<text class="ds-rl{cls}" x="724" y="{sy(v) + 7:.1f}">{lab}</text>')
     b = BRIDGE
@@ -255,6 +255,11 @@ WACC_G = dict(g=[0.010, 0.015, 0.020, 0.025, 0.030], wacc=[0.0703, 0.0753, 0.080
                   [447.1, 485.1, 528.5, 578.5, 636.8]])
 
 
+# 12/15: at NT$485 the price is outside the grid along both lines, so the break-evens come from Excel Goal Seek on the model
+# (DCF C63 = 485 by changing C14, the WACC adjustment, at g 2%; and by changing C16, g, at WACC 8.03%); not saved to the model
+DCF_BE = dict(wacc=0.0946, g=0.0031)   # Excel goal seek on DCF!C63 = 485 (12/15): WACC adj +1.42pp → 9.46%; g → 0.31%
+
+
 def _cross(xs, ys, target):
     """Linear interpolation of where ys crosses target along xs."""
     for (xa, ya), (xb, yb) in zip(zip(xs, ys), zip(xs[1:], ys[1:])):
@@ -302,11 +307,11 @@ def dcf_appendix_chart():
     t.append(f'<rect class="rk-anchor" x="{x - 4}" y="{y - 4}" width="{cw - gap + 8}" height="{ch - gap + 8}" rx="9"/></g>')
     o.append(''.join(t))
     # step 3: where the DCF falls below the price
-    g_be = _cross(WACC_G["g"], WACC_G["tp"][2], r["price"])
-    w_be = _cross(WACC_G["wacc"], [row[2] for row in WACC_G["tp"]], r["price"])
+    g_be = _cross(WACC_G["g"], WACC_G["tp"][2], r["price"]) or DCF_BE["g"]
+    w_be = _cross(WACC_G["wacc"], [row[2] for row in WACC_G["tp"]], r["price"]) or DCF_BE["wacc"]
     yc = gy + 5 * ch + 8
     o.append(f'<g data-step="3" data-fx="rise"><rect class="watch" x="880" y="{yc}" width="{gx + 5 * cw - gap - 880}" height="{H - yc - 4}" rx="8"/>'
-             f'<text class="watch-k" x="900" y="{yc + 34}">BELOW NT$579 ONLY IF</text>'
+             f'<text class="watch-k" x="900" y="{yc + 34}">BELOW NT${r["price"]:.0f} ONLY IF</text>'
              f'<text class="ap-l b" x="900" y="{yc + 72}">WACC above {w_be * 100:.1f}% (g 2%) or g below {g_be * 100:.1f}% (WACC 8.03%)</text></g>')
     o.append('</svg>')
     legend = (f'<span><i style="background:color-mix(in srgb,var(--c1) 30%,#fff)"></i>BUY ≥ {r["buy"]:.0f}</span>'
@@ -333,7 +338,7 @@ def appendix_slides(chart_slide):
                          "We use the median because it covers both a down-cycle and an AI up-cycle."))
     S.append(chart_slide("A-5 Stress-test bridge", K,
                          f"A 2023 repeat takes NT${BRIDGE['base']:.0f} to NT${BRIDGE['both']:.0f}: mainstream ATM costs NT${BRIDGE['base'] - BRIDGE['ms']:.0f}, full-process NT${BRIDGE['ms'] - BRIDGE['both']:.0f}",
-                         "From our 2028E target to the 2023-repeat cell of 8-1, step by step", a5, l5,
+                         "From our 2028E target to the 2023 repeat in 8-1, step by step", a5, l5,
                          "Source: team model (sensitivity sheet rows 117–146; Valuation J80–J93). Mainstream ATM −15.3% YoY in 2028 = −26.5% vs. our 2028E; full-process utilization 60% vs. 91% = volume −33.9%.",
                          f"How 8-1 gets from {BRIDGE['base']:.0f} to {BRIDGE['both']:.0f}. Click one: mainstream ATM falling 15 percent, as in 2023, takes off {BRIDGE['base'] - BRIDGE['ms']:.0f} dollars; full-process at 60 percent utilization takes off another {BRIDGE['ms'] - BRIDGE['both']:.0f}. "
                          "Click two: the chain. 2028 revenue falls by about 206 billion. At the model's gross margin that is 67 billion of gross profit and 48 billion of after-tax operating profit. "
@@ -348,7 +353,7 @@ def appendix_slides(chart_slide):
                          f"Click three: management said ATM key-equipment utilization was around 60 percent in the first half and only mid-60s later in the year. "
                          f"For the full year, revenue fell {abs(d6['drev']) * 100:.0f} percent but gross profit fell {abs(d6['dgp']) * 100:.0f} percent: each dollar of lost sales cost {d6['dec']:.2f} of gross profit, a 48.5 percent decremental margin."))
     S.append(chart_slide("A-7 DCF assumptions", K,
-                         f"DCF: WACC 8.0%, g 2%; it stays above NT$579 unless WACC tops {d7['w_be'] * 100:.1f}% or g falls below {d7['g_be'] * 100:.1f}%",
+                         f"DCF: WACC 8.0%, g 2%; it stays above NT${RATING['price']:.0f} unless WACC tops {d7['w_be'] * 100:.1f}% or g falls below {d7['g_be'] * 100:.1f}%",
                          "DCF inputs (left) and 12-month target price by WACC and terminal growth (right), NT$", a7, l7,
                          "Source: team model (DCF rows 6–28, 52–76). 12-month target = value per share at end-2026 × (1 + cost of equity) − 2027E dividend.",
                          "The DCF inputs, in case they come up. Click one: WACC is 8.03 percent: risk-free 1.96, beta 1.35, equity premium 5.01, so cost of equity 8.72; debt is 12 percent of value at 2.95 after tax. "

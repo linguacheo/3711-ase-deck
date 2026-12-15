@@ -29,6 +29,7 @@ import thesis_native  # noqa: E402  chapters 02-03 and A-8..A-11, rebuilt native
 import conclusion  # noqa: E402  user-provided chapter 01 summary with blue charts
 import non_leap_appendix  # noqa: E402  A-14 mainstream demand capabilities and product examples
 import annual_revenue_appendix  # noqa: E402  A-13 annual revenue with adjacent YoY columns
+import fin_statements_appendix  # noqa: E402  A-1 to A-3 three financial statements from Output Fin. (C) (12/15)
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLE_CSS = next(s for s in V3 if s["key"] == "J+")["css"]
@@ -500,19 +501,19 @@ def build():
     S.append(divider("08", "Risk", "A 2023-style downturn is the risk to our target", "", "", ""))
     S.append(gov_val.risk_slide(chart_slide))   # 8-1 risk (was 7-5): 2023 stress test (gov_val.py, 12/08)
     S.append(gov_val.conclusion_slide(chart_slide))   # 08 back to conclusion (gov_val.py; triggers and prices kept from the former placeholder, 12/08)
-    S.append(consensus_slide())   # 9-2 market consensus: our target and estimates vs. each broker's latest report (12/09)
-    S.append(divider("A", "Appendix", "Backup for Q&A: build-up, sensitivity, valuation history", "", "",
-                     "<p>Still missing: the three financial statements (to be added).</p>"))
+    S.append(divider("A", "Appendix", "Backup for Q&A: build-up, sensitivity, valuation history", "", "", ""))
     # 12/09 (user): appendix pages are for Q&A look-up, so every element shows on entry, no clicks
     def flat(h):
         h = re.sub(r'data-step="\d+"', 'data-step="0"', h)
         # no clicks any more, so drop the "Click one: / Click two: ..." cues from the notes (user OK, 12/09)
         return re.sub(r'Click (?:one|two|three|four|five|six): (\w)', lambda m: m.group(1).upper(), h)
-    # A-1 oS growth, A-2 Mix and margins and A-3 Full-process sensitivity removed 12/15 (user); the appendix now starts at A-4
+    # A-1 oS growth, A-2 Mix and margins and A-3 Full-process sensitivity removed 12/15 (user); A-1 to A-3 are now the three statements
+    S += [flat(x) for x in fin_statements_appendix.build_slides(chart_slide)]   # A-1 to A-3: Output Fin. (C) (12/15, user)
     S += [flat(x) for x in gov_val.appendix_slides(chart_slide)]   # A-4 to A-7 (gov_val_appendix.py, 12/08)
     S += appendix_native   # A-8 to A-11: ASE_Appendix.pptx content, rebuilt natively (thesis_native.py)
     S.append(annual_revenue_appendix.build_slide(chart_slide))   # A-13 revenue, then A-14 drivers
     S.append(non_leap_appendix.build_slide(chart_slide))   # A-14, shown in full on entry
+    S.append(flat(consensus_slide()))   # A-15 market consensus (was 9-2 after 09; moved to the appendix 12/15, user)
     return play_first_on_entry('\n'.join(S))
 
 
@@ -575,13 +576,13 @@ def consensus_slide():
             f'broker median (NT${f(med(7))}); the gap is the method: brokers put {min(pes):.0f}–{max(pes):.0f}× on 2027E EPS, '
             f'we value invested capital against its return (EV/IC vs. ROIC).</p>')
     return chart_slide(
-        "9-2 · Market consensus", "Back to conclusion",
+        "A-15 Market consensus", "Appendix",
         f"Our NT${D['target_price_ntd']} target sits below every broker (NT${min(b[3] for b in BROKERS)}–{max(b[3] for b in BROKERS)})",
         "Our target and estimates vs. broker reports from the 3Q26 results · revenue NT$bn, EPS NT$, GM = consolidated gross margin",
         tbl, "",
-        f"Source: team model (01 Conclusion); broker reports around the 3Q26 results: Yuanta 29 Oct 2026, Fubon 30 Oct 2026, GF Securities 20 Oct 2026. Upside vs. NT${price}, close {D['share_price_as_of']}. "
+        f"Source: team model (01 Conclusion); broker reports around the 3Q26 results: Yuanta 29 Oct 2026, Fubon 30 Oct 2026, GF Securities 20 Oct 2026. Upside vs. NT${price} on {D['share_price_as_of']}. "
         "Fubon does not show gross margin. EPS: ours and Fubon fully diluted; Yuanta and GF as reported, on fewer shares.",
-        f"Here is where we sit against the street. Our target is {D['target_price_ntd']}, 13 percent upside. "
+        f"Here is where we sit against the street. Our target is {D['target_price_ntd']}, {(D['target_price_ntd'] / price - 1) * 100:.0f} percent upside. "
         f"Click one: the three brokers that updated after the third-quarter results all rate ASE a buy, with targets from {min(b[3] for b in BROKERS)} to {max(b[3] for b in BROKERS)}. "
         f"Click two: the median target is about {tpm:.0f}. Our earnings are close to theirs, about {f(ch['eps'][3])} dollars of 2027 EPS against a median of {f(med(7))}; "
         f"the gap is the method. They put about {min(pes):.0f} to {max(pes):.0f} times on 2027 earnings; we value the capital ASE invests against the return it earns.")
@@ -752,7 +753,7 @@ def page(body):
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" id="theme-link" href="assets/themes/corporate-clean.css">
 <link rel="stylesheet" href="assets/deck.css">
-<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}{thesis_native.TABLE_CSS}{conclusion.EXTRA_CSS}{annual_revenue_appendix.STYLE_CSS}</style>
+<style>{STYLE_CSS}{EXTRA_CSS}{gov_val.EXTRA_CSS}{company_economics.EXTRA_CSS}{thesis_native.TABLE_CSS}{conclusion.EXTRA_CSS}{annual_revenue_appendix.STYLE_CSS}{fin_statements_appendix.FS_CSS}</style>
 </head>
 <body>
 <div class="deck">

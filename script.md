@@ -20,9 +20,9 @@
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 175 | 1.2 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 328 | 2.3 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
-| 07 Valuation | 黃杉彬 | 5 | 225 | 1.6 分 | 已有講稿 |
-| 08 Risk | 黃杉彬 | 2 | 78 | 0.6 分 | 已有講稿 |
-| **已收段落合計** | | **34** | **1689** | **12.1 分** | |
+| 07 Valuation | 黃杉彬 | 5 | 246 | 1.8 分 | 已有講稿 |
+| 08 Risk | 黃杉彬 | 2 | 91 | 0.7 分 | 已有講稿 |
+| **已收段落合計** | | **34** | **1723** | **12.3 分** | |
 
 ## 數字對照
 
@@ -31,7 +31,7 @@
 | 數字 | 頁 |
 |---|---|
 | NT$484 | 34 |
-| NT$579 | 2, 32 |
+| NT$485 | 2, 32 |
 | NT$656 | 31, 32 |
 | NT$657 | 2, 28, 30, 31, 32 |
 
@@ -63,7 +63,7 @@ Today, we would like to recommend ASE Technology Holding as our stock pick.
 
 **English**
 
-We rate ASE a Buy, with a current price of NT$579, a target price of NT$657, and a 13% upside. Our investment thesis is based on three key drivers. First, LEAP growth lifts earnings and ATM margins. Second, TSMC outsourcing sustains LEAP demand. Third, ASE's scale and technology widen its lead over peers. Supported by these drivers, we expect revenue, EPS, gross margin, and ROE to continue improving through 2028.
+We rate ASE a Buy, with a current price of NT$485, a target price of NT$657, and a 35% upside. Our investment thesis is based on three key drivers. First, LEAP growth lifts earnings and ATM margins. Second, TSMC outsourcing sustains LEAP demand. Third, ASE's scale and technology widen its lead over peers. Supported by these drivers, we expect revenue, EPS, gross margin, and ROE to continue improving through 2028.
 
 **中文**
 
@@ -461,33 +461,33 @@ Governance. Four of the five questions from class are fine; we flag the dividend
 **第 28 頁 · 07 · Valuation**
 
 > 標題：NT$657 target,
-+13% upside  
-> 中文：目標價 657 元，上漲空間 13%
++35% upside  
+> 中文：目標價 657 元，上漲空間 35%
 
 **English**
 
-Valuation. EV to invested capital against ROIC gives a 12-month target of 657, 13 percent upside; the DCF cross-check gives 656.
+Valuation. EV to invested capital against ROIC gives a 12-month target of 657, 35 percent upside; the DCF cross-check gives 656.
 
 **中文**
 
-估值。EV/IC 對 ROIC 得到 12 個月目標價 657 元，上漲 13%；交叉驗證的 DCF 是 656 元。
+估值。EV/IC 對 ROIC 得到 12 個月目標價 657 元，上漲 35%；交叉驗證的 DCF 是 656 元。
 
 <sub>21 字，約 9 秒</sub>
 
 **第 29 頁 · 7-1 EV/IC vs ROIC**
 
-> 標題：EV/IC is in line with ROIC; P/B is already ahead of ROE  
-> 中文：EV/IC 和 ROIC 同步；P/B 已經跑在 ROE 前面
+> 標題：EV/IC tracks ROIC more closely than P/B tracks ROE  
+> 中文：EV/IC 跟 ROIC 的連動，比 P/B 跟 ROE 更緊密
 
 **English**
 
-ASE is capital-heavy, so we value it on return on capital. **[Click 1]** EV to invested capital is 2.9 times, against a 1.3 median. **[Click 2]** But ROIC rose too, from about 10 to 17 percent, and 18 in 2028. **[Click 3]** So we use the ratio: a median 15.7 times ROIC, 16.3 today, close to history. No re-rating; the upside comes from higher ROIC. **[Click 4]** Price to book looks full, but ROE is lifted by debt.
+ASE is capital-heavy, so we value it on return on capital. **[Click 1]** This is forward EV to invested capital. **[Click 2]** And this is forward ROIC, with our forecast to 2028; the two lines move together. **[Click 3]** Their correlation is 0.55. So the multiple follows return: at our 2028 ROIC of 18 percent, the target EV to invested capital is 2.85 times. **[Click 4]** Price to book and ROE move together less, 0.52, because ROE uses net income, which also picks up non-operating items such as FX and asset-disposal gains. So EV/IC is our primary method.
 
 **中文**
 
-日月光是資本密集的公司，所以用資本報酬來估值。 **[點 1]** EV/IC 現在 2.9 倍，中位數是 1.3 倍。 **[點 2]** 但 ROIC 也升了，從約 10% 到 17%，2028 年是 18%。 **[點 3]** 所以看比值：中位數是 ROIC 的 15.7 倍，現在 16.3 倍，和歷史接近。不假設倍數上修，上漲空間來自 ROIC 提高。 **[點 4]** P/B 看起來偏滿，但 ROE 被負債墊高。
+日月光是資本密集的公司，所以用資本報酬來估值。 **[點 1]** 這是預估 EV/IC。 **[點 2]** 這是預估 ROIC，延伸到我們 2028 年的預測；兩條線一起走。 **[點 3]** 兩者的相關係數是 0.55。所以倍數跟著報酬走：2028 年 ROIC 18%，目標 EV/IC 是 2.85 倍。 **[點 4]** P/B 和 ROE 的連動比較弱，相關係數 0.52，因為 ROE 用的是淨利，會受到匯兌、處分利益這些業外收入干擾。所以 EV/IC 是我們的主要方法。
 
-<sub>78 字，約 33 秒</sub>
+<sub>99 字，約 42 秒</sub>
 
 **第 30 頁 · 7-2 EV/IC target**
 
@@ -521,16 +521,16 @@ DCF 是交叉驗證：WACC 8%、永續成長率 2%。 **[點 1]** 2027 年因為
 
 **第 32 頁 · 7-4 Methods**
 
-> 標題：EV/IC (NT$657) and DCF (NT$656) both sit well above the NT$579 share price  
-> 中文：EV/IC（657 元）和 DCF（656 元）都明顯高於 579 元的股價
+> 標題：EV/IC (NT$657) and DCF (NT$656) both sit well above the NT$485 share price  
+> 中文：EV/IC（657 元）和 DCF（656 元）都明顯高於 485 元的股價
 
 **English**
 
-EV to invested capital gives 657. **[Click 1]** The DCF gives 656, and 587 to 737 with WACC half a point either way, all above 579.
+EV to invested capital gives 657. **[Click 1]** The DCF gives 656, and 587 to 737 with WACC half a point either way, all above 485.
 
 **中文**
 
-EV/IC 得到 657 元。 **[點 1]** DCF 得到 656 元；WACC 上下調 0.5 個百分點是 587 到 737 元，全部高於 579 元。
+EV/IC 得到 657 元。 **[點 1]** DCF 得到 656 元；WACC 上下調 0.5 個百分點是 587 到 737 元，全部高於 485 元。
 
 <sub>26 字，約 11 秒</sub>
 
@@ -553,15 +553,15 @@ EV/IC 得到 657 元。 **[點 1]** DCF 得到 656 元；WACC 上下調 0.5 個�
 
 **第 34 頁 · 8-1 Risk: 2023 stress test**
 
-> 標題：If 2023 repeats, the target falls to ~NT$484; mainstream ATM, not full-process, drives the risk  
-> 中文：如果 2023 年重演，目標價會掉到約 484 元；主要風險來自主流 ATM，不是全製程
+> 標題：Even if 2023 repeats, the target (NT$484) only falls to today's price  
+> 中文：就算 2023 年重演，目標價（484 元）也只是回到現價
 
 **English**
 
-We stress-test what capacity does not protect, using 2023, the last downturn. Across the top is mainstream ATM growth in 2028; down the side, full-process utilization. **[Click 1]** In 2023, ATM revenue fell 15 percent and utilization was about 60 percent. If both repeat, the target falls to about 484, 16 percent below today. **[Click 2]** Mainstream ATM drives the rating: if it stops growing, we are at HOLD, 590; full-process alone, even at 50 percent, gives 605.
+We test the worst recent case: a repeat of 2023, the last downturn. Our case: mainstream ATM grows 15 percent in 2028 and full-process runs at 91 percent; ROIC is 18 percent and the target 657. **[Click 1]** A 2023 repeat: mainstream ATM falls 15 percent and full-process runs at 60 percent. Revenue is about 200 billion lower, ROIC falls to 14 percent, and the target to 484. **[Click 2]** That is today's price. In other words, the price already assumes a 2023-style year, while our case gives 35 percent upside.
 
 **中文**
 
-我們對產能保護不到的部分做壓力測試，參考上一次衰退 2023 年。橫軸是 2028 年主流 ATM 成長率，縱軸是全製程稼動率。 **[點 1]** 2023 年 ATM 營收衰退 15%、稼動率約 60%；兩者同時重演，目標價掉到約 484 元，比現價低 16%。 **[點 2]** 決定評等的是主流 ATM：只要它不再成長，就是持有，590 元；全製程單獨發生，即使稼動率 50%，仍有 605 元。
+我們測試最近一次最糟的情況：2023 年重演，也就是上一次的衰退。我們的情境：2028 年主流 ATM 成長 15%，全製程稼動率 91%；ROIC 18%，目標價 657 元。 **[點 1]** 2023 年重演：主流 ATM 衰退 15%，全製程稼動率 60%。營收少約 2,000 億，ROIC 降到 14%，目標價降到 484 元。 **[點 2]** 這就是現在的股價。換句話說，現價已經反映一個像 2023 年的情境，而我們的情境有 35% 上漲空間。
 
-<sub>78 字，約 33 秒</sub>
+<sub>91 字，約 39 秒</sub>

@@ -111,7 +111,7 @@ Next, when could each threat hit, and how would ASE respond? Click one: Xintec h
 
 接著看各個威脅什麼時候會發生，日月光又怎麼應對？（點一下）精材影響最小，財務長預期市占不會有太大變化。（點兩下）SoIC 是台積電內部的 3D 堆疊。如果它取代 CoWoS，外包的工作會變少；但目前 SoIC 晶片仍要放進 CoWoS 封裝，所以我們看作 2030 年後的議題。（點三下）一家券商預期 Amkor 在 2028 年底的 AI 產能會追上日月光。但 2027 年日月光的產能接近 Amkor 的兩倍，而且還在擴。（點四下）最大的風險是需求。不過 2027 年需求仍高於日月光的產能，溫和放緩會先吃掉多出來的部分。（點五下）在競爭面，要盯的是 Amkor，而日月光仍然領先。
 
-## 9-2 · Market consensus
+## A-15 Market consensus
 
 ### 中文標題
 
@@ -119,11 +119,11 @@ Next, when could each threat hit, and how would ASE respond? Click one: Xintec h
 
 ### English
 
-Click one: all three brokers that updated after the third-quarter results say buy, at 820 to 900. Click two: our 2027 EPS of 33.0 is close to their 34.6, so the gap is the method: they pay 24 to 25 times earnings; we pay for return on capital. Thank you.
+If asked how we compare with the street. All three brokers that updated after the third-quarter results say buy, at 820 to 900. Our 2027 EPS of 33.0 is close to their 34.6, so the gap is the method: they pay 24 to 25 times earnings; we pay for return on capital.
 
 ### 中文
 
-（點一下）第三季法說後更新的三家券商都給買進，目標價 820 到 900 元。（點兩下）我們 2027 年 EPS 33.0 元，和券商的 34.6 元接近，所以差距在方法：券商用獲利乘 24 到 25 倍，我們看的是資本報酬。謝謝。
+如果被問到和市場的比較。第三季法說後更新的三家券商都給買進，目標價 820 到 900 元。我們 2027 年 EPS 33.0 元，和券商的 34.6 元接近，所以差距在方法：券商用獲利乘 24 到 25 倍，我們看的是資本報酬。
 
 ## 00 · Cover
 
@@ -141,7 +141,7 @@ Today, we would like to recommend ASE Technology Holding as our stock pick.
 
 ### English
 
-We rate ASE a Buy, with a current price of NT$579, a target price of NT$657, and a 13% upside.
+We rate ASE a Buy, with a current price of NT$485, a target price of NT$657, and a 35% upside.
 
 Our investment thesis is based on three key drivers.
 
