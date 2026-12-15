@@ -322,6 +322,63 @@ def dcf_appendix_chart():
     return '\n'.join(o), legend, dict(w_be=w_be, g_be=g_be)
 
 
+# ------------------------------------------------------------------ A-5b how each 8-1 cell is computed (12/15, user: a flowchart to answer "how did you get these numbers")
+# Same engine as risk2/calc.py + the ATM margin squeeze (gov_val.py, comment above RISK_COLS). Worked numbers on the NT$485 model:
+# corner (−15%, 60%) and middle (0%, 75%); our case is the top-left cell, NT$657.
+FLOW = [
+    ("1", "Revenue", ["Mainstream ATM: 2027E 522 × (1 + g), vs. 601 in our 2028E",
+                      "Full-process + its testing: volume × u ÷ 91%"],
+     "−159 − 47 = −206", "−79 − 24 = −103"),
+    ("2", "Gross profit", ["Volume (Q): lost revenue × 32.6% model ATM margin",
+                           "Price (P): ATM still sold × 6.7 pp × s (0, ½, 1 by column)"],
+     "−67 − 30 = −97", "−34 − 17 = −51"),
+    ("3", "NOPAT", ["(Gross profit + SG&A and R&D saved, 4.1% of lost revenue)",
+                    "× (1 − 18% tax)"],
+     "(−97 + 8) × 0.82 = −72", "(−51 + 4) × 0.82 = −38"),
+    ("4", "2028E ROIC", ["18.1% + NOPAT change ÷ NT$1,207bn", "(the model's ROIC denominator)"],
+     "18.1% − 6.0 pp = 12.2%", "18.1% − 3.2 pp = 15.0%"),
+    ("5", "EV", ["EV/IC = ROIC × 15.7× (2019–26 median)", "EV = EV/IC × invested capital NT$1,301bn"],
+     "1.91× → 2,480", "2.35× → 3,053"),
+    ("6", "Target price", ["(EV − net debt NT$619bn) ÷ 4.69bn shares", ""],
+     "NT$397 (−18%)", "NT$519 (+7%)"),
+]
+
+
+def flow_chart():
+    o = svg_open("How each cell of the 8-1 stress test is computed, worked for two cells")
+    top, hh, rh, gap = 4, 50, 88, 10
+    xs, ws = 10, 230            # step pills
+    xf, wf = 262, 718           # formula
+    xa, xb, wv = 996, 1296, 294
+    g = [f'<rect class="sf-hd" x="{xf}" y="{top}" width="{wf}" height="{hh}" rx="6"/>'
+         f'<text class="sf-h" x="{xf + 20}" y="{top + 33}">Formula  (g = mainstream ATM growth, u = utilization)</text>',
+         f'<rect class="sf-hd c23" x="{xa}" y="{top}" width="{wv}" height="{hh}" rx="6"/>'
+         f'<text class="sf-h w" x="{xa + wv / 2}" y="{top + 33}" text-anchor="middle">2023 repeat: −15%, 60%</text>',
+         f'<rect class="sf-hd mid" x="{xb}" y="{top}" width="{wv}" height="{hh}" rx="6"/>'
+         f'<text class="sf-h w" x="{xb + wv / 2}" y="{top + 33}" text-anchor="middle">Middle: 0%, 75%</text>']
+    for i, (n, t, f, a, b) in enumerate(FLOW):
+        y = top + hh + gap + i * rh
+        h = rh - 22
+        last = i == len(FLOW) - 1
+        g.append(f'<rect class="sf-step{" end" if last else ""}" x="{xs}" y="{y}" width="{ws}" height="{h}" rx="10"/>'
+                 f'<circle class="sf-nc" cx="{xs + 34}" cy="{y + h / 2}" r="18"/>'
+                 f'<text class="sf-n" x="{xs + 34}" y="{y + h / 2 + 7}" text-anchor="middle">{n}</text>'
+                 f'<text class="sf-t" x="{xs + 64}" y="{y + h / 2 + 9}">{t}</text>')
+        if not last:
+            g.append(f'<line class="sf-arw" x1="{xs + ws / 2}" y1="{y + h + 2}" x2="{xs + ws / 2}" y2="{y + rh - 4}" marker-end="url(#arw)"/>')
+        g.append(f'<rect class="sf-row" x="{xf}" y="{y}" width="{wf}" height="{h}" rx="8"/>')
+        if f[1]:
+            g.append(f'<text class="sf-f" x="{xf + 20}" y="{y + 28}">{f[0]}</text><text class="sf-f" x="{xf + 20}" y="{y + 56}">{f[1]}</text>')
+        else:
+            g.append(f'<text class="sf-f" x="{xf + 20}" y="{y + h / 2 + 8}">{f[0]}</text>')
+        for x, v, cls in ((xa, a, "c23"), (xb, b, "mid")):
+            g.append(f'<rect class="sf-cell {cls}{" end" if last else ""}" x="{x}" y="{y}" width="{wv}" height="{h}" rx="8"/>'
+                     f'<text class="sf-v {cls}{" end" if last else ""}" x="{x + wv / 2}" y="{y + h / 2 + 8}" text-anchor="middle">{v}</text>')
+    o.append('<g data-step="0">' + ''.join(g) + '</g>')
+    o.append('</svg>')
+    return '\n'.join(o)
+
+
 # ------------------------------------------------------------------ slides
 def appendix_slides(chart_slide):
     K = "Appendix"
@@ -346,6 +403,18 @@ def appendix_slides(chart_slide):
                          "Click two: the chain. 2028 revenue falls by about 206 billion, which costs 67 billion of gross profit at the model's margin. What is still sold in mainstream ATM also loses 6.7 points of margin, as in 2023: another 30 billion. "
                          "After tax that is 72 billion. ROIC falls from 18.1 to 12.2 percent; at the same 15.7 times median, EV to invested capital falls from 2.85 to 1.91 times, and the target from 657 to 397. "
                          "Click three: we hold the multiple, invested capital and net debt fixed. Together, each dollar of lost sales costs 47 cents of gross profit, close to the 49 cents ASE actually lost in 2023."))
+    S.append(chart_slide("A-5b Stress-test calculation", K,
+                         "8-1 in six steps: two shocks → ROIC → target price",
+                         "Worked for two 8-1 cells, NT$bn; our case (top-left, NT$657) has zero in every step", flow_chart(), "",
+                         "Held fixed: 15.7× median multiple, invested capital NT$1,301bn, net debt NT$619bn, 4.69bn shares. s scales the 2023 ATM margin drop (28.5% → 21.8%, ASE 4Q23 6-K) "
+                         "by the mainstream shock: 0 at +15%, ½ at 0%, 1 at −15%. Check: −97 of gross profit on −206 of revenue = 0.47 per NT$1, vs. 0.49 in 2023 (A-6). Source: team model (sensitivity sheet rows 117–146; Valuation J80–J93).",
+                         "If asked how a number in 8-1 is computed, here are the six steps, worked for the 2023 corner and for the middle cell. "
+                         "Step one, revenue. Mainstream ATM grows g from 522 billion in 2027; at minus 15 percent that is 159 billion below our 2028. Full-process volume scales with utilization over our 91 percent; at 60 percent it loses 47 billion, including its testing. Total, minus 206. "
+                         "Step two, gross profit, in two parts. Volume: lost revenue times the model's 32.6 percent margin, minus 67. Price: what is still sold in mainstream ATM loses 2023's 6.7-point margin drop, minus 30; in the middle column only half of it. "
+                         "Step three, after the saved SG&A and R&D and 18 percent tax, NOPAT falls 72 billion. "
+                         "Step four, ROIC falls from 18.1 to 12.2 percent. "
+                         "Step five, times the 15.7 times median gives EV to invested capital of 1.91 times, an EV of 2,480 billion. "
+                         "Step six, minus net debt of 619 billion, over 4.69 billion shares: 397 dollars. The middle cell works the same way and gives 519."))
     S.append(chart_slide("A-6 2023 downturn", K,
                          f"In 2023 revenue fell {abs(d6['drev']) * 100:.0f}%, utilization dropped to ~60% and gross profit fell {abs(d6['dgp']) * 100:.0f}%",
                          "ASE quarterly revenue (NT$bn) and gross margin, 1Q21 – 4Q24; ATM key-equipment utilization in 2023", a6, l6,
@@ -382,5 +451,16 @@ APPENDIX_CSS = """
 .fig svg .wf-tot{fill:var(--accent)}.fig svg .wf-neg{fill:#b91c1c}
 .fig svg .wf-v{font-size:30px;font-weight:800;fill:var(--text-1)}.fig svg .wf-v.neg{fill:#b91c1c}
 .fig svg .wf-con{stroke:var(--text-3);stroke-width:2;stroke-dasharray:5 5}
+.fig svg .sf-hd{fill:var(--surface-2,#eef2f7)}.fig svg .sf-hd.c23{fill:#b91c1c}.fig svg .sf-hd.mid{fill:#b45309}
+.fig svg .sf-h{font-size:20px;font-weight:800;fill:var(--text-2)}.fig svg .sf-h.w{fill:#fff}
+.fig svg .sf-step{fill:var(--accent)}.fig svg .sf-step.end{fill:var(--c1)}
+.fig svg .sf-nc{fill:#fff}.fig svg .sf-n{font-size:21px;font-weight:800;fill:var(--accent)}
+.fig svg .sf-t{font-size:25px;font-weight:800;fill:#fff}
+.fig svg .sf-arw{stroke:var(--text-3);stroke-width:3}
+.fig svg .sf-row{fill:var(--surface,#f6f8fb);stroke:var(--border,#dde3ea);stroke-width:1.5}
+.fig svg .sf-f{font-size:21px;font-weight:600;fill:var(--text-1)}
+.fig svg .sf-cell{fill:#fff;stroke-width:2}.fig svg .sf-cell.c23{stroke:color-mix(in srgb,#b91c1c 45%,#fff)}.fig svg .sf-cell.mid{stroke:color-mix(in srgb,#b45309 45%,#fff)}
+.fig svg .sf-cell.end.c23{fill:color-mix(in srgb,#b91c1c 14%,#fff)}.fig svg .sf-cell.end.mid{fill:color-mix(in srgb,#b45309 16%,#fff)}
+.fig svg .sf-v{font-size:22px;font-weight:700;fill:var(--text-1)}.fig svg .sf-v.end{font-size:27px;font-weight:800}.fig svg .sf-v.end.c23{fill:#b91c1c}.fig svg .sf-v.end.mid{fill:#b45309}
 .fig svg .rk-hs.w{fill:#fff;font-size:21px;font-weight:800}.fig svg .rk-v.sm{font-size:28px}
 """
