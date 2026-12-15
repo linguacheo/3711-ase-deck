@@ -330,8 +330,8 @@ def _bumps(x0, x1, y, n, r, col):
 def cowos():
     # 12/09: the package is a 3D model (assets/cowos3d.js, source in _build/cowos3d/) drawn in the foreignObject;
     # the flat drawing below stays as the fallback for presenter previews, print and machines without WebGL.
-    panel = ('<defs><linearGradient id="c3dbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5ee"/>'
-             '<stop offset="1" stop-color="#c9d3df"/></linearGradient></defs>' + rect(10, 3, 1580, 594, 'url(#c3dbg)', 10)  # 12/09: deeper backdrop
+    panel = ('<defs><linearGradient id="c3dbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf0f7"/>'
+             '<stop offset="1" stop-color="#d8e2ee"/></linearGradient></defs>' + rect(10, 3, 1580, 594, 'url(#c3dbg)', 10)
              + text(50, 66, 'CoWoS-S package', 25, NAVY, 700))
     fo = ('<foreignObject class="c3d-fo" x="20" y="20" width="1000" height="520">'
           '<div xmlns="http://www.w3.org/1999/xhtml" class="c3d-box"><div class="c3d-host"></div>'
@@ -343,16 +343,16 @@ def cowos():
     sch += _hbm(140, 160, 150) + _hbm(750, 160, 150) + text(215, 145, 'HBM', 25, BLUE, 700, 'middle') + text(825, 145, 'HBM', 25, BLUE, 700, 'middle')
     sch += rect(320, 160, 400, 144, BLUE, 4) + text(520, 226, 'GPU / AI', 32, '#fff', 700, 'middle') + text(520, 266, 'Accelerator', 32, '#fff', 700, 'middle')
     # Keep the model and its labels in the same 1000 x 520 coordinate space.
-    body = panel + '<g transform="translate(212,-16) scale(1.13)">'
+    body = panel + '<g transform="translate(95,0)"><g transform="translate(212,-16) scale(1.13)">'
     body += '<g class="c3d-fallback">' + sch + '</g>' + fo + '</g>'
     body += '<g data-step="1" data-fx="fade"><g class="cow-module">'
     # Keep both labels in one column. Only the leader length and bracket follow the zoom.
     body += text(155, 91, 'CoW', 32, NAVY, 700, 'end')
-    body += f'<path class="cow-leader" d="M175 80 H275" stroke="{NAVY}" stroke-width="2.5"/>'
-    body += f'<path class="cow-bracket" d="M25 0 H0 V160 H25" fill="none" stroke="{NAVY}" stroke-width="3.5" stroke-linejoin="round"/></g></g>'
+    body += '<path class="cow-leader" d="M175 80 H275" stroke="#859bb3" stroke-width="2"/>'
+    body += '<path class="cow-bracket" d="M25 0 H0 V160 H25" fill="none" stroke="#748ca6" stroke-width="2.6" stroke-linejoin="round"/></g></g>'
     body += '<g data-step="2" data-fx="fade"><g class="wos-label">' + text(155, 401, 'WoS', 32, BLUE, 700, 'end')
-    body += line(175, 390, 296, 390, BLUE, 2.5) + '</g>'
-    body += '<g class="c3d-fallback">' + rect(300, 421, 1000, 147, 'none', 8, BLUE) + '</g></g>'
+    body += line(175, 390, 296, 390, '#6183d5', 2) + '</g>'
+    body += '<g class="c3d-fallback">' + rect(300, 421, 1000, 147, 'none', 8, BLUE) + '</g></g></g>'
     return svg(body, 'CoWoS-S package with CoW and outsourced WoS stages')
 
 
