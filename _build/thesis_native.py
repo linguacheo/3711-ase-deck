@@ -527,10 +527,12 @@ def growth_engines():
     for (x, v), revenue in zip(points, tot):
         y = gy(v)
         # Keep the margin label inside the bar when the point sits near its top (2028E).
-        label_top = y + 17 if 0 <= y - sy(revenue) < 65 else y - 51
+        inside_bar = 0 <= y - sy(revenue) < 65
         body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" style="fill:{ORANGE};stroke:#fff;stroke-width:2"/>'
-        body += rect(x - 51, label_top, 102, 36, '#fff', 4)
-        body += text(x, label_top + 26, f'{v * 100:.1f}%', 24, ORANGE, 700, 'middle')
+        if not inside_bar:
+            body += rect(x - 51, y - 51, 102, 36, '#fff', 4)
+        body += text(x, y + 43 if inside_bar else y - 25, f'{v * 100:.1f}%', 24,
+                     '#fff' if inside_bar else ORANGE, 700, 'middle')
     return svg(body, 'WoS and full-process revenue with ATM gross margin, 2025A to 2028E')
 
 
