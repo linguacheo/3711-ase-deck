@@ -1,7 +1,7 @@
 """Appendix A-4 to A-7 for the presenter's sections 07 / 7-5 (12/08): back-up slides for Q&A.
 
 A-4  EV/IC ÷ ROIC: distribution by year (data/valuation_weekly.csv, 411 weeks, Jan 2019 - 4 Dec 2026)
-A-5  7-5 stress test bridge, NT$657 -> NT$387 (12/15: lost sales at 2023's 48.5% decremental gross margin) (same engine as the 7-5 grid: sensative analyst rows 117-146,
+A-5  8-1 stress test bridge, NT$657 -> NT$397 (12/15: lost sales at the model GM + 2023's 6.7 pp ATM margin drop on what is still sold) (same engine as the 7-5 grid: sensative analyst rows 117-146,
      Valuation J80-J93; mainstream ATM -15.3% YoY in 2028 = -26.5% vs. our 2028E, full-process 60% utilization = volume -33.9%)
 A-6  2023 downturn: quarterly revenue and gross margin 1Q21-4Q24 (Model (C) rows 7, 11);
      ATM key-equipment utilization from ASE's 1Q23-4Q23 earnings calls
@@ -88,17 +88,18 @@ def dist_chart():
 
 
 # ------------------------------------------------------------------ A-5 data (risk2/calc.py, same engine as 7-5)
-BRIDGE = dict(base=656.8, ms=448.1, both=387.0, fp_only=584.6)   # risk2/calc.py, gm=0.4853 (was 32.6%: 523.1 / 484.0)
+BRIDGE = dict(base=656.8, ms=523.1, sq=435.7, both=396.54)   # risk2/grid3.json: volume, then ATM margin squeeze, then full-process
 CHAIN = [  # label, ours, 2023 repeat, change   (NT$bn unless stated)
     ("2028E revenue", "1,413", "1,207", "−206"),
     ("  mainstream ATM", "601", "442", "−159"),
     ("  full-process + its testing", "198", "151", "−47"),
-    ("Gross profit lost (48.5% of lost sales)", "", "", "−100"),
-    ("NOPAT lost (opex flex, 18% tax)", "", "", "−75"),
-    ("2028E ROIC", "18.1%", "11.9%", "−6.2 pp"),
-    ("EV/IC (× median 15.7×)", "2.85×", "1.87×", ""),
-    ("EV (× IC NT$1,301bn)", "3,701", "2,435", "−1,266"),
-    ("Target price (− ND 619, ÷ 4.69bn sh.)", "NT$657", "NT$387", "−270"),
+    ("Gross profit: lost sales × 32.6%", "", "", "−67"),
+    ("Gross profit: ATM margin −6.7 pp × 442", "", "", "−30"),
+    ("NOPAT lost (opex flex, 18% tax)", "", "", "−72"),
+    ("2028E ROIC", "18.1%", "12.2%", "−6.0 pp"),
+    ("EV/IC (× median 15.7×)", "2.85×", "1.91×", ""),
+    ("EV (× IC NT$1,301bn)", "3,701", "2,480", "−1,221"),
+    ("Target price (− ND 619, ÷ 4.69bn sh.)", "NT$657", "NT$397", "−260"),
 ]
 
 
@@ -107,7 +108,7 @@ def bridge_chart():
     o = svg_open(f"Stress-test bridge from NT${BRIDGE['base']:.0f} to NT${BRIDGE['both']:.0f}")
     base_y, k = 470, 0.6
     sy = lambda v: base_y - v * k
-    xs, bw = (90, 250, 410, 570), 120
+    xs, bw = (70, 205, 340, 475, 610), 110
     o.append(f'<line class="baseline" x1="60" x2="720" y1="{base_y}" y2="{base_y}"/>')
     for v, cls, lab in ((r["buy"], "", f"BUY {r['buy']:.0f}"), (r["price"], " sell", f"Price {r['price']:.0f}")):
         o.append(f'<line class="ds-ref{cls}" x1="60" x2="720" y1="{sy(v):.1f}" y2="{sy(v):.1f}"/>'
@@ -115,21 +116,22 @@ def bridge_chart():
     b = BRIDGE
     bars = [(xs[0], 0, b["base"], "wf-tot", f"{b['base']:.0f}", ("Our", "target")),
             (xs[1], b["ms"], b["base"], "wf-neg", f"−{b['base'] - b['ms']:.0f}", ("Mainstream", "ATM −15%")),
-            (xs[2], b["both"], b["ms"], "wf-neg", f"−{b['ms'] - b['both']:.0f}", ("Full-process", "60% util.")),
-            (xs[3], 0, b["both"], "wf-tot", f"{b['both']:.0f}", ("2023", "repeat"))]
+            (xs[2], b["sq"], b["ms"], "wf-neg", f"−{b['ms'] - b['sq']:.0f}", ("ATM margin", "−6.7 pp")),
+            (xs[3], b["both"], b["sq"], "wf-neg", f"−{b['sq'] - b['both']:.0f}", ("Full-process", "60% util.")),
+            (xs[4], 0, b["both"], "wf-tot", f"{b['both']:.0f}", ("2023", "repeat"))]
     g = ['<g data-step="1" data-fx="fade">']
     for i, (x, lo, hi, cls, val, (l1, l2)) in enumerate(bars):
         g.append(f'<rect class="{cls}" x="{x}" y="{sy(hi):.1f}" width="{bw}" height="{sy(lo) - sy(hi):.1f}" rx="4"/>'
                  f'<text class="wf-v{" neg" if cls == "wf-neg" else ""}" x="{x + bw / 2}" y="{(sy(hi) - 12) if cls == "wf-tot" else (sy(lo) + 36):.1f}" text-anchor="middle">{val}</text>'
                  f'<text class="ap-l" x="{x + bw / 2}" y="{base_y + 34}" text-anchor="middle">{l1}</text>'
                  f'<text class="ap-l" x="{x + bw / 2}" y="{base_y + 62}" text-anchor="middle">{l2}</text>')
-        if i < 3:
+        if i < 4:
             nv = hi if cls == "wf-tot" else lo
             g.append(f'<line class="wf-con" x1="{x + bw}" x2="{xs[i + 1]}" y1="{sy(nv):.1f}" y2="{sy(nv):.1f}"/>')
     g.append('</g>')
     o.append(''.join(g))
     # step 2: the chain
-    tx, c1, c2, c3, top, rh = 830, 1330, 1450, 1575, 36, 44
+    tx, c1, c2, c3, top, rh = 830, 1330, 1450, 1575, 36, 42
     t = ['<g data-step="2" data-fx="fade">',
          f'<text class="colhead" x="{tx}" y="{top}">NT$bn</text>'
          f'<text class="colhead" x="{c1}" y="{top}" text-anchor="end">Ours</text>'
@@ -150,7 +152,7 @@ def bridge_chart():
     o.append(f'<g data-step="3" data-fx="rise"><rect class="watch" x="{tx - 14}" y="{yh}" width="{c3 - tx + 24}" height="{H - 4 - yh}" rx="8"/>'
              f'<text class="watch-k" x="{tx + 4}" y="{yh + 32}">HELD FIXED</text>'
              f'<text class="ap-n" x="{tx + 170}" y="{yh + 32}">15.7× multiple · invested capital · net debt</text>'
-             f'<text class="ap-n" x="{tx + 4}" y="{yh + 66}">Lost sales at 2023\'s actual 48.5% gross margin (model: 32.6%)</text></g>')
+             f'<text class="ap-n" x="{tx + 4}" y="{yh + 66}">ATM gross margin 2022 28.5% → 2023 21.8%; implied 0.47 per NT$1 lost (2023: 0.49)</text></g>')
     o.append('</svg>')
     legend = ('<span><i style="background:var(--accent)"></i>Target price</span>'
               '<span><i style="background:#b91c1c"></i>Stress</span>')
@@ -221,8 +223,8 @@ def downturn_chart():
              f'<text class="cd-s" x="{cx + 24}" y="{top + 280}">Each NT$1 of lost sales cost</text>'
              f'<text class="cd-big" x="{cx + 24}" y="{top + 346}">NT${dec:.2f}</text>'
              f'<text class="cd-m" x="{cx + 24}" y="{top + 384}">of gross profit</text>'
-             f'<text class="cd-s" x="{cx + 24}" y="{top + 432}">The stress test (8-1, A-5)</text>'
-             f'<text class="cd-s" x="{cx + 24}" y="{top + 462}">uses this {dec:.2f} on lost sales</text></g>')
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 432}">8-1 implies 0.47: lost sales</text>'
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 462}">+ ATM margin −6.7 pp</text></g>')
     o.append('</svg>')
     legend = ('<span><i style="background:var(--accent)"></i>Revenue</span>'
               '<span><i class="ln" style="background:var(--c3)"></i>Gross margin</span>'
@@ -337,13 +339,13 @@ def appendix_slides(chart_slide):
                          f"Click three: each one times of multiple is worth about 50 dollars. At the 25th percentile the target would be about {tp_at(d4['p25']):.0f}; at the 75th, about {tp_at(d4['p75']):.0f}. "
                          "We use the median because it covers both a down-cycle and an AI up-cycle."))
     S.append(chart_slide("A-5 Stress-test bridge", K,
-                         f"A 2023 repeat takes NT${BRIDGE['base']:.0f} to NT${BRIDGE['both']:.0f}: mainstream ATM costs NT${BRIDGE['base'] - BRIDGE['ms']:.0f}, full-process NT${BRIDGE['ms'] - BRIDGE['both']:.0f}",
+                         f"A 2023 repeat takes NT${BRIDGE['base']:.0f} to NT${BRIDGE['both']:.0f}: lost volume NT${BRIDGE['base'] - BRIDGE['ms']:.0f}, ATM margin NT${BRIDGE['ms'] - BRIDGE['sq']:.0f}, full-process NT${BRIDGE['sq'] - BRIDGE['both']:.0f}",
                          "From our 2028E target to the 2023 repeat in 8-1, step by step", a5, l5,
-                         "Source: team model (sensitivity sheet rows 117–146; Valuation J80–J93). Mainstream ATM −15.3% YoY in 2028 = −26.5% vs. our 2028E; full-process utilization 60% vs. 91% = volume −33.9%.",
-                         f"How 8-1 gets from {BRIDGE['base']:.0f} to {BRIDGE['both']:.0f}. Click one: mainstream ATM falling 15 percent, as in 2023, takes off {BRIDGE['base'] - BRIDGE['ms']:.0f} dollars; full-process at 60 percent utilization takes off another {BRIDGE['ms'] - BRIDGE['both']:.0f}. "
-                         "Click two: the chain. 2028 revenue falls by about 206 billion. As in 2023, each dollar of lost sales costs about 49 cents of gross profit: 100 billion of gross profit and 75 billion of after-tax operating profit. "
-                         "ROIC falls from 18.1 to 11.9 percent; at the same 15.7 times median, EV to invested capital falls from 2.85 to 1.87 times, and the target from 657 to 387. "
-                         "Click three: we hold the multiple, invested capital and net debt fixed. The margin on lost sales is 2023's actual 48.5 percent; the model's average of 32.6 percent would give 484."))
+                         "Source: team model (sensitivity sheet rows 117–146; Valuation J80–J93); ASE 4Q23 earnings release (6-K): ATM gross margin 28.5% (2022), 21.8% (2023). Mainstream ATM −15.3% YoY in 2028 = −26.5% vs. our 2028E; full-process utilization 60% vs. 91% = volume −33.9%.",
+                         f"How 8-1 gets from {BRIDGE['base']:.0f} to {BRIDGE['both']:.0f}. Click one: mainstream ATM falling 15 percent, as in 2023, takes off {BRIDGE['base'] - BRIDGE['ms']:.0f} dollars; its margin falling 6.7 points, as in 2023, another {BRIDGE['ms'] - BRIDGE['sq']:.0f}; full-process at 60 percent utilization, another {BRIDGE['sq'] - BRIDGE['both']:.0f}. "
+                         "Click two: the chain. 2028 revenue falls by about 206 billion, which costs 67 billion of gross profit at the model's margin. What is still sold in mainstream ATM also loses 6.7 points of margin, as in 2023: another 30 billion. "
+                         "After tax that is 72 billion. ROIC falls from 18.1 to 12.2 percent; at the same 15.7 times median, EV to invested capital falls from 2.85 to 1.91 times, and the target from 657 to 397. "
+                         "Click three: we hold the multiple, invested capital and net debt fixed. Together, each dollar of lost sales costs 47 cents of gross profit, close to the 49 cents ASE actually lost in 2023."))
     S.append(chart_slide("A-6 2023 downturn", K,
                          f"In 2023 revenue fell {abs(d6['drev']) * 100:.0f}%, utilization dropped to ~60% and gross profit fell {abs(d6['dgp']) * 100:.0f}%",
                          "ASE quarterly revenue (NT$bn) and gross margin, 1Q21 – 4Q24; ATM key-equipment utilization in 2023", a6, l6,
@@ -351,7 +353,7 @@ def appendix_slides(chart_slide):
                          "This is why 8-1 uses 2023 as the anchor. Click one: revenue peaked in 3Q22 at 189 billion and fell to 131 billion in 1Q23. "
                          "Click two: gross margin fell from about 20 percent to 14.7 percent in 1Q23, and took all of 2024 to start recovering. "
                          f"Click three: management said ATM key-equipment utilization was around 60 percent in the first half and only mid-60s later in the year. "
-                         f"For the full year, revenue fell {abs(d6['drev']) * 100:.0f} percent but gross profit fell {abs(d6['dgp']) * 100:.0f} percent: each dollar of lost sales cost {d6['dec']:.2f} of gross profit, a 48.5 percent decremental margin. The stress test in 8-1 uses this figure."))
+                         f"For the full year, revenue fell {abs(d6['drev']) * 100:.0f} percent but gross profit fell {abs(d6['dgp']) * 100:.0f} percent: each dollar of lost sales cost {d6['dec']:.2f} of gross profit, a 48.5 percent decremental margin. The stress test in 8-1 comes to about the same, 0.47: lost sales at the model's margin, plus 2023's 6.7-point drop in ATM margin."))
     S.append(chart_slide("A-7 DCF assumptions", K,
                          f"DCF: WACC 8.0%, g 2%; it stays above NT${RATING['price']:.0f} unless WACC tops {d7['w_be'] * 100:.1f}% or g falls below {d7['g_be'] * 100:.1f}%",
                          "DCF inputs (left) and 12-month target price by WACC and terminal growth (right), NT$", a7, l7,
