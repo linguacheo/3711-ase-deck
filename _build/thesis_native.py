@@ -516,24 +516,24 @@ def growth_engines():
     body += y_grid(x0, x1, sy, (0, 100, 200, 300, 400), lambda v: f'{v:.1f}')
     for v in (0, .1, .2, .3, .4):
         body += text(x1 + 16, gy(v) + 8, f'{v * 100:.0f}%', 21, GM37_COLOR)
-    gap = (x1 - x0 - 68) / 4
+    gap = (x1 - x0) / 4
     tot = [(a + b) / 1000 for a, b in zip(WOS37, FULL37)]
     xs = [x0 + gap * (k + .5) for k in range(4)]
     for k, yr in enumerate(YRS37):
         cx, w, f = xs[k], WOS37[k] / 1000, FULL37[k] / 1000
         body += bars_g(rect(cx - 88, sy(w), 176, sy(0) - sy(w), BLUE) + rect(cx - 88, sy(w + f), 176, sy(w) - sy(w + f), TEAL), 1, k * .05)
         body += text(cx, yb + 38, yr, 22, INK2, 400, 'middle')
-        body += labels_g(text(cx, sy(tot[k]) - 14, f'{tot[k]:.1f}', 26, NAVY, 700, 'middle'), 1, k * .05)
+        # Stack the 2028E total and margin above the bar, clear of its teal fill.
+        total_y = sy(tot[k]) - (55 if k == len(YRS37) - 1 else 14)
+        body += labels_g(text(cx, total_y, f'{tot[k]:.1f}', 26, NAVY, 700, 'middle'), 1, k * .05)
     points = list(zip(xs, GM23[1:]))
     path = 'M' + ' L'.join(f'{x:.1f},{gy(v):.1f}' for x, v in points)
     body += f'<path d="{path}" style="fill:none;stroke:{GM37_COLOR};stroke-width:4"/>'
     for k, (x, v) in enumerate(points):
         y = gy(v)
         body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" style="fill:{GM37_COLOR};stroke:#fff;stroke-width:2"/>'
-        # Label the last point beside the bar to keep the margin clear of the revenue total.
-        last = k == len(points) - 1
-        body += text(x + 103 if last else x, y + 8 if last else y - 22,
-                     f'{v * 100:.1f}%', 24, GM37_COLOR, 700, 'start' if last else 'middle')
+        margin_y = sy(tot[k]) - 13 if k == len(points) - 1 else y - 22
+        body += text(x, margin_y, f'{v * 100:.1f}%', 24, GM37_COLOR, 700, 'middle')
     return svg(body, 'WoS and full-process revenue with ATM gross margin, 2025A to 2028E')
 
 
