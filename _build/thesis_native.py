@@ -346,9 +346,12 @@ def cowos():
     body = panel + '<g transform="translate(212,-16) scale(1.13)">'
     body += '<g class="c3d-fallback">' + sch + '</g>' + fo + '</g>'
     body += '<g data-step="1" data-fx="fade"><g class="cow-module">'
-    body += text(235, 91, 'CoW', 32, NAVY, 700, 'end')
-    body += f'<path d="M280 0 H255 V160 H280" fill="none" stroke="{NAVY}" stroke-width="4" stroke-linejoin="round"/></g></g>'
-    body += '<g class="wos-stage" data-step="2" data-fx="fade">' + text(251, 425, 'WoS', 32, BLUE, 700, 'end')
+    # Keep both labels in one column. Only the leader length and bracket follow the zoom.
+    body += text(155, 91, 'CoW', 32, NAVY, 700, 'end')
+    body += f'<path class="cow-leader" d="M175 80 H275" stroke="{NAVY}" stroke-width="2.5"/>'
+    body += f'<path class="cow-bracket" d="M25 0 H0 V160 H25" fill="none" stroke="{NAVY}" stroke-width="3.5" stroke-linejoin="round"/></g></g>'
+    body += '<g data-step="2" data-fx="fade"><g class="wos-label">' + text(155, 401, 'WoS', 32, BLUE, 700, 'end')
+    body += line(175, 390, 296, 390, BLUE, 2.5) + '</g>'
     body += '<g class="c3d-fallback">' + rect(300, 421, 1000, 147, 'none', 8, BLUE) + '</g></g>'
     return svg(body, 'CoWoS-S package with CoW and outsourced WoS stages')
 
@@ -700,12 +703,15 @@ def a11(part):
 
 
 TABLE_CSS = '''
-svg:not(.c3d-on) .wos-stage>text{transform:translateY(80px)}
-.cow-module{transform:translate(40px,130px);transition:transform .45s ease}
-svg:not(.c3d-on) .cow-module text{transform:translateY(64px)}
-svg:not(.c3d-on) .cow-module path{transform:scaleY(1.8)}
-.c3d-on .cow-module{transform:translate(165px,150px)}
-.c3d-on:has(.c3d-ase) .cow-module{transform:translate(16px,88px)}
+.wos-label{transform:translateY(104px)}
+.c3d-on .wos-label{transform:none}
+.cow-module,.cow-leader,.cow-bracket{transition:transform .45s ease}
+.cow-module{transform:translateY(194px);--reach:1.2}
+.cow-leader{transform-origin:175px 80px;transform:scaleX(var(--reach))}
+.cow-bracket{transform:translateX(calc(175px + 100px * var(--reach)))}
+svg:not(.c3d-on) .cow-bracket{transform:translate(295px,-64px) scaleY(1.8)}
+.c3d-on .cow-module{transform:translateY(150px);--reach:2.3}
+.c3d-on:has(.c3d-ase) .cow-module{transform:translateY(88px);--reach:1}
 .c3d-fo{display:none}.c3d-on .c3d-fo{display:inline}.c3d-on .c3d-fallback{display:none}
 .c3d-box{position:relative;width:1000px;height:520px;overflow:hidden;font-family:var(--font-sans)}
 .c3d-host,.c3d-lines,.c3d-labels{position:absolute;inset:0;width:1000px;height:520px}
