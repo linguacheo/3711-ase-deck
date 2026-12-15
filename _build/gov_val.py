@@ -3,7 +3,7 @@
 Called from build_deck.build(); uses the same chart_slide() / divider() helpers and the same
 SVG frame (1600 x 600, baseline y = 500) as sections 4 and 5.
 
-Numbers: 3711_Model_Final_latest_line.xlsx (12/06 evening, price NT$579; EV/IC primary TP 656.8; DCF 655.8 after D/V 15% -> 12%, WACC 8.03%).
+Numbers: 3711_Model_Final_latest_line.xlsx (12/06 evening; price NT$485 from 12/15, was NT$579; EV/IC primary TP 656.8; DCF 655.8 after D/V 15% -> 12%, WACC 8.03%).
   Earlier version: 3711_Model_Final_latest(1).xlsx (12/02, TP 611, DCF 612.5)
   Valuation  rows 78-97 (EV/IC), 103-111 (summary), 14-31 (P/B-ROE), 38-71 (EV/GCI)
   DCF        rows 6-69, sensitivity rows 71-76
@@ -29,7 +29,9 @@ DIV_PAID = [10.6, 8.5, 18.1, 30.0, 37.8, 22.5, 23.0, 29.0, 65.5, 108.6]        #
 FCF = [17.7, 14.1, 32.6, 37.0, 59.3, 6.9, -23.4, -167.6, -133.4, 14.7]          # NT$bn, Model (C) r173
 NET_DEBT = [156.5, 142.0, 136.7, 125.2, 107.8, 116.5, 163.4, 334.3, 529.1, 619.1]  # r138
 
-PRICE = 579.0                      # TWSE close 4 Dec 2026 (model Valuation C5 = 579)
+PRICE = 485.0                      # share price on 15 Dec 2026 (user, 12/15; model Valuation C5 = 485). Was 579 (4 Dec close)
+PRICE_DATE = "15 Dec 2026"
+R_EVIC, R_PB = 0.552, 0.524        # weekly correlation, 411 weeks: EV/IC vs ROIC, P/B vs ROE (Regression E16, E9)
 EVIC = dict(roic=0.18144, ratio=15.6841, evic=2.8457, ic=1300.56, ev=3701.07, nd=619.06,
             eq=3082.01, shares=4692.375, tp=656.813)                       # Valuation J86:J94, C97
 EVIC_MDN, ROIC_MDN = 1.3369, 0.0989                                         # Input_Data AZ5, BA5
@@ -179,6 +181,19 @@ def dividend_chart():
     return '\n'.join(o), legend
 
 
+def today_multiples():
+    """12/15: the price (NT$485) is after the last weekly close (4 Dec, NT$579). P/B moves in proportion to price;
+    EV/IC moves by shares / IC per NT$1 (slope from the last two weeks, same quarter; checked against 20 Nov at NT$457).
+    Forward ROIC / ROE stay at the last week's values."""
+    hist = [r for r in csv.DictReader(open(DATA / "valuation_weekly.csv", encoding="utf-8")) if r["forecast"] == "0"]
+    last, prev = hist[-1], hist[-2]
+    k_ev = (float(last["ev_ic"]) - float(prev["ev_ic"])) / (float(last["close"]) - float(prev["close"]))
+    ev_ic = float(last["ev_ic"]) + k_ev * (PRICE - float(last["close"]))
+    pb = float(last["pb"]) * PRICE / float(last["close"])
+    return dict(ev_ic=ev_ic, pb=pb, roic=float(last["roic"]), roe=float(last["roe"]),
+                ev_ic_over_roic=ev_ic / float(last["roic"]), pb_over_roe=pb / float(last["roe"]))
+
+
 # ------------------------------------------------------------------ 7-1 multiples vs returns: EV/IC-ROIC (top), P/B-ROE (bottom)
 def valuation_history_chart():
     """Two stacked panels on one x axis, 2019 to end-2028E. Solid = weekly history (Input_Data);
@@ -200,7 +215,9 @@ def valuation_history_chart():
              f'<text class="zone-lab muted" x="{xe - 12:.1f}" y="298" text-anchor="end">Actual</text>'
              f'<text class="zone-lab" x="{xe + 12:.1f}" y="298">Forecast</text>')
 
-    def panel(top, bot, mmax, mticks, rmax, rfmt, mkey, rkey, ratio_key, mdn_m, mdn_r, mdn_ratio, name_m, name_r, step0):
+    now = today_multiples()
+
+    def panel(top, bot, mmax, mticks, rmax, rfmt, mkey, rkey, ratio_key, mdn_m, mdn_r, mdn_ratio, name_m, name_r, step0, r_val):
         sl = lambda v: bot - (bot - top) * v / mmax
         sr = lambda v: bot - (bot - top) * v / rmax
         g = []
@@ -210,7 +227,8 @@ def valuation_history_chart():
                      f'<text class="axis ax-r" x="{x1 + 14}" y="{sl(v) + 7:.1f}">{rfmt(v / mmax * rmax)}</text>')
         g.append(f'<line class="baseline" x1="{x0}" x2="{x1}" y1="{bot}" y2="{bot}"/>')
         g.append(f'<text class="pn-lab" x="{x0 + 14}" y="{top + 30}">{name_m} vs. {name_r}</text>')
-        m_now, r_now, q_now = float(last[mkey]), float(last[rkey]), float(last[ratio_key])
+        m_now, r_now = now[mkey], float(last[rkey])
+        q_now = m_now / r_now
         r_t = float([r for r in fut if r["date"] <= "2027-12-31"][-1][rkey])
         m_t = mdn_ratio * r_t
         p_m = 'M' + ' L'.join(f'{sx(r["date"]):.1f},{sl(float(r[mkey])):.1f}' for r in hist)
@@ -218,10 +236,8 @@ def valuation_history_chart():
         f_r = 'M' + ' L'.join(f'{sx(r["date"]):.1f},{sr(float(r[rkey])):.1f}' for r in fut)
         f_m = 'M' + ' L'.join(f'{sx(r["date"]):.1f},{sl(mdn_ratio * float(r[rkey])):.1f}' for r in fut)
         a, b, c = step0, step0 + (0 if step0 == 4 else 1), step0 + (0 if step0 == 4 else 2)
-        # multiple: history, median, today
+        # multiple: history (12/15: the median line is gone; the teacher: as ROIC rises the multiple rises above its median anyway)
         g.append(f'<path class="ts-main" data-step="{a}" data-fx="draw" d="{p_m}"><title>Fwd {name_m}</title></path>')
-        g.append(f'<g data-step="{a}" data-fx="fade" data-delay=".8"><line class="mdn c1" x1="{x0}" x2="{xe:.1f}" y1="{sl(mdn_m):.1f}" y2="{sl(mdn_m):.1f}"/>'
-                 f'<text class="mdn-lab c1" x="{sx("2019-03-01"):.1f}" y="{sl(mdn_m) + 44:.1f}">Median {mdn_m:.1f}×</text></g>')   # today's dot removed 12/08 (the card on the right gives today's ratio)
         # return: history + model forecast
         g.append(f'<path class="ts-roic" data-step="{b}" data-fx="draw" d="{p_r}"><title>Fwd {name_r}</title></path>')
         g.append(f'<path class="ts-roic fc" data-step="{b}" data-fx="fade" data-delay=".6" d="{f_r}"><title>{name_r}, team model</title></path>')
@@ -231,21 +247,20 @@ def valuation_history_chart():
         g.append(f'<path class="ts-main fc" data-step="{c}" data-fx="fade" data-delay=".1" d="{f_m}"><title>{name_m} at the median {mdn_ratio:.1f}× {name_r}</title></path>')
         g.append(f'<g data-step="{c}" data-fx="fade" data-delay=".3"><circle class="dot-now c1" cx="{xt:.1f}" cy="{sl(m_t):.1f}" r="8"/>'
                  f'<text class="end-lab c1" x="{xt:.1f}" y="{sl(m_t) + 34:.1f}" text-anchor="middle">{m_t:.2f}×</text></g>')
-        # ratio card (right column)
+        # card (right column), 12/15: how closely the two lines move (correlation), not a comparison with the median
         cx_, cw, cy, ch = x1 + 96, W - x1 - 104, top, bot - top
         g.append(f'<g data-step="{c}" data-fx="pop" data-delay=".6"><rect class="callout-bg" x="{cx_}" y="{cy}" width="{cw}" height="{ch}" rx="12"/>'
-                 f'<text class="cd-k" x="{cx_ + 22}" y="{cy + 36}">{name_m} ÷ {name_r}</text>'
-                 f'<text class="cd-big" x="{cx_ + 22}" y="{cy + 96}">{q_now:.1f}×</text>'
-                 f'<text class="cd-s" x="{cx_ + 190}" y="{cy + 94}">at NT$579</text>'
-                 f'<text class="cd-m" x="{cx_ + 22}" y="{cy + 136}">median {mdn_ratio:.1f}× · {(q_now / mdn_ratio - 1) * 100:+.0f}%</text>'
-                 f'<text class="cd-s" x="{cx_ + 22}" y="{cy + 170}">end-2027 at the median:</text>'
-                 f'<text class="cd-s b" x="{cx_ + 22}" y="{cy + 198}">{m_t:.2f}× {name_m}</text></g>')
+                 f'<text class="cd-k" x="{cx_ + 22}" y="{cy + 36}">{name_m} vs. {name_r}</text>'
+                 f'<text class="cd-big" x="{cx_ + 22}" y="{cy + 96}">r = {r_val:.2f}</text>'
+                 f'<text class="cd-m" x="{cx_ + 22}" y="{cy + 134}">weekly correlation, 411 wks</text>'
+                 f'<text class="cd-s" x="{cx_ + 22}" y="{cy + 170}">today at NT${PRICE:.0f}:</text>'
+                 f'<text class="cd-s b" x="{cx_ + 22}" y="{cy + 198}">{m_now:.2f}× {name_m}</text></g>')
         return g, q_now, m_t
 
     top_g, q_ev, _ = panel(48, 262, 4.0, (0, 1, 2, 3, 4), 0.20, lambda v: f"{v * 100:.0f}%", "ev_ic", "roic", "ev_ic_over_roic",
-                           EVIC_MDN, ROIC_MDN, EVIC["ratio"], "EV/IC", "ROIC", 1)
+                           EVIC_MDN, ROIC_MDN, EVIC["ratio"], "EV/IC", "ROIC", 1, R_EVIC)
     bot_g, q_pb, pb_t = panel(318, 532, 6.0, (0, 2, 4, 6), 0.36, lambda v: f"{v * 100:.0f}%", "pb", "roe", "pb_over_roe",
-                              PB_MDN, ROE_MDN, PB_RATIO_MDN, "P/B", "ROE", 4)
+                              PB_MDN, ROE_MDN, PB_RATIO_MDN, "P/B", "ROE", 4, R_PB)
     o += top_g
     # the lower panel's frame appears with click 4, its lines draw in with it
     frame = [x for x in bot_g if 'data-step' not in x]
@@ -261,9 +276,8 @@ def valuation_history_chart():
     o.append('</svg>')
     legend = ('<span><i class="ln" style="background:var(--c1)"></i>EV/IC · P/B</span>'
               '<span><i class="ln" style="background:var(--text-1)"></i>ROIC · ROE</span>'
-              '<span><i class="ln dash"></i>Median</span>'
               '<span><i class="ln dash" style="border-color:var(--c1)"></i>Forecast</span>')
-    return '\n'.join(o), legend, q_ev, q_pb, pb_t
+    return '\n'.join(o), legend, q_ev, q_pb, pb_t, now
 
 
 # ------------------------------------------------------------------ 7-2 target price build
@@ -368,7 +382,7 @@ def dcf_chart():
 # ------------------------------------------------------------------ 7-4 all methods
 def methods_chart():
     o = svg_open("12-month target price by valuation method versus the share price")
-    x0, x1, vmin, vmax = 520, 1500, 550, 800
+    x0, x1, vmin, vmax = 520, 1500, 450, 800   # 12/15: from 450 so the NT$485 price line fits
     sx = lambda v: x0 + (v - vmin) / (vmax - vmin) * (x1 - x0)
     top, rh = 70, 190
     rows = [
@@ -376,7 +390,7 @@ def methods_chart():
         (2, "DCF", f"cross-check · WACC {DCF['wacc'] * 100:.2f}% ± 0.5 pp", TP["dcf"], DCF_WACC_RANGE, "c1"),
     ]
     n = len(rows)
-    for v in range(550, 801, 50):
+    for v in range(vmin, vmax + 1, 50):
         o.append(f'<line class="gridline" x1="{sx(v):.1f}" x2="{sx(v):.1f}" y1="{top - 20}" y2="{top + rh * n - 10}"/>'
                  f'<text class="axis" x="{sx(v):.1f}" y="{top + rh * n + 28}" text-anchor="middle">{v}</text>')
     o.append(f'<text class="axis-title" x="{x1}" y="{top + rh * n + 66}" text-anchor="end">12-month target price, NT$ →</text>')
@@ -405,13 +419,15 @@ def methods_chart():
 
 # ------------------------------------------------------------------ slides
 # ------------------------------------------------------------------ 08 back to conclusion: rating bands and triggers
-RATING = dict(price=579.0, buy=637.0, tp=657.0)   # BUY >= +10% (579 x 1.10 = 637). 12/08: 08 recaps the key points; triggers and the unverified NT$686 upside dropped
+RATING = dict(price=PRICE, buy=PRICE * 1.10, tp=657.0)   # BUY >= +10% (12/15: 485 x 1.10 = 533.5, shown as 534; was 579 / 637)
+# price-implied 2028E ROIC: the ROIC at which the EV/IC method gives today's price (12/15: 14.2% at NT$485; 16.4% at NT$579)
+IMPLIED_ROIC = (PRICE * EVIC["shares"] / 1000 + EVIC["nd"]) / EVIC["ic"] / EVIC["ratio"]
 
 
 def conclusion_chart():
     """12/10: BUY is the only solid block; a card fills when its point is spoken; the risks sit under one orange rule."""
     r = RATING
-    v0, v1, W1, yb, hb = 560, 700, 1600, 66, 58
+    v0, v1, W1, yb, hb = 440, 700, 1600, 66, 58   # 12/15: from 440 so the NT$485 price fits (was 560)
     px = lambda v: (v - v0) / (v1 - v0) * W1
     o = svg_open("Rating bands for ASE and the three key points behind the BUY")
     # step 1: the price ladder, today's price and our target
@@ -434,8 +450,9 @@ def conclusion_chart():
     # steps 2-4: outlined cards on entry; each click fills one
     top, ch, w, gap = 208, 260, 517, 24.5
     cards = [
-        ("1 · LEAP GROWTH", 'ROIC 18%<tspan class="card-sub"> vs. 16.4% priced in</tspan>', ["LEAP growth lifts earnings", "and ATM margins"]),
-        ("2 · LEAP SUSTAINABILITY", "Outsourcing stays", ["TSMC outsourcing sustains", "LEAP demand"]),
+        ("1 · LEAP GROWTH", f'ROIC {EVIC["roic"] * 100:.0f}%<tspan class="card-sub"> vs. {IMPLIED_ROIC * 100:.1f}% priced in</tspan>', ["LEAP growth lifts earnings", "and ATM margins"]),
+        # 12/15 (user): reason 2 follows the 04 divider ("WoS outsourcing and full-process support continued LEAP growth")
+        ("2 · LEAP SUSTAINABILITY", "WoS + full-process", ["WoS outsourcing and full-process", "support continued LEAP growth"]),
         ("3 · COMPETITORS", "+11 pp share by 2028E", ["ASE's scale and technology", "widen its lead over peers"]),
     ]
     for n, (head, big, lines) in enumerate(cards):
@@ -451,26 +468,20 @@ def conclusion_chart():
     ys = top + ch + 46
     o.append(f'<g data-step="5" data-fx="fade"><rect x="0" y="{ys}" width="{W1}" height="3" style="fill:var(--c3)"/>'
              f'<text class="watch-k" x="32" y="{ys + 58}">WHAT WE WATCH</text>'
-             f'<text class="card-t cc" x="290" y="{ys + 58}">Mainstream ATM demand (a 2023 repeat → ~NT$484) · a 70% dividend still funded with debt</text></g>')
+             f'<text class="card-t cc" x="290" y="{ys + 58}">Mainstream ATM demand (a 2023 repeat → ~NT${STRESS["tp"]:.0f}) · a 70% dividend still funded with debt</text></g>')
     o.append('</svg>')
     return chr(10).join(o)
 
 
-# ------------------------------------------------------------------ 7-5 risk: 2023-type stress test (before 08)
-# Same engine as the team's 'sensative analyst' sheet (rows 185-209): only 2028E revenue changes; lost revenue loses gross
+# ------------------------------------------------------------------ 8-1 risk: our case vs. a 2023 repeat (12/15, user: compare the worst case only)
+# Same engine as the team's 'sensative analyst' sheet (rows 117-146, 185-209): only 2028E revenue changes; lost revenue loses gross
 # profit at the model ATM GM (32.6%), SG&A / R&D move with the model's elasticity; IC, net debt, shares and the 15.7x median
 # multiple held (Valuation J89, J91, J93, C97). TSMC CoWoS / ASE oS held (capacity-constrained).
-# Columns: mainstream (non-LEAP) ATM 2028 YoY vs 2027E NT$521.9bn (ours +15.2% -> NT$601.2bn); -15.3% = ASE ATM 2023 actual.
-# Rows: full-process utilization = model shipment-to-capacity ratio (2028E 95.5% x CU167 0.95 = 90.7%), capacity and US$7,000
-# per wafer held, so volume moves with utilization; ~60% = ASE ATM key-equipment utilization through 2023 (1Q23-4Q23 calls).
-# Recomputed 12/08 in Python from the sheet's inputs; base cell = AS185 (656.8) exactly. Check file: 簡報_估值治理_查核/敏感度分析_2023壓力測試.png
-RISK_COLS = [("+15%", "Ours", 0), ("0%", "", 13), ("−5%", "", 18), ("−10%", "", 22), ("−15%", "2023 actual", 26), ("−20%", "", 31)]
-RISK_ROWS = [("91%", "Ours", 0), ("80%", "", 12), ("70%", "", 23), ("60%", "2023 level", 34), ("50%", "", 45)]
-RISK_TP = [[657, 590, 568, 546, 523, 503],
-           [643, 577, 555, 533, 509, 489],
-           [630, 564, 542, 520, 497, 476],
-           [618, 551, 529, 507, 484, 463],
-           [605, 538, 516, 494, 471, 451]]
+# 2023 repeat: mainstream (non-LEAP) ATM 2028 YoY -15.3% (ASE ATM 2023 actual) vs. ours +15.2%; full-process utilization ~60%
+# (ASE ATM key-equipment utilization through 2023, 1Q23-4Q23 calls) vs. ours 90.7% (95.5% x CU167 0.95). Bridge: appendix A-5.
+# The full 6 x 5 grid (12/08) was dropped 12/15; its corner cells: ours 657, 2023 repeat 484 (check file 簡報_估值治理_查核/敏感度分析_2023壓力測試.png)
+OURS = dict(ms="+15%", util="91%", rev=1413, roic=0.181, tp=657.0)
+STRESS = dict(ms="−15%", util="~60%", rev=1207, roic=0.142, tp=484.0)
 
 
 def pct(x):
@@ -479,58 +490,55 @@ def pct(x):
 
 def risk_chart():
     r = RATING
-    o = svg_open("2028E target price by mainstream ATM growth and full-process utilization")
-    gx, gw, cw, top, hh, rh, gap, r0 = 250, 1010, 168, 108, 60, 82, 6, 46
     band = lambda v: "z-buy" if v >= r["buy"] else ("z-hold" if v >= r["price"] else "z-sell")
-    # step 1: axes, then the grid fills from our case (top left) to the worst case (bottom right), one diagonal at a time (12/10)
-    wave = lambda d: f'<g data-step="1" data-fx="fade" data-delay="{d * .1:.2f}">'
-    g = ['<g data-step="1" data-fx="fade" data-delay="0">',
-         f'<text class="rk-ax" x="{gx}" y="{top - 70}">Mainstream ATM revenue, 2028 vs. 2027 →</text>',
-         f'<text class="rk-ax" x="20" y="{top - 30}">Full-process</text>',
-         f'<text class="rk-ax" x="20" y="{top - 2}">utilization ↓</text>',
-         f'<text class="rk-eq" x="20" y="{top + 34}" text-anchor="start">ATM vs. our 2028E</text></g>']
-    for j, (lab, tag, cut) in enumerate(RISK_COLS):
-        x = gx + j * cw
-        cls = " hl" if tag == "2023 actual" else ""
-        g.append(wave(j) + f'<rect class="rk-head{cls}" x="{x}" y="{top - 52}" width="{cw - gap}" height="{hh}" rx="6"/>'
-                 f'<text class="rk-h" x="{x + (cw - gap) / 2}" y="{top - 22 if tag else top - 10}" text-anchor="middle">{lab}</text>')
-        if tag:
-            g.append(f'<text class="rk-hs" x="{x + (cw - gap) / 2}" y="{top + 2}" text-anchor="middle">{tag}</text>')
-        g.append(f'<text class="rk-eq" x="{x + (cw - gap) / 2}" y="{top + 34}" text-anchor="middle">{"0%" if not cut else f"−{cut}%"}</text></g>')
-    for i, (lab, tag, cut) in enumerate(RISK_ROWS):
-        y = top + r0 + i * rh
-        cls = " hl" if tag == "2023 level" else ""
-        g.append(wave(i) + f'<rect class="rk-head{cls}" x="20" y="{y}" width="{gx - 20 - gap}" height="{rh - gap}" rx="6"/>'
-                 f'<text class="rk-h" x="40" y="{y + 36}">{lab}</text>'
-                 f'<text class="rk-hs" x="40" y="{y + 64}" text-anchor="start">{("2023 · " if tag == "2023 level" else tag + " · ") if tag else ""}{"vol. 0%" if not cut else f"vol. −{cut}%"}</text></g>')
-        for j, v in enumerate(RISK_TP[i]):
-            x = gx + j * cw
-            g.append(wave(i + j + 1) + f'<rect class="zone {band(v)}" x="{x}" y="{y}" width="{cw - gap}" height="{rh - gap}" rx="6"/>'
-                     f'<text class="rk-v {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 42}" text-anchor="middle">{v}</text>'
-                     f'<text class="rk-p {band(v)}" x="{x + (cw - gap) / 2}" y="{y + 66}" text-anchor="middle">{pct(v / r["price"] - 1)}</text></g>')
+    o = svg_open("2028E target price: our case against a repeat of 2023")
+    lx, c1x, c2x, cw, top, hh, rh, gap = 40, 520, 890, 350, 20, 76, 80, 8
+    rows = [("Mainstream ATM, 2028 vs. 2027", OURS["ms"], STRESS["ms"] + "  (2023 actual)"),
+            ("Full-process utilization", OURS["util"], STRESS["util"] + "  (2023 level)"),
+            ("2028E revenue, NT$bn", f'{OURS["rev"]:,}', f'{STRESS["rev"]:,}'),
+            ("2028E ROIC", f'{OURS["roic"] * 100:.1f}%', f'{STRESS["roic"] * 100:.1f}%')]
+    y0 = top + hh + gap
+    # step 1: row labels and our case
+    g = ['<g data-step="1" data-fx="fade">',
+         f'<rect class="rk-head" x="{c1x}" y="{top}" width="{cw - gap}" height="{hh}" rx="8"/>'
+         f'<text class="rk-h" x="{c1x + (cw - gap) / 2}" y="{top + 49}" text-anchor="middle">Our case</text>']
+    for i, (lab, a, _) in enumerate(rows):
+        y = y0 + i * rh
+        g.append(f'<rect class="sc-row" x="{lx - 14}" y="{y}" width="{c2x + cw - gap - lx + 14}" height="{rh - gap}" rx="6"/>'
+                 f'<text class="rk-lab" x="{lx}" y="{y + 46}">{lab}</text>'
+                 f'<text class="rk-val" x="{c1x + (cw - gap) / 2}" y="{y + 48}" text-anchor="middle">{a}</text>')
+    yt = y0 + len(rows) * rh
+    th = H - 6 - yt
+    g.append(f'<text class="rk-lab b" x="{lx}" y="{yt + th / 2 + 10:.1f}">Target price, NT$</text>'
+             f'<rect class="zone {band(OURS["tp"])}" x="{c1x}" y="{yt}" width="{cw - gap}" height="{th}" rx="8"/>'
+             f'<text class="rk-v {band(OURS["tp"])}" x="{c1x + (cw - gap) / 2}" y="{yt + th / 2 + 4:.1f}" text-anchor="middle">{OURS["tp"]:.0f}</text>'
+             f'<text class="rk-p {band(OURS["tp"])}" x="{c1x + (cw - gap) / 2}" y="{yt + th / 2 + 34:.1f}" text-anchor="middle">{pct(OURS["tp"] / r["price"] - 1)} vs. NT${r["price"]:.0f}</text></g>')
     o.append(''.join(g))
     # step 2: the 2023 repeat
-    i, j = 3, 4
-    x, y = gx + j * cw, top + r0 + i * rh
-    v = RISK_TP[i][j]
-    o.append(f'<g data-step="2" data-fx="pop"><rect class="rk-anchor" x="{x - 4}" y="{y - 4}" width="{cw - gap + 8}" height="{rh - gap + 8}" rx="9"/></g>')
-    cx, cwid = 1300, 280
-    o.append(f'<g data-step="2" data-fx="rise"><rect class="node navy" x="{cx}" y="{top - 52}" width="{cwid}" height="232" rx="12"/>'
-             f'<text class="cd-k" x="{cx + 24}" y="{top - 14}">IF 2023 REPEATS</text>'
-             f'<text class="cd-big" x="{cx + 24}" y="{top + 50}">NT${v}</text>'
-             f'<text class="cd-m" x="{cx + 24}" y="{top + 90}">{pct(v / r["price"] - 1)} vs. NT${r["price"]:.0f}</text>'
-             f'<text class="cd-s" x="{cx + 24}" y="{top + 124}">Mainstream ATM −15%</text>'
-             f'<text class="cd-s" x="{cx + 24}" y="{top + 152}">Utilization ~60%</text></g>')
-    # step 3: what drives the rating
-    y3 = top + 200
-    o.append(f'<g data-step="3" data-fx="rise"><rect class="card" x="{cx}" y="{y3}" width="{cwid}" height="{top + r0 + 5 * rh - gap - y3}" rx="12"/>'
-             f'<rect class="card-bar c-hold" x="{cx}" y="{y3}" width="{cwid}" height="10" rx="5"/>'
-             f'<text class="rk-ck" x="{cx + 24}" y="{y3 + 46}">WHAT DRIVES IT</text>'
-             f'<text class="rk-ct" x="{cx + 24}" y="{y3 + 86}">Mainstream ATM</text>'
-             f'<text class="rk-cs" x="{cx + 24}" y="{y3 + 124}">Flat in 2028:</text>'
-             f'<text class="rk-cs b" x="{cx + 24}" y="{y3 + 154}">HOLD, NT${RISK_TP[0][1]}</text>'
-             f'<text class="rk-cs" x="{cx + 24}" y="{y3 + 196}">Full-process 50% alone:</text>'
-             f'<text class="rk-cs b" x="{cx + 24}" y="{y3 + 226}">NT${RISK_TP[4][0]}, above price</text></g>')
+    g = ['<g data-step="2" data-fx="rise">',
+         f'<rect class="rk-head hl" x="{c2x}" y="{top}" width="{cw - gap}" height="{hh}" rx="8"/>'
+         f'<text class="rk-h" x="{c2x + (cw - gap) / 2}" y="{top + 49}" text-anchor="middle">2023 repeat</text>']
+    for i, (_, _, b) in enumerate(rows):
+        y = y0 + i * rh
+        val, _, tag = b.partition("  ")
+        g.append(f'<text class="rk-val neg" x="{c2x + (cw - gap) / 2}" y="{y + 48}" text-anchor="middle">{val}'
+                 + (f'<tspan class="rk-tag"> {tag}</tspan>' if tag else '') + '</text>')
+    g.append(f'<rect class="zone {band(STRESS["tp"])}" x="{c2x}" y="{yt}" width="{cw - gap}" height="{th}" rx="8"/>'
+             f'<text class="rk-v {band(STRESS["tp"])}" x="{c2x + (cw - gap) / 2}" y="{yt + th / 2 + 4:.1f}" text-anchor="middle">{STRESS["tp"]:.0f}</text>'
+             f'<text class="rk-p {band(STRESS["tp"])}" x="{c2x + (cw - gap) / 2}" y="{yt + th / 2 + 34:.1f}" text-anchor="middle">{pct(STRESS["tp"] / r["price"] - 1)} vs. NT${r["price"]:.0f}</text></g>')
+    o.append(''.join(g))
+    # step 3: what it means
+    cx, cwid = 1272, 308
+    o.append(f'<g data-step="3" data-fx="rise"><rect class="node navy" x="{cx}" y="{top}" width="{cwid}" height="{H - 6 - top}" rx="12"/>'
+             f'<text class="cd-k" x="{cx + 24}" y="{top + 44}">IF 2023 REPEATS</text>'
+             f'<text class="cd-big" x="{cx + 24}" y="{top + 112}">NT${STRESS["tp"]:.0f}</text>'
+             f'<text class="cd-m" x="{cx + 24}" y="{top + 152}">≈ today\'s NT${r["price"]:.0f}</text>'
+             f'<line x1="{cx + 24}" x2="{cx + cwid - 24}" y1="{top + 190}" y2="{top + 190}" stroke="#ffffff55" stroke-width="2"/>'
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 236}">The price already</text>'
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 266}">implies a 2028E ROIC</text>'
+             f'<text class="cd-s b" x="{cx + 24}" y="{top + 298}">of {IMPLIED_ROIC * 100:.1f}%: a 2023 year</text>'
+             f'<text class="cd-s" x="{cx + 24}" y="{top + 362}">Our case:</text>'
+             f'<text class="cd-big" x="{cx + 24}" y="{top + 428}">{pct(OURS["tp"] / r["price"] - 1)}</text></g>')
     o.append('</svg>')
     legend = (f'<span><i style="background:color-mix(in srgb,var(--c1) 30%,#fff)"></i>BUY ≥ {r["buy"]:.0f}</span>'
               f'<span><i style="background:color-mix(in srgb,var(--c3) 40%,#fff)"></i>HOLD {r["price"]:.0f}–{r["buy"]:.0f}</span>'
@@ -541,14 +549,14 @@ def risk_chart():
 def risk_slide(chart_slide):
     r = RATING
     svg, legend = risk_chart()
-    v23 = RISK_TP[3][4]
-    return chart_slide("8-1 Risk: 2023 stress test", "Risk", f"If 2023 repeats, the target falls to ~NT${v23}; mainstream ATM, not full-process, drives the risk",
-                       "2028E target price (NT$): mainstream ATM growth × full-process utilization", svg, legend,
-                       "",   # source line removed at the presenter's request (12/08); method and anchors in the comment above RISK_COLS
-                       "We stress-test what capacity does not protect, using 2023, the last downturn. "
-                       "Click one: across the top is mainstream ATM growth in 2028; down the side, full-process utilization. "
-                       f"Click two: in 2023, ATM revenue fell 15 percent and utilization was about 60 percent. If both repeat, the target falls to about {v23}, {abs(v23 / r['price'] - 1) * 100:.0f} percent below today. "
-                       f"Click three: mainstream ATM drives the rating: if it stops growing, we are at HOLD, {RISK_TP[0][1]}; full-process alone, even at 50 percent, gives {RISK_TP[4][0]}.")
+    v23, up = STRESS["tp"], (OURS["tp"] / r["price"] - 1) * 100
+    return chart_slide("8-1 Risk: 2023 stress test", "Risk", f"Even if 2023 repeats, the target (NT${v23:.0f}) only falls to today's price",
+                       "2028E, our case vs. a 2023 repeat: mainstream ATM −15% and full-process utilization ~60%", svg, legend,
+                       "",   # source line removed at the presenter's request (12/08); method and anchors in the comment above OURS
+                       "We test the worst recent case: a repeat of 2023, the last downturn. "
+                       f"Click one: our case: mainstream ATM grows 15 percent in 2028 and full-process runs at 91 percent; ROIC is 18 percent and the target {OURS['tp']:.0f}. "
+                       f"Click two: a 2023 repeat: mainstream ATM falls 15 percent and full-process runs at 60 percent. Revenue is about 200 billion lower, ROIC falls to 14 percent, and the target to {v23:.0f}. "
+                       f"Click three: that is today's price. In other words, the price already assumes a 2023-style year, while our case gives {up:.0f} percent upside.")
 
 
 def conclusion_slide(chart_slide):
@@ -556,22 +564,20 @@ def conclusion_slide(chart_slide):
     up = (r["tp"] / r["price"] - 1) * 100
     return chart_slide("09 · Back to conclusion", "Back to conclusion", f"BUY, NT${r['tp']:.0f} (+{up:.0f}%): LEAP lifts ASE's ROIC above what the price implies",
                        "12-month target price and rating bands (NT$), and the three key points behind the call", conclusion_chart(), "",
-                       f"Rating bands: BUY at +10% or more (NT${r['buy']:.0f}), HOLD 0–10%, SELL below today's NT${r['price']:.0f} (TWSE close 4 Dec 2026). "
+                       f"Rating bands: BUY at +10% or more (NT${r['buy']:.0f}), HOLD 0–10%, SELL below today's NT${r['price']:.0f} ({PRICE_DATE}). "
                        "Key points from sections 03–05; risk from 8-1; dividend from 6-2.",
                        f"Click one: our conclusion: BUY, {r['tp']:.0f}, {up:.0f} percent upside, for three reasons, with one thing to watch. "   # the first cue is dropped on entry (play_first_on_entry)
-                       "Click two: one, LEAP growth: it lifts ASE's ROIC to 18 percent in 2028, against 16.4 priced in. "
-                       "Click three: two, LEAP lasts: TSMC keeps outsourcing. "
+                       f"Click two: one, LEAP growth: it lifts ASE's ROIC to 18 percent in 2028, against {IMPLIED_ROIC * 100:.1f} priced in. "
+                       "Click three: two, LEAP lasts: WoS outsourcing and full-process support continued LEAP growth. "
                        "Click four: three, competitors: ASE's scale and technology add about 11 points of share by 2028. "
-                       "Click five: what we watch: mainstream demand, about 484 if 2023 repeats, and a dividend funded with debt.")
+                       f"Click five: what we watch: mainstream demand, about {STRESS['tp']:.0f} if 2023 repeats, and a dividend funded with debt. Thank you.")
 
 
 def build_sections(chart_slide, divider):
     """Return (governance_slides, valuation_slides) as HTML strings, in deck order."""
     sc_svg, sc_leg = gov_scorecard()
     dv_svg, dv_leg = dividend_chart()
-    ev_svg, ev_leg, ratio_now, ratio_pb, pb_t = valuation_history_chart()
-    _last = [r for r in csv.DictReader(open(DATA / 'valuation_weekly.csv', encoding='utf-8')) if r['forecast'] == '0'][-1]
-    ev_now_txt, pb_now_txt = f"{float(_last['ev_ic']):.1f}", f"{float(_last['pb']):.1f}"
+    ev_svg, ev_leg, ratio_now, ratio_pb, pb_t, mult_now = valuation_history_chart()
     tb_svg, tb_leg = target_build_chart()
     dcf_svg, dcf_leg = dcf_chart()
     mt_svg, mt_leg = methods_chart()
@@ -602,17 +608,17 @@ def build_sections(chart_slide, divider):
                      f"EV/IC on ROIC is the primary method (NT${TP['evic']:.0f}); the DCF cross-check gives NT${TP['dcf']:.0f}.",
                      '',
                      f"Valuation. EV to invested capital against ROIC gives a 12-month target of {TP['evic']:.0f}, {up:.0f} percent upside; the DCF cross-check gives {TP['dcf']:.0f}."))
-    V.append(chart_slide("7-1 EV/IC vs ROIC", VAL, "EV/IC is in line with ROIC; P/B is already ahead of ROE",
+    V.append(chart_slide("7-1 EV/IC vs ROIC", VAL, "EV/IC tracks ROIC more closely than P/B tracks ROE",
                          "Forward multiple (left) vs. forward return (right), weekly, 2019 – 2028E", ev_svg, ev_leg,
-                         "Source: team model (Input_Data Q, R, W, Y, BM, BO; Valuation C31, C96–C97); TWSE weekly closes to 4 Dec 2026. Forecast: model ROIC / ROE (2028 has no 2029E, so it stays at 2028E); multiple = median ratio × return. IC = equity + debt − cash; ROIC = EBIAT incl. inv. income ÷ avg IC. 411 weeks.",
+                         f"Source: team model (Input_Data Q, R, W, Y, BM, BO; Valuation C31, C96–C97; Regression E9, E16); TWSE weekly closes to 4 Dec 2026; today = NT${PRICE:.0f} on {PRICE_DATE}. Forecast: model ROIC / ROE (2028 has no 2029E, so it stays at 2028E); multiple = {EVIC['ratio']:.1f}× ROIC, {PB_RATIO_MDN:.1f}× ROE. IC = equity + debt − cash; ROIC = EBIAT incl. inv. income ÷ avg IC. r = weekly correlation, 411 weeks.",
                          "ASE is capital-heavy, so we value it on return on capital. "
-                         f"Click one: EV to invested capital is {ev_now_txt} times, against a 1.3 median. "
-                         "Click two: but ROIC rose too, from about 10 to 17 percent, and 18 in 2028. "
-                         f"Click three: so we use the ratio: a median {EVIC['ratio']:.1f} times ROIC, {ratio_now:.1f} today, close to history. No re-rating; the upside comes from higher ROIC. "
-                         "Click four: price to book looks full, but ROE is lifted by debt."))
+                         "Click one: this is forward EV to invested capital. "
+                         "Click two: and this is forward ROIC, with our forecast to 2028; the two lines move together. "
+                         f"Click three: their correlation is {R_EVIC:.2f}. So the multiple follows return: at our 2028 ROIC of 18 percent, the target EV to invested capital is {EVIC['evic']:.2f} times. "
+                         f"Click four: price to book and ROE move together less, {R_PB:.2f}, because ROE uses net income, which also picks up non-operating items such as FX and asset-disposal gains. So EV/IC is our primary method."))
     V.append(chart_slide("7-2 EV/IC target", VAL, f"2028E ROIC of {EVIC['roic'] * 100:.0f}% × the {EVIC['ratio']:.1f}× median gives a target EV/IC of {EVIC['evic']:.2f}× and NT${EVIC['tp']:.0f}",
                          "EV/IC vs. ROIC target price, 12 months out (end-2027, on 2028E)", tb_svg, tb_leg,
-                         "Source: team model (Valuation rows 78–97, column J = 2028E, the NTM year at the target date; Model (C) rows 50, 138, 142, 265). Price NT$579 = TWSE close on 4 Dec 2026.",
+                         f"Source: team model (Valuation rows 78–97, column J = 2028E, the NTM year at the target date; Model (C) rows 50, 138, 142, 265). Price NT${PRICE:.0f} on {PRICE_DATE}.",
                          f"Click one: ROIC of {EVIC['roic'] * 100:.1f} percent times the {EVIC['ratio']:.1f} times median gives a target EV to invested capital of {EVIC['evic']:.2f} times. "
                          f"Click two: on {EVIC['ic'] / 1000:.1f} trillion of invested capital, that is {EVIC['ev'] / 1000:.1f} trillion of EV. "
                          f"Click three: less {EVIC['nd']:.0f} billion of net debt, over 4.69 billion shares: {EVIC['tp']:.0f} dollars."))
@@ -624,11 +630,11 @@ def build_sections(chart_slide, divider):
                          "Click one: free cash flow is negative in 2027 on 400 billion of capex, then turns positive. "
                          f"Click two: {DCF['tv_share'] * 100:.0f} percent of EV is terminal value, so the DCF is only a cross-check. "
                          f"Click three: it gives {DCF['tp']:.0f}, in line with {TP['evic']:.0f}."))
-    V.append(chart_slide("7-4 Methods", VAL, f"EV/IC (NT${TP['evic']:.0f}) and DCF (NT${TP['dcf']:.0f}) both sit well above the NT$579 share price",
+    V.append(chart_slide("7-4 Methods", VAL, f"EV/IC (NT${TP['evic']:.0f}) and DCF (NT${TP['dcf']:.0f}) both sit well above the NT${PRICE:.0f} share price",
                          "12-month target price, EV/IC vs. DCF (end-2027, on 2028E), NT$", mt_svg, mt_leg,
-                         "Source: team model (Valuation C103–C109; DCF sensitivity rows 73–75 at g = 2.0%). EV/IC median from 411 weeks, Jan 2019 – Dec 2026. Price = TWSE close 4 Dec 2026.",
+                         f"Source: team model (Valuation C103–C109; DCF sensitivity rows 73–75 at g = 2.0%). EV/IC median from 411 weeks, Jan 2019 – Dec 2026. Price = NT${PRICE:.0f} on {PRICE_DATE}.",
                          f"Click one: EV to invested capital gives {TP['evic']:.0f}. "
-                         f"Click two: the DCF gives {TP['dcf']:.0f}, and {DCF_WACC_RANGE[0]:.0f} to {DCF_WACC_RANGE[1]:.0f} with WACC half a point either way, all above 579."))
+                         f"Click two: the DCF gives {TP['dcf']:.0f}, and {DCF_WACC_RANGE[0]:.0f} to {DCF_WACC_RANGE[1]:.0f} with WACC half a point either way, all above {PRICE:.0f}."))
     return '\n'.join(G), '\n'.join(V)
 
 
@@ -646,6 +652,8 @@ EXTRA_CSS = """
 .fig svg .rk-v{font-size:34px;font-weight:800}.fig svg .rk-p{font-size:18px;font-weight:600}
 .fig svg .rk-v.z-buy,.fig svg .rk-p.z-buy{fill:var(--accent)}.fig svg .rk-v.z-hold,.fig svg .rk-p.z-hold{fill:#b45309}.fig svg .rk-v.z-sell,.fig svg .rk-p.z-sell{fill:#b91c1c}
 .fig svg .rk-anchor{fill:none;stroke:var(--text-1);stroke-width:5}
+.fig svg .rk-lab{font-size:25px;font-weight:600;fill:var(--text-1)}.fig svg .rk-lab.b{font-weight:800}
+.fig svg .rk-val{font-size:32px;font-weight:800;fill:var(--text-1)}.fig svg .rk-val.neg{fill:#b91c1c}.fig svg .rk-tag{font-size:19px;font-weight:600;fill:var(--text-2)}
 .fig svg .rk-ck{font-size:21px;font-weight:800;letter-spacing:.06em;fill:#b45309}
 .fig svg .rk-ct{font-size:30px;font-weight:800;fill:var(--text-1)}
 .fig svg .rk-cs{font-size:22px;font-weight:600;fill:var(--text-2)}.fig svg .rk-cs.b,.fig svg .rk-cs .b{font-weight:800;fill:var(--text-1)}
