@@ -49,8 +49,8 @@ def build_slide():
     charts = ''.join(f'<article class="cn-chart"><h3>{html.escape(c["title"])}</h3>{mini_chart(c)}</article>' for c in DATA['charts'])
     theses = ''.join(f'<div class="cn-thesis"><span>{i:02d}</span><p>{html.escape(text)}</p></div>' for i, text in enumerate(DATA['theses'], 1))
     notes = (f"We rate ASE BUY, with a displayed 12-month target of NT${DATA['target_price_ntd']} versus NT${DATA['current_price_ntd']}, and {DATA['upside_pct']:.1f}% upside. "
-             "LEAP growth lifts earnings and ATM margins. WoS outsourcing and full-process support continued LEAP growth. "
-             "ASE's scale and technology widen its lead over peers. "
+             "AI chip packaging boosts earnings and margins. TSMC and chip designers drive continued order growth. "
+             "ASE's scale and technology widen its competitive lead. "
              "Sources: user-provided Conclusion_reference.png, transcribed in _build/data/conclusion_source.json. "
              f"The financial outlook and displayed quote precision follow that source; the share-price date is {DATA['share_price_as_of']}. "
              "Actuals are 2024A–2025A; 2026E–2028E are estimates. Revenue is in NT$bn, EPS in NT$, gross margin and ROE in percent.")

@@ -454,7 +454,7 @@ def build():
     S.append(conclusion.build_slide())
     # 12/09 (user): 1-2 Market consensus moved to the end, next to 09 (now 9-2, consensus_slide below)
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
-    company_html, economics_html, appendix_native = thesis_native.build_sections(chart_slide, divider)
+    company_html, economics_html, appendix_native, cash_appendix = thesis_native.build_sections(chart_slide, divider)
     S.extend([company_html, economics_html])
     S.append(divider("04", K2, thesis2_title,
                      "",   # 12/08: no lede on thesis dividers, the title carries it
@@ -514,6 +514,7 @@ def build():
     S.append(annual_revenue_appendix.build_slide(chart_slide))   # A-13 revenue, then A-14 drivers
     S.append(non_leap_appendix.build_slide(chart_slide))   # A-14, shown in full on entry
     S.append(flat(consensus_slide()))   # A-15 market consensus (was 9-2 after 09; moved to the appendix 12/15, user)
+    S.append(cash_appendix)
     return play_first_on_entry('\n'.join(S))
 
 

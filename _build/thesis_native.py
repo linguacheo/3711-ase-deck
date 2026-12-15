@@ -193,7 +193,10 @@ def group_structure():
     for x, name, firms, gm, col in ((20, 'ATM', 'ASE / SPIL', '30.6%', BLUE), (265, 'EMS', 'USI', '8.3%', NAVY)):
         body += _frame(x, 172, 225, 130) + text(x + 112, 226, name, 32, INK2, 700, 'middle')
         left += rect(x, 172, 225, 130, SOFT if col == BLUE else PALE, 8)
-        left += text(x + 112, 226, name, 32, col, 700, 'middle') + text(x + 112, 270, firms, 22, INK2, 400, 'middle')
+        full_name = ('Assembly, Testing', 'and Materials') if name == 'ATM' else ('Electronics', 'Manufacturing Services')
+        left += text(x + 112, 205, name, 30, col, 700, 'middle')
+        left += lines(x + 112, 233, full_name, 18, INK2, gap=21, anchor='middle')
+        left += text(x + 112, 286, firms, 20, NAVY, 600, 'middle')
         left += text(x + 112, 420, gm, 56, col, 700, 'middle') + text(x + 112, 458, name, 22, INK2, 400, 'middle')
     body += text(20, 356, '3Q26 Segment Gross Margin', 23, INK2, 600)
     body += line(545, 10, 545, 540, 'var(--grid)', 1.5) + group(left, 1)   # click 1: left; click 2: both right charts
@@ -328,7 +331,7 @@ def cowos():
     # 12/09: the package is a 3D model (assets/cowos3d.js, source in _build/cowos3d/) drawn in the foreignObject;
     # the flat drawing below stays as the fallback for presenter previews, print and machines without WebGL.
     panel = ('<defs><linearGradient id="c3dbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5ee"/>'
-             '<stop offset="1" stop-color="#c9d3df"/></linearGradient></defs>' + rect(20, 20, 1000, 520, 'url(#c3dbg)', 10)  # 12/09: deeper backdrop
+             '<stop offset="1" stop-color="#c9d3df"/></linearGradient></defs>' + rect(10, 3, 1580, 594, 'url(#c3dbg)', 10)  # 12/09: deeper backdrop
              + text(50, 66, 'CoWoS-S package', 25, NAVY, 700))
     fo = ('<foreignObject class="c3d-fo" x="20" y="20" width="1000" height="520">'
           '<div xmlns="http://www.w3.org/1999/xhtml" class="c3d-box"><div class="c3d-host"></div>'
@@ -339,16 +342,13 @@ def cowos():
     sch += _bumps(150, 890, 322, 19, 6, '#c59a5b')
     sch += _hbm(140, 160, 150) + _hbm(750, 160, 150) + text(215, 145, 'HBM', 25, BLUE, 700, 'middle') + text(825, 145, 'HBM', 25, BLUE, 700, 'middle')
     sch += rect(320, 160, 400, 144, BLUE, 4) + text(520, 226, 'GPU / AI', 32, '#fff', 700, 'middle') + text(520, 266, 'Accelerator', 32, '#fff', 700, 'middle')
-    body = panel + group(sch, 1).replace('<g ', '<g class="c3d-fallback" ', 1) + fo
-    right = ''
-    for k, name in enumerate(('GPU–HBM Integration', 'High Memory Bandwidth', 'High-density Interconnect')):
-        y = 90 + k * 160
-        right += icon(('chip', 'swap', 'link')[k], 1130, y + 24, 50, BLUE, SOFT) + text(1200, y + 35, name, 29, NAVY, 700)
-        if k < 2:
-            right += line(1090, y + 90, 1580, y + 90, 'var(--grid)', 1.5)
-    body += f'<g data-step="1" data-fx="rise" data-delay=".6">{right}</g>'   # 12/10: with click 1, so click 2 is only ASE's part
-    body += '<g data-step="2" data-fx="fade"></g>'   # nothing to draw: gives the 3D model (cowos3d.js reads the step) its second click
-    return svg(body, 'CoWoS-S cross-section and why AI chips need it')
+    # Keep the model and its labels in the same 1000 x 520 coordinate space.
+    body = panel + '<g transform="translate(212,-16) scale(1.13)">'
+    body += '<g class="c3d-fallback">' + sch + '</g>' + fo + '</g>'
+    body += '<g data-step="1" data-fx="fade">' + text(55, 230, 'CoW', 32, NAVY, 700) + '</g>'
+    body += '<g data-step="2" data-fx="fade">' + text(55, 465, 'WoS', 32, BLUE, 700)
+    body += '<g class="c3d-fallback">' + rect(300, 421, 1000, 147, 'none', 8, BLUE) + '</g></g>'
+    return svg(body, 'CoWoS-S package with CoW and outsourced WoS stages')
 
 
 # ------------------------------------------------------------------ 3-2 CoWoS variants
@@ -501,40 +501,30 @@ FULL37 = [4218.9, 27040.2, 57719.8, 132362.1]     # row 11
 
 
 def growth_engines():
-    x0, x1, yt, yb = 110, 1000, 50, 470
+    x0, x1, yt, yb = 110, 1490, 55, 545
     sy = lambda v: yb - (yb - yt) * v / 400
-    gy = lambda p: yb - (yb - yt) * p / 3
-    body = text(20, 22, 'Revenue (NT$ bn)', 21, 'var(--text-3)', 700) + text(1080, 22, 'Combined YoY (%)', 21, 'var(--text-3)', 700, 'end')
+    gy = lambda p: yb - (yb - yt) * p / .4
+    body = text(20, 22, 'Revenue (NT$ bn)', 21, 'var(--text-3)', 700) + text(1580, 22, 'ATM GM (%)', 21, ORANGE, 700, 'end')
     body += y_grid(x0, x1, sy, (0, 100, 200, 300, 400), lambda v: f'{v:.1f}')
-    for v in (0, .75, 1.5, 2.25, 3):
+    for v in (0, .1, .2, .3, .4):
         body += text(x1 + 16, gy(v) + 8, f'{v * 100:.0f}%', 21, ORANGE)
     gap = (x1 - x0) / 4
     tot = [(a + b) / 1000 for a, b in zip(WOS37, FULL37)]
     xs = [x0 + gap * (k + .5) for k in range(4)]
     for k, yr in enumerate(YRS37):
         cx, w, f = xs[k], WOS37[k] / 1000, FULL37[k] / 1000
-        body += bars_g(rect(cx - 70, sy(w), 140, sy(0) - sy(w), BLUE) + rect(cx - 70, sy(w + f), 140, sy(w) - sy(w + f), TEAL), 1, k * .05)
+        body += bars_g(rect(cx - 103, sy(w), 206, sy(0) - sy(w), BLUE) + rect(cx - 103, sy(w + f), 206, sy(w) - sy(w + f), TEAL), 1, k * .05)
         body += text(cx, yb + 38, yr, 22, INK2, 400, 'middle')
         body += labels_g(text(cx, sy(tot[k]) - 14, f'{tot[k]:.1f}', 26, NAVY, 700, 'middle'), 1, k * .05)
-    yoy = [tot[k] / tot[k - 1] - 1 for k in range(1, 4)]
-    path = 'M' + ' L'.join(f'{xs[k + 1]:.1f},{gy(v):.1f}' for k, v in enumerate(yoy))
-    ln = f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
-    for k, v in enumerate(yoy):
-        x, y = xs[k + 1], gy(v)
-        ln += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" style="fill:{ORANGE}"/>'
-        ln += rect(x - 56, y - 50, 112, 32, '#fff', 4) + text(x, y - 26, f'{v * 100:.1f}%', 21, ORANGE, 700, 'middle')
-    body += draw_g(ln, 1, .3)
-    body += line(1120, 20, 1120, 520, 'var(--grid)', 1.5)
-    right = text(1150, 40, '2026E–2028E', 25, NAVY, 700) + line(1150, 62, 1580, 62, 'var(--grid)', 1.5)
-    for k, (big, col, name, sub) in enumerate((('2.6×', BLUE, 'WoS wafer volume', '750k → 1,981k wafers'),
-                                               ('4.8×', TEAL, 'Full Process volume', '122k → 592k wafers'),
-                                               ('3.3×', NAVY, 'Combined revenue growth', f'NT${tot[1]:.1f}bn → NT${tot[3]:.1f}bn'))):
-        y = 140 + k * 150
-        right += text(1150, y + 20, big, 52, col, 800) + text(1300, y - 6, name, 22, NAVY, 700) + text(1300, y + 28, sub, 20, INK2)
-        if k < 2:
-            right += line(1150, y + 75, 1580, y + 75, 'var(--grid)', 1.5)
-    body += group(right, 2, 'rise')
-    return svg(body, 'ASE LEAP packaging revenue from WoS and full process with combined YoY growth, 2025A to 2028E')
+    points = list(zip(xs, GM23[1:]))
+    path = 'M' + ' L'.join(f'{x:.1f},{gy(v):.1f}' for x, v in points)
+    body += f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
+    for x, v in points:
+        y = gy(v)
+        body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" style="fill:{ORANGE}"/>'
+        body += rect(x - 51, y - 51, 102, 36, '#fff', 4)
+        body += text(x, y - 25, f'{v * 100:.1f}%', 24, ORANGE, 700, 'middle')
+    return svg(body, 'WoS and full-process revenue with ATM gross margin, 2025A to 2028E')
 
 
 # ------------------------------------------------------------------ 3-7 gross margin vs peers
@@ -741,7 +731,7 @@ def build_sections(chart_slide, divider):
     def cs(*args):
         slide = chart_slide(*args).replace('class="slide s-chart s-full"', 'class="slide s-chart s-full ce-slide"', 1)
         # Selected pages show everything immediately, including the title.
-        if args[0].startswith(('2-4 ', '2-5 ', '3-6 ', '3-7 ', '3-8 ')):
+        if args[0].startswith(('2-4 ', '2-5 ', '3-6 ', '3-7 ', 'A-16 ')):
             slide = re.sub(r' data-(?:step|fx|delay|dur|from-right)="[^"]*"', '', slide)
         return slide
     company = [divider('02', K02, 'Company Overview', '', '', ''),
@@ -775,15 +765,15 @@ def build_sections(chart_slide, divider):
            'Source: team model. Total CoWoS: Morgan Stanley (2026E), Goldman Sachs (2027E–28E); TSMC: Fubon (2026E), Morgan Stanley (2027E–28E). Non-TSMC is the difference, a market proxy.', notes('3-5')),
         cs("3-6 Two Growth Engines Drive ASE's LEAP Revenue Expansion", K03, "Two Growth Engines Drive ASE's LEAP Revenue Expansion",
            'TSMC-outsourced WoS + Full Process Revenue', growth_engines(),
-           swatches([('TSMC-outsourced WoS', BLUE), ('Full Process', TEAL), ('Combined revenue growth (YoY)', ORANGE)]),
-           f'Source: {MODEL_FILE}, Sales-buildup CR:CU rows 10–11, 66–67. Revenue in NT$ bn; volume in k wafers.', notes('3-6')),
+           swatches([('TSMC-outsourced WoS', BLUE), ('Full Process', TEAL), ('ATM GM', ORANGE)]),
+           f'Source: {MODEL_FILE}, Sales-buildup CR:CU rows 7–8, 10–11, 110. Revenue in NT$ bn. ATM gross margin covers the entire ATM segment.', notes('3-6')),
         cs('3-7 ASE ATM Gross Margin Breaks Above 30%', K03, 'ASE ATM Gross Margin Breaks Above 30%', 'Historical Gross Margin (%)', margins(),
            swatches([('ASE ATM', BLUE), ('Amkor', PEER_COL['Amkor']), ('PTI', PEER_COL['PTI']), ('JCET', PEER_COL['JCET'])]),
-           f'Sources: {MODEL_FILE}, Sales-buildup; ASEH earnings releases; Amkor, PTI and JCET financials and research.', notes('3-7')),
-        cs('3-8 Strong Cash Generation Supports Capacity Expansion', K03, 'Strong Cash Generation Supports Capacity Expansion',
+           f'Sources: {MODEL_FILE}, Sales-buildup; ASEH earnings releases; Amkor, PTI and JCET financials and research.', notes('3-7'))]
+    cash_appendix = cs('A-16 Strong Cash Generation Supports Capacity Expansion', KA, 'Strong Cash Generation Supports Capacity Expansion',
            'Net Income, OCF & FCF', cash(),
            swatches([('Net Income', NAVY), ('OCF', BLUE), ('FCF', ORANGE)]),
-           f'Source: {MODEL_FILE}, Model (C), rows 35, 163, 166, 171, 173. FCF = OCF + investing cash flow.', notes('3-8'))]
+           f'Source: {MODEL_FILE}, Model (C), rows 35, 163, 166, 171, 173. FCF = OCF + investing cash flow.', notes('3-8'))
     appendix = [
         cs('A-8 LEAP revenue build-up', KA, 'LEAP revenue build-up', 'LEAP revenue reaches US$14.33bn in FY28E.  |  Revenue: US$mn', a8(), '',
            f'Source: {MODEL_FILE} | Sales-buildup rows 8–14, 52–55, 66–67, 97–102. Annual NT$ revenue / FX (31.76 / 31.96 / 31.96). '
@@ -799,4 +789,4 @@ def build_sections(chart_slide, divider):
         cs('A-11 What does ASE mean by LEAP? (1/2)', KA, 'What does ASE mean by LEAP? (1/2)', '', a11(1), '', '', ''),
         cs('A-12 What does ASE mean by LEAP? (2/2)', KA, 'What does ASE mean by LEAP? (2/2)', '', a11(2), '', '', '')]
     clean = lambda ss: '\n'.join(r.rstrip() for r in '\n'.join(ss).splitlines())
-    return clean(company), clean(economics), appendix
+    return clean(company), clean(economics), appendix, cash_appendix

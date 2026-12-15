@@ -145,11 +145,11 @@ We rate ASE a Buy, with a current price of NT$485, a target price of NT$657, and
 
 Our investment thesis is based on three key drivers.
 
-First, LEAP growth lifts earnings and ATM margins.
+First, AI chip packaging boosts earnings and margins.
 
-Second, WoS outsourcing and full-process support continued LEAP growth.
+Second, TSMC and chip designers drive continued order growth.
 
-Third, ASE's scale and technology widen its lead over peers.
+Third, ASE's scale and technology widen its competitive lead.
 
 Supported by these drivers, we expect revenue, EPS, gross margin, and ROE to continue improving through 2028.
 
@@ -257,7 +257,7 @@ CoWoS integrates GPUs and HBM, providing high memory bandwidth and high-density 
 
 As shown here, CoWoS consists of two main stages: CoW and WoS.
 
-The blue box highlights WoS, the main CoWoS process TSMC outsources to ASE.
+TSMC handles CoW in-house and outsources part of WoS, highlighted in blue. When packaging capacity is tight, partners like ASE help TSMC ship more chips while it expands its own production lines.
 
 ### 中文
 
@@ -331,7 +331,7 @@ By 2028, we expect WoS and Full Process volumes to reach 2.6 and 4.8 times their
 
 WoS will remain the main growth driver in 2027, while Full Process will ramp up significantly in 2028.
 
-Driven by both volume and pricing, we expect combined revenue to more than triple in just two years.
+We expect combined revenue to more than triple from 2026 to 2028. Over the same period, we expect ATM gross margin to rise from 29.2% to 32.6%.
 
 ### 中文
 
@@ -351,7 +351,7 @@ As WoS and Full Process account for a larger share of revenue, we expect 30% to 
 
 ### 中文
 
-## 3-8 Strong Cash Generation Supports Capacity Expansion
+## A-16 Strong Cash Generation Supports Capacity Expansion
 
 ### 中文標題
 
