@@ -508,8 +508,7 @@ def build():
         h = re.sub(r'data-step="\d+"', 'data-step="0"', h)
         # no clicks any more, so drop the "Click one: / Click two: ..." cues from the notes (user OK, 12/09)
         return re.sub(r'Click (?:one|two|three|four|five|six): (\w)', lambda m: m.group(1).upper(), h)
-    S.append(flat(dur["os"]))   # A-1 oS growth (company_economics.py)
-    S.append(flat(dur["mix"]))  # A-2 Mix and margins (company_economics.py; moved out of section 04 on 12/07)
+    # A-1 oS growth and A-2 Mix and margins removed 12/15 (user); the appendix now starts at A-3
     S.append(flat(gap_slide))   # A-3 full-process sensitivity (was 4-4; moved to the appendix 12/07: valuation, not duration)
     S += [flat(x) for x in gov_val.appendix_slides(chart_slide)]   # A-4 to A-7 (gov_val_appendix.py, 12/08)
     S += appendix_native   # A-8 to A-11: ASE_Appendix.pptx content, rebuilt natively (thesis_native.py)

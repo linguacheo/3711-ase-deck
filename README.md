@@ -150,7 +150,7 @@ git merge main                # 把別人已合併的最新內容帶進來
 
 ### 請 AI 轉成投影片
 
-照「協作規則」開自己的分支，再對 AI 說：「依照 `assets/appendix_<名字>/notes.md` 做附錄頁」。AI 會把內容寫進 `_build/build_deck.py`，加在附錄（A-1 之後）裡，再重建 `index.html`。
+照「協作規則」開自己的分支，再對 AI 說：「依照 `assets/appendix_<名字>/notes.md` 做附錄頁」。AI 會把內容寫進 `_build/build_deck.py`，加在附錄裡，再重建 `index.html`。
 
 - 圖片在投影片裡用相對路徑引用，例如 `assets/appendix_ben/xxx.png`，所以**放進來以後不要改檔名、不要搬位置**。
 - 投影片已經用到的檔案不要刪掉。要換圖就用同一個檔名覆蓋。
