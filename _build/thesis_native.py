@@ -330,8 +330,8 @@ def _bumps(x0, x1, y, n, r, col):
 def cowos():
     # 12/09: the package is a 3D model (assets/cowos3d.js, source in _build/cowos3d/) drawn in the foreignObject;
     # the flat drawing below stays as the fallback for presenter previews, print and machines without WebGL.
-    panel = ('<defs><linearGradient id="c3dbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5ee"/>'
-             '<stop offset="1" stop-color="#c9d3df"/></linearGradient></defs>' + rect(10, 3, 1580, 594, 'url(#c3dbg)', 10)  # 12/09: deeper backdrop
+    panel = ('<defs><linearGradient id="c3dbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf0f7"/>'
+             '<stop offset="1" stop-color="#d8e2ee"/></linearGradient></defs>' + rect(10, 3, 1580, 594, 'url(#c3dbg)', 10)
              + text(50, 66, 'CoWoS-S package', 25, NAVY, 700))
     fo = ('<foreignObject class="c3d-fo" x="20" y="20" width="1000" height="520">'
           '<div xmlns="http://www.w3.org/1999/xhtml" class="c3d-box"><div class="c3d-host"></div>'
@@ -343,16 +343,16 @@ def cowos():
     sch += _hbm(140, 160, 150) + _hbm(750, 160, 150) + text(215, 145, 'HBM', 25, BLUE, 700, 'middle') + text(825, 145, 'HBM', 25, BLUE, 700, 'middle')
     sch += rect(320, 160, 400, 144, BLUE, 4) + text(520, 226, 'GPU / AI', 32, '#fff', 700, 'middle') + text(520, 266, 'Accelerator', 32, '#fff', 700, 'middle')
     # Keep the model and its labels in the same 1000 x 520 coordinate space.
-    body = panel + '<g transform="translate(212,-16) scale(1.13)">'
+    body = panel + '<g transform="translate(95,0)"><g transform="translate(212,-16) scale(1.13)">'
     body += '<g class="c3d-fallback">' + sch + '</g>' + fo + '</g>'
     body += '<g data-step="1" data-fx="fade"><g class="cow-module">'
     # Keep both labels in one column. Only the leader length and bracket follow the zoom.
     body += text(155, 91, 'CoW', 32, NAVY, 700, 'end')
-    body += f'<path class="cow-leader" d="M175 80 H275" stroke="{NAVY}" stroke-width="2.5"/>'
-    body += f'<path class="cow-bracket" d="M25 0 H0 V160 H25" fill="none" stroke="{NAVY}" stroke-width="3.5" stroke-linejoin="round"/></g></g>'
+    body += '<path class="cow-leader" d="M175 80 H275" stroke="#859bb3" stroke-width="2"/>'
+    body += '<path class="cow-bracket" d="M25 0 H0 V160 H25" fill="none" stroke="#748ca6" stroke-width="2.6" stroke-linejoin="round"/></g></g>'
     body += '<g data-step="2" data-fx="fade"><g class="wos-label">' + text(155, 401, 'WoS', 32, BLUE, 700, 'end')
-    body += line(175, 390, 296, 390, BLUE, 2.5) + '</g>'
-    body += '<g class="c3d-fallback">' + rect(300, 421, 1000, 147, 'none', 8, BLUE) + '</g></g>'
+    body += line(175, 390, 296, 390, '#6183d5', 2) + '</g>'
+    body += '<g class="c3d-fallback">' + rect(300, 421, 1000, 147, 'none', 8, BLUE) + '</g></g></g>'
     return svg(body, 'CoWoS-S package with CoW and outsourced WoS stages')
 
 
@@ -509,10 +509,12 @@ def growth_engines():
     x0, x1, yt, yb = 110, 1490, 55, 545
     sy = lambda v: yb - (yb - yt) * v / 400
     gy = lambda p: yb - (yb - yt) * p / .4
-    body = text(20, 22, 'Revenue (NT$ bn)', 21, 'var(--text-3)', 700) + text(1580, 22, 'ATM GM (%)', 21, ORANGE, 700, 'end')
+    body = text(20, 22, 'Revenue (NT$ bn)', 21, 'var(--text-3)', 700)
+    gm_axis = text(1580, 22, 'ATM GM (%)', 21, ORANGE, 700, 'end')
     body += y_grid(x0, x1, sy, (0, 100, 200, 300, 400), lambda v: f'{v:.1f}')
     for v in (0, .1, .2, .3, .4):
-        body += text(x1 + 16, gy(v) + 8, f'{v * 100:.0f}%', 21, ORANGE)
+        gm_axis += text(x1 + 16, gy(v) + 8, f'{v * 100:.0f}%', 21, ORANGE)
+    body += group(gm_axis, 2)
     gap = (x1 - x0) / 4
     tot = [(a + b) / 1000 for a, b in zip(WOS37, FULL37)]
     xs = [x0 + gap * (k + .5) for k in range(4)]
@@ -523,13 +525,15 @@ def growth_engines():
         body += labels_g(text(cx, sy(tot[k]) - 14, f'{tot[k]:.1f}', 26, NAVY, 700, 'middle'), 1, k * .05)
     points = list(zip(xs, GM23[1:]))
     path = 'M' + ' L'.join(f'{x:.1f},{gy(v):.1f}' for x, v in points)
-    body += f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
-    for x, v in points:
+    gm_line = f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
+    for (x, v), revenue in zip(points, tot):
         y = gy(v)
-        body += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" style="fill:{ORANGE}"/>'
-        body += rect(x - 51, y - 51, 102, 36, '#fff', 4)
-        body += text(x, y - 25, f'{v * 100:.1f}%', 24, ORANGE, 700, 'middle')
-    return svg(body, 'WoS and full-process revenue with ATM gross margin, 2025A to 2028E')
+        gm_line += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" style="fill:{ORANGE}"/>'
+        label = text(x, y - 25, f'{v * 100:.1f}%', 24, ORANGE, 700, 'middle')
+        if y - 25 > sy(revenue):
+            label = '<g paint-order="stroke" stroke="#f1f7f8" stroke-width="2.4" stroke-linejoin="round">' + label + '</g>'
+        gm_line += label
+    return svg(body + draw_g(gm_line, 2), 'WoS and full-process revenue with ATM gross margin, 2025A to 2028E')
 
 
 # ------------------------------------------------------------------ 3-7 gross margin vs peers
@@ -745,7 +749,7 @@ def build_sections(chart_slide, divider):
     def cs(*args):
         slide = chart_slide(*args).replace('class="slide s-chart s-full"', 'class="slide s-chart s-full ce-slide"', 1)
         # Selected pages show everything immediately, including the title.
-        if args[0].startswith(('2-4 ', '2-5 ', '3-6 ', '3-7 ', 'A-16 ')):
+        if args[0].startswith(('2-4 ', '2-5 ', '3-7 ', 'A-16 ')):
             slide = re.sub(r' data-(?:step|fx|delay|dur|from-right)="[^"]*"', '', slide)
         return slide
     company = [divider('02', K02, 'Company Overview', '', '', ''),
@@ -779,7 +783,8 @@ def build_sections(chart_slide, divider):
            'Source: team model. Total CoWoS: Morgan Stanley (2026E), Goldman Sachs (2027E–28E); TSMC: Fubon (2026E), Morgan Stanley (2027E–28E). Non-TSMC is the difference, a market proxy.', notes('3-5')),
         cs("3-6 Two Growth Engines Drive ASE's LEAP Revenue Expansion", K03, "Two Growth Engines Drive ASE's LEAP Revenue Expansion",
            'TSMC-outsourced WoS + Full Process Revenue', growth_engines(),
-           swatches([('TSMC-outsourced WoS', BLUE), ('Full Process', TEAL), ('ATM GM', ORANGE)]),
+           swatches([('TSMC-outsourced WoS', BLUE), ('Full Process', TEAL)]) +
+           swatches([('ATM GM', ORANGE)]).replace('<span>', '<span data-step="2" data-fx="fade">'),
            f'Source: {MODEL_FILE}, Sales-buildup CR:CU rows 7–8, 10–11, 110. Revenue in NT$ bn. ATM gross margin covers the entire ATM segment.', notes('3-6')),
         cs('3-7 ASE ATM Gross Margin Breaks Above 30%', K03, 'ASE ATM Gross Margin Breaks Above 30%', 'Historical Gross Margin (%)', margins(),
            swatches([('ASE ATM', BLUE), ('Amkor', PEER_COL['Amkor']), ('PTI', PEER_COL['PTI']), ('JCET', PEER_COL['JCET'])]),

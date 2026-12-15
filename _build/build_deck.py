@@ -519,7 +519,7 @@ def build():
 
 
 # ---------------------------------------------------------------- 12/10: slides that opened as an empty card play their first click on entry (user)
-PLAY_FIRST = ('2-1 ', '3-2 ', '3-4 ', '3-5 ', '3-6 ', '3-7 ', '3-8 ',
+PLAY_FIRST = ('2-1 ', '3-2 ', '3-4 ', '3-5 ', '3-7 ', '3-8 ',
               '4-2 ', '7-2 ', '7-4 ', '8-1 ', '09 ')
 CLICKS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 
