@@ -30,10 +30,10 @@
 
 | 數字 | 頁 |
 |---|---|
-| NT$397 | 33 |
+| NT$398 | 33 |
 | NT$485 | 2, 31 |
-| NT$656 | 30, 31 |
 | NT$657 | 2, 27, 29, 30, 31 |
+| NT$664 | 30, 31 |
 
 ## 逐頁講稿
 
@@ -433,11 +433,11 @@ Governance. Four of the five questions from class are fine; we flag the dividend
 
 **English**
 
-**[Click 1]** Navy bars are dividends paid. **[Click 2]** The orange line, the payout ratio, has stayed near 70 percent. **[Click 3]** Teal is free cash flow. Since 2024 it has not covered the dividend, because AI capex takes the cash, so ASE has borrowed and net debt has tripled. **[Click 4]** To keep a 70 percent payout it must keep borrowing; without new debt, cash left after 2027 capex supports only about a 2.5 percent payout.
+**[Click 1]** Navy bars are dividends paid. **[Click 2]** The orange line, the payout ratio, has stayed near 70 percent. **[Click 3]** Teal is free cash flow. Since 2024 it has not covered the dividend, because AI capex takes the cash, so ASE has borrowed and net debt has tripled. **[Click 4]** To keep a 70 percent payout it must keep borrowing; without new debt, cash left after 2027 capex supports only about a 2 percent payout.
 
 **中文**
 
-**[點 1]** 深藍長條是發放的股利。 **[點 2]** 橘線是配息率，一直維持在約 70%。 **[點 3]** 綠色是自由現金流。2024 年起已經不夠發股利，因為 AI 資本支出吃掉了現金，所以日月光借錢發股利，淨負債變成三倍。 **[點 4]** 要維持 70% 的配息率就得繼續借錢；如果不借錢，2027 年付完資本支出後的現金只夠發約 2.5%。
+**[點 1]** 深藍長條是發放的股利。 **[點 2]** 橘線是配息率，一直維持在約 70%。 **[點 3]** 綠色是自由現金流。2024 年起已經不夠發股利，因為 AI 資本支出吃掉了現金，所以日月光借錢發股利，淨負債變成三倍。 **[點 4]** 要維持 70% 的配息率就得繼續借錢；如果不借錢，2027 年付完資本支出後的現金只夠發約 2%。
 
 <sub>77 字，約 33 秒</sub>
 
@@ -451,11 +451,11 @@ Governance. Four of the five questions from class are fine; we flag the dividend
 
 **English**
 
-Valuation. EV to invested capital against ROIC gives a 12-month target of 657, 35 percent upside; the DCF cross-check gives 656.
+Valuation. EV to invested capital against ROIC gives a 12-month target of 657, 35 percent upside; the DCF cross-check gives 664.
 
 **中文**
 
-估值。EV/IC 對 ROIC 得到 12 個月目標價 657 元，上漲 35%；交叉驗證的 DCF 是 656 元。
+估值。EV/IC 對 ROIC 得到 12 個月目標價 657 元，上漲 35%；交叉驗證的 DCF 是 664 元。
 
 <sub>21 字，約 9 秒</sub>
 
@@ -481,41 +481,41 @@ ASE is capital-heavy, so we value it on return on capital. **[Click 1]** This is
 
 **English**
 
-ROIC of 18.1 percent times the 15.7 times median gives a target EV to invested capital of 2.85 times. **[Click 1]** On 1.3 trillion of invested capital, that is 3.7 trillion of EV. **[Click 2]** Less 619 billion of net debt, over 4.69 billion shares: 657 dollars.
+ROIC of 18.2 percent times the 15.7 times median gives a target EV to invested capital of 2.85 times. **[Click 1]** On 1.3 trillion of invested capital, that is 3.7 trillion of EV. **[Click 2]** Less 619 billion of net debt, over 4.69 billion shares: 657 dollars.
 
 **中文**
 
-ROIC 18.1% 乘上 15.7 倍中位數，目標 EV/IC 是 2.85 倍。 **[點 1]** 投入資本 1.3 兆元，企業價值 3.7 兆元。 **[點 2]** 扣掉 6,190 億元淨負債，除以 46.9 億股：657 元。
+ROIC 18.2% 乘上 15.7 倍中位數，目標 EV/IC 是 2.85 倍。 **[點 1]** 投入資本 1.3 兆元，企業價值 3.7 兆元。 **[點 2]** 扣掉 6,190 億元淨負債，除以 46.9 億股：657 元。
 
 <sub>47 字，約 20 秒</sub>
 
 **第 30 頁 · 7-3 DCF**
 
-> 標題：DCF gives NT$656, in line with NT$657 from EV/IC; 83% of the value is in the terminal year  
-> 中文：DCF 得到 656 元，和 EV/IC 的 657 元一致；83% 的價值來自終值
+> 標題：DCF gives NT$664, in line with NT$657 from EV/IC; 83% of the value is in the terminal year  
+> 中文：DCF 得到 664 元，和 EV/IC 的 657 元一致；83% 的價值來自終值
 
 **English**
 
-The DCF is our cross-check: WACC 8 percent, growth 2 percent. **[Click 1]** Free cash flow is negative in 2027 on 400 billion of capex, then turns positive. **[Click 2]** 83 percent of EV is terminal value, so the DCF is only a cross-check. **[Click 3]** It gives 656, in line with 657.
+The DCF is our cross-check: WACC 8 percent, growth 2 percent. **[Click 1]** Free cash flow is negative in 2027 on 400 billion of capex, then turns positive. **[Click 2]** 83 percent of EV is terminal value, so the DCF is only a cross-check. **[Click 3]** It gives 664, in line with 657.
 
 **中文**
 
-DCF 是交叉驗證：WACC 8%、永續成長率 2%。 **[點 1]** 2027 年因為 4,000 億元的資本支出，自由現金流是負的，之後轉正。 **[點 2]** EV 有 83% 是終值，所以 DCF 只當交叉驗證。 **[點 3]** 得到 656 元，和 657 元一致。
+DCF 是交叉驗證：WACC 8%、永續成長率 2%。 **[點 1]** 2027 年因為 4,000 億元的資本支出，自由現金流是負的，之後轉正。 **[點 2]** EV 有 83% 是終值，所以 DCF 只當交叉驗證。 **[點 3]** 得到 664 元，和 657 元一致。
 
 <sub>53 字，約 23 秒</sub>
 
 **第 31 頁 · 7-4 Methods**
 
-> 標題：EV/IC (NT$657) and DCF (NT$656) both sit well above the NT$485 share price  
-> 中文：EV/IC（657 元）和 DCF（656 元）都明顯高於 485 元的股價
+> 標題：EV/IC (NT$657) and DCF (NT$664) both sit well above the NT$485 share price  
+> 中文：EV/IC（657 元）和 DCF（664 元）都明顯高於 485 元的股價
 
 **English**
 
-EV to invested capital gives 657. **[Click 1]** The DCF gives 656, and 587 to 737 with WACC half a point either way, all above 485.
+EV to invested capital gives 657. **[Click 1]** The DCF gives 664, and 594 to 746 with WACC half a point either way, all above 485.
 
 **中文**
 
-EV/IC 得到 657 元。 **[點 1]** DCF 得到 656 元；WACC 上下調 0.5 個百分點是 587 到 737 元，全部高於 485 元。
+EV/IC 得到 657 元。 **[點 1]** DCF 得到 664 元；WACC 上下調 0.5 個百分點是 594 到 746 元，全部高於 485 元。
 
 <sub>26 字，約 11 秒</sub>
 
@@ -538,15 +538,15 @@ EV/IC 得到 657 元。 **[點 1]** DCF 得到 656 元；WACC 上下調 0.5 個�
 
 **第 33 頁 · 8-1 Risk: 2023 stress test**
 
-> 標題：If 2023 repeats, the target falls to NT$397 (−18%); mainstream ATM drives the risk  
-> 中文：如果 2023 年重演，目標價降到 397 元（−18%）；風險主要來自主流 ATM
+> 標題：If 2023 repeats, the target falls to NT$398 (−18%); mainstream ATM drives the risk  
+> 中文：如果 2023 年重演，目標價降到 398 元（−18%）；風險主要來自主流 ATM
 
 **English**
 
-Our case is already the optimistic one, so we test only the downside, using 2023, the last downturn. Across the top is mainstream ATM growth in 2028. When it falls, its margin falls too: in 2023, ASE's ATM gross margin fell 6.7 points. Down the side is full-process utilization. **[Click 1]** If 2023 repeats, with mainstream ATM down 15 percent, its margin down 6.7 points and utilization at 60 percent, the target falls to 397, 18 percent below today. **[Click 2]** Mainstream ATM drives the risk. Utilization at 60 percent alone still gives 618, a buy. So the trade-off is 35 percent upside in our case against 18 percent downside if 2023 repeats.
+Our case is already the optimistic one, so we test only the downside, using 2023, the last downturn. Across the top is mainstream ATM growth in 2028. When it falls, its margin falls too: in 2023, ASE's ATM gross margin fell 6.7 points. Down the side is full-process utilization. **[Click 1]** If 2023 repeats, with mainstream ATM down 15 percent, its margin down 6.7 points and utilization at 60 percent, the target falls to 398, 18 percent below today. **[Click 2]** Mainstream ATM drives the risk. Utilization at 60 percent alone still gives 616, a buy. So the trade-off is 35 percent upside in our case against 18 percent downside if 2023 repeats.
 
 **中文**
 
-我們的情境本身就偏樂觀，所以只測下檔，用上一次衰退的 2023 年當參考。 **[點 1]** 橫軸是 2028 年主流 ATM 的成長；主流 ATM 衰退時，毛利率也會一起掉：2023 年日月光 ATM 毛利率掉了 6.7 個百分點。縱軸是全製程稼動率。 **[點 2]** 如果 2023 年重演：主流 ATM 衰退 15%、毛利率掉 6.7 個百分點、稼動率 60%，目標價降到 397 元，比現價低 18%。 **[點 3]** 風險主要來自主流 ATM：只有稼動率掉到 60% 的話，目標價還有 618 元，仍然是買進。所以這是上漲 35% 對比 2023 年重演下跌 18% 的取捨。
+我們的情境本身就偏樂觀，所以只測下檔，用上一次衰退的 2023 年當參考。 **[點 1]** 橫軸是 2028 年主流 ATM 的成長；主流 ATM 衰退時，毛利率也會一起掉：2023 年日月光 ATM 毛利率掉了 6.7 個百分點。縱軸是全製程稼動率。 **[點 2]** 如果 2023 年重演：主流 ATM 衰退 15%、毛利率掉 6.7 個百分點、稼動率 60%，目標價降到 398 元，比現價低 18%。 **[點 3]** 風險主要來自主流 ATM：只有稼動率掉到 60% 的話，目標價還有 616 元，仍然是買進。所以這是上漲 35% 對比 2023 年重演下跌 18% 的取捨。
 
 <sub>113 字，約 48 秒</sub>
