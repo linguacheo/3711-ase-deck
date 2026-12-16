@@ -102,8 +102,8 @@ def gov_scorecard():
 
 # ------------------------------------------------------------------ 6-2 dividends vs free cash flow
 # Governance page = facts only: 2019-2026, no forecast dividends (teacher, 9 Dec 2026).
-CASH26, ESOP27, NI26 = 132.4, 4.0, 93.8      # NT$bn: end-2026 cash + ST inv. (r94), 2027E ESOP proceeds (r177), 2026 net income (r35)
-NODEBT_DIV27 = CASH26 + ESOP27 + FCF[8]      # dividend ASE could pay in 2027E with no new debt, ~2.0 (Alltime_final)
+CASH26, ESOP27, NI26, FCF27 = 132.435, 4.0, 93.809, -134.464      # NT$bn: end-2026 cash + ST inv. (r94), 2027E ESOP proceeds (r177), 2026 net income (r35), 2027E FCF (r173)
+NODEBT_DIV27 = CASH26 + ESOP27 + FCF27      # dividend ASE could pay in 2027E with no new debt, ~2.0 (Alltime_final)
 NODEBT_PAYOUT27 = NODEBT_DIV27 / NI26        # ~2.1% (was ~2.5% on the 12/06 workbook)
 
 
@@ -610,7 +610,7 @@ def build_sections(chart_slide, divider):
                          "Click three: the one flag is the dividend."))
     G.append(chart_slide("6-2 Dividends vs FCF", GOV, "Since 2024 dividends exceed free cash flow, so ASE has borrowed to pay them",
                          "Cash dividends paid and free cash flow (NT$bn, left); payout ratio (right)", dv_svg, dv_leg,
-                         "Source: team model (Model (C) rows 35, 94, 138, 173, 176, 177). Payout = dividends paid ÷ prior-year net income. 2026 dividend NT$6.6/share paid in 3Q26 (FY2025 20-F); 2026 FCF and end-2026 net debt include a 4Q estimate. FCF = operating + investing cash flow. 2027E no-new-debt payout = (end-2026 cash and ST investments NT$131.7bn + ESOP proceeds NT$4.0bn + 2027E FCF −NT$133.4bn) ÷ 2026 net income NT$93.5bn.",
+                         "Source: team model (Model (C) rows 35, 94, 138, 173, 176, 177). Payout = dividends paid ÷ prior-year net income. 2026 dividend NT$6.6/share paid in 3Q26 (FY2025 20-F); 2026 FCF and end-2026 net debt include a 4Q estimate. FCF = operating + investing cash flow. 2027E no-new-debt payout = (end-2026 cash and ST investments NT$132.43bn + ESOP proceeds NT$4.00bn + 2027E FCF −NT$134.46bn) ÷ 2026 net income NT$93.81bn.",
                          "Click one: navy bars are dividends paid. "
                          "Click two: the orange line, the payout ratio, has stayed near 70 percent. "
                          "Click three: teal is free cash flow. Since 2024 it has not covered the dividend, because AI capex takes the cash, so ASE has borrowed and net debt has tripled. "

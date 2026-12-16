@@ -24,7 +24,7 @@ PPTX = json.loads((ROOT / '_build/data/company_economics_pptx.json').read_text(e
 # fill plus a 1.5px edge (see _rect below). SOFT, the ASE highlight, moves up one step so it still reads as blue.
 MUTED, SOFT, PALE, INK2 = 'var(--muted)', '#dfe8f8', '#e9eef5', 'var(--text-2)'
 PALE_EDGE = '#c9d3e0'
-MODEL_FILE = '3711_Model_Final_latest_line.xlsx'
+MODEL_FILE = '3711_Model_Alltime_final.xlsx'
 K02, K03, KA = 'Company overview', 'Investment thesis 1 · LEAP growth', 'Appendix'
 
 
@@ -770,10 +770,10 @@ def build_sections(chart_slide, divider):
            'Sources: Company business overview; DIGITIMES (29 Jul 2026).', notes('2-1')),
         cs('2-2 Group Structure and Profit Drivers', K02, 'Group Structure and Profit Drivers', '', group_structure(),
            swatches([('ATM', BLUE), ('EMS', NAVY), ('Others', 'var(--muted)')]),
-           f'Source: {MODEL_FILE}, Sales-buildup CQ:CU, BR119/122; ASEH 3Q26 earnings release. 2026–28E model estimates.', notes('2-2')),
+           f'Source: {MODEL_FILE}, Sales-buildup CQ:CU, BR120/123; ASEH 3Q26 earnings release. 2026–28E model estimates.', notes('2-2')),
         cs('2-3 Breakdown of ATM & LEAP Mix Shift', K02, 'Breakdown of ATM & LEAP Mix Shift', 'ATM Revenue Mix & Gross Margin', leap_mix(),
            swatches([('Non-LEAP', 'var(--muted)'), ('LEAP', TEAL), ('ATM GM', ORANGE)]),
-           f'Sources: {MODEL_FILE}, Sales-buildup CQ:CU rows 7–8, 110; ASE 3Q26 earnings call; broker research.', notes('2-3')),
+           f'Sources: {MODEL_FILE}, Sales-buildup CQ:CU rows 7–8, 111; ASE 3Q26 earnings call; broker research.', notes('2-3')),
         cs('2-4 Business Model & Value Creation', K02, 'Business Model & Value Creation', '', business_model(), '',
            'Source: ASE Technology Holding FY2025 Form 20-F (Item 4).', notes('2-4')),
         cs('2-5 What Determines Service Revenue?', K02, 'What Determines Service Revenue?', '', revenue_drivers(), '',
@@ -785,11 +785,11 @@ def build_sections(chart_slide, divider):
         cs('3-2 TSMC CoWoS Variants and ASE’s Full-Process Solutions', K03, 'TSMC CoWoS Variants and ASE’s Full-Process Solutions', '', cowos_variants(), '',
            'Sources: TSMC 3DFabric CoWoS®; ASE VIPack™, FOCoS and FOCoS-Bridge. Conceptual schematics; not to scale or identical process equivalence.', notes('3-2')),
         cs('3-3 Two Business Models of Advanced Packaging', K03, 'Two main Business Models of LEAP', '', business_models(), '',
-           f'Source: {MODEL_FILE}, Sales-buildup CT97:CT98 (2027E ASP, US$/wafer).', notes('3-3')),
+           f'Source: {MODEL_FILE}, Sales-buildup CT98:CT99 (2027E ASP, US$/wafer).', notes('3-3')),
         cs('3-4 Rising CoWoS Output Drives Outsourced WoS Demand', K03, 'Rising CoWoS Output Drives Outsourced WoS Demand',
            'TSMC CoWoS output by back-end processing route ( k wafers)', cowos_routes(),
            swatches([('TSMC in-house WoS', 'var(--muted)'), ('Outsourced WoS demand', BLUE)]),
-           f'Source: {MODEL_FILE}, Sales-buildup CQ:CV rows 80, 82, 84. 2024–25 historical inputs; 2026–29 estimates.', notes('3-4')),
+           f'Source: {MODEL_FILE}, Sales-buildup CQ:CV rows 80, 83, 85. 2024–25 historical inputs; 2026–29 estimates.', notes('3-4')),
         cs('3-5 Non-TSMC Demand Creates a Full-Process Opportunity', K03, 'Non-TSMC Demand Creates a Full-Process Opportunity',
            'Total CoWoS demand by TSMC & other (k wafers)', non_tsmc(),
            swatches([('TSMC CoWoS', 'var(--muted)'), ('Non-TSMC CoWoS', TEAL)]),
@@ -798,7 +798,7 @@ def build_sections(chart_slide, divider):
            'TSMC-outsourced WoS + Full Process Revenue', growth_engines(),
            swatches([('TSMC-outsourced WoS', BLUE), ('Full Process', TEAL)]) +
            swatches([('ATM GM', ORANGE)]).replace('<span>', '<span data-step="2" data-fx="fade">'),
-           f'Source: {MODEL_FILE}, Sales-buildup CR:CU rows 7–8, 10–11, 66–67, 110. Revenue in NT$ bn. ATM gross margin covers the entire ATM segment.', notes('3-6')),
+           f'Source: {MODEL_FILE}, Sales-buildup CR:CU rows 7–8, 10–11, 66–67, 111. Revenue in NT$ bn. ATM gross margin covers the entire ATM segment.', notes('3-6')),
         cs('3-7 ASE ATM Gross Margin Breaks Above 30%', K03, 'ASE ATM Gross Margin Breaks Above 30%', 'Historical Gross Margin (%)', margins(),
            swatches([('ASE ATM', BLUE), ('Amkor', PEER_COL['Amkor']), ('PTI', PEER_COL['PTI']), ('JCET', PEER_COL['JCET'])]),
            f'Sources: {MODEL_FILE}, Sales-buildup; ASEH earnings releases; Amkor, PTI and JCET financials and research.', notes('3-7'))]
@@ -808,15 +808,15 @@ def build_sections(chart_slide, divider):
            f'Source: {MODEL_FILE}, Model (C), rows 35, 163, 166, 171, 173. FCF = OCF + investing cash flow.', notes('3-8'))
     appendix = [
         cs('A-8 LEAP revenue build-up', KA, 'LEAP revenue build-up', 'LEAP revenue reaches US$14.33bn in FY28E.  |  Revenue: US$mn', a8(), '',
-           f'Source: {MODEL_FILE} | Sales-buildup rows 8–14, 52–55, 66–67, 97–102. Annual NT$ revenue / FX (31.76 / 31.96 / 31.96). '
+           f'Source: {MODEL_FILE} | Sales-buildup rows 8–14, 52–55, 66–67, 98–103. Annual NT$ revenue / FX (31.76 / 31.96 / 31.96). '
            'FY26 Q1–Q3 use fixed 31.3 in revenue formulas; rounding may affect sums.', ''),
         cs('A-9 WoS outsourcing: volume and revenue derivation', KA, 'WoS outsourcing: volume and revenue derivation',
            'From global CoWoS supply to ASE outsourced WoS volume  |  Shipments: k wafers', a9(), '',
-           'Source: Sales-buildup rows 66, 77–87, 97, 102, 161. FY27–28 assumes 100% residual allocated to ASE. '
+           'Source: Sales-buildup rows 66, 77–87, 98, 103, 162. FY27–28 assumes 100% residual allocated to ASE. '
            '', ''),
         cs('A-10 Full Process: customer-level revenue mix', KA, 'Full Process: customer-level revenue mix',
            'Customer build-up for FY26–27; FY28 customer mix is an illustrative allocation.  |  NT$mn', a10(), '',
-           'Source: Sales-buildup rows 11, 67, 92, 94, 98, 144–157, 166. Q = k wafers; revenue = NT$mn. *FY28 customer rows are not populated in Excel; '
+           'Source: Sales-buildup rows 11, 67, 93, 95, 99, 145–158, 167. Q = k wafers; revenue = NT$mn. *FY28 customer rows are not populated in Excel; '
            'illustrative allocation holds FY27 customer shares constant. FY28 total is from model. Rounded values may not sum.', ''),
         cs('A-11 What does ASE mean by LEAP? (1/2)', KA, 'What does ASE mean by LEAP? (1/2)', '', a11(1), '', '', ''),
         cs('A-12 What does ASE mean by LEAP? (2/2)', KA, 'What does ASE mean by LEAP? (2/2)', '', a11(2), '', '', '')]
