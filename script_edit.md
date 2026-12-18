@@ -91,11 +91,11 @@ ASE already earns higher margins than its peers. It is also gaining scale. Click
 
 ### English
 
-But who could really challenge ASE in AI? We screen its five largest rivals. Click one: Huatian makes nearly two thirds of its sales in China. Click two: a domestic market, so we rule it out. Click three: JCET has 2.5D capability, but no disclosed link to TSMC. Click four: different customers. Click five: TFME packages for AMD, but has disclosed no 2.5D work. Click six: a different product. Click seven: Powertech gets about half its sales from memory. Click eight: a different track. Click nine: Amkor is in TSMC's 3DFabric alliance and has eleven 2.5D customers. Click ten: so Amkor is the main rival, the only one competing head-on with ASE in AI.
+But who could really challenge ASE in AI? We screen its five largest rivals. Click one: Huatian makes nearly two thirds of its sales in China. Click two: a domestic market, so we rule it out. Click three: JCET has 2.5D capability, but no disclosed TSMC orders. Click four: different customers. Click five: TFME packages for AMD, but has disclosed no 2.5D work. Click six: a different product. Click seven: Powertech gets about half its sales from memory. Click eight: a different track. Click nine: Amkor is in TSMC's 3DFabric alliance and has eleven 2.5D customers. Click ten: so Amkor is the main rival, the only one competing head-on with ASE in AI.
 
 ### 中文
 
-但 AI 業務上誰真的能挑戰日月光？我們篩選它的五大對手。（點一下）華天近三分之二營收在中國。（點兩下）以內需市場為主，排除。（點三下）長電有 2.5D 能力，但沒揭露和台積電合作。（點四下）客戶不同。（點五下）通富替 AMD 封裝，但沒揭露 2.5D。（點六下）產品不同。（點七下）力成約一半營收來自記憶體。（點八下）路線不同。（點九下）Amkor 在台積電 3DFabric 聯盟，2.5D 有 11 家客戶。（點十下）所以 Amkor 是主要對手，也是唯一在 AI 業務上和日月光正面競爭的一家。
+但 AI 業務上誰真的能挑戰日月光？我們篩選它的五大對手。（點一下）華天近三分之二營收在中國。（點兩下）以內需市場為主，排除。（點三下）長電有 2.5D 能力，但沒揭露台積電訂單。（點四下）客戶不同。（點五下）通富替 AMD 封裝，但沒揭露 2.5D。（點六下）產品不同。（點七下）力成約一半營收來自記憶體。（點八下）路線不同。（點九下）Amkor 在台積電 3DFabric 聯盟，2.5D 有 11 家客戶。（點十下）所以 Amkor 是主要對手，也是唯一在 AI 業務上和日月光正面競爭的一家。
 
 ## 5-3 Threats
 
@@ -361,3 +361,44 @@ Backup for Q&A, if asked how ASE's margin compares with peers. ASE has kept a hi
 
 Q&A 備用，被問到日月光和同業的毛利率比較時使用。2021 年以來，日月光每一年的毛利率都高於 Amkor、力成、長電、通富和華天，2026 年差距再擴大。注意口徑不同：日月光是 ATM 部門毛利率（含測試），同業是公司整體毛利率。
 
+## A-18 Market share build-up
+
+### 中文標題
+
+日月光市占到 2028E 升到 36%，增加的部分來自 LEAP
+
+### English
+
+Backup for Q&A on 5-1, if asked how the market share is built. The market is Gartner's 2024 OSAT market grown into 2025; from 2026 it is ASE's ATM revenue plus the listed top-ten peers plus the rest, which grows with those peers. ASE goes from 25.5 to 36.3 percent. LEAP is more than half of ASE's added ATM revenue each year, so the gain comes from LEAP. Peer forecasts are broker and consensus estimates, so their shares are our inference.
+
+### 中文
+
+5-1 的 Q&A 備用，被問到市占怎麼算時使用。市場規模用 Gartner 2024 年的封測市場推到 2025 年；2026 年起是日月光 ATM 營收，加上前十大上市同業，再加上其他廠商，其他廠商跟著上市同業的成長率走。日月光從 25.5% 升到 36.3%。每年日月光 ATM 增加的營收有一半以上來自 LEAP，所以市占增加來自 LEAP。同業的預估是券商和市場共識，所以同業市占是我們的推論。
+
+## A-19 ASE vs. Amkor capacity
+
+### 中文標題
+
+日月光 4Q27 類 CoWoS 產能約 Amkor 的 1.8 倍，4Q28 Amkor 追平
+
+### English
+
+Backup for Q&A on 5-3. This is the broker estimate behind "almost twice Amkor's capacity": 45 against 25 thousand wafers a month at the end of 2027, so 1.8 times. By the end of 2028 both reach 55, when Amkor's US plant starts. The same ASE line drives our 2028 full-process volume of 592 thousand wafers. It is a single broker estimate.
+
+### 中文
+
+5-3 的 Q&A 備用。這是「產能約 Amkor 兩倍」的來源：2027 年底月產能 45 千片對 25 千片，約 1.8 倍。2028 年底兩家都到 55 千片，同時 Amkor 美國廠投產。我們 2028E 全製程 592 千片也是用這條日月光產能算的。這是單一券商的估計。
+
+## A-20 Competitive edge
+
+### 中文標題
+
+日月光贏在規模和一條龍 LEAP，弱在測試毛利率和廠房空間
+
+### English
+
+Backup for Q&A, if asked what ASE's edge is. Scale: 2026 capex of 11.5 billion dollars, about 4.6 times Amkor's, and testing revenue about twice KYEC's. One-stop: WoS, full-process, wafer sort and CPO all sit inside LEAP. The weak spots: test margin below KYEC, floor space that forces ASE to put assembly and wafer probe first, and capex funded with debt. The edge is capacity and qualification, not proprietary technology.
+
+### 中文
+
+Q&A 備用，被問到日月光的優勢是什麼時使用。規模：2026 年資本支出 115 億美元，約 Amkor 的 4.6 倍；測試營收約京元電的兩倍。一條龍：WoS、全製程、晶圓針測和 CPO 都在 LEAP 裡。弱點：測試毛利率低於京元電；廠房空間不夠，所以封裝和晶圓針測優先；資本支出靠借款支應。優勢在產能和認證，不在獨家技術。
