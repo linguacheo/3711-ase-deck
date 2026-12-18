@@ -18,11 +18,11 @@
 | 02 Company overview | 黃振維 | 6 | 238 | 1.7 分 | 已有講稿 |
 | 03 Investment thesis 1 · LEAP growth | 黃振維 | 7 | 346 | 2.5 分 | 已有講稿 |
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 175 | 1.2 分 | 已有講稿 |
-| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 325 | 2.3 分 | 已有講稿 |
+| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 324 | 2.3 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 246 | 1.8 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 113 | 0.8 分 | 已有講稿 |
-| **已收段落合計** | | **32** | **1658** | **11.8 分** | |
+| **已收段落合計** | | **32** | **1657** | **11.8 分** | |
 
 ## 數字對照
 
@@ -356,13 +356,13 @@ ASE already earns higher margins than its peers. It is also gaining scale. **[Cl
 
 **English**
 
-But who could really challenge ASE in AI? We screen its five largest rivals. **[Click 1]** Huatian makes nearly two thirds of its sales in China. **[Click 2]** A domestic market, so we rule it out. **[Click 3]** JCET has 2.5D capability, but no disclosed link to TSMC. **[Click 4]** Different customers. **[Click 5]** TFME packages for AMD, but has disclosed no 2.5D work. **[Click 6]** A different product. **[Click 7]** Powertech gets about half its sales from memory. **[Click 8]** A different track. **[Click 9]** Amkor is in TSMC's 3DFabric alliance and has eleven 2.5D customers. **[Click 10]** So Amkor is the main rival, the only one competing head-on with ASE in AI.
+But who could really challenge ASE in AI? We screen its five largest rivals. **[Click 1]** Huatian makes nearly two thirds of its sales in China. **[Click 2]** A domestic market, so we rule it out. **[Click 3]** JCET has 2.5D capability, but no disclosed TSMC orders. **[Click 4]** Different customers. **[Click 5]** TFME packages for AMD, but has disclosed no 2.5D work. **[Click 6]** A different product. **[Click 7]** Powertech gets about half its sales from memory. **[Click 8]** A different track. **[Click 9]** Amkor is in TSMC's 3DFabric alliance and has eleven 2.5D customers. **[Click 10]** So Amkor is the main rival, the only one competing head-on with ASE in AI.
 
 **中文**
 
-但 AI 業務上誰真的能挑戰日月光？我們篩選它的五大對手。 **[點 1]** 華天近三分之二營收在中國。 **[點 2]** 以內需市場為主，排除。 **[點 3]** 長電有 2.5D 能力，但沒揭露和台積電合作。 **[點 4]** 客戶不同。 **[點 5]** 通富替 AMD 封裝，但沒揭露 2.5D。 **[點 6]** 產品不同。 **[點 7]** 力成約一半營收來自記憶體。 **[點 8]** 路線不同。 **[點 9]** Amkor 在台積電 3DFabric 聯盟，2.5D 有 11 家客戶。 **[點 10]** 所以 Amkor 是主要對手，也是唯一在 AI 業務上和日月光正面競爭的一家。
+但 AI 業務上誰真的能挑戰日月光？我們篩選它的五大對手。 **[點 1]** 華天近三分之二營收在中國。 **[點 2]** 以內需市場為主，排除。 **[點 3]** 長電有 2.5D 能力，但沒揭露台積電訂單。 **[點 4]** 客戶不同。 **[點 5]** 通富替 AMD 封裝，但沒揭露 2.5D。 **[點 6]** 產品不同。 **[點 7]** 力成約一半營收來自記憶體。 **[點 8]** 路線不同。 **[點 9]** Amkor 在台積電 3DFabric 聯盟，2.5D 有 11 家客戶。 **[點 10]** 所以 Amkor 是主要對手，也是唯一在 AI 業務上和日月光正面競爭的一家。
 
-<sub>114 字，約 49 秒</sub>
+<sub>113 字，約 48 秒</sub>
 
 **第 22 頁 · 5-3 Threats**
 

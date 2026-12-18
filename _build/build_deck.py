@@ -29,6 +29,7 @@ import thesis_native  # noqa: E402  chapters 02-03 and A-8..A-11, rebuilt native
 import conclusion  # noqa: E402  user-provided chapter 01 summary with blue charts
 import non_leap_appendix  # noqa: E402  A-14 mainstream demand capabilities and product examples
 import annual_revenue_appendix  # noqa: E402  A-13 annual revenue with adjacent YoY columns
+import lin_appendix  # noqa: E402  A-18 to A-20 Q&A backup for 04-05 (12/18, user)
 import fin_statements_appendix  # noqa: E402  A-1 to A-3 three financial statements from Output Fin. (C) (12/15)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -195,7 +196,7 @@ def xintec_chart():
 PEERS = [  # name, 1-3Q26 revenue US$bn, verdict, description (two lines of (text, bold) parts), step (0 = always shown)
     ("ASE (ATM)", 12.2, "Benchmark", ([("TSMC WoS + full-process", 1)], [("LEAP US$2.8bn in 1–3Q26", 0)]), 0),
     ("Amkor", 5.6, "Main rival", ([("In TSMC 3DFabric", 1), ("; 2.5D for 11 customers", 0)], [("US plant from 2028", 0)]), 5),
-    ("JCET", 4.3, "Different customers", ([("2.5D ramping, but ", 0), ("no TSMC link disclosed", 1)], [("growth is domestic", 0)]), 2),
+    ("JCET", 4.3, "Different customers", ([("2.5D ramping, but ", 0), ("no TSMC orders disclosed", 1)], [("growth is domestic", 0)]), 2),
     ("TFME", 3.5, "Different product", ([("Packages for AMD, but", 0)], [("no 2.5D disclosed", 1)]), 3),
     ("Huatian", 2.4, "Domestic market", ([("63.5% of sales in China", 1)], [("mostly local customers", 0)]), 1),
     ("Powertech", 2.2, "Different track", ([("Memory ~48% of sales", 1)], [("panel-level fan-out only from 2027", 0)]), 4),
@@ -515,6 +516,8 @@ def build():
     S.append(non_leap_appendix.build_slide(chart_slide))   # A-14, shown in full on entry
     S.append(flat(consensus_slide()))   # A-15 market consensus (was 9-2 after 09; moved to the appendix 12/15, user)
     S.append(cash_appendix)
+    ce = lambda *a: flat(chart_slide(*a).replace('class="slide s-chart s-full"', 'class="slide s-chart s-full ce-slide"', 1))
+    S += lin_appendix.build_slides(ce)   # A-18 to A-20: Q&A backup for 04-05 (12/18, user)
     return play_first_on_entry('\n'.join(S))
 
 
