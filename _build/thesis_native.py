@@ -555,15 +555,21 @@ PM['ASE ATM'][3:5] = [22.5, 23.4]   # 2024-25 as printed on the PPTX 3-8 (model 
 PEER_COL = {'Amkor': 'var(--text-1)', 'PTI': '#7f8ea2', 'JCET': '#a3afbf'}   # 12/09: peers in greys, Amkor navy as the main rival (5-2)
 
 
-def margins():
-    xs = [110 + k * 130 for k in range(5)] + [780 + k * 125 for k in range(3)]
+def margins(panel=True):
+    """panel=False (12/18, user): appendix version, peers only and full width; the ASE story moved to 3-6."""
+    if panel:
+        xs = [110 + k * 130 for k in range(5)] + [780 + k * 125 for k in range(3)]
+        xg, xdiv, xfy, xqt = 1050, 715, 370, 905
+    else:
+        xs = [120 + k * 190 for k in range(5)] + [1110 + k * 170 for k in range(3)]
+        xg, xdiv, xfy, xqt = 1500, 1000, 500, 1280
     yt, yb = 30, 470
     sy = lambda v: yb - (yb - yt) * (v - 10) / 25
-    body = y_grid(100, 1050, sy, (10, 15, 20, 25, 30, 35), lambda v: f'{v}%')
-    body += line(715, 20, 715, 500, 'var(--grid)', 1.5, '6 6')
+    body = y_grid(100, xg, sy, (10, 15, 20, 25, 30, 35), lambda v: f'{v}%')
+    body += line(xdiv, 20, xdiv, 500, 'var(--grid)', 1.5, '6 6')
     for x, lab in zip(xs, ['2021', '2022', '2023', '2024', '2025', '1Q26', '2Q26', '3Q26']):
         body += text(x, yb + 38, lab, 21, INK2, 400, 'middle')
-    body += text(370, yb + 76, 'Full year', 21, 'var(--text-3)', 600, 'middle') + text(905, yb + 76, 'Quarterly', 21, 'var(--text-3)', 600, 'middle')
+    body += text(xfy, yb + 76, 'Full year', 21, 'var(--text-3)', 600, 'middle') + text(xqt, yb + 76, 'Quarterly', 21, 'var(--text-3)', 600, 'middle')
     for seg, idx, step in (('a', range(5), 1), ('q', range(5, 8), 2)):
         part = ''
         for name, vals in PM.items():
@@ -578,6 +584,8 @@ def margins():
                 dy = {'PTI': 0, 'Amkor': -6, 'JCET': 14}[name]
                 part += text(xs[7] + 18, sy(vals[7]) + 7 + dy, f'{vals[7]:.1f}%', 20, col, 700)
         body += draw_g(part, step)
+    if not panel:
+        return svg(body, 'ASE ATM gross margin against Amkor, PTI and JCET, 2021 to 3Q26')
     gap = PM['ASE ATM'][7] - PM['Amkor'][7]
     right = line(1190, 20, 1190, 540, 'var(--grid)', 1.5) + text(1220, 34, 'Margin Advantage', 27, NAVY, 700)
     right += rect(1220, 56, 360, 222, SOFT, 12) + text(1246, 124, f"{PM['ASE ATM'][7]:.1f}%", 58, BLUE, 800) + text(1246, 156, '3Q26 ATM GM', 21, INK2)
@@ -762,7 +770,7 @@ def build_sections(chart_slide, divider):
     def cs(*args):
         slide = chart_slide(*args).replace('class="slide s-chart s-full"', 'class="slide s-chart s-full ce-slide"', 1)
         # Selected pages show everything immediately, including the title.
-        if args[0].startswith(('2-4 ', '2-5 ', '3-7 ', 'A-16 ')):
+        if args[0].startswith(('2-4 ', '2-5 ', 'A-16 ', 'A-17 ')):
             slide = re.sub(r' data-(?:step|fx|delay|dur|from-right)="[^"]*"', '', slide)
         return slide
     company = [divider('02', K02, 'Company Overview', '', '', ''),
@@ -798,10 +806,13 @@ def build_sections(chart_slide, divider):
            'TSMC-outsourced WoS + Full Process Revenue', growth_engines(),
            swatches([('TSMC-outsourced WoS', BLUE), ('Full Process', TEAL)]) +
            swatches([('ATM GM', ORANGE)]).replace('<span>', '<span data-step="2" data-fx="fade">'),
-           f'Source: {MODEL_FILE}, Sales-buildup CR:CU rows 7–8, 10–11, 66–67, 111. Revenue in NT$ bn. ATM gross margin covers the entire ATM segment.', notes('3-6')),
-        cs('3-7 ASE ATM Gross Margin Breaks Above 30%', K03, 'ASE ATM Gross Margin Breaks Above 30%', 'Historical Gross Margin (%)', margins(),
+           f'Source: {MODEL_FILE}, Sales-buildup CR:CU rows 7–8, 10–11, 66–67, 111. Revenue in NT$ bn. ATM gross margin covers the entire ATM segment.', notes('3-6'))]
+    # 12/18 (user): 3-7 left the main deck; the ASE margin story is on 3-6, the peer comparison is Q&A backup (A-17)
+    margin_appendix = cs('A-17 Gross margin vs. listed peers', KA, 'ASE has kept a higher gross margin than its largest listed peers',
+           'Historical gross margin (%)  |  ASE = ATM segment; peers = company total', margins(panel=False),
            swatches([('ASE ATM', BLUE), ('Amkor', PEER_COL['Amkor']), ('PTI', PEER_COL['PTI']), ('JCET', PEER_COL['JCET'])]),
-           f'Sources: {MODEL_FILE}, Sales-buildup; ASEH earnings releases; Amkor, PTI and JCET financials and research.', notes('3-7'))]
+           f'Sources: {MODEL_FILE}, Sales-buildup; ASEH earnings releases; Amkor, PTI and JCET financials and research. '
+           'ASE is the ATM segment gross margin (includes testing); peers are company-wide gross margins, so the bases differ.', notes('A-17'))
     cash_appendix = cs('A-16 Strong Cash Generation Supports Capacity Expansion', KA, 'Strong Cash Generation Supports Capacity Expansion',
            'Net Income, OCF & FCF', cash(),
            swatches([('Net Income', NAVY), ('OCF', BLUE), ('FCF', ORANGE)]),
@@ -821,4 +832,4 @@ def build_sections(chart_slide, divider):
         cs('A-11 What does ASE mean by LEAP? (1/2)', KA, 'What does ASE mean by LEAP? (1/2)', '', a11(1), '', '', ''),
         cs('A-12 What does ASE mean by LEAP? (2/2)', KA, 'What does ASE mean by LEAP? (2/2)', '', a11(2), '', '', '')]
     clean = lambda ss: '\n'.join(r.rstrip() for r in '\n'.join(ss).splitlines())
-    return clean(company), clean(economics), appendix, cash_appendix
+    return clean(company), clean(economics), appendix, cash_appendix + '\n' + margin_appendix
