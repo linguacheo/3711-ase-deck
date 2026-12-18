@@ -355,9 +355,9 @@ Although high capital expenditure puts pressure on free cash flow in 2026 and 20
 
 ### English
 
-Backup for Q&A, if asked how ASE's margin compares with peers. ASE has kept a higher gross margin than Amkor, PTI and JCET in every year since 2021, and the gap widened in 2026. Note the bases differ: ASE is the ATM segment, which includes testing; the peers are company-wide gross margins.
+Backup for Q&A, if asked how ASE's margin compares with peers. ASE has kept a higher gross margin than Amkor, PTI, JCET, TFME and Huatian in every year since 2021, and the gap widened in 2026. Note the bases differ: ASE is the ATM segment, which includes testing; the peers are company-wide gross margins.
 
 ### 中文
 
-Q&A 備用，被問到日月光和同業的毛利率比較時使用。2021 年以來，日月光每一年的毛利率都高於 Amkor、力成和長電，2026 年差距再擴大。注意口徑不同：日月光是 ATM 部門毛利率（含測試），同業是公司整體毛利率。
+Q&A 備用，被問到日月光和同業的毛利率比較時使用。2021 年以來，日月光每一年的毛利率都高於 Amkor、力成、長電、通富和華天，2026 年差距再擴大。注意口徑不同：日月光是 ATM 部門毛利率（含測試），同業是公司整體毛利率。
 

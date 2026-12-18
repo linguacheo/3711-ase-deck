@@ -552,7 +552,15 @@ def growth_engines():
 # ------------------------------------------------------------------ 3-7 gross margin vs peers
 PM = {r['name']: list(r['values']) for r in CE_SOURCE['peer_margin']}   # 2021-25 annual, 1Q-3Q26 quarterly
 PM['ASE ATM'][3:5] = [22.5, 23.4]   # 2024-25 as printed on the PPTX 3-8 (model basis, same as 2-3)
-PEER_COL = {'Amkor': 'var(--text-1)', 'PTI': '#7f8ea2', 'JCET': '#a3afbf'}   # 12/09: peers in greys, Amkor navy as the main rival (5-2)
+# 12/18 (user): five greys were hard to tell apart; one hue per peer, Amkor stays navy as the main rival (5-2)
+PEER_COL = {'Amkor': 'var(--text-1)', 'PTI': '#0f8a7e', 'JCET': '#7c3aed', 'TFME': '#c2410c', 'Huatian': '#be185d'}
+# 12/18 (user): A-17 adds TFME and Huatian. Annual: 3711_同業營收預測.xlsx 日月光與LEAP C65:G65, C67:G67 (GM5, GM7).
+# 2026 quarters from press coverage of the 1Q/1H/9M reports (not checked against the filings):
+#   TFME: 1Q 13.32%, 3Q 16.68% (10jqka), 9M 15.89% -> 2Q 17.3% derived (matches "3Q -0.63 pp QoQ")
+#   Huatian: 1Q 11.32%, 2Q 16.88%, 1H 14.34% (Sina 1H review), 9M 15.88% (stockstar) -> 3Q 18.5% derived
+PM_EXTRA = {'TFME': [17.16, 13.90, 11.67, 14.84, 14.59, 13.3, 17.3, 16.7],
+            'Huatian': [24.61, 16.84, 8.91, 12.07, 13.26, 11.3, 16.9, 18.5]}
+PEER_DASH = {}   # 12/09: peers in greys, Amkor navy as the main rival (5-2)
 
 
 def margins(panel=True):
@@ -564,28 +572,42 @@ def margins(panel=True):
         xs = [120 + k * 190 for k in range(5)] + [1110 + k * 170 for k in range(3)]
         xg, xdiv, xfy, xqt = 1500, 1000, 500, 1280
     yt, yb = 30, 470
-    sy = lambda v: yb - (yb - yt) * (v - 10) / 25
-    body = y_grid(100, xg, sy, (10, 15, 20, 25, 30, 35), lambda v: f'{v}%')
+    lo = 10 if panel else 5   # Huatian 2023 is 8.9%
+    sy = lambda v: yb - (yb - yt) * (v - lo) / (35 - lo)
+    body = y_grid(100, xg, sy, tuple(range(lo, 36, 5)), lambda v: f'{v}%')
+    series = dict(PM) if panel else {**PM, **PM_EXTRA}
     body += line(xdiv, 20, xdiv, 500, 'var(--grid)', 1.5, '6 6')
     for x, lab in zip(xs, ['2021', '2022', '2023', '2024', '2025', '1Q26', '2Q26', '3Q26']):
         body += text(x, yb + 38, lab, 21, INK2, 400, 'middle')
     body += text(xfy, yb + 76, 'Full year', 21, 'var(--text-3)', 600, 'middle') + text(xqt, yb + 76, 'Quarterly', 21, 'var(--text-3)', 600, 'middle')
     for seg, idx, step in (('a', range(5), 1), ('q', range(5, 8), 2)):
         part = ''
-        for name, vals in PM.items():
+        for name, vals in series.items():
             main = name == 'ASE ATM'
             col, wd = (BLUE, 5) if main else (PEER_COL.get(name, MUTED), 2.5)
-            pts = ' L'.join(f'{xs[i]},{sy(vals[i]):.1f}' for i in idx)
-            part += f'<path d="M{pts}" style="fill:none;stroke:{col};stroke-width:{wd}"/>'
-            part += ''.join(f'<circle cx="{xs[i]}" cy="{sy(vals[i]):.1f}" r="{6 if main else 4}" style="fill:{col}"/>' for i in idx)
+            have = [i for i in idx if vals[i] is not None]
+            if not have:
+                continue
+            dash = f';stroke-dasharray:{PEER_DASH[name]}' if name in PEER_DASH else ''
+            pts = ' L'.join(f'{xs[i]},{sy(vals[i]):.1f}' for i in have)
+            part += f'<path d="M{pts}" style="fill:none;stroke:{col};stroke-width:{wd}{dash}"/>'
+            part += ''.join(f'<circle cx="{xs[i]}" cy="{sy(vals[i]):.1f}" r="{6 if main else 4}" style="fill:{col}"/>' for i in have)
             if main:
                 part += ''.join(text(xs[i], sy(vals[i]) + (34 if i == 2 else -16), f'{vals[i]:.1f}%', 21, BLUE, 700, 'middle') for i in idx)   # 2023 is the low: label below the line
-            elif seg == 'q' and name in ('PTI', 'Amkor', 'JCET'):
+            elif seg == 'q' and panel and name in ('PTI', 'Amkor', 'JCET'):
                 dy = {'PTI': 0, 'Amkor': -6, 'JCET': 14}[name]
                 part += text(xs[7] + 18, sy(vals[7]) + 7 + dy, f'{vals[7]:.1f}%', 20, col, 700)
+        if seg == 'q' and not panel:   # end values for every peer (names are in the legend), pushed apart so none overlap
+            ends = sorted(((sy(v[7]), n) for n, v in series.items() if n != 'ASE ATM'), reverse=True)
+            ys, prev = {}, None
+            for y, n in ends:   # bottom to top
+                y = y if prev is None else min(y, prev - 26)
+                ys[n], prev = y, y
+            for n, y in ys.items():
+                part += text(xs[7] + 18, y + 7, f'{series[n][7]:.1f}%', 20, PEER_COL[n], 700)
         body += draw_g(part, step)
     if not panel:
-        return svg(body, 'ASE ATM gross margin against Amkor, PTI and JCET, 2021 to 3Q26')
+        return svg(body, 'ASE ATM gross margin against Amkor, PTI, JCET, TFME and Huatian, 2021 to 3Q26')
     gap = PM['ASE ATM'][7] - PM['Amkor'][7]
     right = line(1190, 20, 1190, 540, 'var(--grid)', 1.5) + text(1220, 34, 'Margin Advantage', 27, NAVY, 700)
     right += rect(1220, 56, 360, 222, SOFT, 12) + text(1246, 124, f"{PM['ASE ATM'][7]:.1f}%", 58, BLUE, 800) + text(1246, 156, '3Q26 ATM GM', 21, INK2)
@@ -810,9 +832,10 @@ def build_sections(chart_slide, divider):
     # 12/18 (user): 3-7 left the main deck; the ASE margin story is on 3-6, the peer comparison is Q&A backup (A-17)
     margin_appendix = cs('A-17 Gross margin vs. listed peers', KA, 'ASE has kept a higher gross margin than its largest listed peers',
            'Historical gross margin (%)  |  ASE = ATM segment; peers = company total', margins(panel=False),
-           swatches([('ASE ATM', BLUE), ('Amkor', PEER_COL['Amkor']), ('PTI', PEER_COL['PTI']), ('JCET', PEER_COL['JCET'])]),
-           f'Sources: {MODEL_FILE}, Sales-buildup; ASEH earnings releases; Amkor, PTI and JCET financials and research. '
-           'ASE is the ATM segment gross margin (includes testing); peers are company-wide gross margins, so the bases differ.', notes('A-17'))
+           swatches([('ASE ATM', BLUE)] + [(n, PEER_COL[n]) for n in ('Amkor', 'PTI', 'JCET', 'TFME', 'Huatian')]),
+           f'Sources: {MODEL_FILE}, Sales-buildup; ASEH earnings releases; Amkor, PTI and JCET financials and research; TFME and Huatian annual reports (team peer workbook, GM5, GM7). '
+           'ASE is the ATM segment gross margin (includes testing); peers are company-wide gross margins, so the bases differ. '
+           'TFME and Huatian 2026 quarters: press coverage of 1Q/1H/9M reports; TFME 2Q26 and Huatian 3Q26 derived from cumulative figures.', notes('A-17'))
     cash_appendix = cs('A-16 Strong Cash Generation Supports Capacity Expansion', KA, 'Strong Cash Generation Supports Capacity Expansion',
            'Net Income, OCF & FCF', cash(),
            swatches([('Net Income', NAVY), ('OCF', BLUE), ('FCF', ORANGE)]),
