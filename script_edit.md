@@ -77,11 +77,11 @@ Our third thesis is that ASE is pulling away from its peers. We look at three qu
 
 ### English
 
-We saw earlier that ASE earns higher margins than its peers. It is also gaining scale. Click one: this is global OSAT market share. Click two: ASE held about 25 percent through 2025. As LEAP ramps, we expect 36 percent by 2028. Click three: Amkor, the number two, falls from 14 to 10 percent. Click four: most other peers lose share too.
+ASE already earns higher margins than its peers. It is also gaining scale. Click one: this is global OSAT market share. Click two: ASE held about 25 percent through 2025. As LEAP ramps, we expect 36 percent by 2028. Click three: Amkor, the number two, falls from 14 to 10 percent. Click four: most other peers lose share too.
 
 ### 中文
 
-前面看過日月光的毛利率高於同業，規模也在拉開。（點一下）這是全球委外封測的市占。（點兩下）日月光到 2025 年約 25%，隨 LEAP 放量，我們預期 2028 年到 36%。（點三下）第二名 Amkor 從 14% 降到 10%。（點四下）其他同業多數也在下滑。
+日月光的毛利率已經高於同業，規模也在拉開。（點一下）這是全球委外封測的市占。（點兩下）日月光到 2025 年約 25%，隨 LEAP 放量，我們預期 2028 年到 36%。（點三下）第二名 Amkor 從 14% 降到 10%。（點四下）其他同業多數也在下滑。
 
 ## 5-2 Peer screen
 
@@ -335,22 +335,6 @@ We expect combined revenue to more than triple from 2026 to 2028. Over the same 
 
 ### 中文
 
-## 3-7 ASE ATM Gross Margin Breaks Above 30%
-
-### 中文標題
-
-### English
-
-More importantly, this revenue growth also supports margin expansion.
-
-ASE has historically maintained higher margins than its peers, supported by economies of scale, technology, and pricing power.
-
-Its ATM gross margin has steadily improved throughout 2026, breaking through the 30% ceiling in the third quarter.
-
-As WoS and Full Process account for a larger share of revenue, we expect 30% to become the new floor for ATM gross margins, in line with management's guidance.
-
-### 中文
-
 ## A-16 Strong Cash Generation Supports Capacity Expansion
 
 ### 中文標題
@@ -362,3 +346,18 @@ Finally, strong operating cash flow supports ASE's capacity expansion.
 Although high capital expenditure puts pressure on free cash flow in 2026 and 2027, we expect it to turn positive in 2028, supported by strong earnings growth and operating cash flow.
 
 ### 中文
+
+## A-17 Gross margin vs. listed peers
+
+### 中文標題
+
+日月光的毛利率一直高於主要上市同業
+
+### English
+
+Backup for Q&A, if asked how ASE's margin compares with peers. ASE has kept a higher gross margin than Amkor, PTI and JCET in every year since 2021, and the gap widened in 2026. Note the bases differ: ASE is the ATM segment, which includes testing; the peers are company-wide gross margins.
+
+### 中文
+
+Q&A 備用，被問到日月光和同業的毛利率比較時使用。2021 年以來，日月光每一年的毛利率都高於 Amkor、力成和長電，2026 年差距再擴大。注意口徑不同：日月光是 ATM 部門毛利率（含測試），同業是公司整體毛利率。
+

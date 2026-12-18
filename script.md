@@ -16,13 +16,13 @@
 | 00 Cover | 黃振維 | 1 | 13 | 0.1 分 | 已有講稿 |
 | 01 Conclusion | 黃振維 | 1 | 72 | 0.5 分 | 已有講稿 |
 | 02 Company overview | 黃振維 | 6 | 238 | 1.7 分 | 已有講稿 |
-| 03 Investment thesis 1 · LEAP growth | 黃振維 | 8 | 420 | 3.0 分 | 已有講稿 |
+| 03 Investment thesis 1 · LEAP growth | 黃振維 | 7 | 346 | 2.5 分 | 已有講稿 |
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 175 | 1.2 分 | 已有講稿 |
-| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 328 | 2.3 分 | 已有講稿 |
+| 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 325 | 2.3 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 246 | 1.8 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 113 | 0.8 分 | 已有講稿 |
-| **已收段落合計** | | **33** | **1735** | **12.4 分** | |
+| **已收段落合計** | | **32** | **1658** | **11.8 分** | |
 
 ## 數字對照
 
@@ -30,10 +30,10 @@
 
 | 數字 | 頁 |
 |---|---|
-| NT$398 | 33 |
-| NT$485 | 2, 31 |
-| NT$657 | 2, 27, 29, 30, 31 |
-| NT$664 | 30, 31 |
+| NT$398 | 32 |
+| NT$485 | 2, 30 |
+| NT$657 | 2, 26, 28, 29, 30 |
+| NT$664 | 29, 30 |
 
 ## 逐頁講稿
 
@@ -270,24 +270,9 @@ So, how do these opportunities translate into revenue growth? By 2028, we expect
 
 <sub>73 字，約 31 秒</sub>
 
-**第 16 頁 · 3-7 ASE ATM Gross Margin Breaks Above 30%**
-
-> 標題：ASE ATM Gross Margin Breaks Above 30%  
-> 中文：（待補）
-
-**English**
-
-More importantly, this revenue growth also supports margin expansion. ASE has historically maintained higher margins than its peers, supported by economies of scale, technology, and pricing power. Its ATM gross margin has steadily improved throughout 2026, breaking through the 30% ceiling in the third quarter. As WoS and Full Process account for a larger share of revenue, we expect 30% to become the new floor for ATM gross margins, in line with management's guidance.
-
-**中文**
-
-（中文待補）
-
-<sub>74 字，約 32 秒</sub>
-
 ### 04 · Investment thesis 2 · LEAP sustainability（講者：林冠丞）
 
-**第 17 頁 · 04 · Investment thesis 2 · LEAP sustainability**
+**第 16 頁 · 04 · Investment thesis 2 · LEAP sustainability**
 
 > 標題：WoS outsourcing and full-process support continued LEAP growth  
 > 中文：WoS 外包與全製程支撐 LEAP 持續成長
@@ -302,7 +287,7 @@ Our second thesis is that LEAP growth can last. The bear case has two concerns: 
 
 <sub>34 字，約 15 秒</sub>
 
-**第 18 頁 · 4-1 Xintec**
+**第 17 頁 · 4-1 Xintec**
 
 > 標題：In our model ASE's wafers still grow through 2029E, even as Xintec reaches ~19%  
 > 中文：在我們的模型裡，即使精材 2029E 拿下約 19%，日月光片數仍成長到 2029E
@@ -317,7 +302,7 @@ First, TSMC and Xintec. **[Click 1]** ASE already handles most of TSMC's CoWoS b
 
 <sub>76 字，約 33 秒</sub>
 
-**第 19 頁 · 4-2 Full-process customers**
+**第 18 頁 · 4-2 Full-process customers**
 
 > 標題：Full-process brings customers beyond TSMC, led by server CPUs  
 > 中文：全製程帶來台積電以外的客戶，以伺服器 CPU 為主
@@ -334,7 +319,7 @@ Second, full-process demand. On the latest call, the CFO said ASE has multiple c
 
 ### 05 · Investment thesis 3 · Competitors（講者：林冠丞）
 
-**第 20 頁 · 05 · Investment thesis 3 · Competitors**
+**第 19 頁 · 05 · Investment thesis 3 · Competitors**
 
 > 標題：ASE is pulling away from peers  
 > 中文：日月光正在拉開與同業的距離
@@ -349,22 +334,22 @@ Our third thesis is that ASE is pulling away from its peers. We look at three qu
 
 <sub>29 字，約 12 秒</sub>
 
-**第 21 頁 · 5-1 Market share**
+**第 20 頁 · 5-1 Market share**
 
 > 標題：Flat at ~25% through 2025, ASE gains 11 pp of global OSAT share by 2028E  
 > 中文：到 2025 年持平在約 25%，2028E 日月光的全球 OSAT 市占增加 11 個百分點
 
 **English**
 
-We saw earlier that ASE earns higher margins than its peers. It is also gaining scale. **[Click 1]** This is global OSAT market share. **[Click 2]** ASE held about 25 percent through 2025. As LEAP ramps, we expect 36 percent by 2028. **[Click 3]** Amkor, the number two, falls from 14 to 10 percent. **[Click 4]** Most other peers lose share too.
+ASE already earns higher margins than its peers. It is also gaining scale. **[Click 1]** This is global OSAT market share. **[Click 2]** ASE held about 25 percent through 2025. As LEAP ramps, we expect 36 percent by 2028. **[Click 3]** Amkor, the number two, falls from 14 to 10 percent. **[Click 4]** Most other peers lose share too.
 
 **中文**
 
-前面看過日月光的毛利率高於同業，規模也在拉開。 **[點 1]** 這是全球委外封測的市占。 **[點 2]** 日月光到 2025 年約 25%，隨 LEAP 放量，我們預期 2028 年到 36%。 **[點 3]** 第二名 Amkor 從 14% 降到 10%。 **[點 4]** 其他同業多數也在下滑。
+日月光的毛利率已經高於同業，規模也在拉開。 **[點 1]** 這是全球委外封測的市占。 **[點 2]** 日月光到 2025 年約 25%，隨 LEAP 放量，我們預期 2028 年到 36%。 **[點 3]** 第二名 Amkor 從 14% 降到 10%。 **[點 4]** 其他同業多數也在下滑。
 
-<sub>62 字，約 27 秒</sub>
+<sub>59 字，約 25 秒</sub>
 
-**第 22 頁 · 5-2 Peer screen**
+**第 21 頁 · 5-2 Peer screen**
 
 > 標題：Among the top six OSATs, Amkor looks like the only head-on rival for ASE's AI work  
 > 中文：前六大封測廠中，Amkor 看來是日月光 AI 業務唯一的正面對手
@@ -379,7 +364,7 @@ But who could really challenge ASE in AI? We screen its five largest rivals. **[
 
 <sub>114 字，約 49 秒</sub>
 
-**第 23 頁 · 5-3 Threats**
+**第 22 頁 · 5-3 Threats**
 
 > 標題：No threat hits before 2028; ASE's answer to Amkor is to stay ahead on capacity  
 > 中文：2028 年前沒有威脅會發生；面對 Amkor，日月光靠產能維持領先
@@ -396,7 +381,7 @@ Next, when could each threat hit, and how would ASE respond? **[Click 1]** Xinte
 
 ### 06 · Governance（講者：黃杉彬）
 
-**第 24 頁 · 06 · Governance**
+**第 23 頁 · 06 · Governance**
 
 > 標題：Fair governance, stretched dividend  
 > 中文：治理公平，股利吃緊
@@ -411,7 +396,7 @@ Governance. Four of the five questions from class are fine; we flag the dividend
 
 <sub>14 字，約 6 秒</sub>
 
-**第 25 頁 · 6-1 Governance check**
+**第 24 頁 · 6-1 Governance check**
 
 > 標題：ASE passes four of five governance questions; the flag is a dividend above free cash flow  
 > 中文：日月光五個治理問題過了四個；唯一的紅旗是股利高於自由現金流
@@ -426,7 +411,7 @@ Governance. Four of the five questions from class are fine; we flag the dividend
 
 <sub>39 字，約 17 秒</sub>
 
-**第 26 頁 · 6-2 Dividends vs FCF**
+**第 25 頁 · 6-2 Dividends vs FCF**
 
 > 標題：Since 2024 dividends exceed free cash flow, so ASE has borrowed to pay them  
 > 中文：2024 年起股利超過自由現金流，日月光借錢發股利
@@ -443,7 +428,7 @@ Governance. Four of the five questions from class are fine; we flag the dividend
 
 ### 07 · Valuation（講者：黃杉彬）
 
-**第 27 頁 · 07 · Valuation**
+**第 26 頁 · 07 · Valuation**
 
 > 標題：NT$657 target,
 +35% upside  
@@ -459,7 +444,7 @@ Valuation. EV to invested capital against ROIC gives a 12-month target of 657, 3
 
 <sub>21 字，約 9 秒</sub>
 
-**第 28 頁 · 7-1 EV/IC vs ROIC**
+**第 27 頁 · 7-1 EV/IC vs ROIC**
 
 > 標題：EV/IC tracks ROIC more closely than P/B tracks ROE  
 > 中文：EV/IC 跟 ROIC 的連動，比 P/B 跟 ROE 更緊密
@@ -474,7 +459,7 @@ ASE is capital-heavy, so we value it on return on capital. **[Click 1]** This is
 
 <sub>99 字，約 42 秒</sub>
 
-**第 29 頁 · 7-2 EV/IC target**
+**第 28 頁 · 7-2 EV/IC target**
 
 > 標題：2028E ROIC of 18% × the 15.7× median gives a target EV/IC of 2.85× and NT$657  
 > 中文：2028E ROIC 18% × 15.7 倍中位數，得到目標 EV/IC 2.85 倍和 657 元
@@ -489,7 +474,7 @@ ROIC 18.2% 乘上 15.7 倍中位數，目標 EV/IC 是 2.85 倍。 **[點 1]** �
 
 <sub>47 字，約 20 秒</sub>
 
-**第 30 頁 · 7-3 DCF**
+**第 29 頁 · 7-3 DCF**
 
 > 標題：DCF gives NT$664, in line with NT$657 from EV/IC; 83% of the value is in the terminal year  
 > 中文：DCF 得到 664 元，和 EV/IC 的 657 元一致；83% 的價值來自終值
@@ -504,7 +489,7 @@ DCF 是交叉驗證：WACC 8%、永續成長率 2%。 **[點 1]** 2027 年因為
 
 <sub>53 字，約 23 秒</sub>
 
-**第 31 頁 · 7-4 Methods**
+**第 30 頁 · 7-4 Methods**
 
 > 標題：EV/IC (NT$657) and DCF (NT$664) both sit well above the NT$485 share price  
 > 中文：EV/IC（657 元）和 DCF（664 元）都明顯高於 485 元的股價
@@ -521,7 +506,7 @@ EV/IC 得到 657 元。 **[點 1]** DCF 得到 664 元；WACC 上下調 0.5 個�
 
 ### 08 · Risk（講者：黃杉彬）
 
-**第 32 頁 · 08 · Risk**
+**第 31 頁 · 08 · Risk**
 
 > 標題：A 2023-style downturn is the risk to our target  
 > 中文：（待補）
@@ -536,7 +521,7 @@ EV/IC 得到 657 元。 **[點 1]** DCF 得到 664 元；WACC 上下調 0.5 個�
 
 <sub>0 字，約 0 秒</sub>
 
-**第 33 頁 · 8-1 Risk: 2023 stress test**
+**第 32 頁 · 8-1 Risk: 2023 stress test**
 
 > 標題：If 2023 repeats, the target falls to NT$398 (−18%); mainstream ATM drives the risk  
 > 中文：如果 2023 年重演，目標價降到 398 元（−18%）；風險主要來自主流 ATM
