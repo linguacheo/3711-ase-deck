@@ -402,3 +402,17 @@ Backup for Q&A, if asked what ASE's edge is. Scale: 2026 capex of 11.5 billion d
 ### 中文
 
 Q&A 備用，被問到日月光的優勢是什麼時使用。規模：2026 年資本支出 115 億美元，約 Amkor 的 4.6 倍；測試營收約京元電的兩倍。一條龍：WoS、全製程、晶圓針測和 CPO 都在 LEAP 裡。弱點：測試毛利率低於京元電；廠房空間不夠，所以封裝和晶圓針測優先；資本支出靠借款支應。優勢在產能和認證，不在獨家技術。
+
+## A-21 SoIC vs. CoWoS
+
+### 中文標題
+
+SoIC 在台積電廠內堆疊晶片，但仍要放進 CoWoS
+
+### English
+
+This is the backup for SoIC on 5-3. CoWoS places chips side by side on a silicon base; TSMC does that step, and ASE mounts the result onto the substrate. SoIC stacks chips directly on top of each other with hybrid bonding, all inside TSMC's fab, so there is no work for OSATs in that step. But today the SoIC stack still goes into a CoWoS package, as in AMD's MI300, so ASE keeps its step. SoIC capacity is also small: about 40 thousand wafers a month by end-2028, against 260 thousand for CoWoS. ASE would lose work only if TSMC shipped SoIC-only packages, which we place after 2030.
+
+### 中文
+
+這是 5-3 SoIC 的備援頁。CoWoS 是把晶片並排放在矽中介層上，這一步台積電做，日月光再把它接到載板上。SoIC 是用混合鍵合把晶片直接上下堆疊，全部在台積電廠內完成，這一步沒有封測廠的工作。但目前 SoIC 堆好的晶片仍要放進 CoWoS 封裝，例如 AMD 的 MI300，所以日月光的工作還在。SoIC 產能也還小：2028 年底約每月 4 萬片，CoWoS 是 26 萬片。只有台積電改出只用 SoIC 的封裝，日月光才會少掉工作，我們看是 2030 年以後。

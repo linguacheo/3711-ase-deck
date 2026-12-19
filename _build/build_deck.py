@@ -273,7 +273,7 @@ def threat_chart():
     # 12/13 (user): rows sorted from least to most severe; rough levels only; demand is sized in Risk 7-5.
     rows = [
         ("Low", 2028.0, "Xintec enters TSMC WoS", [], "var(--c3)"),
-        ("Low", 2030.0, "Shift to SoIC", [], "#64748b"),
+        ("Low", 2030.0, "Shift to SoIC 3D stacking", [], "#64748b"),
         ("Medium", 2028.9, "Amkor matches ASE's AI capacity", [], "var(--text-1)"),
         ("High", 2028.0, "Data-centre demand slows", [], "hollow"),
     ]
