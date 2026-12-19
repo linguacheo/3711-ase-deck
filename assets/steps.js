@@ -127,15 +127,15 @@
         { duration: +(el.getAttribute('data-dur') || .8), ease: 'power2.inOut', delay: delay, onComplete: function () { attachMarker(el); } })));
       else if (fx === 'grow-y') track(gsap.to(el, Object.assign({ scaleY: 1, duration: +(el.getAttribute('data-dur') || .8) }, base)));
       else if (fx === 'grow-x') track(gsap.to(el, Object.assign({ scaleX: 1, duration: +(el.getAttribute('data-dur') || .8) }, base)));
-      else if (fx === 'pop') track(gsap.to(el, Object.assign({ scale: 1, opacity: 1, duration: .5, ease: 'back.out(2)' }, { delay: delay })));
+      else if (fx === 'pop') track(gsap.to(el, Object.assign({ scale: 1, opacity: 1, duration: +(el.getAttribute('data-dur') || .5), ease: 'back.out(2)' }, { delay: delay })));
       else if (fx === 'count') {
         var o = { v: +(el.getAttribute('data-from') || 0) };
         gsap.set(el, { opacity: 1 });
         track(gsap.to(o, { v: +el.getAttribute('data-to'), duration: 1.2, delay: delay, ease: 'power2.out',
           onUpdate: function () { el.textContent = fmt(o.v, el); } }));
       }
-      else if (fx === 'fade') track(gsap.to(el, Object.assign({ opacity: 1, duration: .6 }, base)));
-      else track(gsap.to(el, Object.assign({ opacity: 1, y: 0, duration: .6 }, base)));
+      else if (fx === 'fade') track(gsap.to(el, Object.assign({ opacity: 1, duration: +(el.getAttribute('data-dur') || .6) }, base)));
+      else track(gsap.to(el, Object.assign({ opacity: 1, y: 0, duration: +(el.getAttribute('data-dur') || .6) }, base)));
     });
   }
 
