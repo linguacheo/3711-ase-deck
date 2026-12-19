@@ -17,12 +17,12 @@
 | 01 Conclusion | 黃振維 | 1 | 72 | 0.5 分 | 已有講稿 |
 | 02 Company overview | 黃振維 | 6 | 238 | 1.7 分 | 已有講稿 |
 | 03 Investment thesis 1 · LEAP growth | 黃振維 | 7 | 346 | 2.5 分 | 已有講稿 |
-| 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 175 | 1.2 分 | 已有講稿 |
+| 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 165 | 1.2 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 324 | 2.3 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 246 | 1.8 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 113 | 0.8 分 | 已有講稿 |
-| **已收段落合計** | | **32** | **1657** | **11.8 分** | |
+| **已收段落合計** | | **32** | **1647** | **11.8 分** | |
 
 ## 數字對照
 
@@ -294,13 +294,13 @@ Our second thesis is that LEAP growth can last. The bear case has two concerns: 
 
 **English**
 
-First, TSMC and Xintec. **[Click 1]** ASE already handles most of TSMC's CoWoS back-end work: 65 percent in 2026 and 79 percent in 2027. **[Click 2]** We assume Xintec reaches about 19 percent by 2029, so ASE's share slips to 67 percent. **[Click 3]** But TSMC's total CoWoS volume keeps growing, so ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029. In short, ASE's share shrinks, but its volume keeps growing.
+First, TSMC and Xintec. **[Click 1]** ASE already handles most of TSMC's CoWoS back-end work: 65 percent in 2026 and 79 percent in 2027. **[Click 2]** We assume Xintec reaches about 19 percent by 2029, so ASE's share slips to 67 percent. **[Click 3]** But TSMC's total CoWoS volume keeps growing, so ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029.
 
 **中文**
 
-先看台積電和精材。 **[點 1]** 台積電 CoWoS 的後段，日月光已經做了大半：2026 年 65%、2027 年 79%。 **[點 2]** 我們假設精材到 2029 年拿到約 19%，日月光占比降到 67%。 **[點 3]** 但台積電 CoWoS 總量持續成長，所以日月光片數 2028 年仍增約 20%、2029 年增約 6%。簡單說，日月光占比下降，但片數持續成長。
+先看台積電和精材。 **[點 1]** 台積電 CoWoS 的後段，日月光已經做了大半：2026 年 65%、2027 年 79%。 **[點 2]** 我們假設精材到 2029 年拿到約 19%，日月光占比降到 67%。 **[點 3]** 但台積電 CoWoS 總量持續成長，所以日月光片數 2028 年仍增約 20%、2029 年增約 6%。
 
-<sub>76 字，約 33 秒</sub>
+<sub>66 字，約 28 秒</sub>
 
 **第 18 頁 · 4-2 Full-process customers**
 

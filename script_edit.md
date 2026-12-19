@@ -35,11 +35,11 @@ Our second thesis is that LEAP growth can last. The bear case has two concerns: 
 
 ### English
 
-First, TSMC and Xintec. Click one: ASE already handles most of TSMC's CoWoS back-end work: 65 percent in 2026 and 79 percent in 2027. Click two: we assume Xintec reaches about 19 percent by 2029, so ASE's share slips to 67 percent. Click three: but TSMC's total CoWoS volume keeps growing, so ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029. In short, ASE's share shrinks, but its volume keeps growing.
+First, TSMC and Xintec. Click one: ASE already handles most of TSMC's CoWoS back-end work: 65 percent in 2026 and 79 percent in 2027. Click two: we assume Xintec reaches about 19 percent by 2029, so ASE's share slips to 67 percent. Click three: but TSMC's total CoWoS volume keeps growing, so ASE's wafers still rise about 20 percent in 2028 and 6 percent in 2029.
 
 ### 中文
 
-先看台積電和精材。（點一下）台積電 CoWoS 的後段，日月光已經做了大半：2026 年 65%、2027 年 79%。（點兩下）我們假設精材到 2029 年拿到約 19%，日月光占比降到 67%。（點三下）但台積電 CoWoS 總量持續成長，所以日月光片數 2028 年仍增約 20%、2029 年增約 6%。簡單說，日月光占比下降，但片數持續成長。
+先看台積電和精材。（點一下）台積電 CoWoS 的後段，日月光已經做了大半：2026 年 65%、2027 年 79%。（點兩下）我們假設精材到 2029 年拿到約 19%，日月光占比降到 67%。（點三下）但台積電 CoWoS 總量持續成長，所以日月光片數 2028 年仍增約 20%、2029 年增約 6%。
 
 ## 4-2 Full-process customers
 
