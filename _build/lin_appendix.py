@@ -1,9 +1,10 @@
-"""Appendix A-18 to A-20: Q&A backup for sections 04-05 (林冠丞), added 12/18 (user).
+"""Appendix A-18 to A-21: Q&A backup for sections 04-05 (林冠丞), added 12/18 (user).
 
 A-18 how the 5-1 OSAT market share is built (Market share sheet).
 A-19 ASE vs. Amkor CoWoS-class capacity behind 5-3 (GF Securities, 20 Oct 2026, Figure 2).
 A-20 ASE's competitive edge and its weak spots, primary sources only. Potential new entrants from Outline.md
      appendix B are left out until they have sources.
+A-21 SoIC vs. CoWoS, the backup for 5-3 click two (12/20, user).
 Values are typed in from 3711_Model_Alltime_final.xlsx (15 Dec 2026 23:54) so the build needs no Excel.
 """
 from company_economics import NAVY, BLUE, ORANGE, text, line, svg, swatches
@@ -77,6 +78,20 @@ def a20():
                  notes=(('Edge = capacity and qualification lock-in, not proprietary technology. The long-term risk is TSMC keeping higher-value steps (SoIC), see 5-3.', True),))
 
 
+# ------------------------------------------------------------------ A-21 SoIC vs. CoWoS (12/20, user: keep 5-3 short, explain here)
+# 先進封裝技術總表.xlsx: 製程優劣比較 rows 9, 31 (TSMC 56x / 5x claim, A61); LEAP拆分與台積電 row 45 (Nomura SoIC capacity);
+# 先進封裝總表 rows 19, 24 (MI300, silicon photonics). CoWoS capacity: model Sales-buildup row 77 (Morgan Stanley).
+def a21():
+    rows = [('How chips connect', 'Side by side on a silicon interposer, linked by micro-bumps', 'Stacked directly, bump-less Cu-to-Cu hybrid bonding'),
+            ('Who does it', 'TSMC does chip-on-wafer; on-substrate is outsourced (ASE WoS)', 'All inside TSMC’s fab; OSATs cannot do hybrid bonding today'),
+            ('Performance', 'Baseline', 'TSMC claims 56× interconnect density, 5× energy efficiency'),
+            ('TSMC capacity', '130 → 260 kwpm, end-2026E → end-2028E (MS)', '~5 kwpm end-2025 → >40 kwpm end-2028 (Nomura)'),
+            ('In products', 'Hosts the SoIC stack in AI chips', 'AMD MI300 (SoIC-X on CoWoS); NVIDIA CPO switches'),
+            ('What it means for ASE', 'ASE does the on-substrate step and test', 'No direct work; the stack still goes into CoWoS')]
+    return table(('', 'CoWoS (2.5D)', 'SoIC (3D)'), rows, (20, 38, 42), text_cols=(0, 1, 2),
+                 notes=(('SoIC adds a layer on top of CoWoS, not a replacement; ASE loses work only with SoIC-only packages, after 2030 (5-3).', True),))
+
+
 def build_slides(cs):
     return [
         cs('A-18 Market share build-up', KA, 'ASE’s share gain to 36% by 2028E comes from LEAP, not from mainstream ATM',
@@ -92,4 +107,8 @@ def build_slides(cs):
            'Evidence from company filings and calls', a20(), '',
            'Sources: ASE 3Q26 earnings call transcript and results (29 Oct 2026); ASE FY2025 Form 20-F (Item 5); '
            'Amkor 3Q26 earnings release (26 Oct 2026); KYEC 4Q25 investor update; team model.', ''),
+        cs('A-21 SoIC vs. CoWoS', KA, 'SoIC stacks chips inside TSMC, yet still feeds into CoWoS',
+           'CoWoS (2.5D) vs. SoIC (3D): how they differ and what each means for ASE', a21(), '',
+           'Sources: TSMC 3DFabric technology pages (SoIC vs. CoWoS density and efficiency are TSMC’s claims); Nomura (SoIC capacity); '
+           f'{MODEL_FILE}, Sales-buildup row 77 (Morgan Stanley CoWoS capacity); AMD and NVIDIA product disclosures; team file 先進封裝技術總表.xlsx.', ''),
     ]
