@@ -817,7 +817,7 @@ def build_sections(chart_slide, divider):
         cs('3-5 Non-TSMC Demand Creates a Full-Process Opportunity', K03, 'Non-TSMC Demand Creates a Full-Process Opportunity',
            'Total CoWoS demand by TSMC & other (k wafers)', non_tsmc(),
            swatches([('TSMC CoWoS', 'var(--muted)'), ('Non-TSMC CoWoS', TEAL)]),
-           'Source: team model. Total CoWoS: Morgan Stanley (2026E), Goldman Sachs (2027E–28E); TSMC: Fubon (2026E), Morgan Stanley (2027E–28E). Non-TSMC is the difference, a market proxy.', notes('3-5')),
+           'Sources: Morgan Stanley, Goldman Sachs, Fubon, and team model.', notes('3-5')),
         cs("3-6 Two Growth Engines Drive ASE's LEAP Revenue Expansion", K03, "Two Growth Engines Drive ASE's LEAP Revenue Expansion",
            'TSMC-outsourced WoS + Full Process Revenue', growth_engines(),
            swatches([('TSMC-outsourced WoS', BLUE), ('Full Process', TEAL)]) +
