@@ -688,17 +688,16 @@ def a8():
 
 
 def a9():
-    rows = [('TSMC Total CoWoS shipments', '1,394', '2,567', '3,306', 'FY26 MS (row 82); FY27–28 GS (row 81)'),
-            ('TSMC-produced CoWoS', '1,155.6', '2,090', '2,580', 'FY26 Fubon; FY27 MS; FY28 200×6 + (200+260)/2×6'),
-            ('Non-TSMC CoWoS', '238.4', '477', '726', 'Global shipments − TSMC-produced'),
-            ('TSMC in-house WoS', '405.6', '420', '420', 'FY26 Fubon 1,155.6 − 750; FY27–28 flat vs FY25'),
-            ('Xintec WoS outsourcing', '—', '15', '179.0', 'Σ quarterly capacity × 3 × ramp ratio'),
-            ('ASE WoS shipments', '750', '1,655', '1,981.0', 'FY26 Fubon; FY27–28 TSMC − in-house − Xintec'),
-            ('ASP (US$/wafer)', '3,500', '3,675', '3,675', 'FY27 +5%; FY28 flat'),
-            ('WoS revenue (NT$mn)', '82,736', '194,385', '232,675', 'Σ quarterly Q × ASP × FX / 1,000')]
-    return table(('Step / assumption', '2026E', '2027E', '2028E', 'Calculation logic'), rows, (27, 11, 11, 11, 40), (5, 7),
-                 (('FY28 Xintec: 11×3×50% + 14.3×3×50% + 21.45×3×70% + 40×3×80% = 178.995k', True),
-                  ('Quarterly ASE volume = annual ASE WoS shipments × quarterly CoWoS weight (row 81).', False)))
+    rows = [
+        ('TSMC CoWoS output', '1,155.6', '2,090', '2,580'),
+        ('− TSMC in-house WoS', '405.6', '420', '420'),
+        ('− Xintec WoS', '—', '15', '179.0'),
+        ('= ASE WoS shipments', '750', '1,655', '1,981.0'),
+    ]
+    fubon_note = ('Fubon estimates ASE’s 2026E WoS shipments at 750k wafers. '
+                  'The 405.6k in-house volume is implied by subtracting 750k from TSMC CoWoS output.')
+    return table(('Volume bridge', '2026E', '2027E', '2028E'), rows, (46, 18, 18, 18),
+                 total_rows=(3,), notes=((fubon_note, False),), cls='nt-wos')
 
 
 def a10():
@@ -778,6 +777,10 @@ svg:not(.c3d-on) .cow-bracket{transform:translate(295px,-64px) scaleY(1.8)}
 .nt-table tr.b td{font-weight:800}
 .nt-note{font-size:18px;color:var(--text-2);margin:12px 0 0;line-height:1.45}
 .nt-note.strong{font-size:21px;font-weight:800;color:var(--c1)}
+.nt-table.nt-wos{font-size:27px;margin-top:28px}
+.nt-wos :is(th,td){padding:21px 20px}
+.nt-wos :is(th,td):last-child{text-align:right;font-variant-numeric:tabular-nums}
+.nt-wos+.nt-note{margin-top:20px}
 .fig:has(> svg.ce-center){justify-content:center}
 /* 12/09 polish: the chart sits in the middle of the space left under the caption row, not stuck to the top */
 .ce-slide .fig > svg.ce-svg{margin-top:auto;margin-bottom:auto}
@@ -844,10 +847,9 @@ def build_sections(chart_slide, divider):
         cs('A-8 LEAP revenue build-up', KA, 'LEAP revenue build-up', 'LEAP revenue reaches US$14.33bn in FY28E.  |  Revenue: US$mn', a8(), '',
            f'Source: {MODEL_FILE} | Sales-buildup rows 8–14, 52–55, 66–67, 98–103. Annual NT$ revenue / FX (31.76 / 31.96 / 31.96). '
            'FY26 Q1–Q3 use fixed 31.3 in revenue formulas; rounding may affect sums.', ''),
-        cs('A-9 WoS outsourcing: volume and revenue derivation', KA, 'WoS outsourcing: volume and revenue derivation',
-           'From global CoWoS supply to ASE outsourced WoS volume  |  Shipments: k wafers', a9(), '',
-           'Source: Sales-buildup rows 66, 77–87, 98, 103, 162. FY27–28 assumes 100% residual allocated to ASE. '
-           '', ''),
+        cs('A-9 How We Estimate ASE’s WoS Shipments', KA, 'How We Estimate ASE’s WoS Shipments',
+           '2026E–2028E | Volume in thousands of wafers', a9(), '',
+           'Source: Sales-buildup rows 66 and 77–87. The 2027E–2028E model allocates all remaining WoS volume to ASE.', ''),
         cs('A-10 Full Process: customer-level revenue mix', KA, 'Full Process: customer-level revenue mix',
            'Customer build-up for FY26–27; FY28 customer mix is an illustrative allocation.  |  NT$mn', a10(), '',
            'Source: Sales-buildup rows 11, 67, 93, 95, 99, 145–158, 167. Q = k wafers; revenue = NT$mn. *FY28 customer rows are not populated in Excel; '

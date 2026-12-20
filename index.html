@@ -278,6 +278,10 @@ svg:not(.c3d-on) .cow-bracket{transform:translate(295px,-64px) scaleY(1.8)}
 .nt-table tr.b td{font-weight:800}
 .nt-note{font-size:18px;color:var(--text-2);margin:12px 0 0;line-height:1.45}
 .nt-note.strong{font-size:21px;font-weight:800;color:var(--c1)}
+.nt-table.nt-wos{font-size:27px;margin-top:28px}
+.nt-wos :is(th,td){padding:21px 20px}
+.nt-wos :is(th,td):last-child{text-align:right;font-variant-numeric:tabular-nums}
+.nt-wos+.nt-note{margin-top:20px}
 .fig:has(> svg.ce-center){justify-content:center}
 /* 12/09 polish: the chart sits in the middle of the space left under the caption row, not stuck to the top */
 .ce-slide .fig > svg.ce-svg{margin-top:auto;margin-bottom:auto}
@@ -1355,14 +1359,14 @@ svg:not(.c3d-on) .cow-bracket{transform:translate(295px,-64px) scaleY(1.8)}
   <div class="notes"></div>
 </section>
 
-<section class="slide s-chart s-full ce-slide" data-title="A-9 WoS outsourcing: volume and revenue derivation">
+<section class="slide s-chart s-full ce-slide" data-title="A-9 How We Estimate ASE’s WoS Shipments">
   <div class="top"><nav class="secnav"><a href="#/2" tabindex="-1">Conclusion</a><a href="#/3" tabindex="-1">Company overview</a><a href="#/9" tabindex="-1">LEAP growth</a><a href="#/16" tabindex="-1">LEAP sustainability</a><a href="#/19" tabindex="-1">Competitors</a><a href="#/23" tabindex="-1">Governance</a><a href="#/26" tabindex="-1">Valuation</a><a href="#/31" tabindex="-1">Risk</a><a href="#/34" tabindex="-1" class=on>Appendix</a></nav><span class="ticker">ASE Technology (3711 TT)</span></div>
-  <h2 class="h2 action" data-step="0" data-fx="rise">WoS outsourcing: volume and revenue derivation</h2>
+  <h2 class="h2 action" data-step="0" data-fx="rise">How We Estimate ASE’s WoS Shipments</h2>
   <figure class="fig">
-    <div class="figrow"><figcaption class="figcap">From global CoWoS supply to ASE outsourced WoS volume  |  Shipments: k wafers</figcaption></div>
-    <table class="nt-table "><colgroup><col style="width:27%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:40%"></colgroup><thead><tr><th class="">Step / assumption</th><th class="num">2026E</th><th class="num">2027E</th><th class="num">2028E</th><th class="">Calculation logic</th></tr></thead><tbody><tr class=""><td class="">TSMC Total CoWoS shipments</td><td class="num">1,394</td><td class="num">2,567</td><td class="num">3,306</td><td class="">FY26 MS (row 82); FY27–28 GS (row 81)</td></tr><tr class=""><td class="">TSMC-produced CoWoS</td><td class="num">1,155.6</td><td class="num">2,090</td><td class="num">2,580</td><td class="">FY26 Fubon; FY27 MS; FY28 200×6 + (200+260)/2×6</td></tr><tr class=""><td class="">Non-TSMC CoWoS</td><td class="num">238.4</td><td class="num">477</td><td class="num">726</td><td class="">Global shipments − TSMC-produced</td></tr><tr class=""><td class="">TSMC in-house WoS</td><td class="num">405.6</td><td class="num">420</td><td class="num">420</td><td class="">FY26 Fubon 1,155.6 − 750; FY27–28 flat vs FY25</td></tr><tr class=""><td class="">Xintec WoS outsourcing</td><td class="num">—</td><td class="num">15</td><td class="num">179.0</td><td class="">Σ quarterly capacity × 3 × ramp ratio</td></tr><tr class="tot"><td class="">ASE WoS shipments</td><td class="num">750</td><td class="num">1,655</td><td class="num">1,981.0</td><td class="">FY26 Fubon; FY27–28 TSMC − in-house − Xintec</td></tr><tr class=""><td class="">ASP (US$/wafer)</td><td class="num">3,500</td><td class="num">3,675</td><td class="num">3,675</td><td class="">FY27 +5%; FY28 flat</td></tr><tr class="tot"><td class="">WoS revenue (NT$mn)</td><td class="num">82,736</td><td class="num">194,385</td><td class="num">232,675</td><td class="">Σ quarterly Q × ASP × FX / 1,000</td></tr></tbody></table><p class="nt-note strong">FY28 Xintec: 11×3×50% + 14.3×3×50% + 21.45×3×70% + 40×3×80% = 178.995k</p><p class="nt-note">Quarterly ASE volume = annual ASE WoS shipments × quarterly CoWoS weight (row 81).</p>
+    <div class="figrow"><figcaption class="figcap">2026E–2028E | Volume in thousands of wafers</figcaption></div>
+    <table class="nt-table nt-wos"><colgroup><col style="width:46%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th class="">Volume bridge</th><th class="num">2026E</th><th class="num">2027E</th><th class="">2028E</th></tr></thead><tbody><tr class=""><td class="">TSMC CoWoS output</td><td class="num">1,155.6</td><td class="num">2,090</td><td class="">2,580</td></tr><tr class=""><td class="">− TSMC in-house WoS</td><td class="num">405.6</td><td class="num">420</td><td class="">420</td></tr><tr class=""><td class="">− Xintec WoS</td><td class="num">—</td><td class="num">15</td><td class="">179.0</td></tr><tr class="tot"><td class="">= ASE WoS shipments</td><td class="num">750</td><td class="num">1,655</td><td class="">1,981.0</td></tr></tbody></table><p class="nt-note">Fubon estimates ASE’s 2026E WoS shipments at 750k wafers. The 405.6k in-house volume is implied by subtracting 750k from TSMC CoWoS output.</p>
   </figure>
-  <p class="src">Source: Sales-buildup rows 66, 77–87, 98, 103, 162. FY27–28 assumes 100% residual allocated to ASE. </p>
+  <p class="src">Source: Sales-buildup rows 66 and 77–87. The 2027E–2028E model allocates all remaining WoS volume to ASE.</p>
   <div class="notes"></div>
 </section>
 
