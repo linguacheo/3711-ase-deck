@@ -238,12 +238,9 @@ def leap_mix():
     left += text(255, 540, '3Q26 model estimate', 20, 'var(--text-3)', 400, 'middle')
     body = head + left + line(545, 10, 545, 540, 'var(--grid)', 1.5)
     yrs = ['2024', '2025', '2026E', '2027E', '2028E']
-    x0, x1, yt, yb = 680, 1430, 50, 470
+    x0, x1, yt, yb = 680, 1515, 50, 470
     sy = lambda p: yb - (yb - yt) * p
-    gy = lambda p: yb - (yb - yt) * p / .4
     body += y_grid(x0, x1, sy, (0, .25, .5, .75, 1), lambda v: f'{v * 100:.0f}%')
-    for v in (0, .1, .2, .3, .4):
-        body += text(x1 + 16, gy(v) + 8, f'{v * 100:.0f}%', 21, ORANGE)
     xs = [x0 + (x1 - x0) * (k + .5) / 5 for k in range(5)]
     bars = labs = ''
     for x, yr, s in zip(xs, yrs, MIX23):
@@ -252,13 +249,7 @@ def leap_mix():
         labs += text(x, sy(s + (1 - s) * .38) + 8, f'{(1 - s) * 100:.1f}%', 21, NAVY, 600, 'middle')
         body += text(x, yb + 38, yr, 22, INK2, 400, 'middle')
     body += bars_g(bars, 1) + labels_g(labs, 1)   # left details are visible on entry; one click reveals the chart
-    path = 'M' + ' L'.join(f'{x:.1f},{gy(v):.1f}' for x, v in zip(xs, GM23))
-    ln = f'<path d="{path}" style="fill:none;stroke:{ORANGE};stroke-width:4"/>'
-    for x, v in zip(xs, GM23):
-        ln += f'<circle cx="{x:.1f}" cy="{gy(v):.1f}" r="6" style="fill:{ORANGE}"/>'
-        ln += rect(x - 44, gy(v) - 46, 88, 32, '#fff', 4) + text(x, gy(v) - 22, f'{v * 100:.1f}%', 21, ORANGE, 700, 'middle')
-    body += draw_g(ln, 1)
-    return svg(body, 'ATM portfolio and ATM revenue mix with ATM gross margin, 2024 to 2028E')
+    return svg(body, 'ATM portfolio and revenue mix by LEAP and Non-LEAP, 2024 to 2028E')
 
 
 # ------------------------------------------------------------------ 2-4 business model
@@ -801,9 +792,9 @@ def build_sections(chart_slide, divider):
         cs('2-2 Group Structure and Profit Drivers', K02, 'Group Structure and Profit Drivers', '', group_structure(),
            swatches([('ATM', BLUE), ('EMS', NAVY), ('Others', 'var(--muted)')]),
            f'Source: {MODEL_FILE}, Sales-buildup CQ:CU, BR120/123; ASEH 3Q26 earnings release. 2026–28E model estimates.', notes('2-2')),
-        cs('2-3 Breakdown of ATM & LEAP Mix Shift', K02, 'Breakdown of ATM & LEAP Mix Shift', 'ATM Revenue Mix & Gross Margin', leap_mix(),
-           swatches([('Non-LEAP', 'var(--muted)'), ('LEAP', TEAL), ('ATM GM', ORANGE)]),
-           f'Sources: {MODEL_FILE}, Sales-buildup CQ:CU rows 7–8, 111; ASE 3Q26 earnings call; broker research.', notes('2-3')),
+        cs('2-3 Breakdown of ATM & LEAP Mix Shift', K02, 'Breakdown of ATM & LEAP Mix Shift', 'ATM Revenue Mix', leap_mix(),
+           swatches([('Non-LEAP', 'var(--muted)'), ('LEAP', TEAL)]),
+           f'Sources: {MODEL_FILE}, Sales-buildup CQ:CU rows 7–8; ASE 3Q26 earnings call; broker research.', notes('2-3')),
         cs('2-4 Business Model & Value Creation', K02, 'Business Model & Value Creation', '', business_model(), '',
            'Source: ASE Technology Holding FY2025 Form 20-F (Item 4).', notes('2-4')),
         cs('2-5 What Determines Service Revenue?', K02, 'What Determines Service Revenue?', '', revenue_drivers(), '',

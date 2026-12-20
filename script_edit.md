@@ -203,7 +203,7 @@ LEAP stands for Leading-Edge Advanced Packaging and Testing, including WoS, Full
 
 Non-LEAP includes mainstream packaging and testing, such as FC, FCBGA, Wire Bonding, and QFN.
 
-As shown on the right, a rising share of higher-margin LEAP should further improve ATM margins.
+The chart shows LEAP rising from 6.0% of ATM revenue in 2024 to a projected 43.5% in 2028.
 
 ### 中文
 
