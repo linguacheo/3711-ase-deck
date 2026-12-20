@@ -15,14 +15,14 @@
 |---|---|---:|---:|---:|---|
 | 00 Cover | 黃振維 | 1 | 13 | 0.1 分 | 已有講稿 |
 | 01 Conclusion | 黃振維 | 1 | 72 | 0.5 分 | 已有講稿 |
-| 02 Company overview | 黃振維 | 6 | 238 | 1.7 分 | 已有講稿 |
+| 02 Company overview | 黃振維 | 6 | 240 | 1.7 分 | 已有講稿 |
 | 03 Investment thesis 1 · LEAP growth | 黃振維 | 7 | 346 | 2.5 分 | 已有講稿 |
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 165 | 1.2 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 324 | 2.3 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
 | 07 Valuation | 黃杉彬 | 5 | 246 | 1.8 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 113 | 0.8 分 | 已有講稿 |
-| **已收段落合計** | | **32** | **1647** | **11.8 分** | |
+| **已收段落合計** | | **32** | **1649** | **11.8 分** | |
 
 ## 數字對照
 
@@ -125,13 +125,13 @@ Moving on to its business structure, ASE has two main segments: ATM, or Assembly
 
 **English**
 
-Looking more closely at ATM, it can be divided into LEAP and Non-LEAP. LEAP stands for Leading-Edge Advanced Packaging and Testing, including WoS, Full Process, and related testing. Non-LEAP includes mainstream packaging and testing, such as FC, FCBGA, Wire Bonding, and QFN. As shown on the right, a rising share of higher-margin LEAP should further improve ATM margins.
+Looking more closely at ATM, it can be divided into LEAP and Non-LEAP. LEAP stands for Leading-Edge Advanced Packaging and Testing, including WoS, Full Process, and related testing. Non-LEAP includes mainstream packaging and testing, such as FC, FCBGA, Wire Bonding, and QFN. The chart shows LEAP rising from 6.0% of ATM revenue in 2024 to a projected 43.5% in 2028.
 
 **中文**
 
 （中文待補）
 
-<sub>58 字，約 25 秒</sub>
+<sub>60 字，約 26 秒</sub>
 
 **第 7 頁 · 2-4 Business Model & Value Creation**
 
