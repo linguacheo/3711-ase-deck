@@ -623,7 +623,7 @@ def build_sections(chart_slide, divider):
                      f"Valuation. EV to invested capital against ROIC gives a 12-month target of {TP['evic']:.0f}, {up:.0f} percent upside; the DCF cross-check gives {TP['dcf']:.0f}."))
     V.append(chart_slide("7-1 EV/IC vs ROIC", VAL, "EV/IC follows ROIC, so we value ASE on return on capital",
                          "Forward multiple (left) vs. forward return (right), weekly, 2019 – 2028E", ev_svg, ev_leg,
-                         f"Source: team model (Input_Data Q, R, W, Y, BM, BO; Valuation C31, C96–C97); TWSE weekly closes to 4 Dec 2026; today = NT${PRICE:.0f} on {PRICE_DATE}. Forecast: model ROIC / ROE (2028 has no 2029E, so it stays at 2028E); multiple = {EVIC['ratio']:.1f}× ROIC, {PB_RATIO_MDN:.1f}× ROE. IC = equity + debt − cash; ROIC = EBIAT incl. inv. income ÷ avg IC..",
+                         f"Source: team model (Input_Data Q, R, W, Y, BM, BO; Valuation C31, C96–C97); TWSE weekly closes to 4 Dec 2026; today = NT${PRICE:.0f} on {PRICE_DATE}. Forecast: model ROIC / ROE (2028 has no 2029E, so it stays at 2028E); multiple = {EVIC['ratio']:.1f}× ROIC, {PB_RATIO_MDN:.1f}× ROE. IC = equity + debt − cash; ROIC = EBIAT incl. inv. income ÷ avg IC.",
                          "ASE is capital-heavy, so we value it on return on capital. "
                          "Click one: this is forward EV to invested capital. "
                          "Click two: and this is forward ROIC, with our forecast to 2028; the two lines move together. "
