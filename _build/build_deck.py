@@ -455,7 +455,7 @@ def build():
     S.append(conclusion.build_slide())
     # 12/09 (user): 1-2 Market consensus moved to the end, next to 09 (now 9-2, consensus_slide below)
     _, _, dur = company_economics.build_sections(chart_slide, divider, COWOS_ASE)
-    company_html, economics_html, appendix_native, cash_appendix = thesis_native.build_sections(chart_slide, divider)
+    company_html, economics_html, appendix_native = thesis_native.build_sections(chart_slide, divider)
     S.extend([company_html, economics_html])
     S.append(divider("04", K2, thesis2_title,
                      "",   # 12/08: no lede on thesis dividers, the title carries it
@@ -508,16 +508,31 @@ def build():
         h = re.sub(r'data-step="\d+"', 'data-step="0"', h)
         # no clicks any more, so drop the "Click one: / Click two: ..." cues from the notes (user OK, 12/09)
         return re.sub(r'Click (?:one|two|three|four|five|six): (\w)', lambda m: m.group(1).upper(), h)
-    # A-1 oS growth, A-2 Mix and margins and A-3 Full-process sensitivity removed 12/15 (user); A-1 to A-3 are now the three statements
-    S += [flat(x) for x in fin_statements_appendix.build_slides(chart_slide)]   # A-1 to A-3: Output Fin. (C) (12/15, user)
-    S += [flat(x) for x in gov_val.appendix_slides(chart_slide)]   # A-4 to A-7 (gov_val_appendix.py, 12/08)
-    S += appendix_native   # A-8 to A-11: ASE_Appendix.pptx content, rebuilt natively (thesis_native.py)
-    S.append(annual_revenue_appendix.build_slide(chart_slide))   # A-13 revenue, then A-14 drivers
-    S.append(non_leap_appendix.build_slide(chart_slide))   # A-14, shown in full on entry
-    S.append(flat(consensus_slide()))   # A-15 market consensus (was 9-2 after 09; moved to the appendix 12/15, user)
-    S.append(cash_appendix)
     ce = lambda *a: flat(chart_slide(*a).replace('class="slide s-chart s-full"', 'class="slide s-chart s-full ce-slide"', 1))
-    S += lin_appendix.build_slides(ce)   # A-18 to A-20: Q&A backup for 04-05 (12/18, user)
+    appendix_slides = [
+        *(flat(slide) for slide in fin_statements_appendix.build_slides(chart_slide)),
+        *(flat(slide) for slide in gov_val.appendix_slides(chart_slide)),
+        *appendix_native,
+        annual_revenue_appendix.build_slide(chart_slide),
+        non_leap_appendix.build_slide(chart_slide),
+        flat(consensus_slide()),
+        *lin_appendix.build_slides(ce),
+    ]
+    appendix_order = (
+        'A-1', 'A-2', 'A-3', 'A-16', 'A-17',      # Financial statements, expansion and margins
+        'A-9', 'A-10', 'A-8',                    # WoS and Full Process volumes, then LEAP revenue
+        'A-21', 'A-11', 'A-12', 'A-14', 'A-13',  # Technology, business drivers and revenue mix
+        'A-18', 'A-19', 'A-20',                  # Competition
+        'A-4', 'A-7', 'A-15',                    # Valuation
+        'A-6', 'A-5', 'A-5b',                    # Risk
+    )
+    appendix_by_id = {
+        re.search(r'data-title="(A-\d+[a-z]?) ', slide).group(1): slide
+        for slide in appendix_slides
+    }
+    assert len(appendix_slides) == len(appendix_by_id) == len(appendix_order)
+    assert set(appendix_by_id) == set(appendix_order)
+    S.extend(appendix_by_id[slide_id] for slide_id in appendix_order)
     return play_first_on_entry('\n'.join(S))
 
 
