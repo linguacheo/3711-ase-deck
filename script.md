@@ -210,9 +210,9 @@ CoWoS comes in three main types: S, R, and L, which mainly differ in their inter
 
 <sub>29 字，約 12 秒</sub>
 
-**第 12 頁 · 3-3 Two Business Models of Advanced Packaging**
+**第 12 頁 · 3-3 Two Main Drivers of LEAP**
 
-> 標題：Two main Business Models of LEAP  
+> 標題：Two Main Drivers of LEAP  
 > 中文：（待補）
 
 **English**
