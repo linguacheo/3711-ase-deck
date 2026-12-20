@@ -782,7 +782,7 @@ svg:not(.c3d-on) .cow-bracket{transform:translate(295px,-64px) scaleY(1.8)}
 
 
 def build_sections(chart_slide, divider):
-    """Return (company, economics, appendix) HTML. Titles, captions, labels and sources follow the PPTX pages (12/09)."""
+    """Return company and economics HTML plus the native appendix slides."""
     def cs(*args):
         slide = chart_slide(*args).replace('class="slide s-chart s-full"', 'class="slide s-chart s-full ce-slide"', 1)
         # Selected pages show everything immediately, including the title.
@@ -848,4 +848,4 @@ def build_sections(chart_slide, divider):
         cs('A-11 What does ASE mean by LEAP? (1/2)', KA, 'What does ASE mean by LEAP? (1/2)', '', a11(1), '', '', ''),
         cs('A-12 What does ASE mean by LEAP? (2/2)', KA, 'What does ASE mean by LEAP? (2/2)', '', a11(2), '', '', '')]
     clean = lambda ss: '\n'.join(r.rstrip() for r in '\n'.join(ss).splitlines())
-    return clean(company), clean(economics), appendix, cash_appendix + '\n' + margin_appendix
+    return clean(company), clean(economics), [*appendix, cash_appendix, margin_appendix]
