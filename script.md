@@ -20,9 +20,9 @@
 | 04 Investment thesis 2 · LEAP sustainability | 林冠丞 | 3 | 165 | 1.2 分 | 已有講稿 |
 | 05 Investment thesis 3 · Competitors | 林冠丞 | 4 | 324 | 2.3 分 | 已有講稿 |
 | 06 Governance | 黃杉彬 | 3 | 130 | 0.9 分 | 已有講稿 |
-| 07 Valuation | 黃杉彬 | 5 | 246 | 1.8 分 | 已有講稿 |
+| 07 Valuation | 黃杉彬 | 5 | 244 | 1.7 分 | 已有講稿 |
 | 08 Risk | 黃杉彬 | 2 | 113 | 0.8 分 | 已有講稿 |
-| **已收段落合計** | | **32** | **1649** | **11.8 分** | |
+| **已收段落合計** | | **32** | **1647** | **11.8 分** | |
 
 ## 數字對照
 
@@ -446,18 +446,18 @@ Valuation. EV to invested capital against ROIC gives a 12-month target of 657, 3
 
 **第 27 頁 · 7-1 EV/IC vs ROIC**
 
-> 標題：EV/IC tracks ROIC more closely than P/B tracks ROE  
-> 中文：EV/IC 跟 ROIC 的連動，比 P/B 跟 ROE 更緊密
+> 標題：EV/IC follows ROIC, so we value ASE on return on capital  
+> 中文：EV/IC 跟著 ROIC 走，所以用資本報酬來估值
 
 **English**
 
-ASE is capital-heavy, so we value it on return on capital. **[Click 1]** This is forward EV to invested capital. **[Click 2]** And this is forward ROIC, with our forecast to 2028; the two lines move together. **[Click 3]** Their correlation is 0.55. So the multiple follows return: at our 2028 ROIC of 18 percent, the target EV to invested capital is 2.85 times. **[Click 4]** Price to book and ROE move together less, 0.52, because ROE uses net income, which also picks up non-operating items such as FX and asset-disposal gains. So EV/IC is our primary method.
+ASE is capital-heavy, so we value it on return on capital. **[Click 1]** This is forward EV to invested capital. **[Click 2]** And this is forward ROIC, with our forecast to 2028; the two lines move together. **[Click 3]** So the multiple follows return: at our 2028 ROIC of 18 percent, the target EV to invested capital is 2.85 times. **[Click 4]** Below is price to book against ROE. We prefer EV/IC because ROE uses net income, which also picks up non-operating items such as FX and asset-disposal gains. So EV/IC is our primary method.
 
 **中文**
 
-日月光是資本密集的公司，所以用資本報酬來估值。 **[點 1]** 這是預估 EV/IC。 **[點 2]** 這是預估 ROIC，延伸到我們 2028 年的預測；兩條線一起走。 **[點 3]** 兩者的相關係數是 0.55。所以倍數跟著報酬走：2028 年 ROIC 18%，目標 EV/IC 是 2.85 倍。 **[點 4]** P/B 和 ROE 的連動比較弱，相關係數 0.52，因為 ROE 用的是淨利，會受到匯兌、處分利益這些業外收入干擾。所以 EV/IC 是我們的主要方法。
+日月光是資本密集的公司，所以用資本報酬來估值。 **[點 1]** 這是預估 EV/IC。 **[點 2]** 這是預估 ROIC，延伸到我們 2028 年的預測；兩條線一起走。 **[點 3]** 所以倍數跟著報酬走：2028 年 ROIC 18%，目標 EV/IC 是 2.85 倍。 **[點 4]** 下面是 P/B 對 ROE。我們選 EV/IC，因為 ROE 用的是淨利，會受到匯兌、處分利益這些業外收入干擾。所以 EV/IC 是我們的主要方法。
 
-<sub>99 字，約 42 秒</sub>
+<sub>97 字，約 42 秒</sub>
 
 **第 28 頁 · 7-2 EV/IC target**
 

@@ -248,14 +248,14 @@ def valuation_history_chart():
         g.append(f'<path class="ts-main fc" data-step="{c}" data-fx="fade" data-delay=".1" d="{f_m}"><title>{name_m} at the median {mdn_ratio:.1f}× {name_r}</title></path>')
         g.append(f'<g data-step="{c}" data-fx="fade" data-delay=".3"><circle class="dot-now c1" cx="{xt:.1f}" cy="{sl(m_t):.1f}" r="8"/>'
                  f'<text class="end-lab c1" x="{xt:.1f}" y="{sl(m_t) + 34:.1f}" text-anchor="middle">{m_t:.2f}×</text></g>')
-        # card (right column), 12/15: how closely the two lines move (correlation), not a comparison with the median
+        # card (right column). 12/20 (user): no correlation on the slide; show today's multiple and where the median takes it in 2028E
         cx_, cw, cy, ch = x1 + 96, W - x1 - 104, top, bot - top
         g.append(f'<g data-step="{c}" data-fx="pop" data-delay=".6"><rect class="callout-bg" x="{cx_}" y="{cy}" width="{cw}" height="{ch}" rx="12"/>'
                  f'<text class="cd-k" x="{cx_ + 22}" y="{cy + 36}">{name_m} vs. {name_r}</text>'
-                 f'<text class="cd-big" x="{cx_ + 22}" y="{cy + 96}">r = {r_val:.2f}</text>'
-                 f'<text class="cd-m" x="{cx_ + 22}" y="{cy + 134}">weekly correlation, 411 wks</text>'
-                 f'<text class="cd-s" x="{cx_ + 22}" y="{cy + 170}">today at NT${PRICE:.0f}:</text>'
-                 f'<text class="cd-s b" x="{cx_ + 22}" y="{cy + 198}">{m_now:.2f}× {name_m}</text></g>')
+                 f'<text class="cd-big" x="{cx_ + 22}" y="{cy + 96}">{m_now:.2f}×</text>'
+                 f'<text class="cd-m" x="{cx_ + 22}" y="{cy + 134}">{name_m} today at NT${PRICE:.0f}</text>'
+                 f'<text class="cd-s" x="{cx_ + 22}" y="{cy + 170}">2028E at the median:</text>'
+                 f'<text class="cd-s b" x="{cx_ + 22}" y="{cy + 198}">{m_t:.2f}× {name_m}</text></g>')
         return g, q_now, m_t
 
     top_g, q_ev, _ = panel(48, 262, 4.0, (0, 1, 2, 3, 4), 0.20, lambda v: f"{v * 100:.0f}%", "ev_ic", "roic", "ev_ic_over_roic",
@@ -621,14 +621,14 @@ def build_sections(chart_slide, divider):
                      f"EV/IC on ROIC is the primary method (NT${TP['evic']:.0f}); the DCF cross-check gives NT${TP['dcf']:.0f}.",
                      '',
                      f"Valuation. EV to invested capital against ROIC gives a 12-month target of {TP['evic']:.0f}, {up:.0f} percent upside; the DCF cross-check gives {TP['dcf']:.0f}."))
-    V.append(chart_slide("7-1 EV/IC vs ROIC", VAL, "EV/IC tracks ROIC more closely than P/B tracks ROE",
+    V.append(chart_slide("7-1 EV/IC vs ROIC", VAL, "EV/IC follows ROIC, so we value ASE on return on capital",
                          "Forward multiple (left) vs. forward return (right), weekly, 2019 – 2028E", ev_svg, ev_leg,
-                         f"Source: team model (Input_Data Q, R, W, Y, BM, BO; Valuation C31, C96–C97; Regression E9, E16); TWSE weekly closes to 4 Dec 2026; today = NT${PRICE:.0f} on {PRICE_DATE}. Forecast: model ROIC / ROE (2028 has no 2029E, so it stays at 2028E); multiple = {EVIC['ratio']:.1f}× ROIC, {PB_RATIO_MDN:.1f}× ROE. IC = equity + debt − cash; ROIC = EBIAT incl. inv. income ÷ avg IC. r = weekly correlation, 411 weeks.",
+                         f"Source: team model (Input_Data Q, R, W, Y, BM, BO; Valuation C31, C96–C97); TWSE weekly closes to 4 Dec 2026; today = NT${PRICE:.0f} on {PRICE_DATE}. Forecast: model ROIC / ROE (2028 has no 2029E, so it stays at 2028E); multiple = {EVIC['ratio']:.1f}× ROIC, {PB_RATIO_MDN:.1f}× ROE. IC = equity + debt − cash; ROIC = EBIAT incl. inv. income ÷ avg IC..",
                          "ASE is capital-heavy, so we value it on return on capital. "
                          "Click one: this is forward EV to invested capital. "
                          "Click two: and this is forward ROIC, with our forecast to 2028; the two lines move together. "
-                         f"Click three: their correlation is {R_EVIC:.2f}. So the multiple follows return: at our 2028 ROIC of 18 percent, the target EV to invested capital is {EVIC['evic']:.2f} times. "
-                         f"Click four: price to book and ROE move together less, {R_PB:.2f}, because ROE uses net income, which also picks up non-operating items such as FX and asset-disposal gains. So EV/IC is our primary method."))
+                         f"Click three: so the multiple follows return: at our 2028 ROIC of 18 percent, the target EV to invested capital is {EVIC['evic']:.2f} times. "
+                         "Click four: below is price to book against ROE. We prefer EV/IC because ROE uses net income, which also picks up non-operating items such as FX and asset-disposal gains. So EV/IC is our primary method."))
     V.append(chart_slide("7-2 EV/IC target", VAL, f"2028E ROIC of {EVIC['roic'] * 100:.0f}% × the {EVIC['ratio']:.1f}× median gives a target EV/IC of {EVIC['evic']:.2f}× and NT${EVIC['tp']:.0f}",
                          "EV/IC vs. ROIC target price, 12 months out (end-2027, on 2028E)", tb_svg, tb_leg,
                          f"Source: team model (Valuation rows 78–97, column J = 2028E, the NTM year at the target date; Model (C) rows 50, 138, 142, 265). Price NT${PRICE:.0f} on {PRICE_DATE}.",
