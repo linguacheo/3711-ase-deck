@@ -273,7 +273,7 @@ ASE also offers comparable packaging solutions, including 2.5D IC, FOCoS, and FO
 
 ### 中文
 
-## 3-3 Two Business Models of Advanced Packaging
+## 3-3 Two Main Drivers of LEAP
 
 ### 中文標題
 
