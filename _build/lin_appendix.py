@@ -1,10 +1,11 @@
-"""Appendix A-18 to A-21: Q&A backup for sections 04-05 (林冠丞), added 12/18 (user).
+"""Appendix A-18 to A-22: Q&A backup for sections 04-05 (林冠丞), added 12/18 (user).
 
 A-18 how the 5-1 OSAT market share is built (Market share sheet).
 A-19 ASE vs. Amkor CoWoS-class capacity behind 5-3 (GF Securities, 20 Oct 2026, Figure 2).
 A-20 ASE's competitive edge and its weak spots, primary sources only. Potential new entrants from Outline.md
      appendix B are left out until they have sources.
 A-21 SoIC vs. CoWoS, the backup for 5-3 click two (12/20, user).
+A-22 peers: revenue mix, customers shared with ASE and what each still lacks, the backup for 5-2 (12/21, user).
 Values are typed in from 3711_Model_Alltime_final.xlsx (15 Dec 2026 23:54) so the build needs no Excel.
 """
 from company_economics import NAVY, BLUE, ORANGE, text, line, svg, swatches
@@ -92,6 +93,21 @@ def a21():
                  notes=(('SoIC adds a layer on top of CoWoS, not a replacement; ASE loses work only with SoIC-only packages, after 2030 (5-3).', True),))
 
 
+# ------------------------------------------------------------------ A-22 peers: revenue mix, shared customers, what is missing (12/21, user)
+# 先進封裝技術總表.xlsx: 市占與客戶（官方來源）rows 32-41, 61-62; Amkor營收組成; 日月光營收組成 row 57. JCET mix: 2025 annual report p.9.
+# Shared customers = named in the customer's or the peer's own documents only; broker-only links (AMD at Amkor / PTI) are left out.
+def a22():
+    rows = [('ASE (ATM)', 'Comm. 38%, computing 34%, auto/consumer/other 28% (3Q26)', '–', '–', '–'),
+            ('Amkor', 'Comm. 37%, computing 26%, auto/industrial 22%, consumer 15% (3Q26)', 'Apple, Qualcomm, NVIDIA, TSMC', 'Scale: 25 vs. 45 kwpm at end-2027', 'Already the main rival'),
+            ('JCET', 'Comm. 36%, consumer 24%, computing 21%, auto 10%, industrial/medical 9% (2025)', 'Apple, Qualcomm', 'Disclosed TSMC or US AI orders', 'TSMC orders disclosed'),
+            ('TFME', 'Top customer 52%; end-market split not found (2025)', 'AMD', 'Disclosed 2.5D work', 'AMD awards it 2.5D'),
+            ('Powertech', 'Memory ~48% (3Q26)', 'None named in filings we checked', 'Panel-level fan-out in volume', '2027 ramp on time, with AI orders'),
+            ('Huatian', 'China 63.5%; end-market split not found (2025)', 'Does not name customers', 'Global AI customers', 'Wins a global AI customer')]
+    return table(('Company', 'Revenue mix', 'Customers shared with ASE', 'Still lacks in AI', 'What would change our view'), rows, (11, 31, 20, 19, 19),
+                 text_cols=(0, 1, 2, 3, 4), bold_rows=(1,),
+                 notes=(('A shared customer does not mean the same order. End markets are defined differently by each company, so compare direction only.', True),))
+
+
 def build_slides(cs):
     return [
         cs('A-18 Market share build-up', KA, 'ASE’s share gain to 36% by 2028E comes from LEAP, not from mainstream ATM',
@@ -111,4 +127,8 @@ def build_slides(cs):
            'CoWoS (2.5D) vs. SoIC (3D): how they differ and what each means for ASE', a21(), '',
            'Sources: TSMC 3DFabric technology pages (SoIC vs. CoWoS density and efficiency are TSMC’s claims); Nomura (SoIC capacity); '
            f'{MODEL_FILE}, Sales-buildup row 77 (Morgan Stanley CoWoS capacity); AMD and NVIDIA product disclosures; team file 先進封裝技術總表.xlsx.', ''),
+        cs('A-22 Peer mix and customers', KA, 'Peers share customers with ASE, but only Amkor meets it head-on in AI today',
+           'Revenue mix, shared customers and what each peer still lacks', a22(), '',
+           'Sources: ASE and Amkor 3Q26 results; 2025 annual reports of JCET (p.9), TFME and Huatian; Powertech 3Q26 call; Amkor and Qualcomm 10-K; AMD FY2025 10-K; '
+           'Apple Supplier List FY2023; NVIDIA (Apr 2025) and Amkor (2026) announcements; GF Securities (capacity). “Still lacks” and “What would change our view” are the team’s judgement.', ''),
     ]
