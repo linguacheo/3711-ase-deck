@@ -416,3 +416,18 @@ This is the backup for SoIC on 5-3. CoWoS places chips side by side on a silicon
 ### 中文
 
 這是 5-3 SoIC 的備援頁。CoWoS 是把晶片並排放在矽中介層上，這一步台積電做，日月光再把它接到載板上。SoIC 是用混合鍵合把晶片直接上下堆疊，全部在台積電廠內完成，這一步沒有封測廠的工作。但目前 SoIC 堆好的晶片仍要放進 CoWoS 封裝，例如 AMD 的 MI300，所以日月光的工作還在。SoIC 產能也還小：2028 年底約每月 4 萬片，CoWoS 是 26 萬片。只有台積電改出只用 SoIC 的封裝，日月光才會少掉工作，我們看是 2030 年以後。
+
+## A-22 Peer mix and customers
+
+### 中文標題
+
+同業和日月光有共同客戶，但目前只有 Amkor 在 AI 正面競爭
+
+### English
+
+Backup for 5-2. Several peers share customers with ASE, such as Apple, Qualcomm and AMD. But customers split products between packagers, so that doesn't mean the same order. Today only Amkor competes head-on in AI. After 2028, we'd watch JCET and Powertech.
+
+### 中文
+
+5-2 的備用頁。好幾家同業和日月光有共同客戶，例如 Apple、Qualcomm 和 AMD。但客戶會把不同產品分給不同封測廠，所以不代表搶同一張訂單。目前只有 Amkor 在 AI 正面競爭。2028 年以後，我們會留意長電和力成。
+

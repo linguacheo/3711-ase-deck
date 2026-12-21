@@ -29,7 +29,7 @@ import thesis_native  # noqa: E402  chapters 02-03 and A-8..A-11, rebuilt native
 import conclusion  # noqa: E402  user-provided chapter 01 summary with blue charts
 import non_leap_appendix  # noqa: E402  A-14 mainstream demand capabilities and product examples
 import annual_revenue_appendix  # noqa: E402  A-13 annual revenue with adjacent YoY columns
-import lin_appendix  # noqa: E402  A-18 to A-20 Q&A backup for 04-05 (12/18, user)
+import lin_appendix  # noqa: E402  A-18 to A-22 Q&A backup for 04-05 (12/18, user)
 import fin_statements_appendix  # noqa: E402  A-1 to A-3 three financial statements from Output Fin. (C) (12/15)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -304,12 +304,12 @@ def threat_chart():
 SHARE_YEARS = ["2023", "2024", "2025", "2026E", "2027E", "2028E"]
 # Market share rows 59-68 (% of global OSAT); rows 63-67 folded into one segment, as the model chart's small slices are unreadable on a slide
 SHARE_STACK = [
-    ("ASE", [25.04, 23.85, 25.48, 29.01, 34.15, 36.27], "c1"),
-    ("Amkor", [16.18, 15.01, 13.81, 12.20, 10.82, 9.91], "p1"),
-    ("JCET", [10.43, 11.88, 11.23, 9.55, 8.48, 8.08], "p2"),
-    ("TFME", [7.83, 7.89, 8.07, 7.86, 7.36, 7.21], "p3"),
-    ("Rest of top 10", [15.78, 16.04, 16.04, 17.21, 16.77, 16.82], "p4"),   # PTI, Huatian, Hana Micron, KYEC, ChipMOS
-    ("Outside top 10", [24.74, 25.33, 25.38, 24.18, 22.43, 21.70], "p5"),
+    ("ASE", [25.04, 23.85, 25.48, 29.06, 34.03, 36.29], "c1"),
+    ("Amkor", [16.18, 15.01, 13.81, 12.19, 10.84, 9.90], "p1"),
+    ("JCET", [10.43, 11.88, 11.23, 9.54, 8.49, 8.08], "p2"),
+    ("TFME", [7.83, 7.89, 8.07, 7.852, 7.37, 7.21], "p3"),
+    ("Rest of top 10", [15.78, 16.04, 16.04, 17.19, 16.80, 16.82], "p4"),   # PTI, Huatian, Hana Micron, KYEC, ChipMOS
+    ("Outside top 10", [24.74, 25.33, 25.38, 24.16, 22.47, 21.70], "p5"),
 ]
 
 
@@ -522,7 +522,7 @@ def build():
         'A-1', 'A-2', 'A-3', 'A-16', 'A-17',      # Financial statements, expansion and margins
         'A-9', 'A-10', 'A-8',                    # WoS and Full Process volumes, then LEAP revenue
         'A-21', 'A-11', 'A-12', 'A-14', 'A-13',  # Technology, business drivers and revenue mix
-        'A-18', 'A-19', 'A-20',                  # Competition
+        'A-18', 'A-19', 'A-20', 'A-22',          # Competition
         'A-4', 'A-7', 'A-15',                    # Valuation
         'A-6', 'A-5', 'A-5b',                    # Risk
     )
