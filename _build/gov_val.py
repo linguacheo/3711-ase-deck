@@ -3,7 +3,7 @@
 Called from build_deck.build(); uses the same chart_slide() / divider() helpers and the same
 SVG frame (1600 x 600, baseline y = 500) as sections 4 and 5.
 
-Numbers: 3711_Model_Alltime_final.xlsx (12/15 night, team's latest: full-process ASP and 2028E volume link updated; price NT$485; EV/IC TP 657.4; DCF 663.6).
+Numbers: 3711_Model_Alltime_final.xlsx (12/15 night, team's latest: full-process ASP and 2028E volume link updated; price NT$548 from 12/21 (was 485); EV/IC TP 657.4; DCF 663.6).
   Before 12/15 night: 3711_Model_Final_latest_line.xlsx (EV/IC 656.8; DCF 655.8 after D/V 15% -> 12%, WACC 8.03%).
   Earlier version: 3711_Model_Final_latest(1).xlsx (12/02, TP 611, DCF 612.5)
   Valuation  rows 78-97 (EV/IC), 103-111 (summary), 14-31 (P/B-ROE), 38-71 (EV/GCI)
@@ -30,8 +30,8 @@ DIV_PAID = [10.6, 8.5, 18.1, 30.0, 37.8, 22.5, 23.0, 29.0, 65.7, 107.8]        #
 FCF = [17.7, 14.1, 32.6, 37.0, 59.3, 6.9, -23.4, -167.3, -134.5, 14.8]          # NT$bn, Model (C) r173
 NET_DEBT = [156.5, 142.0, 136.7, 125.2, 107.8, 116.5, 163.4, 334.0, 530.1, 619.2]  # r138
 
-PRICE = 485.0                      # share price on 15 Dec 2026 (user, 12/15; model Valuation C5 = 485). Was 579 (4 Dec close)
-PRICE_DATE = "15 Dec 2026"
+PRICE = 548.0                      # close on 21 Dec 2026 (user, 12/21; model Valuation C5 = 548). Was 485 (15 Dec), 579 (4 Dec close)
+PRICE_DATE = "21 Dec 2026"
 R_EVIC, R_PB = 0.549, 0.521        # weekly correlation, 411 weeks: EV/IC vs ROIC, P/B vs ROE (Regression E16, E9)
 EVIC = dict(roic=0.18158, ratio=15.6841, evic=2.8478, ic=1300.57, ev=3703.83, nd=619.18,
             eq=3084.64, shares=4692.375, tp=657.373)                       # Valuation J86:J94, C97
@@ -420,8 +420,8 @@ def methods_chart():
 
 # ------------------------------------------------------------------ slides
 # ------------------------------------------------------------------ 08 back to conclusion: rating bands and triggers
-RATING = dict(price=PRICE, buy=PRICE * 1.10, tp=657.0)   # BUY >= +10% (12/15: 485 x 1.10 = 533.5, shown as 534; was 579 / 637)
-# price-implied 2028E ROIC: the ROIC at which the EV/IC method gives today's price (12/15: 14.2% at NT$485; 16.4% at NT$579)
+RATING = dict(price=PRICE, buy=PRICE * 1.10, tp=657.0)   # BUY >= +10% (12/21: 548 x 1.10 = 602.8, shown as 603; 12/15: 485 / 534)
+# price-implied 2028E ROIC: the ROIC at which the EV/IC method gives today's price (12/21: 15.6% at NT$548; 12/15: 14.2% at NT$485)
 IMPLIED_ROIC = (PRICE * EVIC["shares"] / 1000 + EVIC["nd"]) / EVIC["ic"] / EVIC["ratio"]
 
 
@@ -595,7 +595,7 @@ def build_sections(chart_slide, divider):
     dcf_svg, dcf_leg = dcf_chart()
     mt_svg, mt_leg = methods_chart()
     div_sum, fcf_sum = sum(DIV_PAID[5:]), sum(FCF[5:])
-    up = (round(TP["evic"]) / PRICE - 1) * 100   # rounded NT$657, so every page shows the same +35%
+    up = (round(TP["evic"]) / PRICE - 1) * 100   # rounded NT$657, so every page shows the same upside (+20% at NT$548)
 
     G = []
     G.append(divider("06", GOV, "Fair governance, stretched dividend",

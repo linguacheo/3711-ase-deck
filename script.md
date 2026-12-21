@@ -31,7 +31,7 @@
 | 數字 | 頁 |
 |---|---|
 | NT$398 | 32 |
-| NT$485 | 2, 30 |
+| NT$548 | 2, 30 |
 | NT$657 | 2, 26, 28, 29, 30 |
 | NT$664 | 29, 30 |
 
@@ -63,7 +63,7 @@ Today, we would like to recommend ASE Technology Holding as our stock pick.
 
 **English**
 
-We rate ASE a Buy, with a current price of NT$485, a target price of NT$657, and a 35% upside. Our investment thesis is based on three key drivers. First, AI chip packaging boosts earnings and margins. Second, TSMC and chip designers drive continued order growth. Third, ASE's scale and technology widen its competitive lead. Supported by these drivers, we expect revenue, EPS, gross margin, and ROE to continue improving through 2028.
+We rate ASE a Buy, with a current price of NT$548, a target price of NT$657, and a 20% upside. Our investment thesis is based on three key drivers. First, AI chip packaging boosts earnings and margins. Second, TSMC and chip designers drive continued order growth. Third, ASE's scale and technology widen its competitive lead. Supported by these drivers, we expect revenue, EPS, gross margin, and ROE to continue improving through 2028.
 
 **中文**
 
@@ -431,16 +431,16 @@ Governance. Four of the five questions from class are fine; we flag the dividend
 **第 26 頁 · 07 · Valuation**
 
 > 標題：NT$657 target,
-+35% upside  
-> 中文：目標價 657 元，上漲空間 35%
++20% upside  
+> 中文：目標價 657 元，上漲空間 20%
 
 **English**
 
-Valuation. EV to invested capital against ROIC gives a 12-month target of 657, 35 percent upside; the DCF cross-check gives 664.
+Valuation. EV to invested capital against ROIC gives a 12-month target of 657, 20 percent upside; the DCF cross-check gives 664.
 
 **中文**
 
-估值。EV/IC 對 ROIC 得到 12 個月目標價 657 元，上漲 35%；交叉驗證的 DCF 是 664 元。
+估值。EV/IC 對 ROIC 得到 12 個月目標價 657 元，上漲 20%；交叉驗證的 DCF 是 664 元。
 
 <sub>21 字，約 9 秒</sub>
 
@@ -491,16 +491,16 @@ DCF 是交叉驗證：WACC 8%、永續成長率 2%。 **[點 1]** 2027 年因為
 
 **第 30 頁 · 7-4 Methods**
 
-> 標題：EV/IC (NT$657) and DCF (NT$664) both sit well above the NT$485 share price  
-> 中文：EV/IC（657 元）和 DCF（664 元）都明顯高於 485 元的股價
+> 標題：EV/IC (NT$657) and DCF (NT$664) both sit well above the NT$548 share price  
+> 中文：EV/IC（657 元）和 DCF（664 元）都明顯高於 548 元的股價
 
 **English**
 
-EV to invested capital gives 657. **[Click 1]** The DCF gives 664, and 594 to 746 with WACC half a point either way, all above 485.
+EV to invested capital gives 657. **[Click 1]** The DCF gives 664, and 594 to 746 with WACC half a point either way, all above 548.
 
 **中文**
 
-EV/IC 得到 657 元。 **[點 1]** DCF 得到 664 元；WACC 上下調 0.5 個百分點是 594 到 746 元，全部高於 485 元。
+EV/IC 得到 657 元。 **[點 1]** DCF 得到 664 元；WACC 上下調 0.5 個百分點是 594 到 746 元，全部高於 548 元。
 
 <sub>26 字，約 11 秒</sub>
 
@@ -523,15 +523,15 @@ EV/IC 得到 657 元。 **[點 1]** DCF 得到 664 元；WACC 上下調 0.5 個�
 
 **第 32 頁 · 8-1 Risk: 2023 stress test**
 
-> 標題：If 2023 repeats, the target falls to NT$398 (−18%); mainstream ATM drives the risk  
-> 中文：如果 2023 年重演，目標價降到 398 元（−18%）；風險主要來自主流 ATM
+> 標題：If 2023 repeats, the target falls to NT$398 (−27%); mainstream ATM drives the risk  
+> 中文：如果 2023 年重演，目標價降到 398 元（−27%）；風險主要來自主流 ATM
 
 **English**
 
-Our case is already the optimistic one, so we test only the downside, using 2023, the last downturn. Across the top is mainstream ATM growth in 2028. When it falls, its margin falls too: in 2023, ASE's ATM gross margin fell 6.7 points. Down the side is full-process utilization. **[Click 1]** If 2023 repeats, with mainstream ATM down 15 percent, its margin down 6.7 points and utilization at 60 percent, the target falls to 398, 18 percent below today. **[Click 2]** Mainstream ATM drives the risk. Utilization at 60 percent alone still gives 616, a buy. So the trade-off is 35 percent upside in our case against 18 percent downside if 2023 repeats.
+Our case is already the optimistic one, so we test only the downside, using 2023, the last downturn. Across the top is mainstream ATM growth in 2028. When it falls, its margin falls too: in 2023, ASE's ATM gross margin fell 6.7 points. Down the side is full-process utilization. **[Click 1]** If 2023 repeats, with mainstream ATM down 15 percent, its margin down 6.7 points and utilization at 60 percent, the target falls to 398, 27 percent below today. **[Click 2]** Mainstream ATM drives the risk. Utilization at 60 percent alone still gives 616, a buy. So the trade-off is 20 percent upside in our case against 27 percent downside if 2023 repeats.
 
 **中文**
 
-我們的情境本身就偏樂觀，所以只測下檔，用上一次衰退的 2023 年當參考。 **[點 1]** 橫軸是 2028 年主流 ATM 的成長；主流 ATM 衰退時，毛利率也會一起掉：2023 年日月光 ATM 毛利率掉了 6.7 個百分點。縱軸是全製程稼動率。 **[點 2]** 如果 2023 年重演：主流 ATM 衰退 15%、毛利率掉 6.7 個百分點、稼動率 60%，目標價降到 398 元，比現價低 18%。 **[點 3]** 風險主要來自主流 ATM：只有稼動率掉到 60% 的話，目標價還有 616 元，仍然是買進。所以這是上漲 35% 對比 2023 年重演下跌 18% 的取捨。
+我們的情境本身就偏樂觀，所以只測下檔，用上一次衰退的 2023 年當參考。 **[點 1]** 橫軸是 2028 年主流 ATM 的成長；主流 ATM 衰退時，毛利率也會一起掉：2023 年日月光 ATM 毛利率掉了 6.7 個百分點。縱軸是全製程稼動率。 **[點 2]** 如果 2023 年重演：主流 ATM 衰退 15%、毛利率掉 6.7 個百分點、稼動率 60%，目標價降到 398 元，比現價低 27%。 **[點 3]** 風險主要來自主流 ATM：只有稼動率掉到 60% 的話，目標價還有 616 元，仍然是買進。所以這是上漲 20% 對比 2023 年重演下跌 27% 的取捨。
 
 <sub>113 字，約 48 秒</sub>

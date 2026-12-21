@@ -141,7 +141,7 @@ Today, we would like to recommend ASE Technology Holding as our stock pick.
 
 ### English
 
-We rate ASE a Buy, with a current price of NT$485, a target price of NT$657, and a 35% upside.
+We rate ASE a Buy, with a current price of NT$548, a target price of NT$657, and a 20% upside.
 
 Our investment thesis is based on three key drivers.
 
