@@ -257,9 +257,9 @@ WACC_G = dict(g=[0.010, 0.015, 0.020, 0.025, 0.030], wacc=[0.0703, 0.0753, 0.080
                   [452.7, 491.1, 534.9, 585.4, 644.4]])   # 3711_Model_Alltime_final.xlsx DCF C72:G76 (12/15 night)
 
 
-# 12/15: at NT$485 the price is outside the grid along both lines, so the break-evens come from Excel Goal Seek on the model
-# (DCF C63 = 485 by changing C14, the WACC adjustment, at g 2%; and by changing C16, g, at WACC 8.03%); not saved to the model
-DCF_BE = dict(wacc=0.0952, g=0.0024)   # secant search on DCF!C63 = 485 (Alltime_final, 12/15 night): WACC adj +1.49pp → 9.52%; g → 0.24%
+# 12/21: at NT$548 the WACC line crosses inside the grid (interpolated 8.9%; secant search 8.91%), but g = 1.0% still gives 551,
+# so the g break-even comes from a secant search on the model (DCF C63 = 548 by changing C16, g, at WACC 8.03%); not saved to the model
+DCF_BE = dict(wacc=0.0891, g=0.0097)   # secant search on DCF!C63 = 548 (Alltime_final, 12/21): WACC adj +0.88pp → 8.91%; g → 0.97%. At 485 (12/15): 9.52% / 0.24%
 
 
 def _cross(xs, ys, target):
@@ -340,7 +340,7 @@ FLOW = [
     ("5", "EV", ["EV/IC = ROIC × 15.7× (2019–26 median)", "EV = EV/IC × invested capital NT$1,301bn"],
      "1.91× → 2,486", "2.36× → 3,064"),
     ("6", "Target price", ["(EV − net debt NT$619bn) ÷ 4.69bn shares", ""],
-     "NT$398 (−18%)", "NT$521 (+7%)"),
+     f"NT$398 ({(398 / RATING['price'] - 1) * 100:+.0f}%)".replace("-", "−"), f"NT$521 ({(521 / RATING['price'] - 1) * 100:+.0f}%)".replace("-", "−")),
 ]
 
 
