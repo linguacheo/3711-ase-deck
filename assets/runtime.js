@@ -363,15 +363,26 @@
     }
 
     /* ===== timer (S show / hide, R reset) ===== */
+    const TIMER_TOTAL = 15 * 60, TIMER_WARN = 2 * 60;   // seconds: whole talk, and when it turns orange before the end
     let timer = null, timerStart = 0;
+    function mmss(sec) {
+      return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+    }
     function drawTimer() {
       const sec = Math.floor((Date.now() - timerStart) / 1000);
-      timer.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+      const over = sec > TIMER_TOTAL;
+      timer.querySelector('.dt-now').textContent = mmss(sec);
+      timer.querySelector('.dt-total').textContent = over ? '+' + mmss(sec - TIMER_TOTAL) : '/ ' + mmss(TIMER_TOTAL);
+      timer.querySelector('.dt-arc').style.strokeDashoffset = 100 - Math.min(100, sec / TIMER_TOTAL * 100);
+      timer.classList.toggle('is-warn', sec >= TIMER_TOTAL - TIMER_WARN);
     }
     function toggleTimer() {
       if (!timer) {
         timer = document.createElement('div');
         timer.className = 'deck-timer';
+        timer.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true"><circle class="dt-track" cx="18" cy="18" r="15"/>' +
+          '<circle class="dt-arc" cx="18" cy="18" r="15" pathLength="100"/></svg>' +
+          '<span class="dt-now"></span><span class="dt-total"></span>';
         document.body.appendChild(timer);
         timerStart = Date.now();
         setInterval(drawTimer, 250);

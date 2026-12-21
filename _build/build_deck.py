@@ -702,8 +702,15 @@ EXTRA_CSS = """
 .deck .slide{transition:opacity 0s linear .25s;background-color:var(--bg);isolation:isolate}
 .deck .slide.is-active{transition:opacity .25s ease-out}
 /* 12/10: timer (S) */
-.deck-timer{position:fixed;right:1.1vw;bottom:1vw;z-index:30;padding:.25em .7em;border-radius:.4em;background:rgba(255,255,255,.92);box-shadow:0 1px 5px rgba(10,37,64,.25);
-  color:#0a2540;font:700 1.05vw/1.3 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.deck-timer{position:fixed;right:1.1vw;bottom:1vw;z-index:30;display:flex;align-items:center;gap:.45em;padding:.3em .85em .3em .4em;border-radius:2em;background:rgba(255,255,255,.95);
+  box-shadow:0 0 0 1px rgba(10,37,64,.1),0 2px 8px rgba(10,37,64,.16);color:#0a2540;font:700 1.05vw/1.3 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.deck-timer svg{width:1.4em;height:1.4em;transform:rotate(-90deg)}
+.deck-timer circle{fill:none;stroke-width:5}
+.deck-timer .dt-track{stroke:#dbe3ec}
+.deck-timer .dt-arc{stroke:#0a2540;stroke-dasharray:100;stroke-dashoffset:100}
+.deck-timer .dt-total{font-size:.76em;font-weight:500;color:#64748b}
+.deck-timer.is-warn,.deck-timer.is-warn .dt-total{color:#b45309}
+.deck-timer.is-warn .dt-arc{stroke:#b45309}
 .deck-timer[hidden]{display:none}
 @media print{.deck-timer{display:none}}
 /* 12/10: section navigation */
